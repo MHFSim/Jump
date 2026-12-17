@@ -35,11 +35,11 @@ html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;oversc
 #start{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
   padding:calc(16px + env(safe-area-inset-top)) 22px calc(16px + env(safe-area-inset-bottom));transition:transform .45s cubic-bezier(.7,0,.3,1)}
 #start.hide{transform:translateY(-105%)}
-#start h1{margin:0;font-size:56px;letter-spacing:-3px;font-weight:900;line-height:.9;display:flex}
+#start h1{margin:0;font-size:48px;letter-spacing:-3px;font-weight:900;line-height:.9;display:flex}
 #start h1 span{display:inline-block;animation:hop 1s infinite cubic-bezier(.3,0,.3,1)}
 @keyframes hop{0%,100%{transform:translateY(0) scale(1.08,.9)}50%{transform:translateY(-22px) scale(.94,1.08)}}
 #sub{font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:-6px}
-#prev{width:96px;height:96px;border:3px solid #000;border-radius:28px;box-shadow:0 5px 0 #000}
+#prev{width:84px;height:84px;border:3px solid #000;border-radius:28px;box-shadow:0 5px 0 #000}
 #hint{font-size:12px;opacity:.6;margin-top:-8px}
 #name{font:inherit;font-size:20px;font-weight:800;text-align:center;width:100%;max-width:280px;padding:12px;border:3px solid #000;border-radius:16px;
   background:#fff;color:#000;outline:none;-webkit-user-select:text;user-select:text}
@@ -50,6 +50,13 @@ html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;oversc
   background:#000;color:#fff;box-shadow:0 6px 0 #777;animation:breathe 1.2s infinite alternate}
 #go:active{transform:translateY(6px);box-shadow:none}
 #joinrow{display:flex;gap:8px;width:100%;max-width:280px}
+#servers{width:100%;max-width:280px;display:flex;flex-direction:column;gap:7px}
+.svh{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;text-align:center;opacity:.65}
+.sv{display:flex;align-items:center;gap:9px;font:inherit;font-weight:900;font-size:16px;padding:11px 12px;border:3px solid #000;border-radius:16px;background:#fff;color:#000;box-shadow:0 4px 0 #000;animation:pop .25s both;text-align:left}
+.sv:active{transform:translateY(4px);box-shadow:none}.sv:disabled{opacity:.4}
+.sv i{width:14px;height:14px;border-radius:50%;border:2px solid #000;flex:none;animation:blink 1s infinite}
+.sv span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv em{font-style:normal;font-size:14px}
+#joinrow{opacity:.75;transform:scale(.9)}
 #code{font:inherit;font-size:24px;font-weight:900;letter-spacing:4px;text-align:center;width:46%;padding:10px 4px;border:3px solid #000;border-radius:16px;background:#fff;color:#000;outline:none;-webkit-user-select:text;user-select:text;min-width:0}
 #join{flex:1;font:inherit;font-size:17px;font-weight:900;border:3px solid #000;border-radius:16px;background:#fff;color:#000;box-shadow:0 5px 0 #000}
 #join:active{transform:translateY(5px);box-shadow:none}
@@ -81,7 +88,8 @@ html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;oversc
   <div id="hint">Figur antippen = andere Farbe &amp; Aussehen</div>
   <input id="name" maxlength="10" placeholder="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false">
   <div class="seg"><button data-c="touch" class="on">Tippen</button><button data-c="tilt">Neigen</button></div>
-  <button id="go">LOBBY ERSTELLEN</button>
+  <div id="servers"></div>
+  <button id="go">SERVER ÖFFNEN</button>
   <div id="joinrow"><input id="code" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="Code" autocomplete="off"><button id="join">BEITRETEN</button></div>
   <div id="lobby"><span class="dot"></span>Verbinde mit Lobby …</div>
   <claude-share style="--claude-color:#000;--claude-background:#fff;--claude-radius:14px"></claude-share>
@@ -264,12 +272,12 @@ const Net={id:Math.random().toString(36).slice(2,10),ok:false,code:null,cls:[],e
     try{cl=new Paho.Client(b[0],b[1],b[2],'h'+this.id+i+Math.random().toString(36).slice(2,6))}catch(e){return}
     slot.cl=cl;const again=ms=>setTimeout(()=>{if(this.cls[i]===slot)this.connect(i,fails+1)},ms);
     cl.onConnectionLost=()=>{if(this.cls[i]!==slot)return;slot.ok=false;this.upd();fails=0;again(1000)};
-    cl.onMessageArrived=m=>{try{const tp=m.destinationName.split('/');if(tp[1]!==this.code||tp[2]===this.id)return;const d=JSON.parse(m.payloadString);if(!d||typeof d!=='object')return;
+    cl.onMessageArrived=m=>{try{const tp=m.destinationName.split('/');if(tp[1]==='lobby'){if(tp[3]!==this.id)beacon(str(tp[2],8),str(tp[3],40),m.payloadString);return}if(tp[1]!==this.code||tp[2]===this.id)return;const d=JSON.parse(m.payloadString);if(!d||typeof d!=='object')return;
       const f=tp[2],q=+d.q||0;let se=this.seen.get(f);if(!se){se={s:0,ev:new Set()};this.seen.set(f,se)}
       if(d.t==='s'){if(q<=se.s)return;se.s=q}else{if(se.ev.has(q))return;se.ev.add(q);if(se.ev.size>300)se.ev.clear()}
       d.f=f;handle(d)}catch(e){}};
     try{cl.connect({useSSL:b[3]!==false,timeout:8,keepAliveInterval:20,cleanSession:true,
-      onSuccess:()=>{if(this.cls[i]!==slot)return;slot.ok=true;fails=0;if(this.code)try{cl.subscribe(PFX+'/'+this.code+'/+')}catch(e){}this.upd()},
+      onSuccess:()=>{if(this.cls[i]!==slot)return;slot.ok=true;fails=0;try{cl.subscribe(PFX+'/lobby/#')}catch(e){}if(this.code)try{cl.subscribe(PFX+'/'+this.code+'/+')}catch(e){}this.upd()},
       onFailure:()=>{if(this.cls[i]!==slot)return;slot.ok=false;this.upd();again(Math.min(15000,1500*(fails+1)))}})}catch(e){again(5000)}},
   each(fn){for(const c of this.cls)if(c&&c.ok)try{fn(c.cl)}catch(e){}},
   join(code){this.leave();this.code=code;this.seen.clear();this.each(c=>c.subscribe(PFX+'/'+code+'/+'));lobbyUI()},
@@ -304,12 +312,30 @@ function handle(m){
   else if(m.t==='pick'){picked.set(num(m.r)|0,now+20)}
   else if(m.t==='re'){burst(tx,ty+18,16,300,'ring')}
 }
+// ---- Serverliste: jeder Spieler in einem Server meldet sich alle 1,5 s
+const servers=new Map();
+function beacon(code,id,txt){if(!/^\d{4}$/.test(code))return;let d;try{d=JSON.parse(txt)}catch(e){return}if(!d||typeof d!=='object')return;
+  let sv=servers.get(code);if(!sv){sv={code,members:new Map()};servers.set(code,sv)}sv.members.set(id,{n:str(d.n,10),o:!!d.o,c:num(d.c)|0,t:performance.now()});drawServers()}
+function sendBeacon(){if(!Net.code||!playing||Net.R)return;const js=JSON.stringify({n:me.name,o:Net.opener?1:0,c:me.col}),tp=PFX+'/lobby/'+Net.code+'/'+Net.id;Net.each(c=>{const g=new Paho.Message(js);g.destinationName=tp;g.qos=0;c.send(g)})}
+function liveServers(){const t=performance.now(),out=[];for(const sv of servers.values()){for(const[id,m]of sv.members)if(t-m.t>5000)sv.members.delete(id);
+    if(!sv.members.size){servers.delete(sv.code);continue}const ms=[...sv.members.values()],op=ms.find(m=>m.o)||ms[0];
+    out.push({code:sv.code,host:op.n||'???',col:op.c,n:ms.length+(sv.code===Net.code&&playing?1:0)})}
+  return out.sort((a,b)=>b.n-a.n)}
+let svSig='';
+function drawServers(){const el=$('#servers');if(!el||Net.R)return;const list=liveServers().filter(s=>s.code!==Net.code||!playing),sig=JSON.stringify(list)+Net.ok;if(sig===svSig)return;svSig=sig;el.textContent='';
+  const h=document.createElement('div');h.className='svh';h.textContent=list.length?'Offene Server':(Net.ok?'Noch kein Server offen – öffne einen!':'Suche Server …');el.appendChild(h);
+  for(const sv of list.slice(0,6)){const b=document.createElement('button');b.className='sv';const full=sv.n>=MAXP;b.disabled=full;
+    const dot=document.createElement('i');dot.style.background=PAL[((sv.col|0)%12+12)%12];b.appendChild(dot);
+    const nm=document.createElement('span');nm.textContent=sv.host+'s Server';b.appendChild(nm);
+    const cn=document.createElement('em');cn.textContent=full?'VOLL':sv.n+'/'+MAXP+' ▶';b.appendChild(cn);
+    b.addEventListener('click',()=>joinServer(sv.code));el.appendChild(b)}}
+function joinServer(c){Net.opener=false;if(c!==Net.code)Net.join(c);codeEl.value=c;try{history.replaceState(null,'','#'+c)}catch(e){}codeEl.blur();startGame();sendBeacon()}
 function lobbyUI(){
   const el=$('#lobby');el.textContent='';const d=document.createElement('span');d.className='dot'+(Net.ok?' on':'');el.appendChild(d);
   let t;if(Net.noRoom)t='Solo – Lobby braucht Claude-Login + Einladung';else if(Net.err==='offline')t='Offline – nur Solo';
   else if(!Net.ok)t='Verbinde mit Server …'+(Net.err?' ('+Net.err+')':'');
   else if(Net.code)t='Lobby '+Net.code+' · '+(others.size+1)+' / '+MAXP+' Spieler';
-  else if(Net.R)t=(others.size+1)+' / '+MAXP+' in der Lobby';else t='Online – Lobby erstellen oder Code eingeben';
+  else if(Net.R)t=(others.size+1)+' / '+MAXP+' in der Lobby';else t='Online';
   el.appendChild(document.createTextNode(t));el.appendChild(document.createElement('br'));
   for(const o of others.values()){const b=document.createElement('b');b.textContent=o.name||'???';b.style.background=PAL[(o.ci??o.col|0)%12];el.appendChild(b)}
 }
@@ -673,7 +699,7 @@ function frame(t){
 function sendState(){let e=0;EFF.forEach((k,i)=>{if(has(me,k))e|=1<<i});
   Net.send({t:'s',x:Math.round(me.x),y:Math.round(me.y),vx:Math.round(me.vx),vy:Math.round(me.vy),fc:me.face,e,n:me.name,k:me.skin,c:me.col,b:Math.round(me.best),h:me.hits,p:playing?1:0})}
 setInterval(()=>{if(playing||Net.R)sendState()},75);
-setInterval(()=>{resolveColors();const t=performance.now();for(const[id,o]of others)if(t-o.lastT>4500){others.delete(id);lobbyUI()}if(!playing&&Net.code)sendState()},1000);
+setInterval(()=>{resolveColors();const t=performance.now();for(const[id,o]of others)if(t-o.lastT>4500){others.delete(id);lobbyUI()}if(!playing&&Net.code)sendState();sendBeacon();drawServers()},1000);
 // ───────────────────────── Eingabe & Oberfläche ─────────────────────────
 const ptr=new Map(), HAS_TOUCH='ontouchstart' in window;
 function recalc(){let v=0,lt=0;for(const p of ptr.values())if(p.t>=lt){lt=p.t;v=p.x<innerWidth/2?-1:1}inputX=v}
@@ -709,12 +735,13 @@ function startGame(){audioOn();fs();if(ctl==='tilt')tiltOn();
 const codeEl=$('#code');
 {const m=(location.hash+location.search).match(/\d{4}/);if(m)codeEl.value=m[0]}
 codeEl.addEventListener('input',()=>{codeEl.value=codeEl.value.replace(/\D/g,'').slice(0,4)});
-$('#go').addEventListener('click',()=>{if(!Net.R){const c=Net.code||String(1000+Math.floor(Math.random()*9000));if(c!==Net.code)Net.join(c);codeEl.value=c;try{history.replaceState(null,'','#'+c)}catch(e){}}startGame()});
+$('#go').addEventListener('click',()=>{if(!Net.R){let c=Net.opener&&Net.code?Net.code:null;while(!c||servers.has(c))c=String(1000+Math.floor(Math.random()*9000));Net.opener=true;if(c!==Net.code)Net.join(c);codeEl.value=c;try{history.replaceState(null,'','#'+c)}catch(e){}}startGame()});
 $('#join').addEventListener('click',()=>{const c=codeEl.value;if(!/^\d{4}$/.test(c)){codeEl.classList.remove('bad');void codeEl.offsetWidth;codeEl.classList.add('bad');codeEl.focus();return}
-  if(c!==Net.code)Net.join(c);try{history.replaceState(null,'','#'+c)}catch(e){}codeEl.blur();startGame()});
-if(window.claude&&window.claude.use){$('#joinrow').style.display='none';$('#go').textContent='SPIELEN'}
+  joinServer(c)});
+if(window.claude&&window.claude.use){$('#joinrow').style.display='none';$('#servers').style.display='none';$('#go').textContent='SPIELEN'}
+setTimeout(drawServers,50);
 addEventListener('keydown',e=>{if(e.target===codeEl&&e.key==='Enter')$('#join').click()});
-$('#menuBtn').addEventListener('click',()=>{playing=false;sendState();$('#start').classList.remove('hide');$('#bar').style.display='none';$('#menuBtn').style.display='none';$('#taunts').style.display='none'});
+$('#menuBtn').addEventListener('click',()=>{playing=false;sendState();svSig='';$('#start').classList.remove('hide');$('#bar').style.display='none';$('#menuBtn').style.display='none';$('#taunts').style.display='none'});
 const pv=$('#prev'),pc=pv.getContext('2d');
 pv.addEventListener('click',()=>{me.skin=(me.skin+1)%12;me.col=(me.col+(me.skin===0?2:1))%12;me.ci=me.col;store.set('hs',me.skin);store.set('hf',me.col);audioOn();SFX.jump()});
 setInterval(()=>{if(playing)return;const t=performance.now()/1000,j=Math.abs(Math.sin(t*3.2));pc.setTransform(1,0,0,1,0,0);pc.fillStyle='#fff';pc.fillRect(0,0,240,240);const f=FG,b=BG;FG='#000';BG='#fff';
