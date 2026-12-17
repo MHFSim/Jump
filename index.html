@@ -182,15 +182,15 @@ const Net={peer:null,host:false,conns:new Map(),hc:null,id:'solo',ok:false,off:0
     p.on('connection',c=>{
       c.on('open',()=>{if(this.conns.size>=MAXP-1){try{c.send({t:'full'})}catch(e){}setTimeout(()=>c.close(),400);return}this.conns.set(c.peer,c);lobbyUI()});
       c.on('data',m=>this.hostRecv(c,m));const bye=()=>this.drop(c.peer);c.on('close',bye);c.on('error',bye)});
-    p.on('error',e=>{if(g!==this.gen)return;if(e.type==='unavailable-id'){this.join()}else if(!this.ok)this.retry(g)});
+    p.on('error',e=>{if(g!==this.gen)return;if(e.type==='unavailable-id'){this.join()}else{this.err=e.type;if(!this.ok)this.retry(g)}});
     p.on('disconnected',()=>{if(g!==this.gen)return;setTimeout(()=>{try{!p.destroyed&&p.reconnect()}catch(e){}},1000)})},
   join(){const g=++this.gen;this.kill();let p;try{p=new Peer({debug:0})}catch(e){return this.retry(g)}this.peer=p;
     p.on('open',id=>{if(g!==this.gen)return;this.id=id;const c=p.connect(LOBBY,{serialization:'json',reliable:true});this.hc=c;
-      const to=setTimeout(()=>{if(g===this.gen&&!this.ok)this.lost(g)},7000);
+      const to=setTimeout(()=>{if(g===this.gen&&!this.ok){let st='';try{st=c.peerConnection.iceConnectionState}catch(e){}this.err='Zeit abgelaufen '+st;this.lost(g)}},9000);
       c.on('open',()=>{if(g!==this.gen)return;clearTimeout(to);this.host=false;this.ok=true;this.tries=0;this.sync();lobbyUI()});
       c.on('data',m=>{if(g!==this.gen)return;if(m.t==='tr'){const n=Date.now();this.off=m.h+(n-m.t0)/2-n}else if(m.t==='full'){this.full=true;lobbyUI()}else handle(m)});
-      c.on('close',()=>this.lost(g));c.on('error',()=>this.lost(g))});
-    p.on('error',()=>this.lost(g))},
+      c.on('close',()=>{this.err=this.err||'getrennt';this.lost(g)});c.on('error',e=>{this.err='conn '+(e&&e.type||'');this.lost(g)})});
+    p.on('error',e=>{this.err=e&&e.type||'Fehler';this.lost(g)})},
   sync(){this.raw({t:'tq',t0:Date.now()})},
   lost(g){if(g!==this.gen)return;this.ok=false;others.clear();lobbyUI();this.retry(g)},
   retry(g){if(g!==this.gen)return;this.gen++;const g2=this.gen;this.tries++;setTimeout(()=>{if(g2===this.gen)this.tryHost()},400+Math.random()*1500+Math.min(8000,this.tries*600))},
@@ -229,7 +229,7 @@ function handle(m){
 }
 function lobbyUI(){
   const el=$('#lobby');el.textContent='';const d=document.createElement('span');d.className='dot'+(Net.ok?' on':'');el.appendChild(d);
-  let t;if(Net.noRoom)t='Solo – Lobby braucht Claude-Login + Einladung';else if(!Net.viaRoom&&typeof Peer==='undefined')t='Offline – nur Solo';else if(Net.full)t='Lobby ist voll (10 Spieler)';else if(!Net.ok)t='Verbinde mit Lobby …';
+  let t;if(Net.noRoom)t='Solo – Lobby braucht Claude-Login + Einladung';else if(!Net.viaRoom&&typeof Peer==='undefined')t='Offline – nur Solo';else if(Net.full)t='Lobby ist voll (10 Spieler)';else if(!Net.ok)t='Verbinde mit Lobby …'+(Net.err?' ('+Net.err+')':'');
   else t=(others.size+1)+' / '+MAXP+' in der Lobby'+(Net.host?' · du bist der Server':'');
   el.appendChild(document.createTextNode(t));el.appendChild(document.createElement('br'));
   for(const o of others.values()){const b=document.createElement('b');b.textContent=o.name||'???';el.appendChild(b)}
