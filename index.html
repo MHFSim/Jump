@@ -233,11 +233,11 @@ function say(id,txt){for(let i=bubbles.length-1;i>=0;i--)if(bubbles[i].id===id)b
 function addFeed(txt){feed.unshift({txt,t:0});if(feed.length>4)feed.pop()}
 
 // ───────────────────────── Netz (ein Handy ist der Server) ─────────────────────────
-const BROKERS=[['broker.emqx.io',8084,'/mqtt'],['broker.hivemq.com',8884,'/mqtt']], PFX='huepf-q7x2m9';
-const Net={id:Math.random().toString(36).slice(2,10),ok:false,code:null,bi:0,cl:null,err:'',fails:0,
+const BROKERS=[['mqtt.eclipseprojects.io',443,'/mqtt'],['broker.emqx.io',8084,'/mqtt'],['broker.hivemq.com',8884,'/mqtt']], PFX='huepf-q7x2m9';
+const Net={id:Math.random().toString(36).slice(2,10),ok:false,code:null,cls:[],err:'',q:0,seen:new Map(),
   time(){return Date.now()},
   start(){if(window.claude&&window.claude.use){this.viaRoom=true;lobbyUI();window.claude.use('room').then(r=>{if(r)this.room(r);else{this.noRoom=true;lobbyUI()}}).catch(()=>{this.noRoom=true;lobbyUI()});return}
-    if(typeof Paho==='undefined'){this.err='offline';lobbyUI();return}this.connect()},
+    if(typeof Paho==='undefined'){this.err='offline';lobbyUI();return}BROKERS.forEach((b,i)=>this.connect(i,0))},
   room(r){this.R=r;this.seq=0;this.ring=[];const seen=new Map();
     const fail=()=>{this.ok=false;this.noRoom=true;others.clear();lobbyUI()};
     r.onConnection(c=>{this.ok=!!c;lobbyUI()},fail);
@@ -251,20 +251,25 @@ const Net={id:Math.random().toString(36).slice(2,10),ok:false,code:null,bi:0,cl:
         else for(const e of ev)if(e&&typeof e==='object'&&e.q>last){last=+e.q||last;handle(Object.assign({},e,{f:p.peer}))}
         seen.set(p.peer,last)}
       lobbyUI()},fail)},
-  connect(){const b=BROKERS[this.bi%BROKERS.length];let cl;
-    try{cl=new Paho.Client(b[0],b[1],b[2],'h'+this.id+Math.random().toString(36).slice(2,6))}catch(e){this.err='Fehler';lobbyUI();return}
-    this.cl=cl;const again=ms=>setTimeout(()=>{if(this.cl===cl)this.connect()},ms);
-    cl.onConnectionLost=()=>{if(this.cl!==cl)return;this.ok=false;this.err='Verbindung weg';lobbyUI();again(800)};
-    cl.onMessageArrived=m=>{try{const tp=m.destinationName.split('/');if(tp[1]!==this.code||tp[2]===this.id)return;const d=JSON.parse(m.payloadString);if(d&&typeof d==='object'){d.f=tp[2];handle(d)}}catch(e){}};
-    try{cl.connect({useSSL:true,timeout:7,keepAliveInterval:20,cleanSession:true,
-      onSuccess:()=>{if(this.cl!==cl)return;this.ok=true;this.err='';this.fails=0;if(this.code)try{cl.subscribe(PFX+'/'+this.code+'/+')}catch(e){}lobbyUI()},
-      onFailure:()=>{if(this.cl!==cl)return;this.ok=false;this.err='Server nicht erreichbar';this.fails++;this.bi++;lobbyUI();again(Math.min(6000,700*this.fails))}})}catch(e){this.bi++;again(2000)}},
-  join(code){this.leave();this.code=code;if(this.ok&&this.cl)try{this.cl.subscribe(PFX+'/'+code+'/+')}catch(e){}lobbyUI()},
-  leave(){if(!this.code)return;this.send({t:'bye'});if(this.ok&&this.cl)try{this.cl.unsubscribe(PFX+'/'+this.code+'/+')}catch(e){}this.code=null;others.clear();lobbyUI()},
+  upd(){const ok=this.cls.some(c=>c&&c.ok);if(ok!==this.ok){this.ok=ok;if(!ok)this.err='Server nicht erreichbar'}lobbyUI()},
+  connect(i,fails){const b=BROKERS[i],slot={ok:false};this.cls[i]=slot;let cl;
+    try{cl=new Paho.Client(b[0],b[1],b[2],'h'+this.id+i+Math.random().toString(36).slice(2,6))}catch(e){return}
+    slot.cl=cl;const again=ms=>setTimeout(()=>{if(this.cls[i]===slot)this.connect(i,fails+1)},ms);
+    cl.onConnectionLost=()=>{if(this.cls[i]!==slot)return;slot.ok=false;this.upd();fails=0;again(1000)};
+    cl.onMessageArrived=m=>{try{const tp=m.destinationName.split('/');if(tp[1]!==this.code||tp[2]===this.id)return;const d=JSON.parse(m.payloadString);if(!d||typeof d!=='object')return;
+      const f=tp[2],q=+d.q||0;let se=this.seen.get(f);if(!se){se={s:0,ev:new Set()};this.seen.set(f,se)}
+      if(d.t==='s'){if(q<=se.s)return;se.s=q}else{if(se.ev.has(q))return;se.ev.add(q);if(se.ev.size>300)se.ev.clear()}
+      d.f=f;handle(d)}catch(e){}};
+    try{cl.connect({useSSL:true,timeout:8,keepAliveInterval:20,cleanSession:true,
+      onSuccess:()=>{if(this.cls[i]!==slot)return;slot.ok=true;fails=0;if(this.code)try{cl.subscribe(PFX+'/'+this.code+'/+')}catch(e){}this.upd()},
+      onFailure:()=>{if(this.cls[i]!==slot)return;slot.ok=false;this.upd();again(Math.min(15000,1500*(fails+1)))}})}catch(e){again(5000)}},
+  each(fn){for(const c of this.cls)if(c&&c.ok)try{fn(c.cl)}catch(e){}},
+  join(code){this.leave();this.code=code;this.seen.clear();this.each(c=>c.subscribe(PFX+'/'+code+'/+'));lobbyUI()},
+  leave(){if(!this.code)return;this.send({t:'bye'});const t=PFX+'/'+this.code+'/+';this.each(c=>c.unsubscribe(t));this.code=null;others.clear();lobbyUI()},
   send(m){if(!this.ok)return;
     if(this.R){let p;if(m.t==='s'){const c=Object.assign({},m);delete c.t;p={s:c}}else{this.ring.push(Object.assign({q:++this.seq},m));if(this.ring.length>8)this.ring.shift();p={ev:this.ring.slice()}}
       try{this.R.presence(p).catch(()=>{})}catch(e){}return}
-    if(!this.code||!this.cl)return;try{const g=new Paho.Message(JSON.stringify(m));g.destinationName=PFX+'/'+this.code+'/'+this.id;g.qos=0;this.cl.send(g)}catch(e){}}
+    if(!this.code)return;m.q=++this.q;const js=JSON.stringify(m),tp=PFX+'/'+this.code+'/'+this.id;this.each(c=>{const g=new Paho.Message(js);g.destinationName=tp;g.qos=0;c.send(g)})}
 };
 const str=(s,n)=>String(s==null?'':s).slice(0,n);
 const num=v=>+v||0;
