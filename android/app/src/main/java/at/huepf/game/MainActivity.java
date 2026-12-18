@@ -13,7 +13,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String ONLINE = "https://mhfsim.github.io/NetSpeed-Android-Indikator/";
+    private static final String ONLINE = "https://mhfsim.github.io/Jump/";
     private static final String OFFLINE = "file:///android_asset/index.html";
     private WebView web;
     private boolean fallback = false;
@@ -38,6 +38,10 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 // ohne Netz: die mitgelieferte Version starten
+                if (r.isForMainFrame() && !fallback) { fallback = true; v.loadUrl(OFFLINE); }
+            }
+            @Override
+            public void onReceivedHttpError(WebView v, WebResourceRequest r, android.webkit.WebResourceResponse e) {
                 if (r.isForMainFrame() && !fallback) { fallback = true; v.loadUrl(OFFLINE); }
             }
         });
