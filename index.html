@@ -265,7 +265,7 @@ function rowOf(r){
   list.push({id:r*2,row:r,x0:20+rnd(r,3)*(W-40),y,w,type,amp:40+rnd(r,4)*90,spd:.7+rnd(r,5)*1.3,ph:rnd(r,6)*TAU,dip:0});
   if(rnd(r,7)<.6-.3*d){const x2=wrap(list[0].x0+W/2+(rnd(r,8)-.5)*120);
     list.push({id:r*2+1,row:r,x0:x2,y:y+(rnd(r,11)-.5)*20,w,type:rnd(r,10)<.5?'c':'n',amp:0,spd:0,ph:0,dip:0})}
-  o={list,item:r>4&&rnd(r,9)<.23};o.gold=o.item&&r>12&&rnd(r,16)<.03;o.cannon=!o.item&&r>10&&rnd(r,21)<.012;rowCache.set(r,o);
+  o={list,item:r>4&&rnd(r,9)<.23};o.gold=o.item&&r>=119&&rnd(r,16)<.03;o.cannon=!o.item&&r>10&&rnd(r,21)<.012;rowCache.set(r,o);
   if(rowCache.size>600){const k=rowCache.keys().next().value;rowCache.delete(k)}
   return o;
 }
