@@ -1005,6 +1005,9 @@ function render(dt){
     ctx.fillStyle='#b14cff';ctx.font='900 10px system-ui';ctx.textAlign='center';ctx.fillText('LOCH '+Math.round((h.y-me.y)/10)+' m',x,safeT+162)}
   if(me.stuck){const s='TIPPEN! ×'+Math.max(0,me.stuck.n),p=1+Math.sin(now*14)*.08;ctx.save();ctx.translate(W/2,H*.56);ctx.scale(p,p);ctx.textAlign='center';ctx.font='900 34px system-ui';ctx.lineWidth=8;ctx.strokeStyle=BG;ctx.fillStyle=FG;ctx.strokeText(s,0,0);ctx.fillText(s,0,0);ctx.restore()}
   if(has(me,'blind')){ctx.textAlign='center';ctx.font='900 15px system-ui';ctx.lineWidth=5;ctx.strokeStyle=BG;ctx.fillStyle=FG;ctx.strokeText('BLINDFLUG '+Math.ceil(me.e.blind),W/2,H*.3);ctx.fillText('BLINDFLUG '+Math.ceil(me.e.blind),W/2,H*.3)}
+  if(me.item==='tausch'&&me.tEnd){const r=document.querySelector('[data-a=item]').getBoundingClientRect(),x=(r.left+r.width/2)/SC,y=r.top/SC-16,l=Math.max(0,me.tEnd-now),hot=l<3;
+    ctx.beginPath();ctx.arc(x,y,13,0,TAU);ctx.fillStyle=BG;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=FG;ctx.stroke();ctx.beginPath();ctx.lineWidth=4;ctx.strokeStyle=hot?'#ff2d55':FG;ctx.arc(x,y,13,-Math.PI/2,-Math.PI/2+TAU*l/10);ctx.stroke();
+    ctx.fillStyle=hot?'#ff2d55':FG;ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(Math.ceil(l),x,y+1);ctx.textBaseline='alphabetic'}
   // Countdown-Warnungen
   for(let i=alerts.length-1;i>=0;i--)if(alerts[i].end<=now)alerts.splice(i,1);
   alerts.forEach((a,i)=>{const left=Math.ceil(a.end-now),y=H*.3+i*44,p=1+Math.sin(now*12)*.06;if(a.ls!==left){a.ls=left;SFX.alarm()}ctx.save();ctx.translate(W/2,y);ctx.scale(p,p);ctx.textAlign='center';ctx.font='900 23px system-ui';ctx.lineWidth=7;ctx.strokeStyle=BG;ctx.fillStyle='#ff2d55';const s='⚠ '+a.txt+' IN '+left;ctx.strokeText(s,0,0);ctx.fillText(s,0,0);ctx.restore()});
@@ -1050,6 +1053,7 @@ function frame(t){
   if(playing&&!me.out&&!(mode&&(roundOver||now<roundStart))){acc+=dt;while(acc>=1/120){step(1/120);acc-=1/120}}else acc=0;
   if(winInfo&&now>=winInfo.end)newRound(round+1);
   stepShots(dt);stepMissiles(dt);
+  if(playing&&me.item==='tausch'){if(!me.tEnd)me.tEnd=now+10;else if(now>=me.tEnd){me.item=me.queue.length?me.queue.shift():null;me.tEnd=0;itemBtn();beep(400,150,.25,'square',.06);ftext(me.x,me.y+80,'TAUSCH VERFALLEN',16)}}else me.tEnd=0;
   for(let i=timers.length-1;i>=0;i--)if(timers[i]&&now>=timers[i].at){const f=timers[i].fn;timers.splice(i,1);try{f()}catch(e){}}
   for(let i=holes.length-1;i>=0;i--)if(now>holes[i].end+.5)holes.splice(i,1);
   const liv=[...others.values()].filter(o=>o.in);if(!playing)menuY=(menuY+70*dt)%30000;
