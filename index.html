@@ -292,7 +292,7 @@ const GOLD=['erdbeben','schwarm','loch','faust'];
 const ANIMALS=[['SCHWEIN','OINK!'],['KUH','MUUUH!'],['FROSCH','QUAK!'],['HASE','MÜMMEL!'],['KATZE','MIAU!'],['HUND','WUFF!'],['ENTE','QUAK QUAK!'],['PINGUIN','WATSCHEL!'],['SCHNECKE','SCHLEIM!'],['AFFE','UH UH AH!']];
 const AN_J=[1,.9,1.25,1.25,1.05,1,1,.95,.8,1.1], isAn=(p,i)=>has(p,'tier')&&(p.animal|0)===i;
 const DUR={boots:10,spiegel:10,klone:10,wut:8,magnet:6,frozen:3,quake:2,kick:3,balloon:4.5,pull:5,hammer:12,flat:5,pups:4};
-const bananas=new Map(), decoys=[], birds=[], fists=[];
+const bananas=new Map(), decoys=[], birds=[], fists=[], hams=[];
 const alerts=[], timers=[], holes=[], kicks=[];let rainT=0, qk=false;
 let mode=0, round=0, roundOver=false, roundStart=0, winInfo=null, roundT0=0, lavaHold=-1e9, menuY=0;
 const isRace=()=>mode>=1000, KRONE_GOAL=240, cannonFire=new Map();
@@ -379,6 +379,7 @@ function handle(m){
   else if(m.t==='taunt'){say(id,TAUNTS[num(m.i)|0]||'!');SFX.taunt();if(Math.abs(wdx(me.x,tx))<200&&Math.abs(me.y-ty)<300)shake=Math.max(shake,6)}
   else if(m.t==='item'){const k=str(m.k,12);
     if(k==='banane'){bananas.set(num(m.pid)|0,{own:id,end:now+40});addFeed(o.name+' legt eine Bananenschale');return}
+    if(k==='hammer'){const to=str(m.to,64),tg=to===Net.id?me:others.get(to);hams.push({to,t:0});addFeed(o.name+' schickt den RIESENHAMMER zu '+(to===Net.id?'DIR':tg?tg.name:'?'));return}
     if(k==='koeder'){decoys.push({own:id,x:wrap(num(m.x)),y:num(m.y),end:now+8,skin:o.skin,ci:o.ci,name:o.name});return}
     if(k==='vogel'){birds.push({to:str(m.to,64),t:0});addFeed(o.name+' schickt einen Vogel los');return}
     if(k==='faust'){const to=str(m.to,64);addFeed(o.name+' ruft die RIESENFAUST!');SFX.alarm();alerts.push({txt:to===Net.id?'RIESENFAUST AUF DICH':'RIESENFAUST',end:now+5});timers.push({at:now+5,fn:()=>fists.push({to,t:0})});return}
@@ -469,7 +470,7 @@ function act(a){
       bananas.set(best.id,{own:Net.id,end:now+40});Net.send({t:'item',k,pid:best.id})}
     else if(k==='magnetfuesse'){let t=null;for(const o of others.values())if(o.in&&o.ry>me.y+60&&(!t||o.ry<t.ry))t=o;
       if(!t){me.item=k;ftext(me.x,me.y+80,'NIEMAND ÜBER DIR',16)}else{me.pullId=t.id;me.e.pull=5;me.e.ghost=0;SFX.zap();Net.send({t:'item',k,self:1})}}
-    else if(k==='hammer'){me.e.hammer=12;Net.send({t:'item',k,self:1})}
+    else if(k==='hammer'){const c=[...others.values()].filter(o=>o.in);if(!c.length){me.item=k;ftext(me.x,me.y+80,'NIEMAND DA',16)}else{const t=c[Math.random()*c.length|0];hams.push({to:t.id,t:0});Net.send({t:'item',k,to:t.id});addFeed((me.name||'Du')+' schickt den RIESENHAMMER zu '+t.name)}}
     else if(k==='jetpack'){me.jet=(me.jet||5)-1;me.vy=Math.max(me.vy,0)*.3+950;me.sq=-.4;SFX.burp();cloud(me.x,me.y,6);if(me.jet>0)me.item=k;else me.jet=0}
     else if(k==='koeder'){decoys.push({own:Net.id,x:me.x,y:me.y,end:now+8,skin:me.skin,ci:me.ci,name:me.name});Net.send({t:'item',k,x:me.x|0,y:me.y|0});cloud(me.x,me.y+20,8);me.vy=Math.max(me.vy,JUMP*.9)}
     else if(k==='pups'||k==='vogel'||k==='faust'){let t=null;for(const o of others.values())if(o.in&&(!t||o.ry>t.ry))t=o;
@@ -517,6 +518,7 @@ function applyCurse(k,o,m){
   ftext(me.x,me.y+80,ITEM_NAME[k]+'!',20);shake=10;flash=.25;buzz(80);
 }
 function birdHit(){if(!playing||me.out||blocked())return;me.e.slow=2.5;me.e.spat=4;spatT=4;spats=[];for(let i=0;i<4;i++)spats.push({x:.2+Math.random()*.6,y:.12+Math.random()*.4,r:40+Math.random()*50,d:Math.random()});SFX.splat();shake=10;buzz(100);ftext(me.x,me.y+90,'PLATSCH!',24);addFeed('Ein Vogel hat dich erwischt!')}
+function hammerHit(){if(!playing||me.out||blocked())return;me.e.flat=5;me.e.stun=.5;me.sq=.9;shake=22;flash=.25;buzz(150);ftext(me.x,me.y+110,'PLATT!',26)}
 function fistHit(){if(!playing||me.out||blocked())return;me.vy=-1500;me.vx=0;me.e.ghost=.72;me.e.stun=1.1;me.e.rocket=0;me.e.balloon=0;me.e.pull=0;me.sq=.9;flash=.45;buzz(300);ftext(me.x,me.y+60,'ZERMATSCHT!',28);addFeed('Die Riesenfaust hat dich erwischt!')}
 function applyKick(by,noRefl){if(!playing||me.out)return;if(!noRefl&&has(me,'spiegel')){Net.send({t:'refl',k:'klonkick',to:by});ftext(me.x,me.y+80,'GESPIEGELT!',20);return}
   if(blocked())return;me.e.kick=3;me.e.ghost=0;me.e.rocket=0;me.e.balloon=0;shake=18;flash=.25;buzz(150);SFX.hit();ftext(me.x,me.y+110,'ROUNDHOUSE!',24)}
@@ -536,7 +538,7 @@ function showWin(name,id,col,t0){lavaHold=lavaY();roundOver=true;
   addFeed((name||'Die Lava')+' gewinnt Runde '+round+'!')}
 function declareWin(wi){if(wi===undefined)wi=Net.id;const t0=Date.now()+9000;if(wi===Net.id)me.wins=(me.wins|0)+1;Net.send({t:'win',rd:round,wi,t0});showWin(wi?(me.name||'Du'):null,wi,wi?PAL[(me.ci??me.col|0)%12]:'#ff5e00',t0)}
 function newRound(r,t0){round=r;setT0(t0||(winInfo&&winInfo.t0)||Date.now()+3000);roundOver=false;winInfo=null;Object.assign(me,{x:60+Math.random()*(W-120),y:0,vx:0,vy:JUMP,e:{},peak:0,best:0,item:null,queue:[],out:false,kt:0,outT:0});
-  picked.clear();broken.clear();holes.length=0;missiles.length=0;bananas.clear();decoys.length=0;birds.length=0;fists.length=0;me.jet=0;kicks.length=0;alerts.length=0;timers.length=0;shots.length=0;inkT=0;spatT=0;rainT=0;camY=-90;itemBtn();SFX.respawn();lateJoin()}
+  picked.clear();broken.clear();holes.length=0;missiles.length=0;bananas.clear();decoys.length=0;birds.length=0;fists.length=0;hams.length=0;me.jet=0;kicks.length=0;alerts.length=0;timers.length=0;shots.length=0;inkT=0;spatT=0;rainT=0;camY=-90;itemBtn();SFX.respawn();lateJoin()}
 function lavaDeath(){me.out=true;me.e={};burst(me.x,me.y+18,30,460);cloud(me.x,me.y+30,16);SFX.boom();shake=24;flash=.4;buzz(300);ftext(W/2,me.y+160,'VERBRANNT!',32);addFeed('Du bist in die Lava gefallen!');Net.send({t:'out'});sendState()}
 setInterval(()=>{if(!playing||mode!==1||roundOver||now<roundStart+2)return;const ot=[...others.values()].filter(o=>o.in||o.out),alive=ot.filter(o=>o.in&&!o.out);
   if(!me.out){if(ot.length&&!alive.length)declareWin()}
@@ -920,6 +922,12 @@ function render(dt){
     ctx.save();ctx.translate(bx,by);ctx.lineWidth=3;ctx.strokeStyle=FG;ctx.fillStyle=BG;ctx.beginPath();ctx.ellipse(0,0,18,11,0,0,TAU);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(16,-8,8,0,TAU);ctx.fill();ctx.stroke();
     ctx.fillStyle='#ff9500';ctx.beginPath();ctx.moveTo(23,-9);ctx.lineTo(32,-6);ctx.lineTo(23,-4);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle=FG;ctx.beginPath();ctx.arc(18,-10,1.8,0,TAU);ctx.fill();
     ctx.fillStyle=BG;ctx.beginPath();ctx.moveTo(-8,-4);ctx.quadraticCurveTo(-4,-22-fl,-22,-14-fl);ctx.quadraticCurveTo(-10,-4,6,-2);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-17,2);ctx.lineTo(-28,-2);ctx.lineTo(-27,7);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+  // Riesenhammer
+  for(let i=hams.length-1;i>=0;i--){const h=hams[i];h.t+=dt;const mine=h.to===Net.id,tg=mine?(playing&&!me.out?me:null):others.get(h.to);if(!tg||h.t>1.5){hams.splice(i,1);continue}
+    const tx=mine?me.x:tg.rx,ty=mine?me.y:tg.ry,q=clamp((h.t-.6)/.18,0,1),ang=1.9-q*q*1.9;
+    if(q>=1&&!h.hit){h.hit=1;SFX.stomp();SFX.boom();burst(tx,ty+10,16,380);dust(tx,ty,10,260);shake=Math.max(shake,14);if(mine)hammerHit()}
+    for(const off of[0,-W,W]){const x=tx+off;if(x<-160||x>W+160)continue;ctx.save();ctx.translate(x+112,sy(ty+40));ctx.globalAlpha=h.t<.2?h.t/.2:h.t>1.2?Math.max(0,(1.5-h.t)/.3):1;ctx.rotate(ang+(h.t<.6?Math.sin(h.t*20)*.06:0));
+      ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.fillStyle='#c98a4b';ctx.fillRect(-100,-7,104,14);ctx.strokeRect(-100,-7,104,14);rr(ctx,-138,-36,50,72,9);ctx.fillStyle='#ff2d55';ctx.shadowColor='#ff2d55';ctx.shadowBlur=14;ctx.fill();ctx.shadowBlur=0;ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(-131,-28,8,56);ctx.restore()}}
   // Riesenfaust
   for(let i=fists.length-1;i>=0;i--){const f=fists[i];f.t+=dt;const mine=f.to===Net.id,tg=mine?(playing&&!me.out?me:null):others.get(f.to);if((!tg&&!f.hit)||f.t>1.3){fists.splice(i,1);continue}
     if(!f.hit){f.x=mine?me.x:tg.rx;f.y=mine?me.y:tg.ry}const q=Math.min(1,f.t/.35),fy=sy(f.y+50+(1-q*q)*800);
