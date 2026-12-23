@@ -63,26 +63,21 @@ def draw(): sh('input swipe 540 1750 540 900 300; sleep 1.2; input keyevent 4; s
 def all_m(tag): measure(tag+' Seiten wischen',sweep); measure(tag+' App-Liste',draw)
 
 
+
 def cold(tag):
-    v=[]
-    for _ in range(6):
-        sh('logcat -c; am force-stop '+P); time.sleep(5); x=sh('logcat -d | grep "Displayed app.klar.launcher/.Home"'); m=re.search(r'\+(?:(\d+)s)?(\d+)ms',x); v.append(int(m.group(1) or 0)*1000+int(m.group(2)) if m else -1)
-    v.sort(); L(f'KALTSTART {tag}:',v,'Median',v[len(v)//2],'ms')
-def scroll(n=1):
-    for _ in range(n): sw(540,1900,540,800,500); time.sleep(1)
+    v=[]; w=[]
+    for _ in range(8):
+        sh('logcat -c; am force-stop '+P); time.sleep(4.5); x=sh('logcat -d | grep "Displayed app.klar.launcher/.Home"'); m=re.search(r'\+(?:(\d+)s)?(\d+)ms',x); v.append(int(m.group(1) or 0)*1000+int(m.group(2)) if m else -1)
+    v.sort(); L(f'KALTSTART {tag}: erstes Bild',v,'Median',v[len(v)//2],'ms')
+def film(n):
+    p=sp.Popen(['adb','shell','screenrecord --time-limit 8 --bit-rate 8000000 /sdcard/r.mp4']); time.sleep(2); sh('am force-stop '+P); p.wait(); time.sleep(1.5); sp.run(['adb','pull','/sdcard/r.mp4',f'{O}/{n}.mp4'],capture_output=True)
+def dismiss():
+    if find('Nicht jetzt'): tap('Nicht jetzt')
 def upd():
-    cold('1.3'); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,6); shot('09_frage',0); tap('Nicht jetzt'); key(3,3); cold('1.5'); all_m('1.5')
-def quick():
-    for k in range(3): sh('am force-stop '+P); time.sleep(.25+.25*k); shot(f'14_kalt{k}',0)
-    time.sleep(3); shot('15_fertig',0)
-def enter(): sw(540,1800,540,900,300); time.sleep(2); x=find('Suchen'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(4); sh('input text cl'); time.sleep(3); sh('input tap 992 2178'); shot('13_enter',4); key(3,2)
-def sets():
-    for p in ['','dock','folder','hidden','backup','icons']: page(p,'2_'+(p or 'main'),2)
-    page('','2_main',2); scroll(2); shot('2_main2',1)
-def drawerl(): sw(540,1800,540,900,300); shot('16_liste',2); key(4,1)
-F=[quick,drawerl]+([upd] if A=='34' else [enter,sets])
-time.sleep(5); key(3,3)
+    dismiss(); cold('1.3'); film('f13'); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,6); dismiss(); key(3,2); cold('1.5'); film('f15'); all_m('1.5')
+def base(): cold('1.5'); film('f15'); dismiss(); sw(540,1800,540,900,300); shot('16_liste',2); key(4,1); sw(850,1800,250,1800,250); shot('17_seite2',1.5); key(3,2); p=find('Ordner Google'); sh(f'input tap {p[0]} {p[1]}'); shot('18_ordner',2)
+F=[upd,base] if A=='34' else [base]
+time.sleep(5); key(3,3); tap('Fertig')
 for f in F: step(f)
-if A=='34': [step(f) for f in (quick,drawerl)]
-open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 909 -v 1500',240)[-600:]); key(3,3); shot('90_ende',2)
+open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 4242 -v 1500',240)[-600:]); key(3,3); shot('90_ende',2)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -200'))

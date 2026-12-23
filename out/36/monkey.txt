@@ -1,9 +1,0 @@
-OVE): 0:(-5.0,-1.0)
-:Sending Trackball (ACTION_MOVE): 0:(-5.0,-3.0)
-    // Rejecting start of Intent { act=android.intent.action.GET_CONTENT cat=[android.intent.category.OPENABLE] typ=image/* cmp=com.google.android.photopicker/com.android.photopicker.PhotopickerGetContentActivity } in package com.google.android.photopicker
-:Sending Trackball (ACTION_MOVE): 0:(0.0,1.0)
-Events injected: 1500
-:Sending rotation degree=0, persist=false
-:Dropped: keys=0 pointers=0 trackballs=0 flips=1 rotations=0
-## Network stats: elapsed time=96504ms (0ms mobile, 0ms wifi, 96504ms not connected)
-// Monkey finished
