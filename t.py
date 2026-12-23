@@ -35,26 +35,30 @@ def step(f):
     key(4,.6); key(3,1); key(3,1)
 sp.run(['adb','install','KlarLauncher.apk']); sh('cmd role add-role-holder android.app.role.HOME '+P); sh('logcat -c')
 key(3,8); shot('01_welcome',0); tap('Los geht’s')
-def drawer(): sw(540,1700,540,900,300); shot('02_drawer',3); sw(850,1300,250,1310,250); shot('03_kategorie',2); tap('Alle'); x=find('Suchen'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(2); sh('input text ma'); shot('04_suche',2); key(66,4); shot('05_gestartet',0)
-def slow(): sw(540,1700,540,1200,900); shot('06_langsam',2); sw(540,900,540,1700,300); shot('07_zu',2)
-def menu(): hold(800,1800); shot('08_menue',2); tap('Widgets'); shot('09_widgets',2); tap('Calendar'); shot('10_widgetwahl',2); n=[q for q in nodes() if '×' in q[0]]; L(n); sh(f'input tap {n[0][1]} {n[0][2]}'); shot('11_widget',5)
-def resize():
-    n=[q for q in nodes()]; hold(540,466); shot('12_uhrmenue',1); tap('Größe ändern'); shot('13_groesse',1); sh('input motionevent DOWN 540 757; input motionevent MOVE 540 640; input motionevent MOVE 540 500; input motionevent MOVE 540 440; input motionevent UP 540 440'); shot('14_kleiner',1); sh('input tap 540 1900'); time.sleep(1)
-def hide(): p=find('Maps'); hold(*p); time.sleep(1); tap('Ausblenden'); shot('15_versteckt',2); page('hidden','16_set_hidden'); tap('Mit Displaysperre schützen',0); tap('Mit Displaysperre schützen',0); 
-def gesture():
-    page('gest','17_set_gest'); tap('Doppeltippen'); shot('18_aktion',1); tap('Versteckte Apps'); key(3,1); key(3,1); sh('input tap 800 1800; input tap 800 1800'); shot('19_doppeltipp',2)
-def folderout(): p=find('Ordner Google'); sh(f'input tap {p[0]} {p[1]}'); shot('20_ordner',2); q=find('Gmail'); drag(q[0],q[1],800,1750,'21_raus'); shot('22_abgelegt',1)
-def fromdrawer(): sw(540,1700,540,900,300); time.sleep(2); q=find('Calculator') or find('Calendar'); drag(q[0],q[1],600,1750,'23_ausliste'); shot('24_da',1)
-def dockd(): p=find('Phone'); q=find('Chrome'); drag(p[0],p[1],q[0]+75,q[1],'25_dock'); shot('26_dockneu',1)
-def edit(): p=find('YouTube'); hold(*p); time.sleep(1); tap('Name, Icon, Kategorie'); shot('27_app',1); tap('Kategorie'); shot('28_kat',1)
-def sets():
-    for p in ['','icons','home','dock','drawer','folder','access','backup']: page(p,'3_'+(p or 'main'))
-def look():
-    page('glass','40_glas'); sw(540,1900,540,700,300); time.sleep(1); tap('Dunkel'); shot('41_dunkel',1.5); page('icons','42_icons'); tap('Glas'); tap('Kreis'); shot('43_glasicons',2); key(3,2); shot('44_home_dunkel',2); sw(540,1700,540,900,300); shot('45_liste_dunkel',3)
-def night(): page('glass','46_x'); sw(900,850,150,850,300); time.sleep(1); tap('Nordlicht') or tap('Dämmerung'); page('icons','47_x',1); tap('Einfarbig'); key(3,2); shot('48_nacht',2)
-def bigfont(): sh('settings put system font_scale 1.3'); time.sleep(4); key(3,2); shot('49_gross',2); page('','50_gross_set'); sh('settings put system font_scale 1.0'); time.sleep(3)
-for f in [drawer,slow,menu,resize,hide,gesture,folderout,fromdrawer,dockd,edit,sets,look,night,bigfont]: step(f)
-sh('am force-stop '+P); key(3,6); shot('60_neustart',0)
-open('out/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 80 -s 11 --ignore-security-exceptions -v 1500',200)[-1500:])
-key(3,3); shot('61_nach_monkey',2)
+
+def search():
+    sw(540,1700,540,900,300); time.sleep(2); x=find('Suchen'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(3); sh('input text set'); time.sleep(3); sh('logcat -c'); key(66,5); shot('01_enter',0); L(sh('logcat -d | grep -E "START u0|klar" | tail -8'))
+def search2():
+    x=find('Suche'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(4); shot('02_suchleiste',0); sh('input text clo'); time.sleep(2); p=find('Clock'); sh('logcat -c'); 
+    if p: sh(f'input tap {p[0]} {p[1]}')
+    shot('03_antippen',4); L(sh('logcat -d | grep -E "START u0" | tail -4'))
+def widget():
+    hold(800,1800); time.sleep(2); tap('Widgets'); tap('Clock'); shot('04_uhren',2); n=[q for q in nodes() if '×' in q[0]]; L(n); sh(f'input tap {n[0][1]} {n[0][2]}'); time.sleep(4); tap('CREATE',w=4) or tap('Create',w=4); shot('05_widget',3); L(sh('dumpsys appwidget | grep -A3 "app.klar" | head -20'))
+def widget2():
+    key(3,2); L(Store:=sh(f'dumpsys appwidget | grep -c hostId')); shot('06_home',1)
+def hidden():
+    p=find('Maps'); hold(*p); time.sleep(1); tap('Ausblenden'); time.sleep(4); page('gest','07_g'); tap('Doppeltippen'); tap('Versteckte Apps'); shot('08_g',1); key(3,1); key(3,2)
+    for d in ('0.06','0.1','0.15'):
+        sh(f'input tap 800 1950; sleep {d}; input tap 800 1950'); shot('09_doppel_'+d,2)
+        if find('Apps zum Verstecken auswählen'): L('DOPPELTIPP OK',d); break
+    m=find('Maps'); 
+    if m: hold(*m); shot('10_wieder',2)
+def bars():
+    page('glass','11_x',1); sw(540,1900,540,700,300); time.sleep(1); tap('Dunkel'); key(3,2); sw(540,1700,540,900,300); shot('12_dunkelliste',3)
+def pages():
+    p=find('YouTube'); sh(f'input motionevent DOWN {p[0]} {p[1]}; sleep 0.9; input motionevent MOVE 700 1300; input motionevent MOVE 1072 1500; sleep 1.1; input motionevent MOVE 540 1300; sleep 0.3; input motionevent MOVE 540 1301; input motionevent UP 540 1301'); shot('13_seite2',2); sw(300,1700,900,1700,150); shot('14_seite1',2); sw(900,1700,300,1700,150); shot('15_seite2',2)
+for f in [search,search2,widget,widget2,hidden,bars,pages]: step(f)
+sh('am force-stop '+P); key(3,6); shot('16_neustart',0)
+open('out/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 80 -s 99 -v 1200',200)[-900:])
+key(3,3); shot('17_nach_monkey',2)
 open('out/crash.txt','w').write(sh('logcat -d -b crash')); open('out/logcat.txt','w').write(sh('logcat -d | grep -E "klar|AndroidRuntime|ANR in" | tail -200'))
