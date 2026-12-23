@@ -1,0 +1,16 @@
+12-23 20:34:57.649   520  2882 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-23 20:35:07.842  4351  4351 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 20:35:07.851  4351  4351 I AndroidRuntime: Using default boot image
+12-23 20:35:07.852  4351  4351 I AndroidRuntime: Leaving lock profiling enabled
+12-23 20:35:08.212  4351  4351 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 20:35:09.741  4351  4351 D AndroidRuntime: Shutting down VM
+12-23 20:35:54.869  5337  5337 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 20:35:54.944  5337  5337 I AndroidRuntime: Using default boot image
+12-23 20:35:54.944  5337  5337 I AndroidRuntime: Leaving lock profiling enabled
+12-23 20:35:55.249  5337  5337 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 20:35:56.479  5337  5337 D AndroidRuntime: Shutting down VM
+12-23 20:36:40.260  6130  6130 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 20:36:40.264  6130  6130 I AndroidRuntime: Using default boot image
+12-23 20:36:40.264  6130  6130 I AndroidRuntime: Leaving lock profiling enabled
+12-23 20:36:40.412  6130  6130 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 20:36:41.554  6130  6130 D AndroidRuntime: Shutting down VM
