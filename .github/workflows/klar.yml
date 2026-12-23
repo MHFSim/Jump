@@ -3,6 +3,7 @@ on: { push: { branches: [klar-test] } }
 permissions: { contents: write }
 jobs:
   t:
+    strategy: { fail-fast: false, matrix: { api: [34, 36] } }
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -12,14 +13,14 @@ jobs:
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash test.sh
+          script: bash test.sh ${{ matrix.api }}
       - if: always()
         run: |
           git config user.name klar-test; git config user.email noreply@github.com
-          git add -f out; git commit -qm "Testergebnis" || true; git push origin HEAD:klar-test
+          git add -f out; git commit -qm "Testergebnis ${{ matrix.api }}"; for i in 1 2 3 4 5; do git pull -q --rebase origin klar-test && git push origin HEAD:klar-test && break; sleep 5; done

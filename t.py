@@ -1,12 +1,12 @@
 import subprocess as sp,re,time,sys,os
-P='app.klar.launcher'; os.makedirs('out',exist_ok=True)
+P='app.klar.launcher'; A=sys.argv[1]; O='out/'+A; os.makedirs(O,exist_ok=True)
 def sh(c,t=60):
     try: return sp.run(['adb','shell',c],capture_output=True,text=True,timeout=t).stdout
     except Exception as e: return ''
-log=open('out/log.txt','w')
+log=open(O+'/log.txt','w')
 def L(*a): print(*a,file=log,flush=True)
 def shot(n,w=1.5):
-    time.sleep(w); open(f'out/{n}.png','wb').write(sp.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
+    time.sleep(w); open(f'{O}/{n}.png','wb').write(sp.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
     L(n,sh('pidof '+P).strip(),re.sub(r'.*u0 ','',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()))
 def nodes():
     sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml'); x=sh('cat /sdcard/u.xml'); r=[]
@@ -38,11 +38,35 @@ key(3,8); shot('01_welcome',0); tap('Los geht’s')
 
 
 
-def g(): page('gest','02_gesten'); page('icons','03_icons'); page('','04_main')
-def d(): sh('input tap 800 1950; sleep 0.06; input tap 800 1950'); shot('05_doppel',3)
-def q(): sw(540,1300,540,2000,300); shot('06_benachr',2)
-def l(): sw(540,1700,540,900,300); shot('07_liste',2)
-for f in [g,d,q,l]: step(f)
-open('out/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 80 -s 5 -v 800',200)[-600:])
-key(3,3); shot('08_ende',2)
-open('out/crash.txt','w').write(sh('logcat -d -b crash')); open('out/logcat.txt','w').write(sh('logcat -d | grep -E "klar|AndroidRuntime|ANR in" | tail -200'))
+
+def rec(n):
+    sh('am start -n com.android.settings/.Settings',30); time.sleep(4)
+    p=sp.Popen(['adb','shell','screenrecord --time-limit 7 --bit-rate 6000000 /sdcard/r.mp4']); time.sleep(2.2); key(3,2); sh('am start -n com.android.settings/.Settings'); p.wait(); time.sleep(1.5)
+    sp.run(['adb','pull','/sdcard/r.mp4',f'{O}/{n}.mp4'],capture_output=True); key(3,2)
+def looks():
+    page('looks','02_designs'); sw(540,1900,540,500,300); shot('03_designs2',1.5)
+    for n,(l,up) in enumerate([('Alpenluft',0),('Seide',0),('Koralle',0),('Perlen',1),('Polarnacht',1),('Abendrot',1),('Tiefsee',1),('Pur',1),('Klar',0)]):
+        sh(f'am start -n {P}/.Settings --es page looks'); time.sleep(1.5)
+        sw(540,700,540,2000,150); time.sleep(.6); sw(540,700,540,2000,150); time.sleep(.6)
+        if up: sw(540,1900,540,900,400); time.sleep(1.2)
+        if not find(l): sw(540,1900,540,900,400); time.sleep(1.2)
+        tap(l); key(3,3); shot(f'1{n}_{l}',1)
+def lens(): sw(540,1700,540,900,300); time.sleep(2); p=find('Clock'); sh(f'input tap {p[0]} {p[1]}'); time.sleep(3); key(3,2)
+def freq():
+    for a in ('Calendar','Clock','Settings','Photos'):
+        sw(540,1700,540,900,300); time.sleep(2); p=find(a); 
+        if p: sh(f'input tap {p[0]} {p[1]}'); time.sleep(2.5)
+        key(3,1.5)
+    sw(540,1700,540,900,300); shot('30_oft',2.5)
+def glass(): page('glass','31_glas'); sw(540,1900,540,900,400); shot('32_glas2',1.5)
+def folder(): p=find('Ordner Google'); sh(f'input tap {p[0]} {p[1]}'); shot('33_ordner',2.5)
+if A=='36':
+    for f in [looks,freq,glass,folder]: step(f)
+    rec('r_36')
+    open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 80 -s 21 -v 1200',200)[-600:]); key(3,3); shot('40_ende',2)
+else:
+    rec('r1_ohne'); L(sh('cmd wallpaper help')[:400]); L(sh('cmd wallpaper set-dim-amount 1.0')); rec('r2_ohne_schwarz'); shot('r2',0); sh('cmd wallpaper set-dim-amount 0.0')
+    sh('am force-stop '+P); key(3,7); shot('20_frage',0); tap('Angleichen'); time.sleep(5); L(sh('dumpsys wallpaper | head -40')); rec('r3_nahtlos'); shot('21_danach',1)
+    sh('settings put system x 1'); sh('input keyevent 26'); time.sleep(1); sh('input keyevent 26'); shot('22_sperre',2); sh('wm dismiss-keyguard'); time.sleep(1)
+    sp.run(['adb','uninstall',P]); sp.run(['adb','install','B.apk']); sh('cmd role add-role-holder android.app.role.HOME '+P); key(3,7); tap('Los geht’s'); rec('r4_B'); sh('cmd wallpaper set-dim-amount 1.0'); rec('r5_B_schwarz')
+open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -200'))

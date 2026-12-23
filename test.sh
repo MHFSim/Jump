@@ -1,1 +1,1 @@
-python3 t.py; exit 0
+python3 t.py $1; exit 0
