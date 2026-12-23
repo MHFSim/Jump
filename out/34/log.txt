@@ -1,0 +1,15 @@
+01_welcome 2562 app.klar.launcher/.Home t9}
+User 0: id=0: mWhich=3: mSystemWasBoth=false
+update Performing Streamed Install
+Success
+
+70_nach_update 4586 app.klar.launcher/.Home t75}
+71_home_gedrueckt 4586 app.klar.launcher/.Home t75}
+72_fragt_wieder 5060 app.klar.launcher/.Home t76}
+User 0: id=3: mWhich=3: mSystemWasBoth=true
+73_danach 5060 app.klar.launcher/.Home t76}
+74_neustart 5651 app.klar.launcher/.Home t77}
+Neu: (771, 2177)
+settings (128, 1247)
+settings (128, 1247)
+75_ende 5651 app.klar.launcher/.Home t77}
