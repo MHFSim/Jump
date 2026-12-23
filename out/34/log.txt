@@ -1,0 +1,28 @@
+01_welcome 3638 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Los geht’s
+19_zentrale 3638 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Timer
+24_seite 3638 app.klar.launcher/.Home t8}
+25_licht 3638 app.klar.launcher/.Home t8}
+30_rechnen 3638 app.klar.launcher/.Home t8}
+settings (128, 1247)
+settings (128, 1247)
+40_neustart 6629 app.klar.launcher/.Home t11}
+41_neu 6629 app.klar.launcher/.Home t11}
+42_neu2 6629 app.klar.launcher/.Home t11}
+NICHT GEFUNDEN Widget-Seite anlegen
+43_seite 6629 app.klar.launcher/.Home t11}
+settings (128, 1247)
+settings (128, 1247)
+50_ende 6629 app.klar.launcher/.Home t11}
+Total frames rendered: 952
+Janky frames: 898 (94.33%)
+Janky frames (legacy): 945 (99.26%)
+90th percentile: 350ms
+90th gpu percentile: 4950ms
+
+  Native Heap    34648    34612        4       20    35856    49100    35499     9918
+         Native Heap:    34612                          35856
+            Graphics:        0                              0
+           TOTAL PSS:    49472            TOTAL RSS:   152488       TOTAL SWAP PSS:      224
+
