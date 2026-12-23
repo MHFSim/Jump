@@ -1,0 +1,19 @@
+01_welcome 2136 app.klar.launcher/.Home t7}
+02_designs 2136 app.klar.launcher/.Settings t9}
+03_designs2 2136 app.klar.launcher/.Settings t9}
+10_Alpenluft 2136 app.klar.launcher/.Home t7}
+11_Seide 2136 app.klar.launcher/.Home t7}
+12_Koralle 2136 app.klar.launcher/.Home t7}
+13_Perlen 2136 app.klar.launcher/.Home t7}
+14_Polarnacht 2136 app.klar.launcher/.Home t7}
+15_Abendrot 2136 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Tiefsee
+16_Tiefsee 2136 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Pur
+17_Pur 2136 app.klar.launcher/.Home t7}
+18_Klar 2136 app.klar.launcher/.Home t7}
+30_oft 2136 app.klar.launcher/.Home t7}
+31_glas 2136 app.klar.launcher/.Settings t9}
+32_glas2 2136 app.klar.launcher/.Settings t9}
+33_ordner 2136 app.klar.launcher/.Home t7}
+40_ende 2136 app.klar.launcher/.Home t7}
