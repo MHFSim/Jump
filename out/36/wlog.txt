@@ -1,0 +1,25 @@
+12-23 23:20:04.207  3187  3218 I klar    : log: Prozess gestartet
+12-23 23:20:04.210  3187  3218 I klar    : log: letztes Ende: Grund 10, [FORCE STOP] stop app.klar.launcher due to from pid 3173, Speicher 0 MB
+12-23 23:20:04.234  3187  3187 I klar    : log: Startbildschirm erstellt
+12-23 23:23:53.789  3187  3187 I klar    : log: Widget com.google.android.deskclock/com.android.alarmclock.AnalogAppWidgetProvider, 3 × 2 Zellen, Nr. 2
+12-23 23:23:53.790  3187  3187 I klar    : log: Freigabe schon vorhanden: false
+12-23 23:24:01.962  3187  3187 I klar    : log: Freigabe-Fenster: erlaubt
+12-23 23:24:01.967  3187  3187 I klar    : log: Einrichtung: com.google.android.deskclock/com.android.deskclock.AnalogAppWidgetConfigActivity, Merkmale 1, Art 1, mind. 289 × 289 px
+12-23 23:24:02.313  3187  3187 I klar    : log: angebracht auf Seite 1
+12-23 23:24:06.103  3187  3187 I klar    : log: Einrichtung beendet: abgebrochen nach 3790 ms
+12-23 23:24:40.741  3187  3187 I klar    : log: Widget com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider, 3 × 2 Zellen, Nr. 3
+12-23 23:24:40.742  3187  3187 I klar    : log: Freigabe schon vorhanden: false
+12-23 23:24:49.113  3187  3187 I klar    : log: Freigabe-Fenster: erlaubt
+12-23 23:24:49.118  3187  3187 I klar    : log: Einrichtung: com.google.android.deskclock/com.android.deskclock.DigitalAppWidgetConfigActivity, Merkmale 1, Art 3, mind. 394 × 263 px
+12-23 23:24:49.429  3187  3187 I klar    : log: angebracht auf Seite 3
+12-23 23:24:52.968  3187  3187 I klar    : log: Einrichtung beendet: abgebrochen nach 3539 ms
+12-23 23:25:21.913  3187  3187 I klar    : log: Widget com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider, 2 × 2 Zellen, Nr. 4
+12-23 23:25:21.914  3187  3187 I klar    : log: Freigabe schon vorhanden: false
+12-23 23:25:30.201  3187  3187 I klar    : log: Freigabe-Fenster: erlaubt
+12-23 23:25:30.202  3187  3187 I klar    : log: Einrichtung: keine, Merkmale 0, Art 3, mind. 289 × 289 px
+12-23 23:25:30.492  3187  3187 I klar    : log: angebracht auf Seite 3
+12-23 23:26:13.049  1027  1027 D AuthController: userId: 0 mCurrentDialog: null newDialog: com.android.systemui.biometrics.AuthContainerView{3f2eaa2 V.E...... ......I. 0,0-0,0}
+12-23 23:26:28.875  1027  1027 D AuthController: userId: 0 mCurrentDialog: null newDialog: com.android.systemui.biometrics.AuthContainerView{de252fd V.E...... ......I. 0,0-0,0}
+12-23 23:27:21.752  1027  1027 D vol.VolumeDialogImpl: initDialog: called!
+12-23 23:28:05.299  1535  1535 I StylusEducationPopupDialog: StylusEducationPopupDialog.onEditorTappedWithStylus():71 Schedule to show first time education
+12-23 23:28:05.599  1535  1535 I StylusEducationPopupDialog: StylusEducationPopupDialog.showFirstTimeEducation():91 First time education not shown for null

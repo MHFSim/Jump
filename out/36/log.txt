@@ -1,0 +1,70 @@
+01_welcome 2236 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+02_start 3187 app.klar.launcher/.Home t9}
+MESSUNG 1.6 Seiten wischen: Bilder 172, UI-Arbeit Median 0.4 ms, 90% 3.7 ms, max 83.9 ms
+MESSUNG 1.6 App-Liste: Bilder 122, UI-Arbeit Median 0.5 ms, 90% 5.6 ms, max 76.4 ms
+03_main 3187 app.klar.launcher/.Settings t10}
+04_main2 3187 app.klar.launcher/.Settings t10}
+10_tour 3187 app.klar.launcher/.Settings t10}
+11_looks 3187 app.klar.launcher/.Settings t10}
+12_glass 3187 app.klar.launcher/.Settings t10}
+13_icons 3187 app.klar.launcher/.Settings t10}
+14_home 3187 app.klar.launcher/.Settings t10}
+15_clock 3187 app.klar.launcher/.Settings t10}
+16_dock 3187 app.klar.launcher/.Settings t10}
+17_drawer 3187 app.klar.launcher/.Settings t10}
+18_folder 3187 app.klar.launcher/.Settings t10}
+19_gest 3187 app.klar.launcher/.Settings t10}
+20_hidden 3187 app.klar.launcher/.Settings t10}
+21_backup 3187 app.klar.launcher/.Settings t10}
+22_about 3187 app.klar.launcher/.Settings t10}
+24_x 3187 app.klar.launcher/.Settings t10}
+25_glass2 3187 app.klar.launcher/.Settings t10}
+26_x 3187 app.klar.launcher/.Settings t10}
+27_home2 3187 app.klar.launcher/.Settings t10}
+28_x 3187 app.klar.launcher/.Settings t10}
+28_clock2 3187 app.klar.launcher/.Settings t10}
+30_menue 3187 app.klar.launcher/.Home t9}
+31_popup 3187 app.klar.launcher/.Home t9}
+32_app 3187 app.klar.launcher/.Home t9}
+33_kategorie 3187 app.klar.launcher/.Home t9}
+34_widgets 3187 app.klar.launcher/.Home t9}
+35_widgets2 3187 app.klar.launcher/.Home t9}
+36_ordner 3187 app.klar.launcher/.Home t9}
+37_ziehen 3187 app.klar.launcher/.Home t9}
+38_danach 3187 app.klar.launcher/.Home t9}
+40_liste 3187 app.klar.launcher/.Home t9}
+41_liste2 3187 app.klar.launcher/.Home t9}
+42_suche 3187 app.klar.launcher/.Home t9}
+NICHT GEFUNDEN Clock
+NICHT GEFUNDEN Clock
+[('Analog   3 × 2', 540, 761)]
+NICHT GEFUNDEN CREATE
+50_einrichten 3187 com.google.android.deskclock/com.android.deskclock.AnalogAppWidgetConfigActivity t9}
+51_abgebrochen 3187 app.klar.launcher/.Home t9}
+52_behalten 3187 app.klar.launcher/.Home t9}
+NICHT GEFUNDEN Clock
+NICHT GEFUNDEN Clock
+[('Digital   3 × 2', 540, 1783)]
+NICHT GEFUNDEN CREATE
+53_digital 3187 com.google.android.deskclock/com.android.deskclock.DigitalAppWidgetConfigActivity t9}
+54_digital2 3187 app.klar.launcher/.Home t9}
+NICHT GEFUNDEN Calendar
+NICHT GEFUNDEN Calendar
+[('Calendar schedule   2 × 2', 540, 1668)]
+NICHT GEFUNDEN CREATE
+55_kalender 3187 app.klar.launcher/.Home t9}
+56_wmenue 3187 app.klar.launcher/.Home t9}
+60_wahl 3187 app.klar.launcher/.Settings t11}
+61_an 3187 app.klar.launcher/.Settings t11}
+62_pin 3187 com.android.settings/.password.ConfirmDeviceCredentialActivity t11}
+63_offen 3187 app.klar.launcher/.Settings t11}
+64_pin2 3187 com.android.settings/.password.ConfirmDeviceCredentialActivity t11}
+65_noch_an 3187 app.klar.launcher/.Home t9}
+70_dunkel 3187 app.klar.launcher/.Home t9}
+overlay ['com.android.internal.display.cutout.emulation.corner', 'com.android.internal.display.cutout.emulation.double', 'com.android.internal.display.cutout.emulation.hole']
+Startbildschirm erstellt: vorher 2 dunkel 2 overlay an 2 aus 2 farben 2
+71_farben 3187 app.klar.launcher/.Home t9}
+90_ende 3187 app.klar.launcher/.Home t9}
