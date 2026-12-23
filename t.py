@@ -73,14 +73,10 @@ def old(): # Update von 1.1: Frage nach nahtlosem Wechsel, dann Neuigkeiten
     pass
 
 def tidy(): hold(980,1750); time.sleep(2); shot('60_menue',0); tap('Seite aufräumen',w=2); hold(980,1750); time.sleep(2); tap('Rückgängig',w=2); shot('61_undo',1)
+
+def sig(): return sh('dumpsys wallpaper | grep -m1 "User 0: id"').strip()
 def upgrade():
-    sw(540,1700,540,900,300); time.sleep(2); key(3,1)
-    r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout,r.stderr); time.sleep(3); key(3,8); shot('70_nach_update',0); tap('Angleichen',w=7); shot('71_danach',0)
-    if not find('Widget-Seite anlegen'): sh('am force-stop '+P); key(3,8)
-    shot('72_neu',1); tap('Widget-Seite anlegen',w=4); shot('73_seite',1); sh('am force-stop '+P); key(3,7); shot('74_neustart',0)
-F=[setmain,gest,widg,tidy,wpage]
-if A=='34': F=[upgrade,trans]
-time.sleep(5); key(3,3)
-for f in F: step(f)
-open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 77 -v 1500',220)[-600:]); key(3,3); shot('90_ende',2)
+    L(sig()); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); shot('70_nach_update',0); key(3,3); shot('71_home_gedrueckt',0)
+    sh('am force-stop '+P); key(3,8); shot('72_fragt_wieder',0); tap('Angleichen',w=8); L(sig()); shot('73_danach',0); sh('am force-stop '+P); key(3,8); shot('74_neustart',0); L('Neu:',find('Widget-Seite anlegen')); key(4,2)
+time.sleep(5); key(3,3); upgrade(); trans(); shot('75_ende',1)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -200'))
