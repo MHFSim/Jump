@@ -33,7 +33,7 @@ def step(f):
     try: f()
     except Exception as e: L('FEHLER',f.__name__,repr(e))
     key(4,.6); key(3,1); key(3,1)
-sp.run(['adb','install','KlarLauncher.apk']); sh('cmd role add-role-holder android.app.role.HOME '+P); sh('logcat -c')
+sp.run(['adb','install','alt.apk' if sys.argv[1]=='34' else 'KlarLauncher.apk']); sh('cmd role add-role-holder android.app.role.HOME '+P); sh('logcat -c')
 key(3,8); shot('01_welcome',0); tap('Los geht’s')
 
 
@@ -71,12 +71,16 @@ def trans():
     openapp(); time.sleep(5); rec2('r_home',lambda:key(3,1)); openapp(); time.sleep(4); rec2('r_back',lambda:key(4,1))
 def old(): # Update von 1.1: Frage nach nahtlosem Wechsel, dann Neuigkeiten
     pass
-F=[setmain,gest,vis,zentrale,widg,wpage,todo,undo,calc,swipe,lockit,trans]
-if A=='34': F=[zentrale,wpage,calc,trans]
+
+def tidy(): hold(980,1750); time.sleep(2); shot('60_menue',0); tap('Seite aufräumen',w=2); hold(980,1750); time.sleep(2); tap('Rückgängig',w=2); shot('61_undo',1)
+def upgrade():
+    sw(540,1700,540,900,300); time.sleep(2); key(3,1)
+    r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout,r.stderr); time.sleep(3); key(3,8); shot('70_nach_update',0); tap('Angleichen',w=7); shot('71_danach',0)
+    if not find('Widget-Seite anlegen'): sh('am force-stop '+P); key(3,8)
+    shot('72_neu',1); tap('Widget-Seite anlegen',w=4); shot('73_seite',1); sh('am force-stop '+P); key(3,7); shot('74_neustart',0)
+F=[setmain,gest,widg,tidy,wpage]
+if A=='34': F=[upgrade,trans]
 time.sleep(5); key(3,3)
 for f in F: step(f)
-sh('am force-stop '+P); key(3,8); shot('40_neustart',0)
-if find('Angleichen'): tap('Angleichen',w=6); shot('41_neu',2); key(3,3); shot('42_neu2',2); tap('Widget-Seite anlegen',w=4); shot('43_seite',1); step(trans)
-open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 33 -v 1800',220)[-600:]); key(3,3); shot('50_ende',2)
-L(sh(f'dumpsys gfxinfo {P} | grep -E "Total frames|Janky|90th"')); L(sh(f'dumpsys meminfo {P} | grep -E "TOTAL PSS|Graphics|Native Heap"'))
+open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 77 -v 1500',220)[-600:]); key(3,3); shot('90_ende',2)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -200'))
