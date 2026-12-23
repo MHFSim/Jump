@@ -1,0 +1,17 @@
+12-23 21:43:08.784  2189  2189 I klar    : widget: Anbieter com.google.android.deskclock/com.android.alarmclock.AnalogAppWidgetProvider, 2 × 1 Zellen, Nr. 2
+12-23 21:43:08.791  2189  2189 I klar    : widget: Freigabe schon vorhanden: false
+12-23 21:43:16.969  2189  2189 I klar    : widget: Freigabe-Fenster: erlaubt
+12-23 21:43:16.970  2189  2189 I klar    : widget: Einrichtung: com.android.deskclock.AnalogAppWidgetConfigActivity, Merkmale 1, mind. 289 × 289 px
+12-23 21:43:21.240  2189  2189 I klar    : widget: Einrichtung beendet: abgebrochen nach 4271 ms
+12-23 21:43:26.747  2189  2189 I klar    : widget: angebracht auf Seite 1
+12-23 21:44:04.772  2189  2189 I klar    : widget: Anbieter com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider, 2 × 1 Zellen, Nr. 3
+12-23 21:44:04.774  2189  2189 I klar    : widget: Freigabe schon vorhanden: false
+12-23 21:44:12.954  2189  2189 I klar    : widget: Freigabe-Fenster: erlaubt
+12-23 21:44:12.954  2189  2189 I klar    : widget: Einrichtung: com.android.deskclock.DigitalAppWidgetConfigActivity, Merkmale 1, mind. 394 × 263 px
+12-23 21:44:15.143  2189  2189 I klar    : widget: Einrichtung beendet: abgebrochen nach 2188 ms
+12-23 21:44:15.159  2189  2189 I klar    : widget: angebracht auf Seite 1
+12-23 21:44:48.209  2189  2189 I klar    : widget: Anbieter com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider, 2 × 1 Zellen, Nr. 4
+12-23 21:44:48.211  2189  2189 I klar    : widget: Freigabe schon vorhanden: false
+12-23 21:44:56.433  2189  2189 I klar    : widget: Freigabe-Fenster: erlaubt
+12-23 21:44:56.478  2189  2189 I klar    : widget: Einrichtung: keine, Merkmale 0, mind. 289 × 289 px
+12-23 21:44:56.615  2189  2189 I klar    : widget: angebracht auf Seite 1
