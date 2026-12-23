@@ -37,13 +37,12 @@ sp.run(['adb','install','KlarLauncher.apk']); sh('cmd role add-role-holder andro
 key(3,8); shot('01_welcome',0); tap('Los geht’s')
 
 
-def add(app,name):
-    hold(800,1950); time.sleep(2); tap('Widgets'); tap(app); time.sleep(1); n=[q for q in nodes() if '×' in q[0] and name in q[0]]; L(n); sh(f'input tap {n[0][1]} {n[0][2]}'); time.sleep(4); tap('CREATE',w=3) or tap('Create',w=3)
-def w1(): add('Calendar','schedule'); shot('02_kalender',4)
-def w2(): add('Clock','Stopwatch'); shot('03_stoppuhr',4)
-def move(): 
-    p=find('Suche'); L(nodes()[:40]); sh('input swipe 800 1500 800 1500 900'); shot('04_halten',1); tap('Größe ändern') ; shot('05_groesse',1)
-for f in [w1,w2,move]: step(f)
-sh('am force-stop '+P); key(3,6); shot('06_neustart',2)
-L(sh('dumpsys appwidget | grep -A2 "app.klar" | head -20'))
+
+def g(): page('gest','02_gesten'); page('icons','03_icons'); page('','04_main')
+def d(): sh('input tap 800 1950; sleep 0.06; input tap 800 1950'); shot('05_doppel',3)
+def q(): sw(540,1300,540,2000,300); shot('06_benachr',2)
+def l(): sw(540,1700,540,900,300); shot('07_liste',2)
+for f in [g,d,q,l]: step(f)
+open('out/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 80 -s 5 -v 800',200)[-600:])
+key(3,3); shot('08_ende',2)
 open('out/crash.txt','w').write(sh('logcat -d -b crash')); open('out/logcat.txt','w').write(sh('logcat -d | grep -E "klar|AndroidRuntime|ANR in" | tail -200'))
