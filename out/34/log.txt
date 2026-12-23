@@ -1,0 +1,22 @@
+01_welcome  android/com.android.internal.app.ResolverActivity t8}
+NICHT GEFUNDEN Los geht’s
+14_kalt0 4425 app.klar.launcher/.Home t10}
+14_kalt1 4506 app.klar.launcher/.Home t11}
+14_kalt2 4682 app.klar.launcher/.Home t13}
+15_fertig 4682 app.klar.launcher/.Home t13}
+16_liste 4682 app.klar.launcher/.Home t13}
+KALTSTART 1.3: [928, 1048, 1089, 1236, 1762, 1865] Median 1236 ms
+update Performing Streamed Install
+Success
+
+09_frage 5633 app.klar.launcher/.Home t38}
+NICHT GEFUNDEN Nicht jetzt
+KALTSTART 1.5: [1995, 2162, 3453, 3634, 3861, 4002] Median 3634 ms
+MESSUNG 1.5 Seiten wischen: Bilder 1, UI-Arbeit Median 0.1 ms, 90% 0.1 ms, max 0.1 ms
+MESSUNG 1.5 App-Liste: Bilder 96, UI-Arbeit Median 0.3 ms, 90% 2.2 ms, max 63.7 ms
+14_kalt0 7302 app.klar.launcher/.Home t45}
+14_kalt1 7347 app.klar.launcher/.Home t46}
+14_kalt2 7391 app.klar.launcher/.Home t47}
+15_fertig 7391 app.klar.launcher/.Home t47}
+16_liste 7391 app.klar.launcher/.Home t47}
+90_ende 7391 app.klar.launcher/.Home t47}
