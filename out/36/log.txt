@@ -1,0 +1,10 @@
+01_welcome 2304 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+KALTSTART 1.5: erstes Bild [-1, -1, -1, -1, -1, -1, -1, -1] Median -1 ms
+NICHT GEFUNDEN Nicht jetzt
+16_liste  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+17_seite2  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+NICHT GEFUNDEN Ordner Google
+FEHLER base TypeError("'NoneType' object is not subscriptable")
+90_ende 4870 app.klar.launcher/.Home t9}
