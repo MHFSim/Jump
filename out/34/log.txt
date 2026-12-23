@@ -1,0 +1,43 @@
+01_welcome  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+NICHT GEFUNDEN Los geht’s
+MESSUNG 1.3 Seiten wischen: Bilder 218, UI-Arbeit Median 0.3 ms, 90% 3.4 ms, max 211.8 ms
+MESSUNG 1.3 App-Liste: Bilder 84, UI-Arbeit Median 0.3 ms, 90% 2.4 ms, max 28.2 ms
+update Performing Streamed Install
+Success
+
+MESSUNG 1.4 Seiten wischen: Bilder 163, UI-Arbeit Median 0.3 ms, 90% 1.6 ms, max 22.4 ms
+MESSUNG 1.4 App-Liste: Bilder 114, UI-Arbeit Median 0.3 ms, 90% 1.8 ms, max 32.1 ms
+10_start 5551 app.klar.launcher/.Home t59}
+11_seite2 5551 app.klar.launcher/.Home t59}
+12_zurueck 5551 app.klar.launcher/.Home t59}
+13_mitten 5551 app.klar.launcher/.Home t59}
+14_liste_halb 5551 app.klar.launcher/.Home t59}
+15_liste 5551 app.klar.launcher/.Home t59}
+suchen (540, 228)
+16_suche 5551 app.klar.launcher/.Home t59}
+17_zu 5551 app.klar.launcher/.Home t59}
+Liste zu, sichtbar: ['Uhr und Datum', 'Suche', 'Settings', 'YouTube', 'Maps', 'Ordner Google', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera']
+NICHT GEFUNDEN 5 Widgets
+NICHT GEFUNDEN 5 Widgets
+NICHT GEFUNDEN 5 Widgets
+NICHT GEFUNDEN 5 Widgets
+[('Analog   2 × 1', 540, 852)]
+NICHT GEFUNDEN CREATE
+20_einrichten 5551 com.google.android.deskclock/com.android.deskclock.AnalogAppWidgetConfigActivity t59}
+21_abgebrochen 5551 app.klar.launcher/.Home t59}
+22_angebracht 5551 app.klar.launcher/.Home t59}
+NICHT GEFUNDEN 5 Widgets
+NICHT GEFUNDEN 5 Widgets
+NICHT GEFUNDEN 5 Widgets
+NICHT GEFUNDEN 5 Widgets
+[('Digital   2 × 1', 540, 1874)]
+NICHT GEFUNDEN CREATE
+23_sofort_ab 5551 app.klar.launcher/.Home t59}
+NICHT GEFUNDEN 2 Widgets
+NICHT GEFUNDEN 2 Widgets
+NICHT GEFUNDEN 2 Widgets
+[('Calendar schedule   2 × 2', 540, 1668)]
+NICHT GEFUNDEN CREATE
+24_kalender 5551 app.klar.launcher/.Home t59}
+25_menue 5551 app.klar.launcher/.Home t59}
+90_ende 5551 app.klar.launcher/.Home t59}
