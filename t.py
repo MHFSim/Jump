@@ -60,9 +60,9 @@ def measure(n,fn,reps=6):
             if hd and len(c)>=len(hd)-1 and c[0].lstrip('-').isdigit():
                 r=dict(zip(hd,map(int,c)))
                 if r.get('Flags',1)!=0: continue
-                vals.append((r['SyncQueued']-r['HandleInputStart'])/1e6); tot.append(r['IntendedVsync'])
+                vals.append((r['SyncQueued']-r['HandleInputStart'])/1e6); tot.append((r['FrameCompleted']-r['SyncStart'])/1e6)
         sh(f'dumpsys gfxinfo {P} reset')
-    vals.sort(); k=len(vals); L(f'MESSUNG {n}: Bilder {k}, UI-Arbeit Median {vals[k//2]:.1f} ms, 90% {vals[int(k*.9)]:.1f} ms, max {vals[-1]:.1f} ms' if k else f'MESSUNG {n}: nichts')
+    vals.sort(); k=len(vals); L(f'MESSUNG {n}: Bilder {k}, UI-Arbeit Median {vals[k//2]:.1f} ms, 90% {vals[int(k*.9)]:.1f} ms, max {vals[-1]:.1f} ms' if k else f'MESSUNG {n}: nichts'); tot.sort(); L(f'   Zeichnen (Grafik im Emulator langsam): Median {tot[k//2]:.1f}, 90% {tot[int(k*.9)]:.1f}, max {tot[-1]:.1f} ms') if k else 0
 def sweep(): sh('input swipe 850 1800 250 1800 350; sleep 0.9; input swipe 250 1800 850 1800 350; sleep 0.9')
 def draw(): sh('input swipe 540 1750 540 900 300; sleep 1.2; input keyevent 4; sleep 1.1')
 def all_m(tag): measure(tag+' Seiten wischen',sweep); measure(tag+' App-Liste',draw)
@@ -73,21 +73,17 @@ def dismiss():
         if not p: return
         sh(f'input tap {p[0]} {p[1]}'); time.sleep(2)
 def scroll(): sw(540,1900,540,900,400); time.sleep(1)
-def spots(): return sh('logcat -d | grep -c "log: Startbildschirm"').strip()
-def upd():
-    dismiss(); measure('1.5 Seiten wischen',sweep); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); shot('01_nach_update',0); p=find('Angleichen'); L('Frage',p)
-    if p: sh(f'input tap {p[0]} {p[1]}'); time.sleep(6)
-    L('Hintergrund', sh('dumpsys wallpaper | grep -E "mWallpaperId|User 0|mId=" | head -6'))
-def start(): sh('am force-stop '+P); key(3,7); dismiss(); shot('02_start',1); measure('1.6 Seiten wischen',sweep); measure('1.6 App-Liste',draw)
-def sets():
-    page('','03_main'); scroll(); shot('04_main2',1)
-    for n,p in enumerate(['tour','looks','glass','icons','home','clock','dock','drawer','folder','gest','hidden','backup','about']): page(p,f'{10+n}_{p}')
-    page('glass','24_x',1); scroll(); shot('25_glass2',1); page('home','26_x',1); scroll(); shot('27_home2',1); page('clock','28_x',1); tap('Analog'); shot('28_clock2',1); tap('Klassisch')
-def menus():
-    hold(980,1750); shot('30_menue',1.5); key(4,1); p=find('YouTube'); hold(*p); shot('31_popup',1); tap('Bearbeiten',w=2); shot('32_app',1); tap('Kategorie',w=2); shot('33_kategorie',.5); key(4,1); key(4,1)
-    hold(980,1750); time.sleep(1.5); tap('Widgets',w=3); shot('34_widgets',1); scroll(); shot('35_widgets2',1); key(4,1)
-    p=find('Ordner Google'); sh(f'input tap {p[0]} {p[1]}'); shot('36_ordner',2); key(4,1); p=find('YouTube'); drag(p[0],p[1],280,200,'37_ziehen'); shot('38_danach',1)
-def liste(): sw(540,1700,540,900,300); shot('40_liste',2); scroll(); shot('41_liste2',.5); x=find('Suchen'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(3); sh('input text cl'); shot('42_suche',2); key(4,1); key(4,1)
+def trace(n,cmd,wait=1.5):
+    """zeichnet die Lage der Seite pro Bild auf und sucht Sprünge"""
+    sh('setprop log.tag.klar VERBOSE; logcat -c'); sh(cmd,40); time.sleep(wait); v=[]
+    for l in sh('logcat -d -s klar:V').splitlines():
+        m=re.search(r' T (\d+) (-?[\d.]+)',l)
+        if m: v.append((int(m.group(1))/1000,float(m.group(2))))
+    sh('setprop log.tag.klar INFO')
+    if len(v)<3: L('SPUR',n,'zu wenig',len(v)); return
+    d=[b[1]-a[1] for a,b in zip(v,v[1:])]; dt=[b[0]-a[0] for a,b in zip(v,v[1:])]; vor=1 if v[-1][1]>=v[0][1] else -1
+    back=min(x*vor for x in d); big=max(x*vor for x in d); L(f'SPUR {n}: {len(v)} Schritte, von {v[0][1]:.0f} bis {v[-1][1]:.0f}, größter Rücksprung {back:.0f} px, größter Schritt {big:.0f} px, längste Pause {max(dt):.0f} ms')
+    open(O+f'/spur_{n}.txt','w').write('\n'.join(f'{a-v[0][0]:.1f} {b:.0f}' for a,b in v))
 def add(app,name):
     hold(980,1750); time.sleep(2); tap('Widgets',w=3); q=None
     for _ in range(14):
@@ -97,25 +93,25 @@ def add(app,name):
     if q: sh(f'input tap {q[0]} {q[1]}'); time.sleep(3)
     n=[z for z in nodes() if '×' in z[0] and name in z[0]]; L(n)
     if n: sh(f'input tap {n[0][1]} {n[0][2]}'); time.sleep(4); tap('CREATE',w=1) or tap('Create',w=1)
-def w1(): add('Clock','Analog'); shot('50_einrichten',3); key(4,3); shot('51_abgebrochen',0); tap('Behalten',w=2); shot('52_behalten',1)
-def w2(): add('Clock','Digital'); shot('53_digital',2); key(4,2); shot('54_digital2',1)
-def w3(): add('Calendar','schedule'); shot('55_kalender',3)
-def w4():
-    p=find('Analog',False) or find('Calendar schedule',False)
-    if p: hold(p[0],p[1]); shot('56_wmenue',1)
-def schutz():
-    sh('locksettings set-pin 1234'); sh(f'am start -n {P}/.Settings --es page hidden'); time.sleep(2.5); tap('Apps auswählen',w=3); tap('Chrome',w=1); shot('60_wahl',1); tap('Fertig',w=2); tap('Mit Displaysperre schützen',w=2); shot('61_an',1); key(3,1)
-    sh(f'am start -n {P}/.Settings --es page hidden'); time.sleep(2.5); tap('Apps auswählen',w=3); shot('62_pin',1); sh('input text 1234'); key(66,3); shot('63_offen',1); key(4,1); key(3,1)
-    sh(f'am start -n {P}/.Settings --es page hidden'); time.sleep(2.5); tap('Mit Displaysperre schützen',w=3); shot('64_pin2',1); key(4,2); key(4,2); shot('65_noch_an',1); key(3,1); sh('locksettings clear --old 1234')
-def wechsel():
-    a=spots(); sh('cmd uimode night yes'); time.sleep(4); b=spots(); shot('70_dunkel',1); sh('cmd uimode night no'); time.sleep(3)
-    ov=[l.split()[-1] for l in sh('cmd overlay list android').splitlines() if 'cutout.emulation' in l]; L('overlay',ov[:3])
-    if ov: sh('cmd overlay enable '+ov[0]); time.sleep(6); c=spots(); sh('cmd overlay disable '+ov[0]); time.sleep(5); d=spots()
-    else: c=d='-'
-    sh("settings put secure theme_customization_overlay_packages '{\"android.theme.customization.system_palette\":\"FF9000\",\"android.theme.customization.color_source\":\"preset\"}'"); time.sleep(8); e=spots(); L('Startbildschirm erstellt: vorher',a,'dunkel',b,'overlay an',c,'aus',d,'farben',e); shot('71_farben',1)
-F=([upd] if A=='34' else [])+[start,sets,menus,liste,w1,w2,w3,w4,schutz,wechsel]
+def proben(t):
+    sh('cmd alarm set-timezone Europe/London'); time.sleep(2)
+    trace(t+'_langsam','input swipe 950 2000 150 2000 1600')
+    trace(t+'_zurueck','input swipe 150 2000 950 2000 1600')
+    trace(t+'_uhr_stellt_um','(sleep 0.7; cmd alarm set-timezone Asia/Tokyo) & input swipe 950 2000 150 2000 1800; wait',2.5); key(3,2)
+    sh('am start -n com.android.settings/.Settings'); time.sleep(4); sh('cmd alarm set-timezone Europe/Vienna'); time.sleep(1)
+    trace(t+'_nach_app','input keyevent 3; sleep 0.25; input swipe 950 2000 150 2000 900',2.5); key(3,2)
+    trace(t+'_schnell','input swipe 900 2000 300 2000 90; sleep 0.12; input swipe 300 2000 900 2000 90; sleep 0.12; input swipe 900 2000 300 2000 90',2); key(3,2)
+    measure(t+' Seiten wischen',sweep); measure(t+' App-Liste',draw)
+def alt():
+    dismiss(); add('Clock','Digital'); time.sleep(2); key(4,2); tap('Behalten') or tap('Hinzufügen'); key(3,2); shot('05_alt',1); proben('1.5'); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss(); shot('06_neu',1)
+def neu36(): dismiss(); add('Clock','Digital'); time.sleep(2); key(4,2); tap('Behalten'); key(3,2); shot('05_start',1)
+def neu(): proben('1.6')
+def ziehen():
+    p=[z for z in nodes() if ':' in z[0] and z[2]>1100]; L('Uhr-Widget',p[:3]); q=p[0] if p else ('',640,1500); drag(q[1],q[2],q[1]-120,q[2]+330,'10_ziehen'); shot('11_abgelegt',1.5); hold(q[1]-60,q[2]+330); shot('12_menue',1); key(4,1)
+    sh('am force-stop '+P); key(3,6); dismiss(); shot('13_neustart',1)
+def daten(): page('about','20_ueber'); tap('Diagnosedaten kopieren',w=2); open(O+'/diag.txt','w').write('\n'.join(l.split('diag ')[-1] for l in sh('logcat -d -s klar:I').splitlines() if 'diag ' in l))
+F=([alt] if A=='34' else [neu36])+[neu,ziehen,neu,daten]
 time.sleep(6); key(3,3); tap('Fertig')
 for f in F: step(f)
-open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 4711 -v 1500',240)[-600:]); key(3,3); shot('90_ende',2)
-open(O+'/wlog.txt','w').write(sh('logcat -d | grep "log:" | tail -90'))
-open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -200'))
+open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 77 -v 1000',240)[-600:]); key(3,3); shot('90_ende',2)
+open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
