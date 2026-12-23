@@ -1,0 +1,54 @@
+12-24 00:47:00.774  6065  6065 V klar    : T 268320594 58.999023
+12-24 00:47:00.794  6065  6065 V klar    : T 268337099 182.33301
+12-24 00:47:00.811  6065  6065 V klar    : T 268357082 319.00098
+12-24 00:47:00.886  6065  6065 V klar    : T 268432548 432.333
+12-24 00:47:00.887  6065  6065 V klar    : T 268433544 579.0
+12-24 00:47:00.887  6065  6065 V klar    : T 268433761 592.276
+12-24 00:47:00.948  6065  6065 V klar    : T 268494154 757.0374
+12-24 00:47:01.023  6065  6065 V klar    : T 268569398 908.3837
+12-24 00:47:01.090  6065  6065 V klar    : T 268636353 997.44
+12-24 00:47:01.182  6065  6065 V klar    : T 268728327 1055.0767
+12-24 00:47:01.253  6065  6065 V klar    : T 268799481 1069.2366
+12-24 00:47:01.324  6065  6065 V klar    : T 268870898 490.23657
+12-24 00:47:01.325  6065  6065 V klar    : T 268871335 477.2458
+12-24 00:47:01.402  6065  6065 V klar    : T 268948098 273.46643
+12-24 00:47:01.478  6065  6065 V klar    : T 269024192 117.52418
+12-24 00:47:01.524  6065  6065 V klar    : T 269069888 80.78629
+12-24 00:47:01.676  6065  6065 V klar    : T 269222488 354.1193
+12-24 00:47:01.682  6065  6065 V klar    : T 269228733 680.78625
+12-24 00:47:01.691  6065  6065 V klar    : T 269237067 691.365
+12-24 00:47:01.739  6065  6065 V klar    : T 269285403 749.9934
+12-24 00:47:01.814  6065  6065 V klar    : T 269360473 917.9169
+12-24 00:47:01.890  6065  6065 V klar    : T 269436095 1000.49725
+12-24 00:47:01.974  6065  6065 V klar    : T 269520205 1050.104
+12-24 00:47:02.047  6065  6065 V klar    : T 269593027 1069.3953
+12-24 00:47:02.137  6065  6065 V klar    : T 269683154 1076.3774
+12-24 00:47:02.199  6065  6065 V klar    : T 269745099 1078.4954
+12-24 00:47:02.307  6065  6065 V klar    : T 269853097 1080.0
+12-24 00:47:45.792  6770  6770 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 00:47:45.795  6770  6770 I AndroidRuntime: Using default boot image
+12-24 00:47:45.795  6770  6770 I AndroidRuntime: Leaving lock profiling enabled
+12-24 00:47:45.867  6770  6770 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 00:47:46.921  6770  6770 D AndroidRuntime: Shutting down VM
+12-24 00:47:47.820  6065  6065 I klar    : diag Klar 1.6 · Android 16 (36) · Google sdk_gphone64_x86_64
+12-24 00:47:47.821  6065  6065 I klar    : diag Bildschirm 1080 × 2400, 60 Hz, möglich 60; Energiesparen aus, Animationstempo 1.0; 2 Seiten, 1 Widgets, Übergang 0, Hintergrund 0, Lichtbrechung 65
+12-24 00:47:47.821  6065  6065 I klar    : diag Wischen: 105 Bilder, meist alle 17 ms, 60 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/4/12 ms, Grafik 66/86/99 ms
+12-24 00:47:47.821  6065  6065 I klar    : diag Auslaufen: 164 Bilder, meist alle 67 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/1/34 ms, Grafik 69/87/99 ms
+12-24 00:47:47.821  6065  6065 I klar    : diag App-Liste: 102 Bilder, meist alle 99 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/1/7 ms, Grafik 75/99/99 ms
+12-24 00:47:47.821  6065  6065 I klar    : diag 
+12-24 00:47:47.821  6065  6065 I klar    : diag 23.12. 23:43:25.837  Prozess gestartet
+12-24 00:47:47.821  6065  6065 I klar    : diag 23.12. 23:43:25.848  Startbildschirm erstellt
+12-24 00:47:47.821  6065  6065 I klar    : diag 23.12. 23:44:31.398  Widget com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider, 3 × 2 Zellen, Nr. 2
+12-24 00:47:47.821  6065  6065 I klar    : diag 23.12. 23:44:31.404  Freigabe schon vorhanden: false
+12-24 00:47:47.821  6065  6065 I klar    : diag 23.12. 23:44:40.435  Freigabe-Fenster: erlaubt
+12-24 00:47:47.821  6065  6065 I klar    : diag 23.12. 23:44:40.641  Einrichtung: com.google.android.deskclock/com.android.deskclock.DigitalAppWidgetConfigActivity, Merkmale 1, Art 3, mind. 394 × 263 px
+12-24 00:47:47.821  6065  6065 I klar    : diag 23.12. 23:44:40.960  angebracht auf Seite 1
+12-24 00:47:47.821  6065  6065 I klar    : diag 23.12. 23:44:43.884  Einrichtung beendet: abgebrochen nach 2905 ms
+12-24 00:47:47.821  6065  6065 I klar    : diag 24.12. 00:46:17.897  Prozess gestartet
+12-24 00:47:47.821  6065  6065 I klar    : diag 24.12. 00:46:17.900  Startbildschirm erstellt
+12-24 00:47:47.821  6065  6065 I klar    : diag 24.12. 00:46:17.900  letztes Ende: Grund 10, [FORCE STOP] stop app.klar.launcher due to from pid 6061, Speicher 0 MB
+12-24 00:47:53.093  6889  6889 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 00:47:53.096  6889  6889 I AndroidRuntime: Using default boot image
+12-24 00:47:53.096  6889  6889 I AndroidRuntime: Leaving lock profiling enabled
+12-24 00:47:53.167  6889  6889 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-24 00:48:38.869  6889  6889 I AndroidRuntime: VM exiting with result code 0.

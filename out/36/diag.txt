@@ -1,0 +1,17 @@
+Klar 1.6 · Android 16 (36) · Google sdk_gphone64_x86_64
+Bildschirm 1080 × 2400, 60 Hz, möglich 60; Energiesparen aus, Animationstempo 1.0; 2 Seiten, 1 Widgets, Übergang 0, Hintergrund 0, Lichtbrechung 65
+Wischen: 105 Bilder, meist alle 17 ms, 60 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/4/12 ms, Grafik 66/86/99 ms
+Auslaufen: 164 Bilder, meist alle 67 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/1/34 ms, Grafik 69/87/99 ms
+App-Liste: 102 Bilder, meist alle 99 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/1/7 ms, Grafik 75/99/99 ms
+
+23.12. 23:43:25.837  Prozess gestartet
+23.12. 23:43:25.848  Startbildschirm erstellt
+23.12. 23:44:31.398  Widget com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider, 3 × 2 Zellen, Nr. 2
+23.12. 23:44:31.404  Freigabe schon vorhanden: false
+23.12. 23:44:40.435  Freigabe-Fenster: erlaubt
+23.12. 23:44:40.641  Einrichtung: com.google.android.deskclock/com.android.deskclock.DigitalAppWidgetConfigActivity, Merkmale 1, Art 3, mind. 394 × 263 px
+23.12. 23:44:40.960  angebracht auf Seite 1
+23.12. 23:44:43.884  Einrichtung beendet: abgebrochen nach 2905 ms
+24.12. 00:46:17.897  Prozess gestartet
+24.12. 00:46:17.900  Startbildschirm erstellt
+24.12. 00:46:17.900  letztes Ende: Grund 10, [FORCE STOP] stop app.klar.launcher due to from pid 6061, Speicher 0 MB

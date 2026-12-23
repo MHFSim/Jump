@@ -1,0 +1,35 @@
+01_welcome 2275 com.google.android.gms/.setupservices.CoverSheetWelcomeActivity t8}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+NICHT GEFUNDEN Clock
+NICHT GEFUNDEN Clock
+[('Digital   3 × 2', 540, 1783)]
+NICHT GEFUNDEN CREATE
+05_start 2275 app.klar.launcher/.Home t7}
+SPUR 1.6_langsam: 30 Schritte, von 4 bis 1080, größter Rücksprung 0 px, größter Schritt 181 px, längste Pause 166 ms
+SPUR 1.6_zurueck: 33 Schritte, von 1069 bis 0, größter Rücksprung 1 px, größter Schritt 149 px, längste Pause 132 ms
+SPUR 1.6_uhr_stellt_um: 32 Schritte, von 7 bis 1080, größter Rücksprung 0 px, größter Schritt 125 px, längste Pause 230 ms
+SPUR 1.6_nach_app zu wenig 0
+SPUR 1.6_schnell: 27 Schritte, von 59 bis 1080, größter Rücksprung -347 px, größter Schritt 247 px, längste Pause 111 ms
+MESSUNG 1.6 Seiten wischen: Bilder 198, UI-Arbeit Median 0.3 ms, 90% 2.3 ms, max 52.0 ms
+   Zeichnen (Grafik im Emulator langsam): Median 77.2, 90% 92.2, max 104.3 ms
+MESSUNG 1.6 App-Liste: Bilder 142, UI-Arbeit Median 0.4 ms, 90% 3.6 ms, max 107.8 ms
+   Zeichnen (Grafik im Emulator langsam): Median 84.7, 90% 127.3, max 217.7 ms
+Uhr-Widget [('12:46', 539, 1714)]
+10_ziehen 2275 app.klar.launcher/.Home t7}
+11_abgelegt 2275 app.klar.launcher/.Home t7}
+12_menue 2275 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Nicht jetzt
+13_neustart 6065 app.klar.launcher/.Home t10}
+SPUR 1.6_langsam: 34 Schritte, von 6 bis 1080, größter Rücksprung 1 px, größter Schritt 125 px, längste Pause 131 ms
+SPUR 1.6_zurueck: 33 Schritte, von 1070 bis 0, größter Rücksprung 1 px, größter Schritt 118 px, längste Pause 157 ms
+SPUR 1.6_uhr_stellt_um: 35 Schritte, von 7 bis 1080, größter Rücksprung 0 px, größter Schritt 125 px, längste Pause 178 ms
+SPUR 1.6_nach_app zu wenig 0
+SPUR 1.6_schnell: 27 Schritte, von 59 bis 1080, größter Rücksprung -579 px, größter Schritt 327 px, längste Pause 153 ms
+MESSUNG 1.6 Seiten wischen: Bilder 201, UI-Arbeit Median 0.3 ms, 90% 1.3 ms, max 100.2 ms
+   Zeichnen (Grafik im Emulator langsam): Median 77.6, 90% 98.8, max 108.8 ms
+MESSUNG 1.6 App-Liste: Bilder 147, UI-Arbeit Median 0.3 ms, 90% 1.9 ms, max 85.0 ms
+   Zeichnen (Grafik im Emulator langsam): Median 85.0, 90% 121.4, max 219.3 ms
+20_ueber 6065 app.klar.launcher/.Settings t11}
+90_ende 6065 app.klar.launcher/.Home t10}
