@@ -1,0 +1,11 @@
+540 466 Uhr_und_Datum
+540 934 Suche
+128 1247 Settings
+333 1247 YouTube
+539 1247 Maps
+128 1559 Ordner_Google
+150 2203 Phone
+344 2203 Messages
+539 2203 Chrome
+734 2203 Photos
+929 2203 Camera

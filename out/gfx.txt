@@ -1,0 +1,30 @@
+Applications Graphics Acceleration Info:
+Uptime: 206572 Realtime: 206572
+
+** Graphics info for pid 6647 [app.klar.launcher] **
+
+Stats since: 163705716900ns
+Total frames rendered: 458
+Janky frames: 385 (84.06%)
+Janky frames (legacy): 438 (95.63%)
+50th percentile: 85ms
+90th percentile: 350ms
+95th percentile: 450ms
+99th percentile: 900ms
+Number Missed Vsync: 219
+Number High input latency: 141
+Number Slow UI thread: 220
+Number Slow bitmap uploads: 42
+Number Slow issue draw commands: 384
+Number Frame deadline missed: 385
+Number Frame deadline missed (legacy): 375
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=1 12ms=0 13ms=0 14ms=0 15ms=1 16ms=5 17ms=3 18ms=3 19ms=0 20ms=3 21ms=0 22ms=1 23ms=2 24ms=2 25ms=2 26ms=0 27ms=2 28ms=3 29ms=1 30ms=1 31ms=3 32ms=12 34ms=8 36ms=8 38ms=6 40ms=13 42ms=10 44ms=7 46ms=5 48ms=24 53ms=18 57ms=13 61ms=9 65ms=13 69ms=15 73ms=12 77ms=10 81ms=9 85ms=8 89ms=9 93ms=6 97ms=12 101ms=4 105ms=6 109ms=1 113ms=9 117ms=9 121ms=6 125ms=4 129ms=9 133ms=8 150ms=47 200ms=15 250ms=19 300ms=14 350ms=12 400ms=9 450ms=4 500ms=8 550ms=1 600ms=3 650ms=1 700ms=2 750ms=1 800ms=1 850ms=0 900ms=1 950ms=0 1000ms=1 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=1 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=1 2350ms=0 2400ms=0 2450ms=0 2500ms=1 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms
+GPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=1 5ms=0 6ms=1 7ms=3 8ms=4 9ms=2 10ms=0 11ms=0 12ms=4 13ms=5 14ms=8 15ms=10 16ms=4 17ms=9 18ms=9 19ms=7 20ms=4 21ms=4 22ms=7 23ms=9 24ms=10 25ms=8 4950ms=349
+
+Pipeline=Skia (OpenGL)
+Memory policy:
+  Max surface area: 3204864
