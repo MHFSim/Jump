@@ -44,39 +44,49 @@ def rec(n):
     p=sp.Popen(['adb','shell','screenrecord --time-limit 7 --bit-rate 6000000 /sdcard/r.mp4']); time.sleep(2.2); key(3,2); sh('am start -n com.android.settings/.Settings'); p.wait(); time.sleep(1.5)
     sp.run(['adb','pull','/sdcard/r.mp4',f'{O}/{n}.mp4'],capture_output=True); key(3,2)
 
-def rec2(n,act):
-    p=sp.Popen(['adb','shell','screenrecord --time-limit 9 --bit-rate 8000000 /sdcard/r.mp4']); time.sleep(2.5); act(); p.wait(); time.sleep(1.5); sp.run(['adb','pull','/sdcard/r.mp4',f'{O}/{n}.mp4'],capture_output=True)
-def scroll(n=1):
-    for _ in range(n): sw(540,1900,540,800,500); time.sleep(1)
-def setmain(): page('','02_main'); page('tour','03_tour'); scroll(); shot('04_tour2',1); scroll(); shot('05_tour3',1); scroll(); shot('06_tour4',1)
-def gest(): page('gest','07_gest'); tap('Doppeltippen',w=3); shot('08_wahl',1); scroll(); shot('09_wahl2',1); tap('Klar-Zentrale') or tap('Suche öffnen'); shot('10_gest2',1)
-def vis(): page('icons','11_icons'); page('home','12_home'); scroll(2); shot('13_home2',1); page('dock','14_dock'); page('drawer','15_drawer'); page('folder','16_folder'); page('glass','17_x'); scroll(2); shot('18_ton',1)
-def zentrale(): sh('input tap 800 2000; sleep 0.06; input tap 800 2000'); shot('19_zentrale',3); tap('Timer') 
-def widg():
-    hold(540,1950); shot('20_menue',2); tap('Widgets'); shot('21_galerie',3); scroll(); shot('22_galerie2',1); scroll(); shot('23_galerie3',1)
-def wpage():
-    hold(540,1950); time.sleep(2); tap('Widgets',w=3); tap('Fertige Widget-Seite anlegen'); shot('24_seite',3); p=find('Schalter'); 
-    if p: sh(f'input tap 160 {p[1]}'); shot('25_licht',2)
-def todo():
-    hold(540,1950); time.sleep(2); tap('Widgets',w=3); sw(540,1900,540,1100,600); time.sleep(1); tap('Aufgaben',w=3); shot('26_todo',1); p=find('Aufgaben')
-    if p: sh(f'input tap {p[0]+140} {p[1]}'); time.sleep(2); sh('input text Milch'); shot('27_eingabe',1); tap('Speichern',w=2); shot('28_todo2',1)
-def undo(): hold(540,2010); time.sleep(2); tap('Seite aufräumen'); hold(540,2010); time.sleep(2); tap('Rückgängig'); shot('29_undo',1)
-def calc(): sw(540,1700,540,900,300); time.sleep(2); x=find('Suchen'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(3); sh("input text '12*3+4,5'"); shot('30_rechnen',2)
-def swipe():
-    p=find('YouTube'); hold(*p); time.sleep(1); tap('Name, Icon, Kategorie',w=2); shot('31_edit',1); tap('Wisch-Start',w=3); tap('Clock',w=3); shot('32_chev',1); p=find('YouTube'); sw(p[0],p[1],p[0],p[1]-500,200); shot('33_wisch',4)
-def lockit():
-    sh('locksettings set-pin 1234'); p=find('Maps'); hold(*p); time.sleep(1); tap('Name, Icon, Kategorie',w=2); tap('Mit Sperre öffnen',w=2); p=find('Maps'); sh(f'input tap {p[0]} {p[1]}'); shot('34_sperre',4); sh('input text 1234'); key(66,5); shot('35_offen',1); sh('locksettings clear --old 1234')
-def openapp(): p=find('Settings'); L('settings',p); sh(f'input tap {p[0]} {p[1]}')
-def trans():
-    openapp(); time.sleep(5); rec2('r_home',lambda:key(3,1)); openapp(); time.sleep(4); rec2('r_back',lambda:key(4,1))
-def old(): # Update von 1.1: Frage nach nahtlosem Wechsel, dann Neuigkeiten
-    pass
 
-def tidy(): hold(980,1750); time.sleep(2); shot('60_menue',0); tap('Seite aufräumen',w=2); hold(980,1750); time.sleep(2); tap('Rückgängig',w=2); shot('61_undo',1)
-
-def sig(): return sh('dumpsys wallpaper | grep -m1 "User 0: id"').strip()
-def upgrade():
-    L(sig()); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); shot('70_nach_update',0); key(3,3); shot('71_home_gedrueckt',0)
-    sh('am force-stop '+P); key(3,8); shot('72_fragt_wieder',0); tap('Angleichen',w=8); L(sig()); shot('73_danach',0); sh('am force-stop '+P); key(3,8); shot('74_neustart',0); L('Neu:',find('Widget-Seite anlegen')); key(4,2)
-time.sleep(5); key(3,3); upgrade(); trans(); shot('75_ende',1)
+def measure(n,fn,reps=6):
+    sh(f'dumpsys gfxinfo {P} reset'); vals=[];gpu=[];tot=[]
+    for _ in range(reps):
+        fn(); x=sh(f'dumpsys gfxinfo {P} framestats'); hd=None
+        for l in x.splitlines():
+            c=l.strip().rstrip(',').split(',')
+            if l.startswith('Flags,'): hd=c; continue
+            if hd and len(c)>=len(hd)-1 and c[0].lstrip('-').isdigit():
+                r=dict(zip(hd,map(int,c)))
+                if r.get('Flags',1)!=0: continue
+                vals.append((r['SyncQueued']-r['HandleInputStart'])/1e6); tot.append(r['IntendedVsync'])
+        sh(f'dumpsys gfxinfo {P} reset')
+    vals.sort(); k=len(vals); L(f'MESSUNG {n}: Bilder {k}, UI-Arbeit Median {vals[k//2]:.1f} ms, 90% {vals[int(k*.9)]:.1f} ms, max {vals[-1]:.1f} ms' if k else f'MESSUNG {n}: nichts')
+def sweep(): sh('input swipe 850 1800 250 1800 350; sleep 0.9; input swipe 250 1800 850 1800 350; sleep 0.9')
+def draw(): sh('input swipe 540 1750 540 900 300; sleep 1.2; input keyevent 4; sleep 1.1')
+def all_m(tag): measure(tag+' Seiten wischen',sweep); measure(tag+' App-Liste',draw)
+def upd():
+    all_m('1.3'); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,6); key(3,3); all_m('1.4')
+def pages_():
+    shot('10_start',1); sw(850,1800,250,1800,250); shot('11_seite2',1.5); key(3,2); shot('12_zurueck',.5)
+    p=sp.Popen(['adb','shell','input swipe 950 1800 150 1800 2500']); time.sleep(1.3); shot('13_mitten',0); p.wait(); time.sleep(1); key(3,1)
+    p=sp.Popen(['adb','shell','input swipe 540 1800 540 900 2500']); time.sleep(1.3); shot('14_liste_halb',0); p.wait(); shot('15_liste',1.5); x=find('Suchen'); L('suchen',x); sh(f'input tap {x[0]} {x[1]}'); time.sleep(3); sh('input text cl'); shot('16_suche',2); key(4,1); key(4,1); key(4,1); shot('17_zu',1)
+    L('Liste zu, sichtbar:', [q[0] for q in nodes() if q[0]][:14])
+def add(app,name):
+    hold(980,1950); time.sleep(2); tap('Widgets',w=3); 
+    for _ in range(12):
+        q=find(app)
+        if q and q[1]<2150: break
+        sw(540,1900,540,700,350); time.sleep(.8)
+    if q: sh(f'input tap {q[0]} {q[1]}'); time.sleep(3)
+    n=[z for z in nodes() if '×' in z[0] and name in z[0]]; L(n)
+    if n: sh(f'input tap {n[0][1]} {n[0][2]}'); time.sleep(4); tap('CREATE',w=1) or tap('Create',w=1)
+def w1(): add('5 Widgets','Analog'); shot('20_einrichten',3); key(4,3); shot('21_abgebrochen',0); tap('Trotzdem anbringen',w=4); shot('22_angebracht',1)
+def w2(): add('5 Widgets','Digital'); key(4,3); shot('23_sofort_ab',1)
+def w3(): add('2 Widgets','schedule'); shot('24_kalender',3)
+def w4():
+    p=find('Calendar schedule') or find('Analog'); 
+    if p: hold(p[0],p[1]); shot('25_menue',1)
+F=[pages_,w1,w2,w3,w4]
+time.sleep(5); key(3,3)
+if A=='34': step(upd)
+for f in F: step(f)
+open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 123 -v 1800',220)[-600:]); key(3,3); shot('90_ende',2)
+open(O+'/wlog.txt','w').write(sh('logcat -d | grep "widget:" | tail -80'))
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -200'))
