@@ -1,0 +1,28 @@
+12-23 21:55:31.889   521  2787 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-23 21:55:44.279  3960  3960 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 21:55:44.581  3960  3960 I AndroidRuntime: Using default boot image
+12-23 21:55:44.581  3960  3960 I AndroidRuntime: Leaving lock profiling enabled
+12-23 21:55:46.398  3960  3960 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:55:48.567   521  3977 E ActivityManager: ANR in com.google.android.gms.persistent
+12-23 21:55:50.243  3960  3960 D AndroidRuntime: Shutting down VM
+12-23 21:57:27.694  6299  6299 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 21:57:27.718  6299  6299 I AndroidRuntime: Using default boot image
+12-23 21:57:27.718  6299  6299 I AndroidRuntime: Leaving lock profiling enabled
+12-23 21:57:28.157  6299  6299 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:57:29.500  6299  6299 D AndroidRuntime: Shutting down VM
+12-23 21:58:57.818  7765  7765 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 21:58:57.828  7765  7765 I AndroidRuntime: Using default boot image
+12-23 21:58:57.828  7765  7765 I AndroidRuntime: Leaving lock profiling enabled
+12-23 21:58:57.974  7765  7765 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:58:59.039  7765  7765 D AndroidRuntime: Shutting down VM
+12-23 21:59:32.036  8115  8115 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 21:59:32.039  8115  8115 I AndroidRuntime: Using default boot image
+12-23 21:59:32.039  8115  8115 I AndroidRuntime: Leaving lock profiling enabled
+12-23 21:59:32.116  8115  8115 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:59:33.166  8115  8115 D AndroidRuntime: Shutting down VM
+12-23 21:59:43.076  8203  8203 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 21:59:43.079  8203  8203 I AndroidRuntime: Using default boot image
+12-23 21:59:43.079  8203  8203 I AndroidRuntime: Leaving lock profiling enabled
+12-23 21:59:43.162  8203  8203 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-23 22:00:41.505  1022  1022 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-23 22:01:34.253  8203  8203 I AndroidRuntime: VM exiting with result code 0.
