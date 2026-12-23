@@ -38,7 +38,7 @@ for _ in range(6):
     sp.run(['adb','install','-r','alt.apk' if sys.argv[1]=='34' else 'KlarLauncher.apk']); sh('cmd role add-role-holder android.app.role.HOME '+P); time.sleep(3)
     if 'klar' in sh('cmd role get-role-holders android.app.role.HOME'): break
     time.sleep(10)
-; sh('logcat -c')
+sh('logcat -c')
 key(3,8); shot('01_welcome',0); tap('Los geht’s')
 
 
