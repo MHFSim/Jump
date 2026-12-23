@@ -36,29 +36,14 @@ def step(f):
 sp.run(['adb','install','KlarLauncher.apk']); sh('cmd role add-role-holder android.app.role.HOME '+P); sh('logcat -c')
 key(3,8); shot('01_welcome',0); tap('Los geht’s')
 
-def search():
-    sw(540,1700,540,900,300); time.sleep(2); x=find('Suchen'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(3); sh('input text set'); time.sleep(3); sh('logcat -c'); key(66,5); shot('01_enter',0); L(sh('logcat -d | grep -E "START u0|klar" | tail -8'))
-def search2():
-    x=find('Suche'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(4); shot('02_suchleiste',0); sh('input text clo'); time.sleep(2); p=find('Clock'); sh('logcat -c'); 
-    if p: sh(f'input tap {p[0]} {p[1]}')
-    shot('03_antippen',4); L(sh('logcat -d | grep -E "START u0" | tail -4'))
-def widget():
-    hold(800,1800); time.sleep(2); tap('Widgets'); tap('Clock'); shot('04_uhren',2); n=[q for q in nodes() if '×' in q[0]]; L(n); sh(f'input tap {n[0][1]} {n[0][2]}'); time.sleep(4); tap('CREATE',w=4) or tap('Create',w=4); shot('05_widget',3); L(sh('dumpsys appwidget | grep -A3 "app.klar" | head -20'))
-def widget2():
-    key(3,2); L(Store:=sh(f'dumpsys appwidget | grep -c hostId')); shot('06_home',1)
-def hidden():
-    p=find('Maps'); hold(*p); time.sleep(1); tap('Ausblenden'); time.sleep(4); page('gest','07_g'); tap('Doppeltippen'); tap('Versteckte Apps'); shot('08_g',1); key(3,1); key(3,2)
-    for d in ('0.06','0.1','0.15'):
-        sh(f'input tap 800 1950; sleep {d}; input tap 800 1950'); shot('09_doppel_'+d,2)
-        if find('Apps zum Verstecken auswählen'): L('DOPPELTIPP OK',d); break
-    m=find('Maps'); 
-    if m: hold(*m); shot('10_wieder',2)
-def bars():
-    page('glass','11_x',1); sw(540,1900,540,700,300); time.sleep(1); tap('Dunkel'); key(3,2); sw(540,1700,540,900,300); shot('12_dunkelliste',3)
-def pages():
-    p=find('YouTube'); sh(f'input motionevent DOWN {p[0]} {p[1]}; sleep 0.9; input motionevent MOVE 700 1300; input motionevent MOVE 1072 1500; sleep 1.1; input motionevent MOVE 540 1300; sleep 0.3; input motionevent MOVE 540 1301; input motionevent UP 540 1301'); shot('13_seite2',2); sw(300,1700,900,1700,150); shot('14_seite1',2); sw(900,1700,300,1700,150); shot('15_seite2',2)
-for f in [search,search2,widget,widget2,hidden,bars,pages]: step(f)
-sh('am force-stop '+P); key(3,6); shot('16_neustart',0)
-open('out/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 80 -s 99 -v 1200',200)[-900:])
-key(3,3); shot('17_nach_monkey',2)
+
+def add(app,name):
+    hold(800,1950); time.sleep(2); tap('Widgets'); tap(app); time.sleep(1); n=[q for q in nodes() if '×' in q[0] and name in q[0]]; L(n); sh(f'input tap {n[0][1]} {n[0][2]}'); time.sleep(4); tap('CREATE',w=3) or tap('Create',w=3)
+def w1(): add('Calendar','schedule'); shot('02_kalender',4)
+def w2(): add('Clock','Stopwatch'); shot('03_stoppuhr',4)
+def move(): 
+    p=find('Suche'); L(nodes()[:40]); sh('input swipe 800 1500 800 1500 900'); shot('04_halten',1); tap('Größe ändern') ; shot('05_groesse',1)
+for f in [w1,w2,move]: step(f)
+sh('am force-stop '+P); key(3,6); shot('06_neustart',2)
+L(sh('dumpsys appwidget | grep -A2 "app.klar" | head -20'))
 open('out/crash.txt','w').write(sh('logcat -d -b crash')); open('out/logcat.txt','w').write(sh('logcat -d | grep -E "klar|AndroidRuntime|ANR in" | tail -200'))
