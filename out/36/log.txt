@@ -1,0 +1,11 @@
+01_welcome 2212 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+MESSUNG 1.5 Seiten wischen: Bilder 203, UI-Arbeit Median 0.2 ms, 90% 0.6 ms, max 73.6 ms
+MESSUNG 1.5 App-Liste: Bilder 143, UI-Arbeit Median 0.3 ms, 90% 3.6 ms, max 33.7 ms
+16_liste 3206 app.klar.launcher/.Home t9}
+17_seite2 3206 app.klar.launcher/.Home t9}
+18_ordner 3206 app.klar.launcher/.Home t9}
+19_neustart 5073 app.klar.launcher/.Home t10}
+90_ende 5073 app.klar.launcher/.Home t10}
