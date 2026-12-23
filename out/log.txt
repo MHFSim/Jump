@@ -1,0 +1,23 @@
+01_welcome 2636 app.klar.launcher/.Home t9}
+[('Calendar schedule   2 × 2', 540, 1668)]
+NICHT GEFUNDEN CREATE
+02_kalender 2636 app.klar.launcher/.Home t9}
+[('Stopwatch   2 × 2', 540, 1363)]
+NICHT GEFUNDEN CREATE
+03_stoppuhr 2636 app.klar.launcher/.Home t9}
+[('', 540, 1200), ('', 540, 1200), ('', 540, 1200), ('', 540, 1200), ('', 540, 1200), ('', 540, 1200), ('', 540, 1200), ('', 540, 1091), ('', 540, 1091), ('Uhr und Datum', 540, 466), ('Suche', 540, 934), ('Settings', 128, 1247), ('YouTube', 333, 1247), ('Maps', 539, 1247), ('Ordner Google', 128, 1559), ('Calendar schedule', 436, 1715), ('', 436, 1715), ('', 436, 1503), ('', 373, 1502), ('Wed', 300, 1476), ('Dec 23', 333, 1521), ('Create new event', 542, 1503), ('', 436, 1778), ('', 436, 1640), ('', 436, 1640), ('Nothing scheduled', 436, 1640), ('Stopwatch', 847, 1403), ('', 847, 1403), ('', 847, 1403), ('00:00', 847, 1403), ('Start', 742, 1508), ('', 540, 2062), ('', 540, 2203), ('', 540, 2203), ('Phone', 150, 2203), ('Messages', 344, 2203), ('Chrome', 539, 2203), ('Photos', 734, 2203), ('Camera', 929, 2203)]
+04_halten 2636 app.klar.launcher/.Home t9}
+05_groesse 2636 app.klar.launcher/.Home t9}
+06_neustart 6374 app.klar.launcher/.Home t10}
+    host=HostId{user:0, app:10192, hostId:1024, pkg:app.klar.launcher}
+    provider=ProviderId{user:0, app:10142, cmp:ComponentInfo{com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider}}
+    host.callbacks=com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy@7a2d601
+--
+    host=HostId{user:0, app:10192, hostId:1024, pkg:app.klar.launcher}
+    provider=ProviderId{user:0, app:10152, cmp:ComponentInfo{com.google.android.deskclock/com.android.alarmclock.StopwatchAppWidgetProvider}}
+    host.callbacks=com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy@7a2d601
+--
+  [0] hostId=HostId{user:0, app:10192, hostId:1024, pkg:app.klar.launcher}
+    callbacks=com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy@7a2d601
+    widgets.size=2 zombie=false
+
