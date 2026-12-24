@@ -84,59 +84,35 @@ def trace(n,cmd,wait=1.5):
     d=[b[1]-a[1] for a,b in zip(v,v[1:])]; dt=[b[0]-a[0] for a,b in zip(v,v[1:])]; vor=1 if v[-1][1]>=v[0][1] else -1
     back=min(x*vor for x in d); big=max(x*vor for x in d); L(f'SPUR {n}: {len(v)} Schritte, von {v[0][1]:.0f} bis {v[-1][1]:.0f}, größter Rücksprung {back:.0f} px, größter Schritt {big:.0f} px, längste Pause {max(dt):.0f} ms')
     open(O+f'/spur_{n}.txt','w').write('\n'.join(f'{a-v[0][0]:.1f} {b:.0f}' for a,b in v))
-def add(app,name):
-    hold(980,1750); time.sleep(2); tap('Widgets',w=3); q=None
-    for _ in range(14):
-        q=find(app)
-        if q and q[1]<2150: break
-        sw(540,1900,540,700,350); time.sleep(.8)
-    if q: sh(f'input tap {q[0]} {q[1]}'); time.sleep(3)
-    n=[z for z in nodes() if '×' in z[0] and name in z[0]]; L(n)
-    if n: sh(f'input tap {n[0][1]} {n[0][2]}'); time.sleep(4); tap('CREATE',w=1) or tap('Create',w=1)
-def proben(t):
-    trace(t+'_langsam','input swipe 950 2000 150 2000 1600'); key(3,2)
-    trace(t+'_uhr_stellt_um','(sleep 0.7; cmd alarm set-timezone Asia/Tokyo) & input swipe 950 2000 150 2000 1800; wait',2.5); key(3,2)
-    sh('am start -n com.android.settings/.Settings'); time.sleep(4); sh('cmd alarm set-timezone Europe/Vienna'); time.sleep(1)
-    trace(t+'_nach_app','input keyevent 3; sleep 1.2; input swipe 950 2000 150 2000 900',2.5); key(3,2)
-    measure(t+' Seiten wischen',sweep,10); measure(t+' App-Liste',draw)
-def welche():
-    x=[z for z in nodes() if z[0] in ('Schalter','Uhr und Datum')]; return x[0][0] if x else '?'
-def rand(t):
-    L('Navigation',sh('settings get secure navigation_mode').strip(),'Ausschluss',sh('dumpsys window displays | grep -i -m3 exclusion').strip()[:300])
-    key(3,2); sh('input swipe 1076 1900 300 1900 260'); time.sleep(2.5); L('RAND',t,'vom rechten Rand:',welche()); shot(t+'_rand',.5); key(3,2.5)
-    sh('input swipe 900 1900 250 1900 260'); time.sleep(2.5); L('RAND',t,'aus der Mitte:',welche()); sh('input swipe 4 1900 800 1900 260'); time.sleep(2.5); L('RAND',t,'zurück vom linken Rand:',welche()); key(3,2)
-def liste_zurueck():
-    sw(540,1700,540,900,300); time.sleep(2); a=find('Kommunikation'); sh('input swipe 1076 1300 500 1300 260'); time.sleep(2); b=find('Kommunikation'); L('Liste offen',bool(a),'nach Zurück-Geste vom Rand noch offen',bool(b)); key(3,2)
-    p=find('Ordner Google'); sh(f'input tap {p[0]} {p[1]}'); time.sleep(2); a=find('Gmail'); sh('input swipe 1076 1300 500 1300 260'); time.sleep(2); L('Ordner offen',bool(a),'nach Zurück-Geste noch offen',bool(find('Gmail'))); key(3,2)
-def alt(): dismiss(); rand('alt'); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss()
-def neu(): dismiss(); rand('neu')
-def seiten():
-    for k in range(2): hold(980,1750); time.sleep(2); tap('Widgets',w=3); tap('Widget-Seite hinzufügen',w=4); key(3,2)
-    for k in range(3): trace(f'doppelt{k}','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); key(3,2)
-    trace('halb','input swipe 900 2000 440 2000 1500',2); key(3,2)
-    sh('settings put system accelerometer_rotation 0'); sh('settings put global animator_duration_scale 0'); time.sleep(1); sh('am start -n com.android.settings/.Settings'); time.sleep(3); key(3,3); trace('ohne_animation','input swipe 900 2000 300 2000 200',1.5); shot('30_ohne_animation',.5); sh('settings put global animator_duration_scale 1'); key(3,2)
-def proben2(): proben('1.6.1')
-def daten(): page('about','80_ueber'); tap('Diagnosedaten kopieren',w=2); open(O+'/diag.txt','w').write('\n'.join(l.split('diag ')[-1] for l in sh('logcat -d -s klar:I').splitlines() if 'diag ' in l))
-def bilder():
-    page('','40_main'); page('glass','41_glas'); page('clock','42_uhr'); key(3,2); hold(980,1750); time.sleep(2); tap('Widgets',w=3); shot('43_widgets',1); key(4,1); add('Clock','Analog'); time.sleep(2); key(4,3); shot('44_widget',0); tap('Behalten',w=2); shot('45_start',1)
-    p=find('YouTube'); hold(*p); shot('46_popup',1); key(4,1); sw(540,1700,540,900,300); shot('47_liste',2); key(4,2)
-def seiten2():
-    for k in range(4): trace(f'doppelt{k}','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); key(3,2)
-    trace('kurz','input swipe 700 2000 560 2000 90',2); key(3,2); trace('winzig','input swipe 700 2000 640 2000 90',2); key(3,2)
+def tp(p,w=1.2):
+    if p: sh(f'input tap {p[0]} {p[1]}'); time.sleep(w)
+    return p
+def titel(): x=[n[0] for n in nodes() if 'ausgewählt' in n[0] or n[0]=='Auswählen' or 'verschoben' in n[0] or 'ausgeblendet' in n[0] or 'entfernt' in n[0] or 'Ordner erstellt' in n[0]]; return x
+def ort(t): return find(t)
+def startseite():
+    p=find('YouTube'); q=find('Maps'); hold(*p); time.sleep(1); shot('10_menue',.3); tap('Mehrere auswählen',w=2); shot('11_auswahl',.5); L('Titel',titel()); tap('Maps'); tap('Ordner Google'); d=find('Chrome'); tp(d); shot('12_vier',.5); L('Titel',titel())
+    tap('Verschieben',w=2); shot('13_ziel',1); tap('Neue Seite',w=2.5); shot('14_verschoben',.3); L('nach Verschieben',titel(),[n for n in nodes() if n[0] in ('YouTube','Maps','Ordner Google','Chrome')])
+    tap('Rückgängig',w=2); key(3,2); shot('15_zurueck',.5); L('nach Rückgängig',[n for n in nodes() if n[0] in ('YouTube','Maps','Ordner Google','Chrome')])
+def buendel():
+    p=find('YouTube'); hold(*p); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Settings'); q=find('YouTube'); drag(q[0],q[1],540,1650,'16_ziehen'); shot('17_abgelegt',1); L('Bündel',titel(),[n for n in nodes() if n[0] in ('YouTube','Maps','Settings')])
+    p=find('YouTube'); hold(*p); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Mehr',w=2); shot('18_mehr',.5); tap('Ordner erstellen',w=2); shot('19_ordner',.5); L('Ordner',titel(),[n for n in nodes() if 'Ordner' in n[0]])
+    sh('input swipe 540 1700 540 1720 50'); key(3,2); f=[n for n in nodes() if n[0].startswith('Ordner ') and 'Google' not in n[0]]; L(f)
+    if f: tp(f[0][1:],2); hold(*find('Maps')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('20_im_ordner',.5); tap('Alle'); tap('Entfernen',w=2); shot('21_ordner_leer',.5); L(titel()); tap('Rückgängig',w=2)
+    hold(980,1500); time.sleep(1.5); shot('22_flaeche',.3); tap('Mehrere auswählen',w=2); p=find('Freitag',False); sh('input tap 540 400'); time.sleep(1); shot('23_uhr_gewaehlt',.5); sh('input swipe 950 1500 150 1500 300'); time.sleep(2); sh('input tap 540 400'); time.sleep(1); shot('24_seite2',.5); L('über Seiten',titel()); key(4,1.5); shot('25_beendet',.5)
+def liste():
+    sw(540,1700,540,900,300); time.sleep(2); hold(*find('Clock')); time.sleep(1); shot('30_menue',.3); tap('Mehrere auswählen',w=2); tap('Contacts'); tap('Camera'); shot('31_liste',.5); L(titel()); tap('Ausblenden',w=3); shot('32_ausgeblendet',.3); L(titel()); tap('Rückgängig',w=3); shot('33_wieder_da',.5)
+    hold(*find('Clock')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Contacts'); tap('Kategorie',w=2); shot('34_kategorie',.5); key(4,1); tap('Hinzufügen',w=2); shot('35_hinzufuegen',.5); tap('Seite 2',w=2.5); shot('36_auf_seite2',.5); L(titel())
+def weg():
+    for n in (1,2,3): sp.run(['adb','install','-r',f'probe{n}.apk'],capture_output=True)
+    time.sleep(5); key(3,2); sw(540,1700,540,900,300); time.sleep(2); x=find('Suchen'); tp(x,2); sh('input text Probe'); time.sleep(2); hold(*find('Probe 1')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('40_probe',.5); tap('Alle'); shot('41_alle',.5); tap('Deinstallieren',w=2); shot('42_frage',.5); tap('Deinstallieren',w=3); shot('43_android1',.5)
+    L('Fenster 1',[n[0] for n in nodes() if n[0]][:6]); tap('OK',w=5); shot('44_android2',.5); L('Fenster 2',[n[0] for n in nodes() if n[0]][:6]); tap('Cancel',w=3); shot('45_weiter',.5); tap('Fortfahren',w=3); tap('OK',w=5); shot('46_fertig',.5); L('übrig',sh('pm list packages app.klar.probe').split())
+def versteckt():
+    key(3,2); sw(540,1700,540,900,300); time.sleep(2); hold(*find('Clock')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Camera'); tap('Contacts'); tap('Ausblenden',w=3); key(4,2); key(3,2)
+    sh('settings get secure lock_screen_owner_info'); hold(980,1500); time.sleep(1); key(4,1); page('gest','50_gesten',1.5); key(3,2); sh('am start -n app.klar.launcher/.Settings --es page tour'); shot('51_tour',2.5); scroll(); shot('52_tour2',1); key(3,2)
 def affe(n,seed,anz):
     x=sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s {seed} -v {anz}',420); open(O+f'/monkey{n}.txt','w').write(x[-900:]); L('AFFE',n,'fertig' if 'Monkey finished' in x else 'ABGEBROCHEN'); key(3,3)
-def einst():
-    page('looks','63_looks'); sh('input tap 800 1100'); shot('64_design',3); key(3,2); shot('65_start_tageszeit',1.5); page('looks','66_x',1); sh('input tap 260 1800'); time.sleep(2.5); key(3,2); shot('67_start_alpen',1.5); page('looks','68_x',1); sh('input tap 260 1100'); time.sleep(2.5); key(3,2); shot('69_start_klar',1.5)
-    page('glass','60_glas'); p=find('Gletscher'); L('Gletscher',p); sh('input tap 1000 1050'); shot('61_glas_neu',3); key(3,2); shot('62_start_neu',1.5); sh('am force-stop '+P); key(3,6); dismiss(); shot('62b_neustart',1); page('glass','60_x',1); tap('Morgenlicht',w=3)
-def wischen():
-    for k in range(3): trace(f'doppelt{k}','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); key(3,2)
-    proben('1.6.1')
-def widg(): add('Clock','Analog'); time.sleep(2); key(4,3); tap('Behalten',w=2); shot('45_start',1); hold(640,1500); shot('46_menue',1); key(4,1); drag(640,1500,640,1800); shot('47_verschoben',1.5)
-def zwei():
-    for k in range(2): hold(980,1750); time.sleep(2); tap('Widgets',w=3); tap('Widget-Seite hinzufügen',w=4); key(3,2)
 time.sleep(5); key(3,3); tap('Fertig'); dismiss()
 if A=='34': r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss()
-for f in [einst,widg,zwei,wischen]: step(f)
-page('about','70_ueber'); affe(1,8,1500); page('looks','72_looks'); affe(3,21,1500); affe(4,2026,1500); shot('90_ende',2)
-open(O+'/dauer.txt','w').write(sh('logcat -d -s klar:D | grep -E "Seite|Hintergrund"'))
+for f in [startseite,buendel,liste,weg,versteckt]: step(f)
+hold(980,1500); time.sleep(1); tap('Mehrere auswählen',w=2); affe(1,7,1500); sw(540,1700,540,900,300); affe(2,99,1500); shot('90_ende',2); measure('Seiten wischen',sweep)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
