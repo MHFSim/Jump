@@ -1,0 +1,31 @@
+01_welcome 4587 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+50_main 4933 app.klar.launcher/.Settings t52}
+50_tour 4933 app.klar.launcher/.Settings t52}
+50_looks 4933 app.klar.launcher/.Settings t52}
+50_glass 4933 app.klar.launcher/.Settings t52}
+50_icons 4933 app.klar.launcher/.Settings t52}
+50_home 4933 app.klar.launcher/.Settings t52}
+50_clock 4933 app.klar.launcher/.Settings t52}
+50_dock 4933 app.klar.launcher/.Settings t52}
+50_drawer 4933 app.klar.launcher/.Settings t52}
+50_folder 4933 app.klar.launcher/.Settings t52}
+50_gest 4933 app.klar.launcher/.Settings t52}
+50_hidden 4933 app.klar.launcher/.Settings t52}
+50_backup 4933 app.klar.launcher/.Settings t52}
+50_about 4933 app.klar.launcher/.Settings t52}
+60_glas 4933 app.klar.launcher/.Settings t52}
+61_dunkler 4933 app.klar.launcher/.Settings t52}
+62_glas2 4933 app.klar.launcher/.Settings t52}
+63_looks 4933 app.klar.launcher/.Settings t52}
+64_design 4933 app.klar.launcher/.Settings t52}
+70_ueber 4933 app.klar.launcher/.Settings t52}
+AFFE 1 fertig
+71_glas 4933 app.klar.launcher/.Settings t56}
+AFFE 2 fertig
+72_looks 4933 app.klar.launcher/.Settings t61}
+AFFE 3 fertig
+AFFE 4 fertig
+90_ende 4933 app.klar.launcher/.Home t51}

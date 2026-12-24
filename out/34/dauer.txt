@@ -1,0 +1,259 @@
+12-24 00:40:38.266  4933  4933 D klar    : Seite  in 38 ms
+12-24 00:40:40.757  4933  4933 D klar    : Seite  in 194 ms
+12-24 00:40:41.770  4933  4933 D klar    : Seite tour in 11 ms
+12-24 00:40:41.773  4933  4933 D klar    : Seite tour in 3 ms
+12-24 00:40:46.101  4933  4933 D klar    : Seite looks in 258 ms
+12-24 00:40:46.265  4933  4933 D klar    : Seite looks in 164 ms
+12-24 00:40:50.028  4933  4933 D klar    : Seite glass in 99 ms
+12-24 00:40:50.123  4933  4933 D klar    : Seite glass in 95 ms
+12-24 00:40:52.747  4933  4933 D klar    : Seite icons in 7 ms
+12-24 00:40:52.757  4933  4933 D klar    : Seite icons in 11 ms
+12-24 00:40:55.003  4933  4933 D klar    : Seite home in 6 ms
+12-24 00:40:55.007  4933  4933 D klar    : Seite home in 4 ms
+12-24 00:40:57.313  4933  4933 D klar    : Seite clock in 2 ms
+12-24 00:40:57.314  4933  4933 D klar    : Seite clock in 1 ms
+12-24 00:40:59.612  4933  4933 D klar    : Seite dock in 1 ms
+12-24 00:40:59.613  4933  4933 D klar    : Seite dock in 1 ms
+12-24 00:41:02.101  4933  4933 D klar    : Seite drawer in 2 ms
+12-24 00:41:02.103  4933  4933 D klar    : Seite drawer in 2 ms
+12-24 00:41:04.517  4933  4933 D klar    : Seite folder in 1 ms
+12-24 00:41:04.518  4933  4933 D klar    : Seite folder in 0 ms
+12-24 00:41:06.632  4933  4933 D klar    : Seite gest in 2 ms
+12-24 00:41:06.633  4933  4933 D klar    : Seite gest in 1 ms
+12-24 00:41:11.307  4933  4933 D klar    : Seite hidden in 5 ms
+12-24 00:41:11.323  4933  4933 D klar    : Seite hidden in 16 ms
+12-24 00:41:13.302  4933  4933 D klar    : Seite backup in 3 ms
+12-24 00:41:13.303  4933  4933 D klar    : Seite backup in 2 ms
+12-24 00:41:15.295  4933  4933 D klar    : Seite about in 1 ms
+12-24 00:41:15.296  4933  4933 D klar    : Seite about in 0 ms
+12-24 00:41:17.322  4933  4933 D klar    : Seite glass in 90 ms
+12-24 00:41:17.399  4933  4933 D klar    : Seite glass in 76 ms
+12-24 00:41:20.603  4933  4933 D klar    : Hintergrund in 29 ms
+12-24 00:41:20.956  4933  4933 D klar    : Hintergrund in 64 ms
+12-24 00:41:21.035  4933  4933 D klar    : Hintergrund in 38 ms
+12-24 00:41:21.103  4933  4933 D klar    : Hintergrund in 11 ms
+12-24 00:41:21.259  4933  4933 D klar    : Hintergrund in 60 ms
+12-24 00:41:21.332  4933  4933 D klar    : Hintergrund in 28 ms
+12-24 00:41:21.458  4933  4933 D klar    : Hintergrund in 62 ms
+12-24 00:41:21.565  4933  4933 D klar    : Hintergrund in 68 ms
+12-24 00:41:21.654  4933  4933 D klar    : Hintergrund in 28 ms
+12-24 00:41:21.739  4933  4933 D klar    : Hintergrund in 49 ms
+12-24 00:41:21.862  4933  4933 D klar    : Hintergrund in 53 ms
+12-24 00:41:21.931  4933  4933 D klar    : Hintergrund in 23 ms
+12-24 00:41:22.037  4933  4933 D klar    : Hintergrund in 48 ms
+12-24 00:41:22.164  4933  4933 D klar    : Hintergrund in 31 ms
+12-24 00:41:22.226  4933  4933 D klar    : Hintergrund in 29 ms
+12-24 00:41:22.384  4933  4933 D klar    : Hintergrund in 83 ms
+12-24 00:41:22.495  4933  4933 D klar    : Hintergrund in 82 ms
+12-24 00:41:22.680  4933  4933 D klar    : Hintergrund in 31 ms
+12-24 00:41:22.864  4933  4933 D klar    : Hintergrund in 27 ms
+12-24 00:41:23.090  4933  4933 D klar    : Hintergrund in 32 ms
+12-24 00:41:23.252  4933  4933 D klar    : Hintergrund in 49 ms
+12-24 00:41:25.066  4933  4933 D klar    : Hintergrund in 8 ms
+12-24 00:41:25.197  4933  4933 D klar    : Hintergrund in 27 ms
+12-24 00:41:25.278  4933  4933 D klar    : Hintergrund in 17 ms
+12-24 00:41:25.396  4933  4933 D klar    : Hintergrund in 33 ms
+12-24 00:41:25.502  4933  4933 D klar    : Hintergrund in 49 ms
+12-24 00:41:25.614  4933  4933 D klar    : Hintergrund in 47 ms
+12-24 00:41:25.735  4933  4933 D klar    : Hintergrund in 65 ms
+12-24 00:41:25.798  4933  4933 D klar    : Hintergrund in 26 ms
+12-24 00:41:25.894  4933  4933 D klar    : Hintergrund in 29 ms
+12-24 00:41:26.073  4933  4933 D klar    : Hintergrund in 52 ms
+12-24 00:41:26.302  4933  4933 D klar    : Hintergrund in 15 ms
+12-24 00:41:26.476  4933  4933 D klar    : Hintergrund in 30 ms
+12-24 00:41:26.640  4933  4933 D klar    : Hintergrund in 43 ms
+12-24 00:41:26.764  4933  4933 D klar    : Hintergrund in 72 ms
+12-24 00:41:31.103  4933  4933 D klar    : Seite looks in 164 ms
+12-24 00:41:31.243  4933  4933 D klar    : Seite looks in 140 ms
+12-24 00:41:34.328  4933  4933 D klar    : Hintergrund in 48 ms
+12-24 00:41:34.497  4933  4933 D klar    : Seite looks in 217 ms
+12-24 00:41:38.490  4933  4933 D klar    : Hintergrund in 59 ms
+12-24 00:41:38.680  4933  4933 D klar    : Seite looks in 250 ms
+12-24 00:41:46.200  4933  4933 D klar    : Seite about in 0 ms
+12-24 00:41:46.201  4933  4933 D klar    : Seite about in 1 ms
+12-24 00:41:49.313  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:41:49.317  4933  4933 D klar    : Seite  in 3 ms
+12-24 00:41:49.690  4933  4933 D klar    : Seite tour in 5 ms
+12-24 00:41:49.903  4933  4933 D klar    : Seite gest in 4 ms
+12-24 00:42:02.732  4933  4933 D klar    : Seite  in 19 ms
+12-24 00:42:03.098  4933  4933 D klar    : Seite icons in 23 ms
+12-24 00:42:03.812  4933  4933 D klar    : Seite  in 16 ms
+12-24 00:42:17.381  4933  4933 D klar    : Seite  in 83 ms
+12-24 00:42:18.255  4933  4933 D klar    : Seite  in 15 ms
+12-24 00:42:18.776  4933  4933 D klar    : Seite  in 16 ms
+12-24 00:42:21.163  4933  4933 D klar    : Seite glass in 410 ms
+12-24 00:42:21.393  4933  4933 D klar    : Seite  in 22 ms
+12-24 00:42:21.397  4933  4933 D klar    : Seite  in 4 ms
+12-24 00:42:24.801  4933  4933 D klar    : Seite gest in 11 ms
+12-24 00:42:28.604  4933  4933 D klar    : Seite  in 27 ms
+12-24 00:42:28.930  4933  4933 D klar    : Seite  in 91 ms
+12-24 00:42:28.937  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:42:29.194  4933  4933 D klar    : Seite home in 9 ms
+12-24 00:42:29.723  4933  4933 D klar    : Seite  in 43 ms
+12-24 00:42:29.735  4933  4933 D klar    : Seite  in 12 ms
+12-24 00:42:30.044  4933  4933 D klar    : Seite tour in 5 ms
+12-24 00:42:30.887  4933  4933 D klar    : Seite gest in 6 ms
+12-24 00:42:31.092  4933  4933 D klar    : Seite  in 15 ms
+12-24 00:42:34.817  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:42:35.055  4933  4933 D klar    : Seite  in 51 ms
+12-24 00:42:51.754  4933  4933 D klar    : Seite  in 10 ms
+12-24 00:42:52.709  4933  4933 D klar    : Seite  in 29 ms
+12-24 00:42:53.451  4933  4933 D klar    : Seite  in 78 ms
+12-24 00:42:54.771  4933  4933 D klar    : Seite looks in 612 ms
+12-24 00:42:54.994  4933  4933 D klar    : Seite  in 25 ms
+12-24 00:43:02.154  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:43:02.940  4933  4933 D klar    : Seite  in 21 ms
+12-24 00:43:03.798  4933  4933 D klar    : Seite home in 8 ms
+12-24 00:43:05.499  4933  4933 D klar    : Seite  in 12 ms
+12-24 00:43:06.018  4933  4933 D klar    : Seite tour in 6 ms
+12-24 00:43:06.784  4933  4933 D klar    : Seite  in 69 ms
+12-24 00:43:07.823  4933  4933 D klar    : Seite  in 20 ms
+12-24 00:43:07.833  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:43:08.312  4933  4933 D klar    : Seite icons in 13 ms
+12-24 00:43:08.793  4933  4933 D klar    : Seite  in 29 ms
+12-24 00:43:08.800  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:43:10.040  4933  4933 D klar    : Seite glass in 563 ms
+12-24 00:43:10.459  4933  4933 D klar    : Seite  in 71 ms
+12-24 00:43:10.837  4933  4933 D klar    : Seite icons in 6 ms
+12-24 00:43:11.375  4933  4933 D klar    : Seite  in 20 ms
+12-24 00:43:11.761  4933  4933 D klar    : Seite glass in 165 ms
+12-24 00:43:15.756  4933  4933 D klar    : Seite glass in 121 ms
+12-24 00:43:15.829  4933  4933 D klar    : Seite glass in 72 ms
+12-24 00:43:18.960  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:43:18.963  4933  4933 D klar    : Seite  in 3 ms
+12-24 00:43:19.377  4933  4933 D klar    : Seite tour in 5 ms
+12-24 00:43:19.640  4933  4933 D klar    : Seite gest in 2 ms
+12-24 00:43:31.025  4933  4933 D klar    : Seite  in 21 ms
+12-24 00:43:31.331  4933  4933 D klar    : Seite icons in 9 ms
+12-24 00:43:32.007  4933  4933 D klar    : Seite  in 14 ms
+12-24 00:43:46.381  4933  4933 D klar    : Seite  in 77 ms
+12-24 00:43:46.954  4933  4933 D klar    : Seite  in 33 ms
+12-24 00:43:49.091  4933  4933 D klar    : Seite glass in 313 ms
+12-24 00:43:49.493  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:43:49.497  4933  4933 D klar    : Seite  in 4 ms
+12-24 00:43:54.098  4933  4933 D klar    : Seite gest in 2 ms
+12-24 00:43:55.172  4933  4933 D klar    : Seite  in 24 ms
+12-24 00:43:58.620  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:43:58.873  4933  4933 D klar    : Seite  in 25 ms
+12-24 00:43:59.000  4933  4933 D klar    : Seite  in 16 ms
+12-24 00:43:59.014  4933  4933 D klar    : Seite  in 14 ms
+12-24 00:43:59.485  4933  4933 D klar    : Seite tour in 74 ms
+12-24 00:44:00.351  4933  4933 D klar    : Seite gest in 2 ms
+12-24 00:44:00.684  4933  4933 D klar    : Seite  in 20 ms
+12-24 00:44:03.425  4933  4933 D klar    : Seite  in 30 ms
+12-24 00:44:04.062  4933  4933 D klar    : Seite  in 16 ms
+12-24 00:44:19.166  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:44:20.280  4933  4933 D klar    : Seite  in 76 ms
+12-24 00:44:20.399  4933  4933 D klar    : Seite  in 11 ms
+12-24 00:44:21.047  4933  4933 D klar    : Seite icons in 7 ms
+12-24 00:44:21.489  4933  4933 D klar    : Seite  in 53 ms
+12-24 00:44:28.229  4933  4933 D klar    : Seite  in 10 ms
+12-24 00:44:28.865  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:44:29.774  4933  4933 D klar    : Seite home in 17 ms
+12-24 00:44:31.410  4933  4933 D klar    : Seite  in 36 ms
+12-24 00:44:32.092  4933  4933 D klar    : Seite tour in 56 ms
+12-24 00:44:32.837  4933  4933 D klar    : Seite  in 12 ms
+12-24 00:44:33.704  4933  4933 D klar    : Seite  in 56 ms
+12-24 00:44:33.715  4933  4933 D klar    : Seite  in 11 ms
+12-24 00:44:34.249  4933  4933 D klar    : Seite icons in 35 ms
+12-24 00:44:34.824  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:44:34.858  4933  4933 D klar    : Seite  in 33 ms
+12-24 00:44:35.857  4933  4933 D klar    : Seite glass in 318 ms
+12-24 00:44:36.066  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:44:36.496  4933  4933 D klar    : Seite icons in 7 ms
+12-24 00:44:37.029  4933  4933 D klar    : Seite  in 13 ms
+12-24 00:44:37.836  4933  4933 D klar    : Seite glass in 605 ms
+12-24 00:44:42.173  4933  4933 D klar    : Seite looks in 183 ms
+12-24 00:44:42.307  4933  4933 D klar    : Seite looks in 133 ms
+12-24 00:44:45.423  4933  4933 D klar    : Seite  in 5 ms
+12-24 00:44:45.426  4933  4933 D klar    : Seite  in 3 ms
+12-24 00:44:46.061  4933  4933 D klar    : Seite gest in 4 ms
+12-24 00:44:49.556  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:44:49.561  4933  4933 D klar    : Seite  in 5 ms
+12-24 00:44:49.982  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:44:49.987  4933  4933 D klar    : Seite  in 5 ms
+12-24 00:44:50.125  4933  4933 D klar    : Seite  in 16 ms
+12-24 00:44:50.134  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:44:50.633  4933  4933 D klar    : Seite gest in 2 ms
+12-24 00:45:03.295  4933  4933 D klar    : Seite  in 13 ms
+12-24 00:45:03.301  4933  4933 D klar    : Seite  in 5 ms
+12-24 00:45:04.801  4933  4933 D klar    : Seite home in 12 ms
+12-24 00:45:05.250  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:45:05.553  4933  4933 D klar    : Seite icons in 3 ms
+12-24 00:45:07.166  4933  4933 D klar    : Seite  in 9 ms
+12-24 00:45:08.720  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:45:08.745  4933  4933 D klar    : Seite  in 24 ms
+12-24 00:45:09.591  4933  4933 D klar    : Seite icons in 28 ms
+12-24 00:45:11.020  4933  4933 D klar    : Seite  in 10 ms
+12-24 00:45:11.161  4933  4933 D klar    : Seite gest in 3 ms
+12-24 00:45:13.705  4933  4933 D klar    : Seite  in 10 ms
+12-24 00:45:14.641  4933  4933 D klar    : Seite tour in 8 ms
+12-24 00:45:15.987  4933  4933 D klar    : Seite  in 12 ms
+12-24 00:45:16.627  4933  4933 D klar    : Seite glass in 202 ms
+12-24 00:45:17.512  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:45:19.123  4933  4933 D klar    : Seite icons in 6 ms
+12-24 00:45:19.317  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:45:19.321  4933  4933 D klar    : Seite  in 4 ms
+12-24 00:45:19.705  4933  4933 D klar    : Seite icons in 3 ms
+12-24 00:45:20.132  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:45:54.452  4933  4933 D klar    : Seite  in 30 ms
+12-24 00:45:54.746  4933  4933 D klar    : Seite  in 64 ms
+12-24 00:45:54.768  4933  4933 D klar    : Seite  in 13 ms
+12-24 00:45:55.181  4933  4933 D klar    : Seite  in 26 ms
+12-24 00:45:55.631  4933  4933 D klar    : Seite  in 65 ms
+12-24 00:45:55.715  4933  4933 D klar    : Seite  in 28 ms
+12-24 00:46:02.037  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:46:02.835  4933  4933 D klar    : Seite  in 10 ms
+12-24 00:46:14.302  4933  4933 D klar    : Seite  in 9 ms
+12-24 00:46:14.312  4933  4933 D klar    : Seite  in 9 ms
+12-24 00:46:21.514  4933  4933 D klar    : Seite  in 36 ms
+12-24 00:46:21.532  4933  4933 D klar    : Seite  in 14 ms
+12-24 00:46:23.373  4933  4933 D klar    : Seite icons in 71 ms
+12-24 00:46:24.237  4933  4933 D klar    : Seite  in 12 ms
+12-24 00:46:24.564  4933  4933 D klar    : Seite tour in 4 ms
+12-24 00:46:25.308  4933  4933 D klar    : Seite gest in 3 ms
+12-24 00:46:25.531  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:46:26.136  4933  4933 D klar    : Seite glass in 270 ms
+12-24 00:46:27.035  4933  4933 D klar    : Seite  in 10 ms
+12-24 00:46:40.454  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:46:41.016  4933  4933 D klar    : Seite  in 39 ms
+12-24 00:46:41.977  4933  4933 D klar    : Seite  in 10 ms
+12-24 00:46:42.750  4933  4933 D klar    : Seite looks in 461 ms
+12-24 00:46:42.783  4933  4933 D klar    : Seite  in 7 ms
+12-24 00:46:43.434  4933  4933 D klar    : Seite looks in 325 ms
+12-24 00:46:44.040  4933  4933 D klar    : Seite looks in 202 ms
+12-24 00:46:44.177  4933  4933 D klar    : Seite  in 20 ms
+12-24 00:46:45.368  4933  4933 D klar    : Seite gest in 2 ms
+12-24 00:46:45.753  4933  4933 D klar    : Seite  in 45 ms
+12-24 00:46:46.671  4933  4933 D klar    : Seite  in 65 ms
+12-24 00:46:46.682  4933  4933 D klar    : Seite  in 11 ms
+12-24 00:46:47.242  4933  4933 D klar    : Seite looks in 395 ms
+12-24 00:46:47.670  4933  4933 D klar    : Hintergrund in 45 ms
+12-24 00:46:47.806  4933  4933 D klar    : Seite looks in 181 ms
+12-24 00:46:48.000  4933  4933 D klar    : Hintergrund in 72 ms
+12-24 00:46:48.136  4933  4933 D klar    : Seite looks in 208 ms
+12-24 00:46:48.277  4933  4933 D klar    : Seite  in 18 ms
+12-24 00:46:48.283  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:46:49.716  4933  4933 D klar    : Seite looks in 156 ms
+12-24 00:46:50.119  4933  4933 D klar    : Hintergrund in 44 ms
+12-24 00:46:50.265  4933  4933 D klar    : Seite looks in 190 ms
+12-24 00:46:50.283  4933  4933 D klar    : Seite  in 10 ms
+12-24 00:46:50.522  4933  4933 D klar    : Seite home in 31 ms
+12-24 00:46:55.683  4933  4933 D klar    : Seite  in 25 ms
+12-24 00:46:58.588  4933  4933 D klar    : Seite gest in 5 ms
+12-24 00:47:02.507  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:47:02.513  4933  4933 D klar    : Seite  in 5 ms
+12-24 00:47:04.420  4933  4933 D klar    : Seite  in 11 ms
+12-24 00:47:04.428  4933  4933 D klar    : Seite  in 6 ms
+12-24 00:47:05.386  4933  4933 D klar    : Seite gest in 3 ms
+12-24 00:47:18.443  4933  4933 D klar    : Seite  in 11 ms
+12-24 00:47:18.448  4933  4933 D klar    : Seite  in 5 ms
+12-24 00:47:20.589  4933  4933 D klar    : Seite gest in 4 ms
+12-24 00:47:25.802  4933  4933 D klar    : Seite  in 26 ms
+12-24 00:47:25.811  4933  4933 D klar    : Seite  in 8 ms
+12-24 00:47:28.383  4933  4933 D klar    : Seite glass in 349 ms
+12-24 00:47:28.975  4933  4933 D klar    : Hintergrund in 70 ms
+12-24 00:47:29.069  4933  4933 D klar    : Seite glass in 164 ms
+12-24 00:47:30.050  4933  4933 D klar    : Seite glass in 373 ms
+12-24 00:47:30.806  4933  4933 D klar    : Seite  in 12 ms
+12-24 00:47:31.813  4933  4933 D klar    : Seite gest in 6 ms
