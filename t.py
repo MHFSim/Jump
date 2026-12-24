@@ -123,8 +123,13 @@ def bilder():
 def seiten2():
     for k in range(4): trace(f'doppelt{k}','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); key(3,2)
     trace('kurz','input swipe 700 2000 560 2000 90',2); key(3,2); trace('winzig','input swipe 700 2000 640 2000 90',2); key(3,2)
-F=([alt] if A=='34' else [])+[neu,seiten,seiten2,proben2,bilder,daten]
-time.sleep(6); key(3,3); tap('Fertig')
-for f in F: step(f)
-open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 8 -v 2000',300)[-600:]); key(3,3); shot('90_ende',2)
-open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
+def affe(n,seed,anz):
+    x=sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s {seed} -v {anz}',420); open(O+f'/monkey{n}.txt','w').write(x[-900:]); L('AFFE',n,'fertig' if 'Monkey finished' in x else 'ABGEBROCHEN'); key(3,3)
+def einst():
+    for p in ['','tour','looks','glass','icons','home','clock','dock','drawer','folder','gest','hidden','backup','about']: page(p,'50_'+(p or 'main'),1.5)
+    page('glass','60_glas'); sh('input swipe 130 1922 900 1922 2500'); shot('61_dunkler',1); sh('input swipe 900 1922 128 1922 1500'); time.sleep(1); scroll(); shot('62_glas2',1); page('looks','63_looks'); sh('input tap 800 1100'); shot('64_design',3); sh('input tap 260 1100'); time.sleep(3); key(3,2)
+def welche_anr(): sh('su 0 ls /data/anr'); sp.run(['adb','root'],capture_output=True); time.sleep(4); sp.run(['adb','wait-for-device'],timeout=60); sp.run(['adb','pull','/data/anr',O+'/anr'],capture_output=True)
+sp.run(['adb','install','-r','KlarLauncher.apk']); time.sleep(6); key(3,3); tap('Fertig'); dismiss()
+step(einst); page('about','70_ueber'); affe(1,8,1500); page('glass','71_glas'); affe(2,8,1500); page('looks','72_looks'); affe(3,21,1500); affe(4,2026,2000); shot('90_ende',2)
+open(O+'/dauer.txt','w').write(sh('logcat -d -s klar:D | grep -E "Seite|Hintergrund"'))
+open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120')); welche_anr()
