@@ -1,0 +1,39 @@
+01_welcome 3667 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+update Performing Streamed Install
+Success
+
+NICHT GEFUNDEN Nicht jetzt
+17_abgelegt 4644 app.klar.launcher/.Home t71}
+  Lage [('Ordner Google', 128, 1559), ('YouTube', 539, 1559), ('Maps', 744, 1559), ('Settings', 950, 1559)]
+18_dock_voll 4644 app.klar.launcher/.Home t71}
+  Lage [('Ordner Google', 128, 1559), ('YouTube', 539, 1559), ('Maps', 744, 1559)]
+19_dock_leer 4644 app.klar.launcher/.Home t71}
+19b_im_dock 4644 app.klar.launcher/.Home t71}
+  Lage [('Ordner Google', 128, 1559), ('YouTube', 539, 2203), ('Maps', 732, 2203)]
+NICHT GEFUNDEN Apps hinzufügen
+NICHT GEFUNDEN Calendar
+NICHT GEFUNDEN Clock
+26_hinzu 4644 app.klar.launcher/.Home t71}
+NICHT GEFUNDEN Fertig
+27_dazu 4644 app.klar.launcher/.Home t71}
+NICHT GEFUNDEN Anordnung sperren
+NICHT GEFUNDEN Calendar
+FEHLER dazu TypeError('__main__.hold() argument after * must be an iterable, not NoneType')
+20_im_ordner 4644 app.klar.launcher/.Home t71}
+21_entfernt 4644 app.klar.launcher/.Home t71}
+21b_wieder 4644 app.klar.launcher/.Home t71}
+32_ausgeblendet 4644 app.klar.launcher/.Home t71}
+33_wieder_da 4644 app.klar.launcher/.Home t71}
+34_kategorie 4644 app.klar.launcher/.Home t71}
+34b_spiele 4644 app.klar.launcher/.Home t71}
+35_hinzufuegen 4644 app.klar.launcher/.Home t71}
+36_neue_seite 4644 app.klar.launcher/.Home t71}
+AFFE 1 fertig
+AFFE 2 fertig
+90_ende 4644 app.klar.launcher/.Home t71}
+MESSUNG Seiten wischen: Bilder 198, UI-Arbeit Median 0.4 ms, 90% 1.1 ms, max 11.9 ms
+   langsamste: [(5.2, 'Eingabe 4.9 Animation 0.0 Layout 0.1 Zeichnen 0.1'), (7.0, 'Eingabe 6.7 Animation 0.1 Layout 0.1 Zeichnen 0.1'), (7.5, 'Eingabe 7.2 Animation 0.0 Layout 0.1 Zeichnen 0.2'), (11.9, 'Eingabe 11.7 Animation 0.0 Layout 0.1 Zeichnen 0.0')]
+   Zeichnen (Grafik im Emulator langsam): Median 84.9, 90% 109.3, max 154.9 ms
