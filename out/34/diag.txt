@@ -1,0 +1,18 @@
+Klar 1.6.1 · Android 14 (34) · Google sdk_gphone64_x86_64
+Bildschirm 1080 × 2400, 60 Hz, möglich 60; Energiesparen aus, Animationstempo 1.0; 4 Seiten, 1 Widgets, Übergang 0, Hintergrund 0, Lichtbrechung 65
+Wischen: 174 Bilder, meist alle 17 ms, 95 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/3/51 ms, Grafik 57/74/91 ms
+Auslaufen: 524 Bilder, meist alle 67 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/0/11 ms, Grafik 60/85/99 ms
+Zurückkehren: 13 Bilder, meist alle 99 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 1/36/60 ms, Grafik 64/96/99 ms
+App-Liste: 130 Bilder, meist alle 67 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/1/8 ms, Grafik 69/87/99 ms
+
+24.12. 00:27:40.333  Prozess gestartet
+24.12. 00:27:40.546  Startbildschirm erstellt
+24.12. 00:28:37.862  Prozess gestartet
+24.12. 00:28:37.879  Startbildschirm erstellt
+24.12. 00:28:37.886  letztes Ende: Grund 16, stop app.klar.launcher due to installPackageLI, Speicher 31 MB
+24.12. 01:32:51.344  Widget com.google.android.deskclock/com.android.alarmclock.AnalogAppWidgetProvider, 3 × 2 Zellen, Nr. 2
+24.12. 01:32:51.371  Freigabe schon vorhanden: false
+24.12. 01:32:59.564  Freigabe-Fenster: erlaubt
+24.12. 01:32:59.569  Einrichtung: com.google.android.deskclock/com.android.deskclock.AnalogAppWidgetConfigActivity, Merkmale 1, Art 1, mind. 289 × 289 px
+24.12. 01:32:59.867  angebracht auf Seite 1
+24.12. 01:33:02.848  Einrichtung beendet: abgebrochen nach 2981 ms
