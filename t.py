@@ -89,30 +89,33 @@ def tp(p,w=1.2):
     return p
 def titel(): x=[n[0] for n in nodes() if 'ausgewählt' in n[0] or n[0]=='Auswählen' or 'verschoben' in n[0] or 'ausgeblendet' in n[0] or 'entfernt' in n[0] or 'Ordner erstellt' in n[0]]; return x
 def ort(t): return find(t)
+def wo(*t): L('  Lage',[n for n in nodes() if n[0] in t or n[0].startswith('Ordner ')])
+def zur(y=1952): sh(f'input tap 760 {y}'); time.sleep(2)
 def startseite():
-    p=find('YouTube'); q=find('Maps'); hold(*p); time.sleep(1); shot('10_menue',.3); tap('Mehrere auswählen',w=2); shot('11_auswahl',.5); L('Titel',titel()); tap('Maps'); tap('Ordner Google'); d=find('Chrome'); tp(d); shot('12_vier',.5); L('Titel',titel())
-    tap('Verschieben',w=2); shot('13_ziel',1); tap('Neue Seite',w=2.5); shot('14_verschoben',.3); L('nach Verschieben',titel(),[n for n in nodes() if n[0] in ('YouTube','Maps','Ordner Google','Chrome')])
-    tap('Rückgängig',w=2); key(3,2); shot('15_zurueck',.5); L('nach Rückgängig',[n for n in nodes() if n[0] in ('YouTube','Maps','Ordner Google','Chrome')])
+    wo('YouTube','Maps','Chrome'); hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Chrome'); tap('Verschieben',w=2); p=find('Neue Seite'); tp(p,1.5); shot('14_verschoben',0); zur(); key(3,2); shot('15_zurueck',.5); wo('YouTube','Maps','Chrome')
 def buendel():
-    p=find('YouTube'); hold(*p); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Settings'); q=find('YouTube'); drag(q[0],q[1],540,1650,'16_ziehen'); shot('17_abgelegt',1); L('Bündel',titel(),[n for n in nodes() if n[0] in ('YouTube','Maps','Settings')])
-    p=find('YouTube'); hold(*p); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Mehr',w=2); shot('18_mehr',.5); tap('Ordner erstellen',w=2); shot('19_ordner',.5); L('Ordner',titel(),[n for n in nodes() if 'Ordner' in n[0]])
-    sh('input swipe 540 1700 540 1720 50'); key(3,2); f=[n for n in nodes() if n[0].startswith('Ordner ') and 'Google' not in n[0]]; L(f)
-    if f: tp(f[0][1:],2); hold(*find('Maps')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('20_im_ordner',.5); tap('Alle'); tap('Entfernen',w=2); shot('21_ordner_leer',.5); L(titel()); tap('Rückgängig',w=2)
-    hold(980,1500); time.sleep(1.5); shot('22_flaeche',.3); tap('Mehrere auswählen',w=2); p=find('Freitag',False); sh('input tap 540 400'); time.sleep(1); shot('23_uhr_gewaehlt',.5); sh('input swipe 950 1500 150 1500 300'); time.sleep(2); sh('input tap 540 400'); time.sleep(1); shot('24_seite2',.5); L('über Seiten',titel()); key(4,1.5); shot('25_beendet',.5)
+    hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Settings'); q=find('YouTube'); drag(q[0],q[1],540,1650,'16_ziehen'); shot('17_abgelegt',1); wo('YouTube','Maps','Settings')
+    hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); q=find('YouTube'); z=find('Ordner Google'); drag(q[0],q[1],z[0],z[1],'18_auf_ordner'); shot('18b_im_ordner',.2); zur(); wo('YouTube','Maps')
+    hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Mehr',w=2); shot('18_mehr',.5); tap('Ordner erstellen',w=2); shot('19_ordner',.5); wo()
+def ordner():
+    f=find('Ordner Google'); tp(f,2); hold(*find('Gmail')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('20_im_ordner',.5); tap('Drive'); p=find('Entfernen'); tp(p,1.2); shot('21_entfernt',0); zur(); tp(find('Ordner Google'),2); shot('21b_wieder',.5); key(4,1.5)
+def flaeche():
+    hold(980,1500); time.sleep(1.5); shot('22_flaeche',.3); tap('Mehrere auswählen',w=2); sh('input tap 540 400'); time.sleep(1); shot('23_uhr_gewaehlt',.5); sh('input swipe 950 1500 150 1500 300'); time.sleep(2); sh('input tap 540 400'); time.sleep(1); shot('24_seite2',.5); L('über Seiten',titel()); key(4,1.5); shot('25_beendet',.5)
 def liste():
-    sw(540,1700,540,900,300); time.sleep(2); hold(*find('Clock')); time.sleep(1); shot('30_menue',.3); tap('Mehrere auswählen',w=2); tap('Contacts'); tap('Camera'); shot('31_liste',.5); L(titel()); tap('Ausblenden',w=3); shot('32_ausgeblendet',.3); L(titel()); tap('Rückgängig',w=3); shot('33_wieder_da',.5)
-    hold(*find('Clock')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Contacts'); tap('Kategorie',w=2); shot('34_kategorie',.5); key(4,1); tap('Hinzufügen',w=2); shot('35_hinzufuegen',.5); tap('Seite 2',w=2.5); shot('36_auf_seite2',.5); L(titel())
-def weg():
-    for n in (1,2,3): sp.run(['adb','install','-r',f'probe{n}.apk'],capture_output=True)
-    time.sleep(5); key(3,2); sw(540,1700,540,900,300); time.sleep(2); x=find('Suchen'); tp(x,2); sh('input text Probe'); time.sleep(2); hold(*find('Probe 1')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('40_probe',.5); tap('Alle'); shot('41_alle',.5); tap('Deinstallieren',w=2); shot('42_frage',.5); tap('Deinstallieren',w=3); shot('43_android1',.5)
-    L('Fenster 1',[n[0] for n in nodes() if n[0]][:6]); tap('OK',w=5); shot('44_android2',.5); L('Fenster 2',[n[0] for n in nodes() if n[0]][:6]); tap('Cancel',w=3); shot('45_weiter',.5); tap('Fortfahren',w=3); tap('OK',w=5); shot('46_fertig',.5); L('übrig',sh('pm list packages app.klar.probe').split())
+    sw(540,1700,540,900,300); time.sleep(2); hold(*find('Clock')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Contacts'); tap('Camera'); p=find('Ausblenden'); tp(p,1.5); shot('32_ausgeblendet',0); zur(2204); shot('33_wieder_da',1)
+    hold(*find('Clock')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Contacts'); tap('Kategorie',w=2); shot('34_kategorie',.5); tap('Spiele',w=3); tap('Spiele'); shot('34b_spiele',.5); tap('Alle')
+    hold(*find('Clock')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Contacts'); tap('Hinzufügen',w=2); shot('35_hinzufuegen',.5); tap('Neue Seite',w=2.5); shot('36_neue_seite',0)
+def ziehen_liste():
+    sw(540,1700,540,900,300); time.sleep(2); hold(*find('Calendar')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Files'); q=find('Calendar'); drag(q[0],q[1],540,1650,'37_liste_ziehen'); shot('38_liste_abgelegt',1)
 def versteckt():
-    key(3,2); sw(540,1700,540,900,300); time.sleep(2); hold(*find('Clock')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Camera'); tap('Contacts'); tap('Ausblenden',w=3); key(4,2); key(3,2)
-    sh('settings get secure lock_screen_owner_info'); hold(980,1500); time.sleep(1); key(4,1); page('gest','50_gesten',1.5); key(3,2); sh('am start -n app.klar.launcher/.Settings --es page tour'); shot('51_tour',2.5); scroll(); shot('52_tour2',1); key(3,2)
+    sw(540,1700,540,900,300); time.sleep(2); hold(*find('Clock')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Camera'); tap('Contacts'); tap('Ausblenden',w=3); key(4,2); key(3,2)
+    sp.run(['adb','root'],capture_output=True); time.sleep(4); sp.run(['adb','wait-for-device'],timeout=60); D='/data/data/app.klar.launcher/shared_prefs'; f=sh(f'grep -l customx {D}/*.xml; ls {D}').split()[-1]; L('prefs',f)
+    sh(f'am force-stop {P}; sed "s#</map>#<string name=\\"gDown\\">hidden</string></map>#" {D}/{f} > /data/local/tmp/p.xml; cat /data/local/tmp/p.xml > {D}/{f}'); key(3,8); dismiss(); sw(540,1300,540,1900,250); time.sleep(2); shot('40_ausgeblendete',.5)
+    hold(*find('Clock')); time.sleep(1.5); shot('41_menue',.3); tap('Mehrere auswählen',w=2); tap('Camera'); shot('42_gewaehlt',.5); tap('Einblenden',w=3); shot('43_danach',.5); sw(540,1300,540,1900,250); time.sleep(2); shot('44_rest',.5); key(4,1); page('tour','50_tour'); scroll(); shot('51_tour2',1); key(3,2)
 def affe(n,seed,anz):
     x=sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s {seed} -v {anz}',420); open(O+f'/monkey{n}.txt','w').write(x[-900:]); L('AFFE',n,'fertig' if 'Monkey finished' in x else 'ABGEBROCHEN'); key(3,3)
 time.sleep(5); key(3,3); tap('Fertig'); dismiss()
 if A=='34': r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss()
-for f in [startseite,buendel,liste,weg,versteckt]: step(f)
+for f in [startseite,buendel,ordner,flaeche,liste,ziehen_liste,versteckt]: step(f)
 hold(980,1500); time.sleep(1); tap('Mehrere auswählen',w=2); affe(1,7,1500); sw(540,1700,540,900,300); affe(2,99,1500); shot('90_ende',2); measure('Seiten wischen',sweep)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
