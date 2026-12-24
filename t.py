@@ -98,7 +98,11 @@ def buendel():
     hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Verschieben',w=2); p=find('Dock'); tp(p,1.5); shot('18_dock_voll',0); wo('YouTube','Maps'); key(3,2)
     hold(*find('Chrome')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Photos'); p=find('Entfernen'); tp(p,1.5); shot('19_dock_leer',0); hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Verschieben',w=2); p=find('Dock'); tp(p,1.5); shot('19b_im_dock',0); wo('YouTube','Maps'); key(3,2)
 def dazu():
-    hold(980,1500); time.sleep(1.5); tap('Apps hinzufügen',w=2); tap('Calendar'); tap('Camera'); tap('Clock'); shot('26_hinzu',.5); tap('Fertig',w=2.5); shot('27_dazu',.5); hold(980,1500); time.sleep(1.5); tap('Anordnung sperren',w=1.5); hold(*find('Calendar')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('28_gesperrt',.5); key(4,1); hold(980,1500); time.sleep(1.5); tap('Anordnung entsperren',w=1.5)
+    def leer(t,w): hold(540,1230); time.sleep(1.5); tap(t,w=w)
+    leer('Apps hinzufügen',2.5); tap('Calendar'); tap('Camera'); tap('Clock'); shot('26_hinzu',.5); tap('Fertig',w=2.5); shot('27_dazu',.5)
+    leer('Anordnung sperren',1.5); q=find('Calendar')
+    if q: hold(*q); time.sleep(1); shot('28a_gesperrt',.3); tap('Mehrere auswählen',w=2); shot('28_gesperrt',.5); key(4,1); key(3,2)
+    leer('Anordnung entsperren',1.5)
 def ordner():
     f=find('Ordner Google'); tp(f,2); hold(*find('Gmail')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('20_im_ordner',.5); tap('Drive'); p=find('Entfernen'); tp(p,1.2); shot('21_entfernt',0); zur(); tp(find('Ordner Google'),2); shot('21b_wieder',.5); key(4,1.5)
 def flaeche():
@@ -118,6 +122,17 @@ def affe(n,seed,anz):
     x=sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s {seed} -v {anz}',420); open(O+f'/monkey{n}.txt','w').write(x[-900:]); L('AFFE',n,'fertig' if 'Monkey finished' in x else 'ABGEBROCHEN'); key(3,3)
 time.sleep(5); key(3,3); tap('Fertig'); dismiss()
 if A=='34': r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss()
-for f in [buendel,dazu,ordner,liste]: step(f)
-hold(980,1500); time.sleep(1); tap('Mehrere auswählen',w=2); affe(1,31,2000); sw(540,1700,540,900,300); affe(2,32,2000); shot('90_ende',2); measure('Seiten wischen',sweep)
+for f in [dazu]: step(f)
+
+sp.run(['adb','root'],capture_output=True); time.sleep(6)
+def anr(n):
+    fs=sh('ls /data/anr').split(); L('ANR-Dateien',n,fs)
+    t=''
+    for q in fs: t+='##### '+q+chr(10)+sh(f'grep -A45 -m1 "\\"main\\" prio" /data/anr/{q}')+chr(10)
+    if fs: open(O+f'/anr{n}.txt','w').write(t); sh('rm -f /data/anr/*')
+for n,(seed,m) in enumerate([(32,2000),(41,2000),(42,2000)]):
+    affe(n+1,seed,m); anr(n+1); L(' Fokus',sh('dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -3').strip())
+for k in range(12):
+    t=time.time(); sh(f'am start -W -n {P}/.Settings'); L(' Einstellungen offen nach',round(time.time()-t,2)); key(4,.7)
+shot('90_ende',2); measure('Seiten wischen',sweep)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
