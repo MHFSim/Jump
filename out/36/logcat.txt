@@ -1,0 +1,120 @@
+12-24 09:55:41.558  6253  6253 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:55:41.651  6253  6253 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 09:55:42.688  6253  6253 D AndroidRuntime: Shutting down VM
+12-24 09:55:46.655  6288  6288 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 09:55:46.658  6288  6288 I AndroidRuntime: Using default boot image
+12-24 09:55:46.658  6288  6288 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:55:46.749  6288  6288 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 09:55:47.776  6288  6288 D AndroidRuntime: Shutting down VM
+12-24 09:56:01.935  6353  6353 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 09:56:01.938  6353  6353 I AndroidRuntime: Using default boot image
+12-24 09:56:01.938  6353  6353 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:56:02.026  6353  6353 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-24 09:56:02.257  2092  2092 D klar    : Seite  in 19 ms
+12-24 09:56:03.496  2092  2092 D klar    : Seite  in 31 ms
+12-24 09:56:04.210  2092  2092 D klar    : Seite gest in 2 ms
+12-24 09:56:04.498  2092  2092 D klar    : Seite  in 20 ms
+12-24 09:56:04.743  2092  2092 D klar    : Seite home in 82 ms
+12-24 09:56:05.474  2092  2092 D klar    : Seite  in 17 ms
+12-24 09:56:06.038  2092  2092 D klar    : Seite gest in 4 ms
+12-24 09:56:09.306  2092  2092 D klar    : Seite  in 18 ms
+12-24 09:56:09.379  2092  2092 D klar    : Seite  in 72 ms
+12-24 09:56:18.318  2092  2092 D klar    : Seite  in 27 ms
+12-24 09:56:18.991  2092  2092 D klar    : Seite  in 28 ms
+12-24 09:56:30.869  2092  2092 D klar    : Seite  in 12 ms
+12-24 09:56:31.752  2092  2092 D klar    : Seite  in 24 ms
+12-24 09:56:32.027  2092  2092 D klar    : Seite  in 61 ms
+12-24 09:56:37.371  2092  2092 D klar    : Seite  in 18 ms
+12-24 09:56:38.062  2092  2092 D klar    : Seite  in 82 ms
+12-24 09:56:38.459  2092  2092 D klar    : Seite  in 46 ms
+12-24 09:56:48.426  2092  2092 D klar    : Seite  in 21 ms
+12-24 09:56:49.352  2092  2092 D klar    : Seite  in 26 ms
+12-24 09:56:49.454  2092  2092 D klar    : Seite  in 16 ms
+12-24 09:56:49.615  2092  2092 D klar    : Seite looks in 2 ms
+12-24 09:56:50.495  2092  2092 D klar    : Seite  in 20 ms
+12-24 09:56:50.915  2092  2092 D klar    : Seite clock in 2 ms
+12-24 09:56:55.238  2092  2092 D klar    : Seite clock in 3 ms
+12-24 09:56:56.163  2092  2092 D klar    : Seite  in 39 ms
+12-24 09:56:56.495  2092  2092 D klar    : Seite home in 28 ms
+12-24 09:56:57.953  2092  2092 D klar    : Seite  in 21 ms
+12-24 09:56:59.986  2092  2092 D klar    : Seite gest in 2 ms
+12-24 09:57:15.541  2092  2092 D klar    : Seite  in 13 ms
+12-24 09:57:16.010  2092  2092 D klar    : Seite looks in 1 ms
+12-24 09:57:16.535  2092  2092 D klar    : Hintergrund in 19 ms
+12-24 09:57:16.538  2092  2092 D klar    : Seite looks in 22 ms
+12-24 09:57:16.656  2092  2092 D klar    : Hintergrund in 61 ms
+12-24 09:57:16.662  2092  2092 D klar    : Seite looks in 66 ms
+12-24 09:57:16.873  2092  2092 D klar    : Seite  in 28 ms
+12-24 09:57:17.509  2092  2092 D klar    : Seite gest in 9 ms
+12-24 09:57:17.632  2092  2092 D klar    : Seite  in 6 ms
+12-24 09:57:18.903  2092  2092 D klar    : Seite home in 51 ms
+12-24 09:57:20.310  2092  2092 D klar    : Seite  in 16 ms
+12-24 09:57:20.640  2092  2092 D klar    : Seite gest in 7 ms
+12-24 09:57:22.372  2092  2092 D klar    : Seite  in 11 ms
+12-24 09:57:29.489  2092  2092 D klar    : Seite  in 16 ms
+12-24 09:57:30.229  2092  2092 D klar    : Seite  in 9 ms
+12-24 09:57:39.822  6353  6353 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:57:43.426  6740  6740 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 09:57:43.435  6740  6740 I AndroidRuntime: Using default boot image
+12-24 09:57:43.436  6740  6740 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:57:43.573  6740  6740 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-24 09:57:43.796  2092  2092 D klar    : Seite  in 15 ms
+12-24 09:57:44.421  2092  2092 D klar    : Seite  in 14 ms
+12-24 09:57:45.422  2092  2092 D klar    : Seite glass in 47 ms
+12-24 09:57:45.814  2092  2092 D klar    : Seite glass in 10 ms
+12-24 09:57:47.210  2092  2092 D klar    : Seite  in 9 ms
+12-24 09:57:47.609  2092  2092 D klar    : Seite glass in 31 ms
+12-24 09:57:48.293  2092  2092 D klar    : Seite glass in 10 ms
+12-24 09:57:52.456  2092  2092 D klar    : Seite  in 77 ms
+12-24 09:57:53.680  2092  2092 D klar    : Seite gest in 4 ms
+12-24 09:58:02.744  2092  2092 D klar    : Seite  in 6 ms
+12-24 09:58:02.748  2092  2092 D klar    : Seite  in 4 ms
+12-24 09:58:03.763  2092  2092 D klar    : Seite tour in 10 ms
+12-24 09:58:04.932  2092  2092 D klar    : Seite gest in 4 ms
+12-24 09:58:08.998  2092  2092 D klar    : Seite  in 24 ms
+12-24 09:58:09.014  2092  2092 D klar    : Seite  in 7 ms
+12-24 09:58:09.435  2092  2092 D klar    : Seite icons in 17 ms
+12-24 09:58:09.985  2092  2092 D klar    : Seite  in 56 ms
+12-24 09:58:12.473  2092  2092 D klar    : Seite home in 9 ms
+12-24 09:58:12.614  2092  2092 D klar    : Seite  in 40 ms
+12-24 09:58:12.622  2092  2092 D klar    : Seite  in 7 ms
+12-24 09:58:12.665  2092  2092 D klar    : Seite  in 9 ms
+12-24 09:58:12.669  2092  2092 D klar    : Seite  in 4 ms
+12-24 09:58:16.564  2092  2092 D klar    : Seite  in 24 ms
+12-24 09:58:16.569  2092  2092 D klar    : Seite  in 4 ms
+12-24 09:58:17.651  2092  2092 D klar    : Seite home in 5 ms
+12-24 09:58:18.992  2092  2092 D klar    : Seite  in 4 ms
+12-24 09:58:19.718  2092  2092 D klar    : Seite gest in 2 ms
+12-24 09:58:28.782  2092  2092 D klar    : Seite  in 17 ms
+12-24 09:58:29.140  2092  2092 D klar    : Seite clock in 1 ms
+12-24 09:58:30.898  2092  2092 D klar    : Seite  in 8 ms
+12-24 09:58:31.739  2092  2092 D klar    : Seite  in 54 ms
+12-24 09:58:31.746  2092  2092 D klar    : Seite  in 7 ms
+12-24 09:58:41.214  2092  2092 D klar    : Seite  in 14 ms
+12-24 09:58:41.790  2092  2092 D klar    : Seite  in 8 ms
+12-24 09:58:42.578  2092  2092 D klar    : Seite clock in 66 ms
+12-24 09:58:42.719  2092  2092 D klar    : Seite clock in 2 ms
+12-24 09:58:43.455  2092  2092 D klar    : Seite  in 4 ms
+12-24 09:58:43.907  2092  2092 D klar    : Seite tour in 28 ms
+12-24 09:58:44.030  2092  2092 D klar    : Seite gest in 2 ms
+12-24 09:58:46.987  2092  2092 D klar    : Seite  in 11 ms
+12-24 09:58:47.132  2092  2092 D klar    : Seite gest in 2 ms
+12-24 09:58:51.878  2092  2092 D klar    : Seite  in 4 ms
+12-24 09:58:51.933  2092  2092 D klar    : Seite  in 56 ms
+12-24 09:58:52.808  2092  2092 D klar    : Seite looks in 7 ms
+12-24 09:58:53.489  2092  2092 D klar    : Seite  in 7 ms
+12-24 09:58:53.972  2092  2092 D klar    : Seite  in 11 ms
+12-24 09:58:53.979  2092  2092 D klar    : Seite  in 4 ms
+12-24 09:58:55.284  2092  2092 D klar    : Seite clock in 6 ms
+12-24 09:58:55.783  2092  2092 D klar    : Seite clock in 1 ms
+12-24 09:58:59.399  2092  2092 D klar    : Seite  in 13 ms
+12-24 09:59:02.273  2092  2092 D klar    : Seite  in 11 ms
+12-24 09:59:02.999  2092  2092 D klar    : Seite  in 10 ms
+12-24 09:59:03.587  6740  6740 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:59:03.601  2092  2092 D klar    : Seite icons in 6 ms
+12-24 09:59:07.008  2092  2092 D klar    : Seite  in 5 ms
+12-24 09:59:07.017  2092  2092 D klar    : Seite  in 5 ms
+12-24 09:59:09.531  2092  2092 D klar    : Seite  in 22 ms
+12-24 09:59:10.158  2092  2092 D klar    : Seite  in 8 ms
+12-24 09:59:11.855  2092  2092 D klar    : Seite  in 4 ms
+12-24 09:59:12.521  2092  2092 D klar    : Seite  in 24 ms
