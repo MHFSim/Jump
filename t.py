@@ -99,25 +99,26 @@ def proben(t):
     sh('am start -n com.android.settings/.Settings'); time.sleep(4); sh('cmd alarm set-timezone Europe/Vienna'); time.sleep(1)
     trace(t+'_nach_app','input keyevent 3; sleep 1.2; input swipe 950 2000 150 2000 900',2.5); key(3,2)
     measure(t+' Seiten wischen',sweep,10); measure(t+' App-Liste',draw)
-def hell(n):
-    from subprocess import run
-    b=open(f'{O}/{n}.png','rb').read(); return len(b)
-def upd(): dismiss(); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss(); shot('01_nach_update',0)
-def anfang(): dismiss(); shot('02_start',1); proben('1.6')
-def sets():
-    page('','03_main'); scroll(); shot('04_main2',1); scroll(); shot('05_main3',1); page('clock','06_uhr'); page('glass','07_glas'); sh('input tap 540 1922'); shot('08_dunkler',1.5); key(3,2); shot('09_start_dunkler',1.5)
-    sh('am force-stop '+P); key(3,6); dismiss(); shot('10_neu1',1); sh('am force-stop '+P); key(3,6); dismiss(); shot('11_neu2',1); page('glass','12_glas',2); sh('input tap 128 1922'); shot('13_heller',1.5); key(3,2); shot('14_start_hell',1.5)
+def welche():
+    x=[z for z in nodes() if z[0] in ('Schalter','Uhr und Datum')]; return x[0][0] if x else '?'
+def rand(t):
+    L('Navigation',sh('settings get secure navigation_mode').strip(),'Ausschluss',sh('dumpsys window displays | grep -i -m3 exclusion').strip()[:300])
+    key(3,2); sh('input swipe 1076 1900 300 1900 260'); time.sleep(2.5); L('RAND',t,'vom rechten Rand:',welche()); shot(t+'_rand',.5); key(3,2.5)
+    sh('input swipe 900 1900 250 1900 260'); time.sleep(2.5); L('RAND',t,'aus der Mitte:',welche()); sh('input swipe 4 1900 800 1900 260'); time.sleep(2.5); L('RAND',t,'zurück vom linken Rand:',welche()); key(3,2)
+def liste_zurueck():
+    sw(540,1700,540,900,300); time.sleep(2); a=find('Kommunikation'); sh('input swipe 1076 1300 500 1300 260'); time.sleep(2); b=find('Kommunikation'); L('Liste offen',bool(a),'nach Zurück-Geste vom Rand noch offen',bool(b)); key(3,2)
+    p=find('Ordner Google'); sh(f'input tap {p[0]} {p[1]}'); time.sleep(2); a=find('Gmail'); sh('input swipe 1076 1300 500 1300 260'); time.sleep(2); L('Ordner offen',bool(a),'nach Zurück-Geste noch offen',bool(find('Gmail'))); key(3,2)
+def alt(): dismiss(); rand('alt'); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss()
+def neu(): dismiss(); rand('neu')
 def seiten():
     for k in range(2): hold(980,1750); time.sleep(2); tap('Widgets',w=3); tap('Widget-Seite hinzufügen',w=4); key(3,2)
-    trace('doppelt','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); shot('20_zwei_weiter',.5); key(3,2)
-    trace('hin_und_her','input swipe 900 2000 300 2000 80; input swipe 300 2000 900 2000 80; input swipe 900 2000 300 2000 80',2); shot('21_eins_weiter',.5); key(3,2)
-    trace('langsam_40','input swipe 900 2000 440 2000 1500',2); key(3,2); trace('langsam_20','input swipe 900 2000 660 2000 1500',2); key(3,2)
-    measure('4 Seiten',lambda: sh('input swipe 900 1900 250 1900 200; sleep 0.8; input swipe 900 1900 250 1900 200; sleep 0.8; input swipe 250 1900 900 1900 200; sleep 0.8; input swipe 250 1900 900 1900 200; sleep 0.8'),5)
-def liste():
-    sw(540,1700,540,900,300); shot('30_liste',2); trace('nach_liste','input keyevent 4; sleep 0.3; input swipe 900 2000 300 2000 200',2); shot('31_nach_liste',.5); key(3,2)
+    for k in range(3): trace(f'doppelt{k}','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); key(3,2)
+    trace('halb','input swipe 900 2000 440 2000 1500',2); key(3,2)
+    sh('settings put system accelerometer_rotation 0'); sh('settings put global animator_duration_scale 0'); time.sleep(1); sh('am start -n com.android.settings/.Settings'); time.sleep(3); key(3,3); trace('ohne_animation','input swipe 900 2000 300 2000 200',1.5); shot('30_ohne_animation',.5); sh('settings put global animator_duration_scale 1'); key(3,2)
+def proben2(): proben('1.6.1')
 def daten(): page('about','80_ueber'); tap('Diagnosedaten kopieren',w=2); open(O+'/diag.txt','w').write('\n'.join(l.split('diag ')[-1] for l in sh('logcat -d -s klar:I').splitlines() if 'diag ' in l))
-F=([upd] if A=='34' else [])+[anfang,sets,seiten,liste,daten]
+F=([alt] if A=='34' else [])+[neu,liste_zurueck,seiten,proben2,daten]
 time.sleep(6); key(3,3); tap('Fertig')
 for f in F: step(f)
-open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 99 -v 1200',300)[-600:]); key(3,3); shot('90_ende',2)
+open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 5 -v 1200',300)[-600:]); key(3,3); shot('90_ende',2)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
