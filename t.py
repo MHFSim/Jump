@@ -126,10 +126,17 @@ def seiten2():
 def affe(n,seed,anz):
     x=sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s {seed} -v {anz}',420); open(O+f'/monkey{n}.txt','w').write(x[-900:]); L('AFFE',n,'fertig' if 'Monkey finished' in x else 'ABGEBROCHEN'); key(3,3)
 def einst():
-    for p in ['','tour','looks','glass','icons','home','clock','dock','drawer','folder','gest','hidden','backup','about']: page(p,'50_'+(p or 'main'),1.5)
-    page('glass','60_glas'); sh('input swipe 130 1922 900 1922 2500'); shot('61_dunkler',1); sh('input swipe 900 1922 128 1922 1500'); time.sleep(1); scroll(); shot('62_glas2',1); page('looks','63_looks'); sh('input tap 800 1100'); shot('64_design',3); sh('input tap 260 1100'); time.sleep(3); key(3,2)
-def welche_anr(): sh('su 0 ls /data/anr'); sp.run(['adb','root'],capture_output=True); time.sleep(4); sp.run(['adb','wait-for-device'],timeout=60); sp.run(['adb','pull','/data/anr',O+'/anr'],capture_output=True)
-sp.run(['adb','install','-r','KlarLauncher.apk']); time.sleep(6); key(3,3); tap('Fertig'); dismiss()
-step(einst); page('about','70_ueber'); affe(1,8,1500); page('glass','71_glas'); affe(2,8,1500); page('looks','72_looks'); affe(3,21,1500); affe(4,2026,2000); shot('90_ende',2)
+    page('looks','63_looks'); sh('input tap 800 1100'); shot('64_design',3); key(3,2); shot('65_start_tageszeit',1.5); page('looks','66_x',1); sh('input tap 260 1800'); time.sleep(2.5); key(3,2); shot('67_start_alpen',1.5); page('looks','68_x',1); sh('input tap 260 1100'); time.sleep(2.5); key(3,2); shot('69_start_klar',1.5)
+    page('glass','60_glas'); p=find('Gletscher'); L('Gletscher',p); sh('input tap 1000 1050'); shot('61_glas_neu',3); key(3,2); shot('62_start_neu',1.5); sh('am force-stop '+P); key(3,6); dismiss(); shot('62b_neustart',1); page('glass','60_x',1); tap('Morgenlicht',w=3)
+def wischen():
+    for k in range(3): trace(f'doppelt{k}','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); key(3,2)
+    proben('1.6.1')
+def widg(): add('Clock','Analog'); time.sleep(2); key(4,3); tap('Behalten',w=2); shot('45_start',1); hold(640,1500); shot('46_menue',1); key(4,1); drag(640,1500,640,1800); shot('47_verschoben',1.5)
+def zwei():
+    for k in range(2): hold(980,1750); time.sleep(2); tap('Widgets',w=3); tap('Widget-Seite hinzufügen',w=4); key(3,2)
+time.sleep(5); key(3,3); tap('Fertig'); dismiss()
+if A=='34': r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss()
+for f in [einst,widg,zwei,wischen]: step(f)
+page('about','70_ueber'); affe(1,8,1500); page('looks','72_looks'); affe(3,21,1500); affe(4,2026,1500); shot('90_ende',2)
 open(O+'/dauer.txt','w').write(sh('logcat -d -s klar:D | grep -E "Seite|Hintergrund"'))
-open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120')); welche_anr()
+open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
