@@ -1,0 +1,42 @@
+01_welcome 3807 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+update Performing Streamed Install
+Success
+
+NICHT GEFUNDEN Nicht jetzt
+26_hinzu 4722 app.klar.launcher/.Home t33}
+27_dazu 4722 app.klar.launcher/.Home t33}
+28a_gesperrt 4722 app.klar.launcher/.Home t33}
+28_gesperrt 4722 app.klar.launcher/.Home t33}
+17_abgelegt 4722 app.klar.launcher/.Home t33}
+  Lage [('Ordner Google', 128, 1559), ('Ordner Ordner', 539, 1559), ('Ordner erstellt', 420, 1953)]
+NICHT GEFUNDEN YouTube
+FEHLER buendel TypeError('__main__.hold() argument after * must be an iterable, not NoneType')
+20_im_ordner 4722 app.klar.launcher/.Home t33}
+21_entfernt 4722 app.klar.launcher/.Home t33}
+21b_wieder 4722 app.klar.launcher/.Home t33}
+32_ausgeblendet 4722 app.klar.launcher/.Home t33}
+33_wieder_da 4722 app.klar.launcher/.Home t33}
+34_kategorie 4722 app.klar.launcher/.Home t33}
+34b_spiele 4722 app.klar.launcher/.Home t33}
+35_hinzufuegen 4722 app.klar.launcher/.Home t33}
+36_neue_seite 4722 app.klar.launcher/.Home t33}
+AFFE 1 fertig
+ANR-Dateien 1 ['anr_2026-12-24-09-51-29-279']
+ Fokus mCurrentFocus=Window{c2fc1fc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{fcadae9 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  mCurrentFocus=Window{8921b52 u0 app.klar.launcher/app.klar.launcher.Home}
+AFFE 2 fertig
+ANR-Dateien 2 []
+ Fokus mCurrentFocus=Window{c2fc1fc u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{fcadae9 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  mCurrentFocus=Window{8921b52 u0 app.klar.launcher/app.klar.launcher.Home}
+ Einstellungen offen nach 0.37
+ Einstellungen offen nach 0.84
+ Einstellungen offen nach 0.91
+90_ende 4722 app.klar.launcher/.Home t33}
+MESSUNG Seiten wischen: Bilder 222, UI-Arbeit Median 0.4 ms, 90% 1.5 ms, max 54.8 ms
+   langsamste: [(8.8, 'Eingabe 1.4 Animation 0.0 Layout 0.1 Zeichnen 7.2'), (11.4, 'Eingabe 11.2 Animation 0.0 Layout 0.1 Zeichnen 0.2'), (11.9, 'Eingabe 0.0 Animation 0.1 Layout 11.7 Zeichnen 0.1'), (54.8, 'Eingabe 54.3 Animation 0.0 Layout 0.2 Zeichnen 0.3')]
+   Zeichnen (Grafik im Emulator langsam): Median 73.6, 90% 94.3, max 116.8 ms
