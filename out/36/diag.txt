@@ -1,0 +1,26 @@
+Klar 1.6 · Android 16 (36) · Google sdk_gphone64_x86_64
+Bildschirm 1080 × 2400, 60 Hz, möglich 60; Energiesparen aus, Animationstempo 1.0; 3 Seiten, 2 Widgets, Übergang 0, Hintergrund 0, Lichtbrechung 65
+Auslaufen: 271 Bilder, meist alle 83 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/1/34 ms, Grafik 70/90/99 ms
+App-Liste: 111 Bilder, meist alle 99 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/3/46 ms, Grafik 77/99/99 ms
+Zurückkehren: 19 Bilder, meist alle 99 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/99/99 ms, Grafik 89/99/99 ms
+Wischen: 105 Bilder, meist alle 17 ms, 43 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/5/45 ms, Grafik 62/83/99 ms
+
+23.12. 23:54:01.297  Prozess gestartet
+23.12. 23:54:01.305  Startbildschirm erstellt
+24.12. 00:56:43.358  Prozess gestartet
+24.12. 00:56:43.361  Startbildschirm erstellt
+24.12. 00:56:43.366  letztes Ende: Grund 10, [FORCE STOP] stop app.klar.launcher due to from pid 5704, Speicher 0 MB
+24.12. 00:56:51.110  Startbildschirm erstellt
+24.12. 00:56:51.118  Prozess gestartet
+24.12. 00:56:51.125  letztes Ende: Grund 10, [FORCE STOP] stop app.klar.launcher due to from pid 5761, Speicher 0 MB
+24.12. 00:58:34.075  Widget com.google.android.deskclock/com.android.alarmclock.AnalogAppWidgetProvider, 3 × 2 Zellen, Nr. 2
+24.12. 00:58:34.076  Freigabe schon vorhanden: false
+24.12. 00:58:42.284  Freigabe-Fenster: erlaubt
+24.12. 00:58:42.292  Einrichtung: com.google.android.deskclock/com.android.deskclock.AnalogAppWidgetConfigActivity, Merkmale 1, Art 1, mind. 289 × 289 px
+24.12. 00:58:42.645  angebracht auf Seite 1
+24.12. 00:58:46.374  Einrichtung beendet: abgebrochen nach 3727 ms
+24.12. 00:59:21.264  Widget com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider, 2 × 2 Zellen, Nr. 3
+24.12. 00:59:21.265  Freigabe schon vorhanden: false
+24.12. 00:59:29.602  Freigabe-Fenster: erlaubt
+24.12. 00:59:29.621  Einrichtung: keine, Merkmale 0, Art 3, mind. 289 × 289 px
+24.12. 00:59:29.787  angebracht auf Seite 3
