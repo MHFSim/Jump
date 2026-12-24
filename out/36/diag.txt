@@ -1,9 +1,0 @@
-Klar 1.6.1 · Android 16 (36) · Google sdk_gphone64_x86_64
-Bildschirm 1080 × 2400, 60 Hz, möglich 60; Energiesparen aus, Animationstempo 1.0; 4 Seiten, 0 Widgets, Übergang 0, Hintergrund 0, Lichtbrechung 65
-Wischen: 143 Bilder, meist alle 17 ms, 67 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/4/26 ms, Grafik 67/82/96 ms
-Auslaufen: 372 Bilder, meist alle 67 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/1/19 ms, Grafik 68/89/99 ms
-App-Liste: 112 Bilder, meist alle 99 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/1/6 ms, Grafik 81/99/99 ms
-Zurückkehren: 6 Bilder, meist alle 99 ms, 0 Aussetzer, längster 99 ms; je Bild 50/90/99 %: 99/99/99 ms, Rechnen 0/8/8 ms, Grafik 84/99/99 ms
-
-24.12. 00:18:44.387  Prozess gestartet
-24.12. 00:18:44.598  Startbildschirm erstellt

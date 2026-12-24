@@ -117,8 +117,14 @@ def seiten():
     sh('settings put system accelerometer_rotation 0'); sh('settings put global animator_duration_scale 0'); time.sleep(1); sh('am start -n com.android.settings/.Settings'); time.sleep(3); key(3,3); trace('ohne_animation','input swipe 900 2000 300 2000 200',1.5); shot('30_ohne_animation',.5); sh('settings put global animator_duration_scale 1'); key(3,2)
 def proben2(): proben('1.6.1')
 def daten(): page('about','80_ueber'); tap('Diagnosedaten kopieren',w=2); open(O+'/diag.txt','w').write('\n'.join(l.split('diag ')[-1] for l in sh('logcat -d -s klar:I').splitlines() if 'diag ' in l))
-F=([alt] if A=='34' else [])+[neu,liste_zurueck,seiten,proben2,daten]
+def bilder():
+    page('','40_main'); page('glass','41_glas'); page('clock','42_uhr'); key(3,2); hold(980,1750); time.sleep(2); tap('Widgets',w=3); shot('43_widgets',1); key(4,1); add('Clock','Analog'); time.sleep(2); key(4,3); shot('44_widget',0); tap('Behalten',w=2); shot('45_start',1)
+    p=find('YouTube'); hold(*p); shot('46_popup',1); key(4,1); sw(540,1700,540,900,300); shot('47_liste',2); key(4,2)
+def seiten2():
+    for k in range(4): trace(f'doppelt{k}','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); key(3,2)
+    trace('kurz','input swipe 700 2000 560 2000 90',2); key(3,2); trace('winzig','input swipe 700 2000 640 2000 90',2); key(3,2)
+F=([alt] if A=='34' else [])+[neu,seiten,seiten2,proben2,bilder,daten]
 time.sleep(6); key(3,3); tap('Fertig')
 for f in F: step(f)
-open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 5 -v 1200',300)[-600:]); key(3,3); shot('90_ende',2)
+open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 8 -v 2000',300)[-600:]); key(3,3); shot('90_ende',2)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
