@@ -1,0 +1,44 @@
+01_welcome 2135 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+63_looks 2135 app.klar.launcher/.Settings t9}
+64_design 2135 app.klar.launcher/.Settings t9}
+65_start_tageszeit 2135 app.klar.launcher/.Home t7}
+66_x 2135 app.klar.launcher/.Settings t9}
+67_start_alpen 2135 app.klar.launcher/.Home t7}
+68_x 2135 app.klar.launcher/.Settings t9}
+69_start_klar 2135 app.klar.launcher/.Home t7}
+60_glas 2135 app.klar.launcher/.Settings t9}
+Gletscher (1008, 1082)
+61_glas_neu 2135 app.klar.launcher/.Settings t9}
+62_start_neu 2135 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Nicht jetzt
+62b_neustart 4647 app.klar.launcher/.Home t10}
+60_x 4647 app.klar.launcher/.Settings t11}
+NICHT GEFUNDEN Clock
+NICHT GEFUNDEN Clock
+NICHT GEFUNDEN Clock
+[('Analog   3 × 2', 540, 761)]
+NICHT GEFUNDEN CREATE
+45_start 4647 app.klar.launcher/.Home t10}
+46_menue 4647 app.klar.launcher/.Home t10}
+47_verschoben 4647 app.klar.launcher/.Home t10}
+SPUR doppelt0: 17 Schritte, von 69 bis 2160, größter Rücksprung 1 px, größter Schritt 416 px, längste Pause 157 ms
+SPUR doppelt1: 15 Schritte, von 67 bis 2160, größter Rücksprung 2 px, größter Schritt 532 px, längste Pause 168 ms
+SPUR doppelt2: 16 Schritte, von 39 bis 2160, größter Rücksprung 1 px, größter Schritt 450 px, längste Pause 181 ms
+SPUR 1.6.1_langsam: 30 Schritte, von 5 bis 1080, größter Rücksprung 0 px, größter Schritt 130 px, längste Pause 207 ms
+SPUR 1.6.1_uhr_stellt_um: 30 Schritte, von 5 bis 1080, größter Rücksprung 0 px, größter Schritt 171 px, längste Pause 288 ms
+SPUR 1.6.1_nach_app: 21 Schritte, von 0 bis 1080, größter Rücksprung 1 px, größter Schritt 132 px, längste Pause 153 ms
+MESSUNG 1.6.1 Seiten wischen: Bilder 308, UI-Arbeit Median 0.5 ms, 90% 4.3 ms, max 81.7 ms
+   langsamste: [(32.3, 'Eingabe 32.0 Animation 0.0 Layout 0.1 Zeichnen 0.1'), (43.1, 'Eingabe 42.8 Animation 0.0 Layout 0.1 Zeichnen 0.1'), (64.8, 'Eingabe 0.0 Animation 0.3 Layout 64.2 Zeichnen 0.3'), (81.7, 'Eingabe 0.0 Animation 81.6 Layout 0.0 Zeichnen 0.1')]
+   Zeichnen (Grafik im Emulator langsam): Median 94.0, 90% 121.7, max 275.0 ms
+MESSUNG 1.6.1 App-Liste: Bilder 129, UI-Arbeit Median 0.5 ms, 90% 3.6 ms, max 93.6 ms
+   langsamste: [(16.1, 'Eingabe 0.0 Animation 0.4 Layout 0.3 Zeichnen 15.4'), (18.3, 'Eingabe 0.0 Animation 0.4 Layout 0.3 Zeichnen 17.5'), (33.2, 'Eingabe 33.0 Animation 0.0 Layout 0.0 Zeichnen 0.1'), (93.6, 'Eingabe 0.0 Animation 0.1 Layout 0.0 Zeichnen 93.4')]
+   Zeichnen (Grafik im Emulator langsam): Median 99.8, 90% 157.9, max 216.6 ms
+70_ueber 4647 app.klar.launcher/.Settings t13}
+AFFE 1 fertig
+72_looks 4647 app.klar.launcher/.Settings t16}
+AFFE 3 fertig
+AFFE 4 fertig
+90_ende 4647 app.klar.launcher/.Home t10}
