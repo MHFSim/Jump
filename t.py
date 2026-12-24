@@ -35,7 +35,7 @@ def step(f):
     key(4,.6); key(3,1); key(3,1)
 
 for _ in range(6):
-    sp.run(['adb','install','-r','KlarLauncher.apk']); sh('cmd role add-role-holder android.app.role.HOME '+P); time.sleep(3)
+    sp.run(['adb','install','-r','alt.apk' if A=='34' else 'KlarLauncher.apk']); sh('cmd role add-role-holder android.app.role.HOME '+P); time.sleep(3)
     if 'klar' in sh('cmd role get-role-holders android.app.role.HOME'): break
     time.sleep(10)
 sh('logcat -c')
@@ -99,29 +99,25 @@ def proben(t):
     sh('am start -n com.android.settings/.Settings'); time.sleep(4); sh('cmd alarm set-timezone Europe/Vienna'); time.sleep(1)
     trace(t+'_nach_app','input keyevent 3; sleep 1.2; input swipe 950 2000 150 2000 900',2.5); key(3,2)
     measure(t+' Seiten wischen',sweep,10); measure(t+' App-Liste',draw)
+def hell(n):
+    from subprocess import run
+    b=open(f'{O}/{n}.png','rb').read(); return len(b)
+def upd(): dismiss(); r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss(); shot('01_nach_update',0)
 def anfang(): dismiss(); shot('02_start',1); proben('1.6')
 def sets():
-    page('','03_main'); scroll(); shot('04_main2',1)
-    for n,p in enumerate(['glass','icons','home','clock','dock','gest']): page(p,f'{10+n}_{p}')
-    page('clock','20_x',1); tap('Analog'); shot('20_clock2',1); tap('Klassisch'); page('glass','21_x',1); hold(900,1435); shot('21_dunkler',1.5); key(3,2); shot('22_start_dunkler',1); sh('am force-stop '+P); key(3,6); shot('23_neu1',1); sh('am force-stop '+P); key(3,6); shot('24_neu2',1)
-def menus():
-    hold(980,1750); shot('30_menue',1.5); key(4,1); p=find('YouTube'); hold(*p); shot('31_popup',1); tap('Bearbeiten',w=2); shot('32_app',1); key(4,1)
-    p=find('Ordner Google'); sh(f'input tap {p[0]} {p[1]}'); shot('36_ordner',2); key(4,1); p=find('YouTube'); q=find('Maps'); drag(p[0],p[1],q[0],q[1],'37_auf_maps'); shot('38_neuer_ordner',1.5)
-    p=find('Settings'); drag(p[0],p[1],1070,1500); time.sleep(.1); shot('39_rand',1)
-def rand():
-    p=find('Settings'); sh(f'input motionevent DOWN {p[0]} {p[1]}; sleep 0.9; input motionevent MOVE {p[0]} {p[1]+80}; input motionevent MOVE 700 1500; input motionevent MOVE 1072 1500; sleep 1.6; input motionevent MOVE 560 1500; sleep 0.8; input motionevent UP 560 1500'); shot('40_andere_seite',1.5); L('Seite nach dem Ablegen',[z[0] for z in nodes() if z[0]][:12])
-def liste(): sw(540,1700,540,900,300); shot('42_liste',2); x=find('Suchen'); sh(f'input tap {x[0]} {x[1]}'); time.sleep(3); sh('input text cl'); shot('43_suche',2); key(4,1); key(4,1)
-def w1(): add('Clock','Analog'); shot('50_einrichten',3); key(4,3); shot('51_abgebrochen',0); tap('Behalten',w=2); shot('52_behalten',1)
-def w3(): add('Calendar','schedule'); shot('55_kalender',3)
-def groesse():
-    p=find('Nothing',False) or find('Dec 24',False); L('Kalender',p)
-    if p: hold(p[0],p[1]); time.sleep(1); tap('Größe ändern',w=1.5); shot('56_rahmen',.5); sh('input swipe 540 1000 540 1000 50'); key(4,1); shot('57_nach_zurueck',1)
-def schutz():
-    sh('locksettings set-pin 1234'); sh(f'am start -n {P}/.Settings --es page hidden'); time.sleep(2.5); tap('Apps auswählen',w=3); tap('Chrome',w=1); tap('Fertig',w=2); tap('Mit Displaysperre schützen',w=2); shot('61_an',1); key(3,1)
-    sh(f'am start -n {P}/.Settings --es page hidden'); time.sleep(2.5); tap('Apps auswählen',w=3); L('PIN-Abfrage',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()); sh('input text 1234'); key(66,3); shot('63_offen',1); key(4,1); key(3,1); sh('locksettings clear --old 1234')
+    page('','03_main'); scroll(); shot('04_main2',1); scroll(); shot('05_main3',1); page('clock','06_uhr'); page('glass','07_glas'); sh('input tap 540 1922'); shot('08_dunkler',1.5); key(3,2); shot('09_start_dunkler',1.5)
+    sh('am force-stop '+P); key(3,6); dismiss(); shot('10_neu1',1); sh('am force-stop '+P); key(3,6); dismiss(); shot('11_neu2',1); page('glass','12_glas',2); sh('input tap 128 1922'); shot('13_heller',1.5); key(3,2); shot('14_start_hell',1.5)
+def seiten():
+    for k in range(2): hold(980,1750); time.sleep(2); tap('Widgets',w=3); tap('Widget-Seite hinzufügen',w=4); key(3,2)
+    trace('doppelt','input swipe 900 2000 300 2000 80; input swipe 900 2000 300 2000 80',2); shot('20_zwei_weiter',.5); key(3,2)
+    trace('hin_und_her','input swipe 900 2000 300 2000 80; input swipe 300 2000 900 2000 80; input swipe 900 2000 300 2000 80',2); shot('21_eins_weiter',.5); key(3,2)
+    trace('langsam_40','input swipe 900 2000 440 2000 1500',2); key(3,2); trace('langsam_20','input swipe 900 2000 660 2000 1500',2); key(3,2)
+    measure('4 Seiten',lambda: sh('input swipe 900 1900 250 1900 200; sleep 0.8; input swipe 900 1900 250 1900 200; sleep 0.8; input swipe 250 1900 900 1900 200; sleep 0.8; input swipe 250 1900 900 1900 200; sleep 0.8'),5)
+def liste():
+    sw(540,1700,540,900,300); shot('30_liste',2); trace('nach_liste','input keyevent 4; sleep 0.3; input swipe 900 2000 300 2000 200',2); shot('31_nach_liste',.5); key(3,2)
 def daten(): page('about','80_ueber'); tap('Diagnosedaten kopieren',w=2); open(O+'/diag.txt','w').write('\n'.join(l.split('diag ')[-1] for l in sh('logcat -d -s klar:I').splitlines() if 'diag ' in l))
-F=[anfang,sets,menus,rand,liste,w1,w3,groesse,anfang,schutz,daten]
+F=([upd] if A=='34' else [])+[anfang,sets,seiten,liste,daten]
 time.sleep(6); key(3,3); tap('Fertig')
 for f in F: step(f)
-open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 2026 -v 2000',300)[-600:]); key(3,3); shot('90_ende',2)
+open(O+'/monkey.txt','w').write(sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s 99 -v 1200',300)[-600:]); key(3,3); shot('90_ende',2)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
