@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>HÜPF! – Schwarz-Weiß Multiplayer</title>
+<title>HÜPF! – 5 Spiele mit Freunden</title>
 <meta name="claude:search" content="HÜPF! ist ein schwarz-weißes Hüpfspiel fürs Handy im Stil von Doodle Jump, für bis zu 10 Spieler gleichzeitig. Man springt endlos nach oben, schlägt, schießt, bespuckt und beschimpft die anderen und sammelt Items, die Mitspieler verwandeln oder bremsen. Minimalistische Strichgrafik mit vielen Animationen, Steuerung per Tippen.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -282,7 +282,7 @@ body.g2 #start{--ac:#d4001a}body.g3 #start{--ac:#ff7a00}body.g4 #start{--ac:#00b
 <script>
 'use strict';
 // ───────────────────────── Grundwerte ─────────────────────────
-const VER=34, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
+const VER=35, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
 const W=420, ROW=84, G=1700, JUMP=700, MAXV=330, SEED=7741;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'), ctx=cv.getContext('2d');
@@ -2309,7 +2309,7 @@ void main(){vec4 w=uM*vec4(aP,1.);float bq=max(0.,w.z-uEye.z);w.xy+=uBd.xy*bq*bq
 KFS=`precision highp float;varying vec3 vC,vN,vW,vO,vL;uniform float uOut,uAmb,uF0,uF1,uSea,uT,uDet,uSh,uWet,uNi;uniform vec3 uTint,uFog,uEye,uSky,uL0,uL1,uL2;uniform vec4 uHp[4];uniform vec3 uHd[4];uniform sampler2D uSM;
 #define vD Dd
 float Dd;
-float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
 float up1(vec4 c){return dot(c,vec4(1.,1./255.,1./65025.,1./16581375.));}
 float sq1(vec2 t,float z){return step(up1(texture2D(uSM,t)),z);}
@@ -2344,6 +2344,11 @@ if(uNi>.01){float a=0.;for(int i=0;i<4;i++){if(uHp[i].w<.5)continue;vec3 v=vW-uH
 c=mix(c,max(c,b0*1.05),gl);}c*=mix(uAmb,1.,max(un,gl));
 if(uSea>0.){vec2 p=vW.xz*.075;float s=sin(p.x+uT*.8+sin(p.y*1.3+uT*.3)*1.4)*sin(p.y*.9-uT*.6+sin(p.x*.8)),s2=sin(p.x*.31-uT*.2)*sin(p.y*.27+uT*.15);c*=.86+.18*step(.05,s2)+.10*step(.45,s2);c=mix(c,mix(vec3(1.),uFog,uNi*.7),step(.86,s)*.6*uSea);c=mix(c,vec3(1.),step(.985,sin(p.x*5.+uT*2.)*sin(p.y*4.3-uT*1.7))*.8*clamp(1.-vD/260.,0.,1.));}}
 float f=clamp((vD-uF0)/(uF1-uF0),0.,1.);f=f*f*(3.-2.*f);gl_FragColor=vec4(mix(c,uFog,f*(1.-un*.35)),1.);}`,
+// einfache Grafik für Handys, die den großen Shader nicht schaffen
+KFSL=`precision highp float;varying vec3 vC,vN,vW;uniform float uOut,uAmb,uF0,uF1,uSea,uT;uniform vec3 uTint,uFog,uEye,uSky,uL0,uL1,uL2;
+void main(){float D=distance(vW,uEye),un=0.;vec3 c=vC;if(vC.r<0.)c=uTint*vC.g;if(uOut>0.)c=vec3(.03,.02,.05);else{float l=length(vN);if(l<.1)un=1.;else{float d=dot(vN/l,normalize(vec3(.45,.8,.35)));vec3 sh=mix(vec3(.78,.75,.90),uSky,.14);c*=d>.55?uL0:d>.1?uL1:d>-.35?sh*1.12*uL2:sh*.92*uL2;}c*=mix(uAmb,1.,un);
+if(uSea>0.){vec2 p=vW.xz*.075;float s=sin(p.x+uT*.8+sin(p.y*1.3+uT*.3)*1.4)*sin(p.y*.9-uT*.6+sin(p.x*.8));c=mix(c,vec3(1.),step(.86,s)*.6*uSea);}}
+float f=clamp((D-uF0)/(uF1-uF0),0.,1.);f=f*f*(3.-2.*f);gl_FragColor=vec4(mix(c,uFog,f*(1.-un*.35)),1.);}`,
 SMV=`attribute vec3 aP;uniform mat4 uLM,uM;void main(){gl_Position=uLM*uM*vec4(aP,1.);}`,SMF=`precision highp float;void main(){vec4 e=fract(vec4(1.,255.,65025.,16581375.)*gl_FragCoord.z);e-=e.yzww*vec4(1./255.,1./255.,1./255.,0.);gl_FragColor=e;}`,
 SVS=`attribute vec3 aP;varying vec2 vU;void main(){vU=aP.xy;gl_Position=vec4(aP.xy,1.,1.);}`,
 SFS=`precision highp float;varying vec2 vU;uniform vec3 uF,uR,uU,uA,uB,uS;uniform float uT,uN,uC;
@@ -2358,9 +2363,9 @@ void main(){if(uMode>.5){vec2 q=vU*2.-1.;float r=dot(q,q);if(r>1.)discard;if(uMo
 vec4 t=texture2D(uX,vU);if(t.a<.35)discard;gl_FragColor=vec4(mix(t.rgb/t.a,uFog,clamp((vD-uF0)/(uF1-uF0),0.,1.)),1.)*vC.a;}`;
 const G3={};
 function kInit(){if(gl||kFail)return!!gl;if(!isFlitz(playing?mode:selMode)){kSetTrack(playing?mode:selMode);kTrack()}glc=document.createElement('canvas');glc.id='gl';cv.parentNode.insertBefore(glc,cv);gl=glc.getContext('webgl',{antialias:true,alpha:false,stencil:true,powerPreference:'high-performance'});if(!gl){kFail=true;glc.remove();glc=null;return false}
-  glc.addEventListener('webglcontextlost',e=>{e.preventDefault();G3.lost=1});glc.addEventListener('webglcontextrestored',()=>{G3.lost=0;kSetup()});kSetup();return true}
-function kSetup(){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o},pg=(v,f,at)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));at.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}};
-  G3.m=pg(KVS,KFS,['aP','aN','aC','aO']);G3.d=pg(SMV,SMF,['aP']);kShInit();G3.t=pg(TVS,TFS,['aP','aU','aC']);G3.s=pg(SVS,SFS,['aP']);G3.f=pg(FVS,FFS,['aP','aN','aC','aO']);G3.g=pg(TVS,GFS,['aP','aU','aC']);G3.dyn=gl.createBuffer();G3.tex=new Map();G3.vp=null;G3.kb=0;G3.all=[];F.ep=(F.ep||0)+1}
+  glc.addEventListener('webglcontextlost',e=>{e.preventDefault();G3.lost=1});glc.addEventListener('webglcontextrestored',()=>{G3.lost=0;try{kSetup()}catch(e){}});try{kSetup()}catch(e){console.warn('3D',e);glc.remove();glc=gl=null;kFail=true;return false}return true}
+function kSetup(){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o},pg=(v,f,at)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));at.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p)||'link');const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}};
+  const A4=['aP','aN','aC','aO'],tr=(v,f,l)=>{try{return pg(v,f,A4)}catch(e){console.warn('3D einfach',e);G3.lite=1;return pg(v,l,A4)}};G3.lite=0;G3.m=tr(KVS,KFS,KFSL);try{G3.d=pg(SMV,SMF,['aP']);kShInit()}catch(e){G3.shm=null}if(G3.lite)G3.shm=null;G3.t=pg(TVS,TFS,['aP','aU','aC']);G3.s=pg(SVS,SFS,['aP']);G3.f=tr(FVS,FFS,FFSL);G3.g=pg(TVS,GFS,['aP','aU','aC']);G3.dyn=gl.createBuffer();G3.tex=new Map();G3.vp=null;G3.kb=0;G3.all=[];F.ep=(F.ep||0)+1}
 const mk=()=>({v:[]}),tri3=(m,a,b,c,col,n,oa,ob,oc)=>{if(!n){n=nrm([(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])])}const z=[0,0,0];for(const[p,o]of[[a,oa||z],[b,ob||z],[c,oc||z]])m.v.push(p[0],p[1],p[2],n[0],n[1],n[2],col[0],col[1],col[2],o[0],o[1],o[2])};
 const quad3=(m,a,b,c,d,col,n,o)=>{o=o||[];tri3(m,a,b,c,col,n,o[0],o[1],o[2]);tri3(m,a,c,d,col,n,o[0],o[2],o[3])};
 // Körper: at = {x,y,z,r(Drehung um y),s}
@@ -2458,7 +2463,7 @@ function kFit(p,a,dt){const q=p.k,w=.95,own=kCtl().includes(p),s=own?q.s:kProj(a
 function kRender(dt){const sv=[];if(playing&&me.k&&G3.al!=null)for(const p of kCtl()){const k=p.k,v=p.pv;if(!v||v.rs!==k.rs>0||Math.hypot(k.x-v.x,k.y-v.y,k.z-v.z)>5)continue;const a=G3.al;sv.push([k,k.x,k.y,k.z,k.h,k.s,k.pi]);let ds=k.s-v.s;if(ds>TR.L/2)ds-=TR.L;if(ds<-TR.L/2)ds+=TR.L;k.x=lerp(v.x,k.x,a);k.y=lerp(v.y,k.y,a);k.z=lerp(v.z,k.z,a);k.h=v.h+angD(k.h-v.h)*a;k.s=((v.s+ds*a)%TR.L+TR.L)%TR.L;k.pi=v.pi+angD((k.pi||0)-v.pi)*a;if(p.r&&p!==me)Object.assign(p.r,{x:k.x,y:k.y,z:k.z,h:k.h})}
   try{kRender0(dt)}finally{for(const[k,x,y,z,h,s,pi]of sv)Object.assign(k,{x,y,z,h,s,pi})}}
 const sDamp=(o,n,to,tm,dt)=>{const w=2/tm,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),c=o[n]-to,v=o[n+'v']||0,t=(v+w*c)*dt;o[n+'v']=(v-w*t)*e;o[n]=to+(c+t)*e};
-function kRender0(dt){if(!kInit()){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1b1b26';ctx.fillRect(0,0,cv.width,cv.height);if(playing){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 '+cv.width/18+'px system-ui';ctx.fillText('3D geht auf diesem Handy leider nicht',cv.width/2,cv.height/2)}return}
+function kRender0(dt){if(!kInit()){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1b1b26';ctx.fillRect(0,0,cv.width,cv.height);if(playing){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 '+cv.width/23+'px system-ui';ctx.fillText('3D geht auf diesem Handy leider nicht',cv.width/2,cv.height/2)}return}
   kSetTrack(playing?mode:selMode);if(G3.lost)return;if(!G3.kb)kBuild();const qa=Math.min(DPR,1.6)*(G3.q||1),gw=Math.round(innerWidth*qa),gh=Math.round(innerHeight*qa);if(glc.width!==gw||glc.height!==gh){glc.width=gw;glc.height=gh}if(!G3.on){glc.style.display='block';G3.on=1;cv.style.background=VIG}
   // Bildrate beobachten: bei Ruckeln Auflösung senken
   G3.ft=lerp(G3.ft||16,Math.min(60,performance.now()-(G3.lt||performance.now()-16)),.04);G3.lt=performance.now();if((G3.qt=(G3.qt||0)+dt)>1.4){G3.qt=0;if(G3.ft>19.5&&(G3.q||1)>.5)G3.q=(G3.q||1)*.82}
@@ -2837,8 +2842,11 @@ function fAd(n){clearTimeout(fAdT);if(fAdE)fAdE.remove();fAdE=null;fAdN=n;if(!n)
 const VIG='radial-gradient(ellipse 85% 75% at 50% 46%,rgba(12,4,40,0) 58%,rgba(12,4,40,.42) 118%)',
 FVS=`attribute vec3 aP,aN,aC,aO;uniform mat4 uVP,uM;uniform vec3 uEye,uBd;uniform float uOut,uShw,uMir;varying vec3 vC,vN,vW,vP;
 void main(){vec4 w=uM*vec4(aP,1.);float d=distance(w.xyz,uEye);if(uOut>0.)w.xyz+=mat3(uM)*aO*clamp(d*.0042,.035,.4)*uOut;if(uShw>-1.){float h=max(0.,w.y-uShw);w.x-=h*.5625;w.z-=h*.4375;w.y=uShw+.27;}vN=mat3(uM)*aN;vP=w.xyz;if(uMir>.5){w.y=-w.y;}float bq=max(0.,w.z-uEye.z);w.xy+=uBd.xy*bq*bq;vW=w.xyz;vC=aC;gl_Position=uVP*w;}`,
+FFSL=`precision highp float;varying vec3 vC,vN,vW,vP;uniform float uOut,uShw,uMir,uF0,uF1;uniform vec3 uTint,uFog,uEye,uSun,uShd;
+void main(){float D=distance(vW,uEye);float f=clamp((D-uF0)/(uF1-uF0),0.,1.);f=f*f*(3.-2.*f);if(uShw>-1.){if(abs(vP.x)>5.35)discard;gl_FragColor=vec4(uShd*.16,.4*(1.-f));return;}if(uMir>.5&&vP.y<.04)discard;
+vec3 c=vC;float un=0.;if(vC.r<0.)c=uTint*vC.g;if(uOut>0.)c=vec3(.05,.03,.09);else{float l=length(vN);if(l<.1)un=1.;else{float d=dot(vN/l,vec3(.458,.814,.356));c*=mix(uShd,uSun,.5*smoothstep(-.12,.02,d)+.5*smoothstep(.42,.56,d));}}gl_FragColor=vec4(mix(c,uFog,f*(1.-un*.4)),1.);}`,
 FFS=`precision highp float;varying vec3 vC,vN,vW,vP;uniform float uOut,uShw,uMir,uF0,uF1,uT,uW,uObj;uniform vec3 uTint,uFog,uEye,uSun,uShd,uGlo;
-float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
 void main(){float D=distance(vW,uEye),ax=abs(vP.x);float f=clamp((D-uF0)/(uF1-uF0),0.,1.);f=f*f*(3.-2.*f);
 if(uShw>-1.){if(ax>5.35)discard;gl_FragColor=vec4(uShd*.16,(uW>3.5&&uW<4.5?.5:.40)*(1.-f));return;}
@@ -2949,7 +2957,7 @@ const FB={
 const fPose=p=>{if(fCtl().includes(p)){const f=p.f,v=p.fv,a=F.al??1;if(!v||Math.abs(f.z-v.z)>6||Math.abs(f.y-v.y)>3)return{x:f.x,y:f.y,z:f.z,ph:f.ph};return{x:lerp(v.x,f.x,a),y:lerp(v.y,f.y,a),z:lerp(v.z,f.z,a),ph:lerp(v.ph,f.ph,a)}}return Object.assign({ph:p.f.ph},p.fr)};
 const fInst=(b,list,tint,out,wd)=>{if(!b.n||!list.length)return;const u=G3.f.u;gl.bindBuffer(gl.ARRAY_BUFFER,b.b);for(let i=0;i<4;i++)gl.vertexAttribPointer(i,3,gl.FLOAT,false,48,i*12);if(tint&&!Array.isArray(tint[0]))gl.uniform3fv(u.uTint,tint);gl.uniform1f(u.uOut,0);list.forEach((M,i)=>{gl.uniformMatrix4fv(u.uM,false,M);if(tint&&Array.isArray(tint[0]))gl.uniform3fv(u.uTint,tint[i]);gl.drawArrays(gl.TRIANGLES,0,b.n)});if(out){gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);gl.uniform1f(u.uOut,wd||1);for(const M of list){gl.uniformMatrix4fv(u.uM,false,M);gl.drawArrays(gl.TRIANGLES,0,b.n)}gl.disable(gl.CULL_FACE)}};
 const fKap=()=>texOf('kapp',x=>{x.translate(128,140);x.scale(4.4,4.4);x.lineJoin=x.lineCap='round';const st=(w=2.4)=>{x.strokeStyle='#000';x.lineWidth=w;x.stroke()};for(const d of[-9,9]){rr(x,d-5,12,10,9,3);x.fillStyle='#14141c';x.fill();st()}x.beginPath();x.ellipse(0,2,20,16,0,0,TAU);x.fillStyle='#2b3148';x.fill();st();x.beginPath();x.ellipse(0,-10,14,11,0,0,TAU);x.fillStyle='#ffd9b8';x.fill();st();x.beginPath();x.moveTo(-16,-13);x.lineTo(-13,-24);x.lineTo(13,-24);x.lineTo(16,-13);x.closePath();x.fillStyle='#14141c';x.fill();st();x.fillStyle='#ffd400';x.fillRect(-13,-17,26,2.6);x.save();x.translate(21,-6);x.rotate(.4);rr(x,-5,-9,11,14,2);x.fillStyle='#fff';x.fill();st(2);x.fillStyle='#ff2d45';x.font='900 9px system-ui';x.textAlign='center';x.fillText('!',.5,1.5);x.restore()});
-function fRender(dt){if(!kInit()){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1b1b26';ctx.fillRect(0,0,cv.width,cv.height);if(playing){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 '+cv.width/18+'px system-ui';ctx.fillText('3D geht auf diesem Handy leider nicht',cv.width/2,cv.height/2)}return}if(G3.lost)return;
+function fRender(dt){if(!kInit()){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#1b1b26';ctx.fillRect(0,0,cv.width,cv.height);if(playing){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 '+cv.width/23+'px system-ui';ctx.fillText('3D geht auf diesem Handy leider nicht',cv.width/2,cv.height/2)}return}if(G3.lost)return;
   const qa=Math.min(DPR,2)*(G3.q||1),gw=Math.round(innerWidth*qa),gh=Math.round(innerHeight*qa);if(glc.width!==gw||glc.height!==gh){glc.width=gw;glc.height=gh}if(!G3.on){glc.style.display='block';G3.on=1}
   G3.ft=lerp(G3.ft||16,Math.min(60,performance.now()-(G3.lt||performance.now()-16)),.04);G3.lt=performance.now();if((G3.qt=(G3.qt||0)+dt)>1.4){G3.qt=0;if(G3.ft>19.5&&(G3.q||1)>.5)G3.q=(G3.q||1)*.82}
   const ply=playing&&me.f;if(!ply&&!F.rows.length||(!ply&&F.sig!=='m')){fSeed();F.w0=Math.random()*6|0;F.sig='m';F.at=20;fBots.clear();F.cam=null;F.sx=0}
