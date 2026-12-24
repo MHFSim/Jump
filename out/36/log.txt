@@ -1,0 +1,44 @@
+01_welcome 2133 
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+Navigation 2 Ausschluss mSystemGestureExclusion=SkRegion((0,128,1080,2400))
+RAND neu vom rechten Rand: Schalter
+neu_rand 2133 app.klar.launcher/.Home t7}
+RAND neu aus der Mitte: Schalter
+RAND neu zurück vom linken Rand: Uhr und Datum
+SPUR doppelt0: 14 Schritte, von 69 bis 2160, größter Rücksprung 1 px, größter Schritt 600 px, längste Pause 186 ms
+SPUR doppelt1: 14 Schritte, von 52 bis 2160, größter Rücksprung 2 px, größter Schritt 600 px, längste Pause 160 ms
+SPUR doppelt2: 13 Schritte, von 80 bis 2160, größter Rücksprung 5 px, größter Schritt 510 px, längste Pause 219 ms
+SPUR halb: 26 Schritte, von 0 bis 1080, größter Rücksprung 1 px, größter Schritt 270 px, längste Pause 189 ms
+SPUR ohne_animation: 7 Schritte, von 4 bis 1080, größter Rücksprung 35 px, größter Schritt 501 px, längste Pause 89 ms
+30_ohne_animation 2133 app.klar.launcher/.Home t7}
+SPUR doppelt0: 17 Schritte, von 69 bis 2160, größter Rücksprung 1 px, größter Schritt 579 px, längste Pause 193 ms
+SPUR doppelt1: 15 Schritte, von 42 bis 2160, größter Rücksprung 1 px, größter Schritt 510 px, längste Pause 182 ms
+SPUR doppelt2: 15 Schritte, von 67 bis 2160, größter Rücksprung 1 px, größter Schritt 600 px, längste Pause 211 ms
+SPUR doppelt3: 16 Schritte, von 69 bis 2160, größter Rücksprung 1 px, größter Schritt 391 px, längste Pause 164 ms
+SPUR kurz: 13 Schritte, von 12 bis 0, größter Rücksprung -34 px, größter Schritt 88 px, längste Pause 168 ms
+SPUR winzig: 12 Schritte, von 1 bis 0, größter Rücksprung -13 px, größter Schritt 19 px, längste Pause 175 ms
+SPUR 1.6.1_langsam: 27 Schritte, von 6 bis 1080, größter Rücksprung 1 px, größter Schritt 149 px, längste Pause 166 ms
+SPUR 1.6.1_uhr_stellt_um: 28 Schritte, von 5 bis 1080, größter Rücksprung 1 px, größter Schritt 221 px, längste Pause 181 ms
+SPUR 1.6.1_nach_app: 21 Schritte, von 12 bis 1080, größter Rücksprung 1 px, größter Schritt 160 px, längste Pause 161 ms
+MESSUNG 1.6.1 Seiten wischen: Bilder 307, UI-Arbeit Median 0.5 ms, 90% 4.2 ms, max 99.1 ms
+   langsamste: [(47.5, 'Eingabe 0.0 Animation 46.9 Layout 0.2 Zeichnen 0.4'), (62.6, 'Eingabe 62.3 Animation 0.0 Layout 0.1 Zeichnen 0.2'), (90.9, 'Eingabe 90.6 Animation 0.0 Layout 0.1 Zeichnen 0.1'), (99.1, 'Eingabe 0.0 Animation 4.0 Layout 95.0 Zeichnen 0.1')]
+   Zeichnen (Grafik im Emulator langsam): Median 95.2, 90% 121.0, max 205.1 ms
+MESSUNG 1.6.1 App-Liste: Bilder 123, UI-Arbeit Median 0.5 ms, 90% 6.0 ms, max 71.1 ms
+   langsamste: [(14.5, 'Eingabe 0.0 Animation 14.3 Layout 0.1 Zeichnen 0.1'), (25.5, 'Eingabe 0.0 Animation 0.2 Layout 0.0 Zeichnen 25.3'), (37.8, 'Eingabe 0.0 Animation 0.5 Layout 1.5 Zeichnen 35.8'), (71.1, 'Eingabe 0.0 Animation 0.2 Layout 0.1 Zeichnen 70.8')]
+   Zeichnen (Grafik im Emulator langsam): Median 101.3, 90% 152.3, max 254.1 ms
+40_main 2133 app.klar.launcher/.Settings t10}
+41_glas 2133 app.klar.launcher/.Settings t10}
+42_uhr 2133 app.klar.launcher/.Settings t10}
+43_widgets 2133 app.klar.launcher/.Home t7}
+NICHT GEFUNDEN Clock
+NICHT GEFUNDEN Clock
+[('Analog   3 × 2', 540, 761)]
+NICHT GEFUNDEN CREATE
+44_widget 2133 app.klar.launcher/.Home t7}
+45_start 2133 app.klar.launcher/.Home t7}
+46_popup 2133 app.klar.launcher/.Home t7}
+47_liste 2133 app.klar.launcher/.Home t7}
+80_ueber 2133 app.klar.launcher/.Settings t10}
+90_ende 2133 app.klar.launcher/.Home t7}
