@@ -1,0 +1,15 @@
+er
+:Sending Touch (ACTION_DOWN): 0:(10.0,262.0)
+:Sending Touch (ACTION_UP): 0:(108.47656,322.41016)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=app.klar.launcher/.Settings;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.klar.launcher/.Settings } in package app.klar.launcher
+:Sending Trackball (ACTION_MOVE): 0:(0.0,-2.0)
+:Sending Touch (ACTION_DOWN): 0:(417.0,1903.0)
+:Sending Touch (ACTION_UP): 0:(414.18066,1878.5098)
+:Sending Touch (ACTION_DOWN): 0:(1020.0,1802.0)
+:Sending Touch (ACTION_UP): 0:(1023.2881,1764.9873)
+Events injected: 2000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0
+## Network stats: elapsed time=91752ms (0ms mobile, 0ms wifi, 91752ms not connected)
+// Monkey finished

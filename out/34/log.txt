@@ -1,0 +1,45 @@
+01_welcome 3287 app.klar.launcher/.Home t9}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+update Performing Streamed Install
+Success
+
+NICHT GEFUNDEN Nicht jetzt
+NICHT GEFUNDEN Apps hinzufügen
+NICHT GEFUNDEN Calendar
+NICHT GEFUNDEN Clock
+26_hinzu 4692 app.klar.launcher/.Home t57}
+NICHT GEFUNDEN Fertig
+27_dazu 4692 app.klar.launcher/.Home t57}
+NICHT GEFUNDEN Anordnung sperren
+NICHT GEFUNDEN Calendar
+NICHT GEFUNDEN Anordnung entsperren
+AFFE 1 fertig
+ANR-Dateien 1 []
+ Fokus mCurrentFocus=Window{fb1cb55 u0 app.klar.launcher/app.klar.launcher.Home}
+  mFocusedApp=ActivityRecord{2c4efb2 u0 app.klar.launcher/.Home t57}
+AFFE 2 fertig
+ANR-Dateien 2 []
+ Fokus mCurrentFocus=Window{fb1cb55 u0 app.klar.launcher/app.klar.launcher.Home}
+  mFocusedApp=ActivityRecord{2c4efb2 u0 app.klar.launcher/.Home t57}
+AFFE 3 fertig
+ANR-Dateien 3 []
+ Fokus mCurrentFocus=Window{fb1cb55 u0 app.klar.launcher/app.klar.launcher.Home}
+  mFocusedApp=ActivityRecord{2c4efb2 u0 app.klar.launcher/.Home t57}
+ Einstellungen offen nach 0.21
+ Einstellungen offen nach 1.18
+ Einstellungen offen nach 0.98
+ Einstellungen offen nach 0.92
+ Einstellungen offen nach 0.98
+ Einstellungen offen nach 1.13
+ Einstellungen offen nach 0.38
+ Einstellungen offen nach 0.26
+ Einstellungen offen nach 0.97
+ Einstellungen offen nach 0.59
+ Einstellungen offen nach 0.37
+ Einstellungen offen nach 1.12
+90_ende 4692 app.klar.launcher/.Home t57}
+MESSUNG Seiten wischen: Bilder 209, UI-Arbeit Median 0.3 ms, 90% 1.1 ms, max 68.1 ms
+   langsamste: [(9.9, 'Eingabe 0.7 Animation 0.0 Layout 9.0 Zeichnen 0.2'), (15.4, 'Eingabe 1.8 Animation 0.0 Layout 0.1 Zeichnen 13.5'), (36.9, 'Eingabe 36.7 Animation 0.0 Layout 0.1 Zeichnen 0.2'), (68.1, 'Eingabe 68.0 Animation 0.0 Layout 0.1 Zeichnen 0.0')]
+   Zeichnen (Grafik im Emulator langsam): Median 80.6, 90% 99.5, max 175.8 ms

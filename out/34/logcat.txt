@@ -1,0 +1,120 @@
+12-24 09:45:35.147  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:45:35.154  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:45:35.379  4692  4692 D klar    : Seite home in 9 ms
+12-24 09:45:36.548  4692  4692 D klar    : Seite  in 12 ms
+12-24 09:45:53.260  4692  4692 D klar    : Seite  in 52 ms
+12-24 09:45:53.575  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:45:54.372  4692  4692 D klar    : Seite gest in 21 ms
+12-24 09:45:56.099  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:45:58.729  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:45:59.325  4692  4692 D klar    : Seite  in 32 ms
+12-24 09:45:59.709  4692  4692 D klar    : Seite looks in 12 ms
+12-24 09:45:59.734  4692  4692 D klar    : Seite looks in 23 ms
+12-24 09:45:59.845  4692  4692 D klar    : Seite  in 25 ms
+12-24 09:46:00.058  4692  4692 D klar    : Seite gest in 2 ms
+12-24 09:46:00.291  4692  4692 D klar    : Hintergrund in 11 ms
+12-24 09:46:00.294  4692  4692 D klar    : Seite gest in 13 ms
+12-24 09:46:13.307  4692  4692 D klar    : Seite  in 11 ms
+12-24 09:46:13.714  4692  4692 D klar    : Seite gest in 2 ms
+12-24 09:46:18.895  4692  4692 D klar    : Seite  in 4 ms
+12-24 09:46:18.927  4692  4692 D klar    : Seite  in 19 ms
+12-24 09:46:24.896  4692  4692 D klar    : Seite  in 9 ms
+12-24 09:46:25.549  4692  4692 D klar    : Seite  in 29 ms
+12-24 09:46:26.112  4692  4692 D klar    : Seite  in 16 ms
+12-24 09:46:43.715  6440  6440 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:46:48.140  6603  6603 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 09:46:48.157  6603  6603 I AndroidRuntime: Using default boot image
+12-24 09:46:48.158  6603  6603 I AndroidRuntime: Leaving lock profiling enabled
+12-24 09:46:48.289  6603  6603 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-24 09:46:48.571  4692  4692 D klar    : Seite  in 10 ms
+12-24 09:46:49.179  4692  4692 D klar    : Seite  in 11 ms
+12-24 09:46:49.720  4692  4692 D klar    : Seite looks in 6 ms
+12-24 09:46:50.493  4692  4692 D klar    : Hintergrund in 12 ms
+12-24 09:46:50.496  4692  4692 D klar    : Seite looks in 15 ms
+12-24 09:46:51.077  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:46:51.345  4692  4692 D klar    : Seite tour in 3 ms
+12-24 09:46:52.063  4692  4692 D klar    : Seite gest in 9 ms
+12-24 09:46:57.161  4692  4692 D klar    : Seite  in 46 ms
+12-24 09:46:57.345  4692  4692 D klar    : Seite  in 4 ms
+12-24 09:46:57.351  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:46:57.531  4692  4692 D klar    : Seite tour in 6 ms
+12-24 09:46:57.840  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:47:02.510  4692  4692 D klar    : Seite  in 22 ms
+12-24 09:47:03.033  4692  4692 D klar    : Seite  in 98 ms
+12-24 09:47:03.798  4692  4692 D klar    : Seite gest in 4 ms
+12-24 09:47:11.378  4692  4692 D klar    : Seite  in 6 ms
+12-24 09:47:11.944  4692  4692 D klar    : Seite  in 4 ms
+12-24 09:47:12.201  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:47:12.647  4692  4692 D klar    : Seite gest in 5 ms
+12-24 09:47:19.841  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:47:19.852  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:47:22.554  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:47:23.400  4692  4692 D klar    : Seite  in 50 ms
+12-24 09:47:23.793  4692  4692 D klar    : Seite  in 124 ms
+12-24 09:47:24.138  4692  4692 D klar    : Seite glass in 14 ms
+12-24 09:47:24.978  4692  4692 D klar    : Seite  in 8 ms
+12-24 09:47:25.205  4692  4692 D klar    : Seite home in 5 ms
+12-24 09:47:26.253  4692  4692 D klar    : Seite  in 3 ms
+12-24 09:47:26.256  4692  4692 D klar    : Seite  in 3 ms
+12-24 09:47:26.486  4692  4692 D klar    : Seite tour in 2 ms
+12-24 09:47:27.795  4692  4692 D klar    : Seite gest in 5 ms
+12-24 09:47:32.497  4692  4692 D klar    : Seite  in 21 ms
+12-24 09:47:43.523  4692  4692 D klar    : Seite  in 24 ms
+12-24 09:47:44.235  4692  4692 D klar    : Seite  in 13 ms
+12-24 09:47:44.577  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:47:45.072  4692  4692 D klar    : Seite gest in 5 ms
+12-24 09:47:50.477  4692  4692 D klar    : Seite  in 13 ms
+12-24 09:47:50.483  4692  4692 D klar    : Seite  in 6 ms
+12-24 09:47:54.535  4692  4692 D klar    : Seite  in 8 ms
+12-24 09:47:55.060  4692  4692 D klar    : Seite  in 9 ms
+12-24 09:47:55.671  4692  4692 D klar    : Seite  in 11 ms
+12-24 09:47:56.483  4692  4692 D klar    : Seite icons in 6 ms
+12-24 09:47:57.108  4692  4692 D klar    : Seite  in 6 ms
+12-24 09:47:57.111  4692  4692 D klar    : Seite  in 3 ms
+12-24 09:47:58.392  4692  4692 D klar    : Seite gest in 1 ms
+12-24 09:47:59.593  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:47:59.611  4692  4692 D klar    : Seite  in 18 ms
+12-24 09:47:59.860  4692  4692 D klar    : Seite  in 4 ms
+12-24 09:47:59.864  4692  4692 D klar    : Seite  in 4 ms
+12-24 09:48:04.523  4692  4692 D klar    : Seite  in 6 ms
+12-24 09:48:04.721  4692  4692 D klar    : Seite  in 63 ms
+12-24 09:48:04.963  4692  4692 D klar    : Seite  in 124 ms
+12-24 09:48:05.216  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:48:05.829  4692  4692 D klar    : Seite tour in 10 ms
+12-24 09:48:06.348  4692  4692 D klar    : Seite gest in 2 ms
+12-24 09:48:09.591  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:48:13.420  4692  4692 D klar    : Seite  in 26 ms
+12-24 09:48:14.166  4692  4692 D klar    : Seite  in 12 ms
+12-24 09:48:14.617  4692  4692 D klar    : Seite  in 17 ms
+12-24 09:48:14.844  4692  4692 D klar    : Seite gest in 66 ms
+12-24 09:48:15.200  4692  4692 D klar    : Seite  in 13 ms
+12-24 09:48:15.541  4692  4692 D klar    : Seite gest in 3 ms
+12-24 09:48:19.148  4692  4692 D klar    : Seite  in 151 ms
+12-24 09:48:19.160  4692  4692 D klar    : Seite  in 12 ms
+12-24 09:48:19.590  4692  4692 D klar    : Seite  in 12 ms
+12-24 09:48:19.635  4692  4692 D klar    : Seite  in 45 ms
+12-24 09:48:20.074  6603  6603 I AndroidRuntime: VM exiting with result code 0.
+12-24 09:48:23.203  4692  4692 D klar    : Seite  in 8 ms
+12-24 09:48:23.209  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:48:25.461  4692  4692 D klar    : Seite  in 16 ms
+12-24 09:48:25.494  4692  4692 D klar    : Seite  in 33 ms
+12-24 09:48:27.647  4692  4692 D klar    : Seite  in 19 ms
+12-24 09:48:27.652  4692  4692 D klar    : Seite  in 4 ms
+12-24 09:48:29.860  4692  4692 D klar    : Seite  in 30 ms
+12-24 09:48:29.878  4692  4692 D klar    : Seite  in 17 ms
+12-24 09:48:31.988  4692  4692 D klar    : Seite  in 16 ms
+12-24 09:48:32.000  4692  4692 D klar    : Seite  in 11 ms
+12-24 09:48:34.274  4692  4692 D klar    : Seite  in 13 ms
+12-24 09:48:34.288  4692  4692 D klar    : Seite  in 7 ms
+12-24 09:48:36.373  4692  4692 D klar    : Seite  in 5 ms
+12-24 09:48:36.376  4692  4692 D klar    : Seite  in 3 ms
+12-24 09:48:37.887  4692  4692 D klar    : Seite  in 10 ms
+12-24 09:48:38.092  4692  4692 D klar    : Seite  in 103 ms
+12-24 09:48:40.018  4692  4692 D klar    : Seite  in 12 ms
+12-24 09:48:40.022  4692  4692 D klar    : Seite  in 4 ms
+12-24 09:48:41.935  4692  4692 D klar    : Seite  in 11 ms
+12-24 09:48:42.162  4692  4692 D klar    : Seite  in 27 ms
+12-24 09:48:44.319  4692  4692 D klar    : Seite  in 12 ms
+12-24 09:48:44.333  4692  4692 D klar    : Seite  in 12 ms
+12-24 09:48:46.742  4692  4692 D klar    : Seite  in 11 ms
+12-24 09:48:46.812  4692  4692 D klar    : Seite  in 70 ms
