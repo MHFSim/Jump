@@ -94,9 +94,11 @@ def zur(y=1952): sh(f'input tap 760 {y}'); time.sleep(2)
 def startseite():
     wo('YouTube','Maps','Chrome'); hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Chrome'); tap('Verschieben',w=2); p=find('Neue Seite'); tp(p,1.5); shot('14_verschoben',0); zur(); key(3,2); shot('15_zurueck',.5); wo('YouTube','Maps','Chrome')
 def buendel():
-    hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Settings'); q=find('YouTube'); drag(q[0],q[1],540,1650,'16_ziehen'); shot('17_abgelegt',1); wo('YouTube','Maps','Settings')
-    hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); q=find('YouTube'); z=find('Ordner Google'); drag(q[0],q[1],z[0],z[1],'18_auf_ordner'); shot('18b_im_ordner',.2); zur(); wo('YouTube','Maps')
-    hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Mehr',w=2); shot('18_mehr',.5); tap('Ordner erstellen',w=2); shot('19_ordner',.5); wo()
+    hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Settings'); q=find('YouTube'); drag(q[0],q[1],540,1650); shot('17_abgelegt',.5); wo('YouTube','Maps','Settings')
+    hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Verschieben',w=2); p=find('Dock'); tp(p,1.5); shot('18_dock_voll',0); wo('YouTube','Maps'); key(3,2)
+    hold(*find('Chrome')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Photos'); p=find('Entfernen'); tp(p,1.5); shot('19_dock_leer',0); hold(*find('YouTube')); time.sleep(1); tap('Mehrere auswählen',w=2); tap('Maps'); tap('Verschieben',w=2); p=find('Dock'); tp(p,1.5); shot('19b_im_dock',0); wo('YouTube','Maps'); key(3,2)
+def dazu():
+    hold(980,1500); time.sleep(1.5); tap('Apps hinzufügen',w=2); tap('Calendar'); tap('Camera'); tap('Clock'); shot('26_hinzu',.5); tap('Fertig',w=2.5); shot('27_dazu',.5); hold(980,1500); time.sleep(1.5); tap('Anordnung sperren',w=1.5); hold(*find('Calendar')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('28_gesperrt',.5); key(4,1); hold(980,1500); time.sleep(1.5); tap('Anordnung entsperren',w=1.5)
 def ordner():
     f=find('Ordner Google'); tp(f,2); hold(*find('Gmail')); time.sleep(1); tap('Mehrere auswählen',w=2); shot('20_im_ordner',.5); tap('Drive'); p=find('Entfernen'); tp(p,1.2); shot('21_entfernt',0); zur(); tp(find('Ordner Google'),2); shot('21b_wieder',.5); key(4,1.5)
 def flaeche():
@@ -116,6 +118,6 @@ def affe(n,seed,anz):
     x=sh(f'monkey -p {P} --pct-syskeys 0 --throttle 70 -s {seed} -v {anz}',420); open(O+f'/monkey{n}.txt','w').write(x[-900:]); L('AFFE',n,'fertig' if 'Monkey finished' in x else 'ABGEBROCHEN'); key(3,3)
 time.sleep(5); key(3,3); tap('Fertig'); dismiss()
 if A=='34': r=sp.run(['adb','install','-r','KlarLauncher.apk'],capture_output=True,text=True); L('update',r.stdout); time.sleep(3); key(3,8); dismiss()
-for f in [startseite,buendel,ordner,flaeche,liste,ziehen_liste,versteckt]: step(f)
-hold(980,1500); time.sleep(1); tap('Mehrere auswählen',w=2); affe(1,7,1500); sw(540,1700,540,900,300); affe(2,99,1500); shot('90_ende',2); measure('Seiten wischen',sweep)
+for f in [buendel,dazu,ordner,liste]: step(f)
+hold(980,1500); time.sleep(1); tap('Mehrere auswählen',w=2); affe(1,31,2000); sw(540,1700,540,900,300); affe(2,32,2000); shot('90_ende',2); measure('Seiten wischen',sweep)
 open(O+'/crash.txt','w').write(sh('logcat -d -b crash')); open(O+'/logcat.txt','w').write(sh('logcat -d | grep -E " klar |AndroidRuntime|ANR in" | tail -120'))
