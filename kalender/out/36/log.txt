@@ -1,0 +1,164 @@
+install alt11.apk Performing Streamed Install
+Success
+--- alt
+--- anmelden
+install KlarKalender.apk Performing Streamed Install
+Success
+01_anmelden pid 4210 app.klar.kalender/.Join t8}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Neues Handy']
+02_ohne_name pid 4210 app.klar.kalender/.Join t8}
+03_tastatur pid 4210 app.klar.kalender/.Join t8}
+04_falscher_code pid 4210 app.klar.kalender/.Join t8}
+OK     falscher Code gemeldet
+05_offline pid 4210 app.klar.kalender/.Join t8}
+OK     Server weg wird gemeldet
+06_drin pid 4210 app.klar.kalender/.Join t8}
+  Texte ['Klar Kalender', 'Max', '1357', 'Diesen Namen gibt es schon', 'Los geht’s', 'Neues Handy', 'Vorerst ohne Partner-Kalender']
+[]
+FEHLT  Altbestand und Aufgabe am Server
+OK     erstes Mitglied verwaltet
+FEHLT  Dienste am Server
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- zweite
+FEHLT  Anna sieht Dienstplan
+FEHLT  kommt live an, Sekunden: None
+10_zahl_am_reiter pid 4210 app.klar.kalender/.Join t8}
+OK     nicht im privaten Kalender
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- wischen
+NICHT GEFUNDEN Monatsansicht
+FEHLER wischen TypeError("'NoneType' object is not subscriptable")
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- eintragen
+NICHT GEFUNDEN Eintragen
+20_auswahl pid 4210 app.klar.kalender/.Join t8}
+21_schnell pid 4210 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Schnell eintragen
+22_drin pid 4210 app.klar.kalender/.Join t8}
+FEHLT  Kino beim Partner
+NICHT GEFUNDEN Heute
+NICHT GEFUNDEN Eintragen
+NICHT GEFUNDEN Termin
+23_formular pid 4210 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Partner
+24_privat pid 4210 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Fertig
+FEHLT  Essen privat ('Partner', 'e', 'Zahnarzt Anna', 2, 2)
+FEHLT  zeigt danach privat
+NICHT GEFUNDEN Privater Kalender
+NICHT GEFUNDEN Heute
+NICHT GEFUNDEN Eintragen
+NICHT GEFUNDEN Aufgabe
+NICHT GEFUNDEN Speichern
+25_aufgabe pid 4210 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- neuzugang
+30_vorher pid 4210 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Neu
+31_neu pid 4210 app.klar.kalender/.Join t8}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Neues Handy']
+FEHLT  nur Partner-Einträge
+FEHLT  erscheint, während Neu offen ist
+32_live pid 4210 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Termine
+33_termine pid 4210 app.klar.kalender/.Join t8}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Neues Handy']
+NICHT GEFUNDEN Partner-Kalender
+34_termine_privat pid 4210 app.klar.kalender/.Join t8}
+FEHLT  Altaufgabe da
+NICHT GEFUNDEN Offen
+35_erledigt pid 4210 app.klar.kalender/.Join t8}
+FEHLT  erledigt am Server
+NICHT GEFUNDEN Neu
+36_neu_gelesen pid 4210 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- aendern
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Zahnarzt Anna
+40_bearbeiten pid 4210 app.klar.kalender/.Join t8}
+FEHLT  Ersteller steht da
+NICHT GEFUNDEN Fertig
+FEHLT  Änderung am Server ('Partner', 'e', 'Live dazu', 2, 2)
+OK     Löschen kommt an
+41_geloescht pid 4210 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- offline
+NICHT GEFUNDEN Monat
+NICHT GEFUNDEN Heute
+NICHT GEFUNDEN Eintragen
+NICHT GEFUNDEN Schnell eintragen
+45_ohne_netz pid 4210 app.klar.kalender/.Join t8}
+FEHLT  Pfeil für nicht gesendet
+FEHLT  nachgeholt, Sekunden: None
+OK     Pfeil weg
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- hintergrund
+FEHLT  Meldung im Hintergrund None
+
+46_meldung pid 4210 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+Prozess beendet
+FEHLT  … auch wenn die App beendet war
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- einst
+NICHT GEFUNDEN Monat
+NICHT GEFUNDEN Einstellungen
+50_einst pid 8008 app.klar.kalender/.Join t8}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Neues Handy']
+NICHT GEFUNDEN Umzugscode
+51_umzugscode pid 8008 app.klar.kalender/.Join t8}
+FEHLT  Umzugscode angezeigt
+NICHT GEFUNDEN Kopieren
+NICHT GEFUNDEN Max
+52_name pid 8008 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Speichern
+53_umbenannt pid 8008 app.klar.kalender/.Join t8}
+FEHLT  Name geändert
+54_einst_unten pid 8008 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Dienste für Partner sichtbar
+OK     Dienste verborgen
+NICHT GEFUNDEN Dienste für Partner sichtbar
+FEHLT  Dienste wieder da
+55_einst_ende pid 8008 app.klar.kalender/.Join t8}
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- umzug
+60_umzug pid 8567 app.klar.kalender/.Join t9}
+61_wieder_da pid 8567 app.klar.kalender/.Main t9}
+[('Yoga', True), ('Live dazu', True), ('Hallo Hintergrund', True), ('Prozess war weg', True)]
+OK     alles wieder da, nichts doppelt 4 5
+--- partnerin
+65_eva_privat pid 8868 app.klar.kalender/.Main t10}
+OK     Eva sieht nichts Privates 4
+66_eva_partner pid 8868 app.klar.kalender/.Main t10}
+67_eva_auswahl pid 8868 app.klar.kalender/.Main t10}
+68_eva_einst pid 8868 app.klar.kalender/.Main t10}
+OK     Entfernte landet bei der Anmeldung 2.9
+69_entfernt pid 8868 app.klar.kalender/.Join t10}
+OK     Partner-Einträge vom Handy weg
+--- zufall
+ZUFALLSTEST 1 fertig
+  pid 8868
+NICHT GEFUNDEN Neu
+ZUFALLSTEST 2 fertig
+  pid 9450
+ZUFALLSTEST 3 fertig
+  pid 9686
+90_ende pid 9836 app.klar.kalender/.Main t14}
+Absturz: 0
