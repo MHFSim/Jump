@@ -1,0 +1,176 @@
+sdk 34 root 0 Physical size: 1080x2400
+  entpackt 
+Medien 83 3
+install KlarGalerie.apk Performing Streamed Install
+Success
+[24 s]
+--- fotos
+05_fotos pid 4631
+  Texte ['Video, 0:04, 25. Dezember 2026', 'Video, 0:06, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Screenshot, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Fotos', '83 Fotos  ·  3 Videos', 'Suchen', 'Einstellungen', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+06_fotos_unten pid 4631
+[46 s]
+--- ed_schnitt
+e01_editor pid 4631
+  Texte ['Schließen', 'Rückgängig', 'Wiederholen', 'Vergleichen', 'Speichern', 'Bildfläche', 'Geraderücken 0°', 'Drehen', 'Spiegeln', 'Frei', 'Original', '1:1', '4:3', '3:4', 'Zuschneiden', 'Zuschneiden', 'Anpassen', 'Anpassen', 'Filter', 'Filter', 'Zeichnen', 'Zeichnen', 'Text', 'Text', 'Verpixeln', 'Verpixeln', 'Zurück', '23. Dezember', '10:00  ·  Kamera', 'Infos', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+OK     Ecke am Rand gezogen, keine Zurück-Geste
+e02_ecke pid 4631
+e03_gerade pid 4631
+e04_quadrat pid 4631
+e05_gedreht pid 4631
+e06_gespiegelt pid 4631
+e07_zoom pid 4631
+e08_rueckgaengig pid 4631
+  12-25 10:42:40.929  4631  4631 D klar    : Editor PERSON.jpg: 1500×1125, Vorschau 1500×1125
+[112 s]
+--- ed_farbe
+e10_automatisch pid 4631
+NICHT GEFUNDEN Kontrast
+NICHT GEFUNDEN Lichter
+e11_angepasst pid TOT
+NICHT GEFUNDEN Sättigung
+NICHT GEFUNDEN Wärme
+NICHT GEFUNDEN Schärfe
+NICHT GEFUNDEN Vignette
+e12_angepasst2 pid TOT
+FEHLER ed_farbe TypeError("'NoneType' object is not subscriptable")
+[160 s]
+--- ed_filter
+NICHT GEFUNDEN Filter
+e20_filter pid TOT
+NICHT GEFUNDEN Kino
+e21_Kino pid TOT
+NICHT GEFUNDEN Tusche
+e21_Tusche pid TOT
+e22_staerke pid TOT
+NICHT GEFUNDEN Rückgängig
+NICHT GEFUNDEN Rückgängig
+[182 s]
+--- ed_malen
+NICHT GEFUNDEN Zeichnen
+NICHT GEFUNDEN Rot
+NICHT GEFUNDEN Marker
+NICHT GEFUNDEN Gelb
+e30_gemalt pid TOT
+NICHT GEFUNDEN Radierer
+e31_radiert pid TOT
+[205 s]
+--- ed_text
+NICHT GEFUNDEN Text
+NICHT GEFUNDEN Text hinzufügen
+e40_eingabe pid TOT
+NICHT GEFUNDEN Fertig
+e41_text pid TOT
+NICHT GEFUNDEN Gelb
+NICHT GEFUNDEN Hintergrund
+FEHLER ed_text TypeError("'NoneType' object is not subscriptable")
+[224 s]
+--- ed_pixel
+NICHT GEFUNDEN Verpixeln
+FEHLER ed_pixel TypeError("'NoneType' object is not subscriptable")
+[230 s]
+--- ed_kopie
+e59_vor_speichern pid TOT
+NICHT GEFUNDEN Speichern
+e60_speichern pid TOT
+NICHT GEFUNDEN Als Kopie speichern
+e61_kopie pid TOT
+  
+    Row: 0 _id=1000000068, _display_name=PERSON.jpg, relative_path=DCIM/Camera/, width=1500, height=1125, orientation=0, datetaken=1798020000000, mime_type=image/jpeg, _size=62497
+OK     Original unverändert
+FEHLT  Kopie im selben Album, gleiches Datum
+  Texte ['Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Predicted app: Klar Galerie', 'Klar Galerie', 'Search', 'Google app', 'Voice search', 'Google Lens']
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome']
+fehler_ed_kopie pid TOT
+[254 s]
+--- ed_verwerfen
+    Row: 0 _id=1000000068, _display_name=PERSON.jpg, relative_path=DCIM/Camera/, width=1500, height=1125, orientation=0, datetaken=1798020000000, mime_type=image/jpeg, _size=62497
+e62_verwerfen pid 7450
+OK     Editor bleibt offen
+    Row: 0 _id=1000000068, _display_name=PERSON.jpg, relative_path=DCIM/Camera/, width=1500, height=1125, orientation=0, datetaken=1798020000000, mime_type=image/jpeg, _size=62497
+OK     verworfen, nichts gespeichert
+[296 s]
+--- ed_ersetzen
+    Row: 0 _id=1000000053, _display_name=IMG_12_0.jpg, relative_path=DCIM/Camera/, width=900, height=1200, orientation=0, datetaken=1797410160000, mime_type=image/jpeg, _size=77609
+  Systemabfrage: Deny
+OK     Ersetzen abgelehnt: Original unverändert
+  Systemabfrage: Allow
+e63_ersetzt pid 7450
+  12-25 10:47:26.245  7450  7471 D klar    : Export IMG_12_0.jpg: 1200×900 122526 Byte, voll, 398 ms
+12-25 10:47:26.283  7450  7471 D klar    : Ersetzt, geprüft: IMG_12_0.jpg
+12-25 10:47:26.283  7450  7450 D klar    : Gespeichert ersetzt 1000000053
+    Row: 0 _id=1000000053, _display_name=IMG_12_0.jpg, relative_path=DCIM/Camera/, width=1200, height=900, orientation=0, datetaken=1797410160000, mime_type=image/jpeg, _size=122526
+OK     ersetzt: gleiche Nummer und gleiches Datum
+OK     Maße gedreht
+OK     Sicherung aufgeräumt
+[358 s]
+--- ed_gross
+e70_21mp pid 7450
+e71_21mp_fertig pid 7450
+  12-25 10:47:26.245  7450  7471 D klar    : Export IMG_12_0.jpg: 1200×900 122526 Byte, voll, 398 ms
+12-25 10:47:52.779  7450  7450 D klar    : Editor GROSS.jpg: 4000×5200, Vorschau 1240×1612
+12-25 10:48:13.334  7450  7471 D klar    : Export GROSS.jpg: 4000×5200 1952618 Byte, voll, 2873 ms
+    Row: 0 _id=1000000023, _display_name=GROSS.jpg, relative_path=Pictures/Drehung/, width=5200, height=4000, orientation=90, datetaken=1798178400000, mime_type=image/jpeg, _size=870066
+    Row: 1 _id=1000000109, _display_name=GROSS_bearbeitet_104813.jpg, relative_path=Pictures/Drehung/, width=4000, height=5200, orientation=0, datetaken=1798178400000, mime_type=image/jpeg, _size=1952618
+OK     21 MP voll und aufrecht
+OK     21 MP Original unverändert
+e72_50mp pid 7450
+e73_50mp_fertig pid 7450
+  12-25 10:48:13.334  7450  7471 D klar    : Export GROSS.jpg: 4000×5200 1952618 Byte, voll, 2873 ms
+12-25 10:48:45.265  7450  7450 D klar    : Editor F50MP.jpg: 8160×6120, Vorschau 1633×1225
+12-25 10:49:03.765  7450  7471 D klar    : Export F50MP.jpg: 8160×6120 1367666 Byte, voll, 3621 ms
+    Row: 0 _id=1000000067, _display_name=F50MP.jpg, relative_path=DCIM/Camera/, width=8160, height=6120, orientation=0, datetaken=1798016400000, mime_type=image/jpeg, _size=1067254
+    Row: 1 _id=1000000110, _display_name=F50MP_bearbeitet_104903.jpg, relative_path=DCIM/Camera/, width=8160, height=6120, orientation=0, datetaken=1798016400000, mime_type=image/jpeg, _size=1367666
+OK     50 MP voll
+OK     50 MP Original unverändert
+[474 s]
+--- ed_formate
+e74_heic pid 7450
+NICHT GEFUNDEN Original ersetzen
+OK     HEIC: kein Ersetzen angeboten
+    Row: 0 _id=1000000069, _display_name=HEIF.heic, relative_path=DCIM/Camera/, width=1600, height=1200, orientation=0, datetaken=1798023600000, mime_type=image/heic, _size=36835
+    Row: 1 _id=1000000111, _display_name=HEIF_bearbeitet_105002.jpg, relative_path=DCIM/Camera/, width=1600, height=1200, orientation=0, datetaken=1798023600000, mime_type=image/jpeg, _size=92716
+OK     HEIC als JPEG
+e75_png pid 7450
+    Row: 0 _id=1000000024, _display_name=KLARSICHT.png, relative_path=Pictures/Drehung/, width=900, height=900, orientation=NULL, datetaken=NULL, mime_type=image/png, _size=8559
+    Row: 1 _id=1000000112, _display_name=KLARSICHT_bearbeitet_105037.png, relative_path=Pictures/Drehung/, width=900, height=900, orientation=0, datetaken=1798023600000, mime_type=image/png, _size=8854
+OK     PNG bleibt PNG
+e76_gif pid 7450
+  Treffer ['Foto, 25. Dezember 2026', 'Zurück', 'Suche', '1 Foto', 'kreis', 'Alle']
+NICHT GEFUNDEN Bearbeiten
+OK     GIF ohne Bearbeiten
+  Mehr ['Foto', 'In Album', 'Sperren', 'Als Hintergrund', 'Mit anderer App bearbeiten']
+[578 s]
+--- ed_video
+e80_video pid 7450
+  Texte ['Schließen', 'Als Kopie speichern', '0:00,0 – 0:08,0   ·   0:08,0', 'Ausschnitt', 'Abspielen', 'Abspielen', 'Ton an', 'Ton an', 'Drehen', 'Drehen', 'Abspielen', 'Zurück', '20. Dezember', '10:00  ·  Kamera', 'Infos', 'Wiedergabe', '0:00', 'Position', '0:08', 'Ton', 'Schleife', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+e81_anfang pid 7450
+e82_ende pid 7450
+NICHT GEFUNDEN Abspielen
+e83_spielt pid 7450
+NICHT GEFUNDEN Drehen
+e84_gedreht pid 7450
+NICHT GEFUNDEN Als Kopie speichern
+e85_fertig pid 7450
+  12-25 10:50:02.443  7450  7450 D klar    : Gespeichert Kopie 1000000111
+12-25 10:50:37.312  7450  7450 D klar    : Gespeichert Kopie 1000000112
+12-25 10:51:32.498  7450  7450 D klar    : Video-Editor VID_3.mp4: 1280×720, 8000 ms, 8 Schlüsselbilder, Ton true
+Row: 0 _display_name=VID_3.mp4, duration=8023, orientation=0, datetaken=1797760800000, width=1280, height=720, relative_path=DCIM/Camera/
+OK     Video-Original unverändert
+NICHT GEFUNDEN Suchen
+FEHLER ed_video IndexError('list index out of range')
+NICHT GEFUNDEN Einstellungen
+  Neustart []
+fehler_ed_video pid TOT
+[690 s]
+--- ed_quer
+NICHT GEFUNDEN Suchen
+FEHLER ed_quer IndexError('list index out of range')
+NICHT GEFUNDEN Einstellungen
+  Neustart []
+fehler_ed_quer pid TOT
+[697 s]
+--- ed_zufall
+NICHT GEFUNDEN Suchen
+FEHLER ed_zufall IndexError('list index out of range')
+Absturz: 
