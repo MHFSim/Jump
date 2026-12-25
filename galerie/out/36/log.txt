@@ -1,0 +1,241 @@
+sdk 36 root 0 Physical size: 1080x2400
+  entpackt 
+Medien 83 3
+install KlarGalerie.apk Performing Streamed Install
+Success
+[52 s]
+--- fotos
+05_fotos pid 3972
+  Texte ['Video, 0:04, 25. Dezember 2026', 'Video, 0:06, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Screenshot, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Fotos', '83 Fotos  ·  3 Videos', 'Suchen', 'Einstellungen', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+06_fotos_unten pid 3972
+[75 s]
+--- betrachter
+  Kacheln 23
+11_betrachter pid 3972
+  Texte ['Zurück', 'Heute', '08:00  ·  Kamera', 'Infos', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+12_gewischt pid 3972
+13_doppeltipp pid 3972
+14_verschoben pid 3972
+15_mit_leiste pid 3972
+16_infos pid 3972
+  Texte ['Infos', 'Freitag, 25. Dezember 2026', '07:06 Uhr', 'DREH_6.jpg', '1,1 MP  ·  900 × 1200  ·  28 KB', 'Klar Testkamera', 'f/1,8  ·  1/250 s  ·  6,3 mm  ·  ISO 100', 'Drehung', '/storage/emulated/0/Pictures/Drehung/DREH_6.jpg']
+18_geschlossen pid 3972
+[113 s]
+--- sperren
+  vorher ['2965c4dd68da442667e6c77ad59100dad40539cd', 'e20f4a23d3f13c37813a78de5550b017b32a8b58'] Row: 0 _display_name=IMG_08_0.jpg, relative_path=DCIM/Camera/, datetaken=1797870240000, date_modified=1797870240, is_favorite=0, _size=24409
+62_x pid 3972
+  Treffer ['Foto, 21. Dezember 2026', 'Zurück', 'Suche', '1 Foto', 'img_08_0', 'Alle']
+63_keine_displaysperre pid 3972
+Pin set to '1234'
+64_hinweis pid 3972
+  Texte ['Sperren', 'Beim Deinstallieren der App oder beim Löschen der App-Daten werden gesperrte Dateien gelöscht.', 'Abbrechen', 'Sperren']
+65_loeschabfrage pid 3972
+  private Kopie total 60
+drwx------ 2 u0_a216 u0_a216  4096 2026-12-25 10:24 .
+drwxrwx--x 3 u0_a216 u0_a216  4096 2026-12-25 10:23 ..
+-rw------- 1 u0_a216 u0_a216   321 2026-12-25 10:24 index.json
+-rw------- 1 u0_a216 u0_a216 24409 2026-12-21 16:24 v1798194292036000.bin
+-rw------- 1 u0_a216 u0_a216   319 2026-12-25 10:24 v1798194292036000.json
+2965c4dd68da442667e6c77ad59100dad40539cd  /data/data/app.klar.galerie/files/vault/v1798194292036000.bin
+  Systemabfrage: Deny
+  pid 3972 Meldung: []
+OK     abgelehnt: Original da
+OK     abgelehnt: private Kopie weg ['index.json']
+NICHT GEFUNDEN Sperren
+  Systemabfrage: Allow
+  pid 3972 Meldung: ['Nichts gefunden']
+OK     Original gelöscht
+OK     Prüfsumme der Kopie
+66_x pid 3972
+  Treffer ['Video, 0:04, 25. Dezember 2026', 'Zurück', 'Suche', '1 Video', 'vid_2', 'Alle']
+  Systemabfrage: Allow
+OK     Video gesperrt
+[{"n":1798194314312000,"name":"IMG_08_0.jpg","mime":"image\/jpeg","video":false,"album":"Kamera","path":"DCIM\/Camera\/","time":1797870240000,"mod":1797870240,"w":1200,"h":900,"rot":0,"size":24409,"dur":0,"fav":false,"sha":"0fae8a0bca88b14ec86b7e746b0e386e5dc13e2dca2a9d0252138acb660be07c","src":35,"open":false,"boot":1},{"n":1798194345188000,"name":"VID_2.mp4","mime":"video\/mp4","video":true,"album":"Kamera","path":"DCIM\/Camera\/","time":1798203720000,"mod":1798203720,"w":720,"h":1280,"rot":0,"size":87831,"dur":4000,"fav":false,"sha":"3e29e4c9a63f640f9b06621839d5d7c11e2142e650564881997734f798fa89ba","src":56,"open":false,"boot":1}]
+   vityRecord{174345207 u0 com.android.settings/.password.ConfirmDeviceCredentialActivity t8}
+67_gesperrt_offen pid 3972
+  secure SECURE
+  Inhalt ['Video, 0:04, 25. Dezember 2026', 'Foto, 21. Dezember 2026']
+  Betrachter ['Abspielen', 'Zurück', 'Heute', '13:02  ·  Kamera', 'Infos', 'Wiedergabe', '0:00', 'Position', '0:04', 'Ton', 'Schleife', 'Entsperren', 'Entsperren', 'Diashow']
+68_wieder_zu pid 3972
+OK     nach Verlassen zu
+   12-25 10:26:33.279  6506  6523 D klar    : Gesperrt: Verzeichnis neu aufgebaut, 2 Dateien
+OK     Wiederaufbau [('Video, 0:04, 25. Dezember 2026', 148, 595), ('Foto, 21. Dezember 2026', 148, 982)]
+  pid 6506 Meldung: ['Gesperrt', 'Keine gesperrten Fotos', 'Favoriten', 'Favoriten']
+OK     Foto zurück, bitgleich
+OK     Video zurück, bitgleich
+  nachher Row: 0 _display_name=IMG_08_0.jpg, relative_path=DCIM/Camera/, datetaken=1797870240000, date_modified=1797870240, is_favorite=0, _size=24409 Row: 0 _display_name=VID_2.mp4, relative_path=DCIM/Camera/, datetaken=NULL, date_modified=1798203720, is_favorite=0, _size=87831
+OK     Bereich leer ['index.json']
+[295 s]
+--- ed_schnitt
+e01_editor pid 6506
+  Texte ['Schließen', 'Rückgängig', 'Wiederholen', 'Vergleichen', 'Speichern', 'Bildfläche', 'Geraderücken 0°', 'Drehen', 'Spiegeln', 'Frei', 'Original', '1:1', '4:3', '3:4', 'Zuschneiden', 'Zuschneiden', 'Anpassen', 'Anpassen', 'Filter', 'Filter', 'Zeichnen', 'Zeichnen', 'Text', 'Text', 'Verpixeln', 'Verpixeln', 'Zurück', '23. Dezember', '10:00  ·  Kamera', 'Infos', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+e02_ecke pid 6506
+  Regler fehlt Geraderücken 0°
+e03_gerade pid 6506
+NICHT GEFUNDEN 1:1
+e04_quadrat pid 6506
+NICHT GEFUNDEN Drehen
+e05_gedreht pid 6506
+NICHT GEFUNDEN Spiegeln
+e06_gespiegelt pid 6506
+e07_zoom pid 6506
+NICHT GEFUNDEN Rückgängig
+NICHT GEFUNDEN Rückgängig
+NICHT GEFUNDEN Rückgängig
+e08_rueckgaengig pid 6506
+NICHT GEFUNDEN Wiederholen
+  12-25 10:27:31.693  6506  6506 D klar    : Editor PERSON.jpg: 1500×1125, Vorschau 1500×1125
+[352 s]
+--- ed_farbe
+NICHT GEFUNDEN Anpassen
+NICHT GEFUNDEN Automatisch
+e10_automatisch pid 6506
+NICHT GEFUNDEN Rückgängig
+NICHT GEFUNDEN Helligkeit
+NICHT GEFUNDEN Kontrast
+NICHT GEFUNDEN Lichter
+e11_angepasst pid 6506
+NICHT GEFUNDEN Sättigung
+NICHT GEFUNDEN Wärme
+NICHT GEFUNDEN Schärfe
+NICHT GEFUNDEN Vignette
+e12_angepasst2 pid 6506
+FEHLER ed_farbe TypeError("'NoneType' object is not subscriptable")
+[397 s]
+--- ed_filter
+NICHT GEFUNDEN Filter
+e20_filter pid 6506
+NICHT GEFUNDEN Kino
+e21_Kino pid 6506
+NICHT GEFUNDEN Tusche
+e21_Tusche pid 6506
+e22_staerke pid 6506
+NICHT GEFUNDEN Rückgängig
+NICHT GEFUNDEN Rückgängig
+[417 s]
+--- ed_malen
+NICHT GEFUNDEN Zeichnen
+NICHT GEFUNDEN Rot
+NICHT GEFUNDEN Marker
+NICHT GEFUNDEN Gelb
+e30_gemalt pid 6506
+NICHT GEFUNDEN Radierer
+e31_radiert pid 6506
+[438 s]
+--- ed_text
+NICHT GEFUNDEN Text
+NICHT GEFUNDEN Text hinzufügen
+e40_eingabe pid 6506
+NICHT GEFUNDEN Fertig
+e41_text pid 6506
+NICHT GEFUNDEN Gelb
+NICHT GEFUNDEN Hintergrund
+FEHLER ed_text TypeError("'NoneType' object is not subscriptable")
+[457 s]
+--- ed_pixel
+NICHT GEFUNDEN Verpixeln
+FEHLER ed_pixel TypeError("'NoneType' object is not subscriptable")
+[463 s]
+--- ed_kopie
+e59_vor_speichern pid 6506
+NICHT GEFUNDEN Speichern
+e60_speichern pid 6506
+NICHT GEFUNDEN Als Kopie speichern
+e61_kopie pid 6506
+  
+    Row: 0 _id=58, _display_name=PERSON.jpg, relative_path=DCIM/Camera/, width=1500, height=1125, orientation=0, datetaken=1798020000000, mime_type=image/jpeg, _size=62497
+OK     Original unverändert
+FEHLT  Kopie im selben Album, gleiches Datum
+  Texte ['Zurück', 'Suche', 'personUrlaub', 'Alle', 'Fotos', 'Videos', 'Screenshots', 'Nichts gefunden']
+[480 s]
+--- ed_verwerfen
+    Row: 0 _id=58, _display_name=PERSON.jpg, relative_path=DCIM/Camera/, width=1500, height=1125, orientation=0, datetaken=1798020000000, mime_type=image/jpeg, _size=62497
+e62_verwerfen pid 6506
+OK     Editor bleibt offen
+    Row: 0 _id=58, _display_name=PERSON.jpg, relative_path=DCIM/Camera/, width=1500, height=1125, orientation=0, datetaken=1798020000000, mime_type=image/jpeg, _size=62497
+OK     verworfen, nichts gespeichert
+[524 s]
+--- ed_ersetzen
+    Row: 0 _id=43, _display_name=IMG_12_0.jpg, relative_path=DCIM/Camera/, width=900, height=1200, orientation=0, datetaken=1797410160000, mime_type=image/jpeg, _size=77609
+  Systemabfrage: Deny
+OK     Ersetzen abgelehnt: Original unverändert
+  Systemabfrage: Allow
+e63_ersetzt pid 6506
+  12-25 10:31:56.988  6506  6523 D klar    : Export IMG_12_0.jpg: 1200×900 122526 Byte, voll, 551 ms
+12-25 10:31:57.102  6506  6523 D klar    : Ersetzt, geprüft: IMG_12_0.jpg
+12-25 10:31:57.103  6506  6506 D klar    : Gespeichert ersetzt 43
+    Row: 0 _id=43, _display_name=IMG_12_0.jpg, relative_path=DCIM/Camera/, width=1200, height=900, orientation=0, datetaken=1797410160000, mime_type=image/jpeg, _size=122526
+OK     ersetzt: gleiche Nummer und gleiches Datum
+OK     Maße gedreht
+OK     Sicherung aufgeräumt
+[587 s]
+--- ed_gross
+e70_21mp pid 6506
+e71_21mp_fertig pid 6506
+  12-25 10:31:56.988  6506  6523 D klar    : Export IMG_12_0.jpg: 1200×900 122526 Byte, voll, 551 ms
+12-25 10:32:22.914  6506  6506 D klar    : Editor GROSS.jpg: 4000×5200, Vorschau 1240×1612
+12-25 10:32:44.048  6506  6523 D klar    : Export GROSS.jpg: 4000×5200 1952618 Byte, voll, 3676 ms
+    Row: 0 _id=104, _display_name=GROSS.jpg, relative_path=Pictures/Drehung/, width=5200, height=4000, orientation=90, datetaken=1798178400000, mime_type=image/jpeg, _size=870066
+    Row: 1 _id=112, _display_name=GROSS_bearbeitet_103244.jpg, relative_path=Pictures/Drehung/, width=4000, height=5200, orientation=0, datetaken=1798178400000, mime_type=image/jpeg, _size=1952618
+OK     21 MP voll und aufrecht
+OK     21 MP Original unverändert
+e72_50mp pid 6506
+e73_50mp_fertig pid 6506
+  12-25 10:32:44.048  6506  6523 D klar    : Export GROSS.jpg: 4000×5200 1952618 Byte, voll, 3676 ms
+12-25 10:33:14.918  6506  6506 D klar    : Editor F50MP.jpg: 8160×6120, Vorschau 1633×1225
+12-25 10:33:34.839  6506  6523 D klar    : Export F50MP.jpg: 8160×6120 1367666 Byte, voll, 5054 ms
+    Row: 0 _id=57, _display_name=F50MP.jpg, relative_path=DCIM/Camera/, width=8160, height=6120, orientation=0, datetaken=1798016400000, mime_type=image/jpeg, _size=1067254
+    Row: 1 _id=113, _display_name=F50MP_bearbeitet_103334.jpg, relative_path=DCIM/Camera/, width=8160, height=6120, orientation=0, datetaken=1798016400000, mime_type=image/jpeg, _size=1367666
+OK     50 MP voll
+OK     50 MP Original unverändert
+[701 s]
+--- ed_formate
+e74_heic pid 6506
+NICHT GEFUNDEN Original ersetzen
+OK     HEIC: kein Ersetzen angeboten
+    Row: 0 _id=59, _display_name=HEIF.heic, relative_path=DCIM/Camera/, width=1600, height=1200, orientation=0, datetaken=1798023600000, mime_type=image/heic, _size=36835
+    Row: 1 _id=114, _display_name=HEIF_bearbeitet_103432.jpg, relative_path=DCIM/Camera/, width=1600, height=1200, orientation=0, datetaken=1798023600000, mime_type=image/jpeg, _size=92716
+OK     HEIC als JPEG
+e75_png pid 6506
+    Row: 0 _id=105, _display_name=KLARSICHT.png, relative_path=Pictures/Drehung/, width=900, height=900, orientation=NULL, datetaken=NULL, mime_type=image/png, _size=8559
+    Row: 1 _id=115, _display_name=KLARSICHT_bearbeitet_103505.png, relative_path=Pictures/Drehung/, width=900, height=900, orientation=0, datetaken=1798023600000, mime_type=image/png, _size=8854
+OK     PNG bleibt PNG
+e76_gif pid 6506
+  Treffer ['Foto, 25. Dezember 2026', 'Zurück', 'Suche', '1 Foto', 'kreis', 'Alle']
+NICHT GEFUNDEN Bearbeiten
+OK     GIF ohne Bearbeiten
+  Mehr ['Foto', 'In Album', 'Sperren', 'Als Hintergrund', 'Mit anderer App bearbeiten']
+[803 s]
+--- ed_video
+e80_video pid 6506
+  Texte ['Schließen', 'Als Kopie speichern', '0:00,0 – 0:08,0   ·   0:08,0', 'Ausschnitt', 'Abspielen', 'Abspielen', 'Ton an', 'Ton an', 'Drehen', 'Drehen', 'Abspielen', 'Zurück', '20. Dezember', '10:00  ·  Kamera', 'Infos', 'Wiedergabe', '0:00', 'Position', '0:08', 'Ton', 'Schleife', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+e81_anfang pid 6506
+e82_ende pid 6506
+NICHT GEFUNDEN Abspielen
+e83_spielt pid 6506
+NICHT GEFUNDEN Drehen
+e84_gedreht pid 6506
+NICHT GEFUNDEN Als Kopie speichern
+e85_fertig pid 6506
+  12-25 10:34:32.178  6506  6506 D klar    : Gespeichert Kopie 114
+12-25 10:35:05.689  6506  6506 D klar    : Gespeichert Kopie 115
+12-25 10:35:59.299  6506  6506 D klar    : Video-Editor VID_3.mp4: 1280×720, 8000 ms, 8 Schlüsselbilder, Ton true
+Row: 0 _display_name=VID_3.mp4, duration=8000, orientation=0, datetaken=1797760800000, width=1280, height=720, relative_path=DCIM/Camera/
+OK     Video-Original unverändert
+NICHT GEFUNDEN Suchen
+FEHLER ed_video IndexError('list index out of range')
+NICHT GEFUNDEN Einstellungen
+  Neustart []
+fehler_ed_video pid 6506
+[874 s]
+--- ed_quer
+e90_quer pid 10984
+e91_hoch pid 10984
+  UI-Zeit Filterstärke ziehen: 40 Bilder, Median 0.8 ms, 90 % 5.4, 99 % 8.0, max 8.0
+  UI-Zeit Zeichnen: 60 Bilder, Median 0.4 ms, 90 % 4.3, 99 % 50.5, max 50.5
+  UI-Zeit Zuschneide-Zoom: 68 Bilder, Median 0.5 ms, 90 % 2.3, 99 % 24.2, max 24.2
+[934 s]
+--- ed_zufall
+NICHT GEFUNDEN Suchen
+FEHLER ed_zufall IndexError('list index out of range')
+Absturz: 0
