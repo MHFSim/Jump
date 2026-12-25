@@ -1,0 +1,95 @@
+--- anmeldung
+install KlarEinkauf.apk Performing Streamed Install
+Success
+01_ohne_kalender pid 2569 app.klar.einkauf/.Main t7}
+  Texte ['Klar Einkauf', 'Umzugscode', 'Anmelden']
+OK     ohne Kalender: Umzugscode
+install ../kalender/KlarKalender.apk Performing Streamed Install
+Success
+02_alter_kalender pid 3382 app.klar.einkauf/.Main t8}
+OK     fremder/alter Kalender
+install KlarKalender.apk Performing Streamed Install
+Success
+03_nicht_angemeldet pid 3770 app.klar.einkauf/.Main t9}
+OK     Kalender nicht angemeldet
+04_kalender pid 3770 app.klar.kalender/.Main t10}
+OK     Kalender angemeldet
+05_leer pid 3770 app.klar.einkauf/.Main t9}
+  Texte ['Einkauf', 'Mitglieder: Max, Anna', 'Einstellungen', 'Was brauchst du?', 'Alles eingekauft', 'Kategorien', 'Obst &amp; Gemüse', 'Obst &amp; Gemüse', 'Brot &amp; Gebäck', 'Brot &amp; Gebäck', 'Milch, Käse &amp; Eier', 'Milch, Käse &amp; Eier', 'Fleisch, Wurst &amp; Fisch', 'Fleisch, Wurst &amp; Fisch', 'Vorrat &amp; Beilagen', 'Vorrat &amp; Beilagen', 'Backen &amp; Gewürze', 'Backen &amp; Gewürze', 'Tiefkühl &amp; Fertiges', 'Tiefkühl &amp; Fertiges']
+OK     automatisch angemeldet
+OK     Mitglieder
+--- hinzu
+10_suche pid 3770 app.klar.einkauf/.Main t9}
+  Texte ['Einkauf', 'Mitglieder: Max, Anna', 'Einstellungen', '2 l mil', 'Eingabe löschen', 'Milch, 2 l', 'Mil, 2 l', 'Babymilch, 2 l', 'Haltbarmilch, 2 l', 'Hafermilch, 2 l', 'Mandelmilch, 2 l', 'Sojamilch, 2 l', 'Buttermilch, 2 l', 'Kakao, 2 l']
+OK     Milch mit Menge {'n': 'Milch', 'c': 'mi', 'i': 'milch', 'q': '2 l', 'p': '', 'o': True, 'g': False, 'b': 1, 'a': 1798242261635}
+11_milch pid 3770 app.klar.einkauf/.Main t9}
+12_synonym pid 3770 app.klar.einkauf/.Main t9}
+OK     Suchwort findet Semmeln
+OK     Eingabetaste nimmt Semmeln ['k:milch', 'k:semmeln']
+13_eigener pid 3770 app.klar.einkauf/.Main t9}
+  Texte ['Einkauf', 'Mitglieder: Max, Anna', 'Einstellungen', 'grillzange', 'Eingabe löschen', 'Grillzange']
+FEHLT  eigener Artikel {}
+FEHLT  Zusatz erkannt {}
+14_liste pid 3770 app.klar.einkauf/.Main t9}
+  Texte ['Zurück', 'Einstellungen', 'Liste', 'Nach Kategorie sortieren', 'Nach Kategorie sortieren', 'Bildschirm anlassen', 'Bildschirm anlassen', 'Kacheln pro Reihe', '3', '4', '5', 'Alles abhaken', 'Mitglieder', 'Max', 'Anna', 'Aussehen', 'Hintergrund', 'Morgenlicht', 'Gletscher', 'Minze', 'Blüte']
+--- live
+FEHLT  erscheint live
+20_voll pid 3770 app.klar.einkauf/.Main t9}
+  Texte ['Zurück', 'Einstellungen', 'Liste', 'Nach Kategorie sortieren', 'Nach Kategorie sortieren', 'Bildschirm anlassen', 'Bildschirm anlassen', 'Kacheln pro Reihe', '3', '4', '5', 'Alles abhaken', 'Mitglieder', 'Max', 'Anna', 'Aussehen', 'Hintergrund', 'Morgenlicht', 'Gletscher', 'Minze', 'Blüte']
+--- abhaken
+NICHT GEFUNDEN Milch, 2 l
+21_abgehakt pid 3770 app.klar.einkauf/.Main t9}
+FEHLT  abgehakt am Server
+FEHLT  Zuletzt verwendet
+NICHT GEFUNDEN Butter
+NICHT GEFUNDEN Rückgängig
+OK     Rückgängig
+22_zurueck pid 3770 app.klar.einkauf/.Main t9}
+23_anna_hakt_ab pid 3770 app.klar.einkauf/.Main t9}
+OK     anderes Mitglied hakt ab
+--- blatt
+NICHT GEFUNDEN Kaffee
+FEHLER blatt TypeError('Value after * must be an iterable, not NoneType')
+--- foto
+NICHT GEFUNDEN Kaffee
+FEHLER foto TypeError('Value after * must be an iterable, not NoneType')
+--- kategorien
+50_kategorien pid 3770 app.klar.einkauf/.Main t9}
+  Texte ['Zurück', 'Einstellungen', 'Max', 'Anna', 'Aussehen', 'Hintergrund', 'Morgenlicht', 'Morgenlicht', 'Gletscher', 'Gletscher', 'Minze', 'Minze', 'Blüte', 'Blüte', 'Farbe', 'Eigene Farbe', 'Blau', 'Türkis', 'Grün', 'Hellgrün', 'Gelb', 'Darstellung', 'Hell', 'Dunkel', 'Getönt', 'Automatisch', 'Deckkraft', '46 %', 'Deckkraft']
+NICHT GEFUNDEN Milch, Käse & Eier
+51_offen pid 3770 app.klar.einkauf/.Main t9}
+NICHT GEFUNDEN Parmesan
+FEHLT  aus Kategorie
+52_haken pid 3770 app.klar.einkauf/.Main t9}
+  Scrollen ['Total frames rendered: 72', 'Janky frames: 72 (100.00%)', '50th percentile: 200ms', '90th percentile: 250ms', '50th gpu percentile: 4950ms', '90th gpu percentile: 4950ms']
+53_oben pid 3770 app.klar.einkauf/.Main t9}
+--- offline
+KEIN FELD
+60_offline pid 3770 app.klar.einkauf/.Main t9}
+FEHLT  offline sofort sichtbar
+OK     Server weiß nichts
+FEHLT  nach Neustart noch da
+61_grau pid 6680 app.klar.einkauf/.Main t11}
+FEHLT  nachgereicht
+62_wieder pid 6680 app.klar.einkauf/.Main t11}
+--- einstellungen
+70_einstellungen pid 6680 app.klar.einkauf/.Main t11}
+  Texte ['Zurück', 'Einstellungen', 'Liste', 'Nach Kategorie sortieren', 'Nach Kategorie sortieren', 'Bildschirm anlassen', 'Bildschirm anlassen', 'Kacheln pro Reihe', '3', '4', '5', 'Alles abhaken', 'Mitglieder', 'Max', 'Anna', 'Aussehen', 'Hintergrund', 'Morgenlicht', 'Gletscher', 'Minze', 'Blüte']
+71_aussehen pid 6680 app.klar.einkauf/.Main t11}
+72_fuenf pid 6680 app.klar.einkauf/.Main t11}
+73_drei pid 6680 app.klar.einkauf/.Main t11}
+74_dunkel pid 6680 app.klar.einkauf/.Main t11}
+75_grosse_schrift pid 6680 app.klar.einkauf/.Main t11}
+OK     neue Version wird gemeldet
+--- loeschen
+NICHT GEFUNDEN Grillzange
+FEHLER loeschen TypeError('Value after * must be an iterable, not NoneType')
+--- raus
+80_entfernt pid 6680 app.klar.einkauf/.Main t11}
+  Texte ['Klar Einkauf', 'Bitte zuerst im Klar Kalender anmelden', 'Klar Kalender öffnen']
+OK     entferntes Mitglied sieht nichts mehr
+FEHLT  wieder dabei, Liste kommt zurück
+81_wieder pid 7389 app.klar.einkauf/.Main t12}
+ZUFALLSTEST 1 fertig
+90_nach_zufall pid 7389 app.klar.einkauf/.Main t12}
+OK     läuft noch
