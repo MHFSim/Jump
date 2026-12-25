@@ -1,0 +1,32 @@
+install alt11.apk Performing Streamed Install
+Success
+--- alt
+--- anmelden
+install KlarKalender.apk Performing Streamed Install
+Success
+01_anmelden pid 5153 app.klar.kalender/.Join t9}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Umzugscode verwenden']
+02_ohne_name pid 5153 app.klar.kalender/.Join t9}
+03_tastatur pid 5153 app.klar.kalender/.Join t9}
+04_falscher_code pid 5153 app.klar.kalender/.Join t9}
+OK     falscher Code gemeldet
+05_offline pid 5153 app.klar.kalender/.Join t9}
+OK     Server weg wird gemeldet
+06_drin pid 5153 app.klar.kalender/.Main t9}
+  Texte ['Dezember', '2026', 'Privater Kalender', 'Privat', 'Heute', 'Eintragen', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Altbestand', '20:30 – 21:30', 'Offen', 'Altaufgabe', 'Eintragen', 'Monat', 'Monat', 'Termine', 'Termine', 'Neuzugänge', 'Neuzugänge', 'Geburtstage', 'Geburtstage', 'Widgets', 'Widgets']
+[('privat1', 'e', 'Altbestand', 1, 1), ('privat1', 't', 'Altaufgabe', 1, 1)]
+OK     Altbestand und Aufgabe am Server
+OK     erstes Mitglied verwaltet
+OK     Dienste am Server
+--- zweite
+OK     Anna sieht Dienstplan
+OK     kommt live an, Sekunden: 0.5
+10_zahl_am_reiter pid 5153 app.klar.kalender/.Main t9}
+OK     nicht im privaten Kalender
+--- zeilen
+98_zeilen pid 5153 app.klar.kalender/.Main t9}
+99_naechster pid 5153 app.klar.kalender/.Main t9}
+99b_normal pid 5153 app.klar.kalender/.Main t9}
+OK     läuft
+ZUFALLSTEST 1 fertig
+Absturz: 0
