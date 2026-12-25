@@ -2,7 +2,7 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
-NUR=('fotos','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_kopie','ed_schutz','betrachter','sperren','ed_verwerfen','ed_ersetzen','ed_gross','ed_formate','ed_video','ed_quer','ed_zufall')
+NUR=('fotos','betrachter','ed_schnitt','ed_malen','ed_text','ed_kopie','ed_schutz','ed_ersetzen','ed_quer','ed_zufall')
 def step(f):
     if f.__name__ not in NUR: return
     weg(); L(f'[{time.time()-T0:.0f} s]'); step0(f)
