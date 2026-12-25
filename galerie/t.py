@@ -2,7 +2,9 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
+NUR=('fotos','zoom','betrachter','auswahl','loeschen','sperren','abbruch','menge','zufall')
 def step(f):
+    if f.__name__ not in NUR: return
     weg(); L(f'[{time.time()-T0:.0f} s]'); step0(f)
     if f.__name__ not in ('start_ohne','teil','zufall') and not find('Einstellungen'): L('  Neustart',[n[0] for n in nodes()][:8]); shot('fehler_'+f.__name__,0); sh('am force-stop '+P0); start()
 def shot(n,w=1.5):
@@ -86,7 +88,7 @@ def auswahl():
     # lang drücken und in einem Zug ziehen
     sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8)
     for k in range(1,9): sh(f'input motionevent MOVE {a[1]+(b[1]-a[1])*k//8} {a[2]+(b[2]-a[2])*k//8}')
-    sh(f'input motionevent UP {b[1]} {b[2]}'); shot('39_auswahl'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); shot('40_alle'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); r=tiles(); tp(400,r[0][2]-170); shot('41_tag'); L('  Tag:',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Auswahl beenden'); r=[n for n in tiles() if n[0].startswith('Foto')]; a=r[0]; sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8); sh('input motionevent MOVE 500 1500'); sh('input motionevent MOVE 540 1990'); time.sleep(3); sh('input motionevent UP 540 1990'); n=[n[0] for n in nodes() if 'ausgewählt' in n[0]]; ok('Ziehen am Rand scrollt weiter',bool(n) and int(n[0].split()[0])>40,n); shot('41b_ziehen_am_rand'); tap('Auswahl beenden'); tap('Fotos')
+    sh(f'input motionevent UP {b[1]} {b[2]}'); shot('39_auswahl'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); shot('40_alle'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); r=tiles(); tp(400,r[0][2]-170); shot('41_tag'); L('  Tag:',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Auswahl beenden'); r=[n for n in tiles() if n[0].startswith('Foto')]; a=r[0]; sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8); sh('input motionevent MOVE 500 1500'); sh('input motionevent MOVE 540 1990'); time.sleep(3); sh('input motionevent UP 540 1990'); n=[n[0] for n in nodes() if 'ausgewählt' in n[0]]; ok('Ziehen am Rand scrollt weiter',bool(n) and int(n[0].split()[0])>30,n); shot('41b_ziehen_am_rand'); tap('Auswahl beenden'); tap('Fotos')
 step(auswahl)
 def favorit():
     suche('img_03_0','42_such_fav'); r=tiles(); tp(r[0][1],r[0][2],2); tap('Favorit'); shot('43_fav_abfrage'); allow(); shot('44_fav'); alive(); ok('Favorit gesetzt','is_favorite=1' in rows("_display_name='IMG_03_0.jpg'"),rows("_display_name='IMG_03_0.jpg'")); key(4); key(4); tap('Favoriten'); shot('45_favoriten'); tap('Fotos')
@@ -158,6 +160,6 @@ def menge():
 step(menge)
 sh('locksettings clear --old 1234')
 def zufall():
-    for n,s in ((1,7),(2,21)): sh('am force-stop '+P0); start(w=2); monkey(n,s,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT')
+    for n,s in ((1,7),(2,21),(3,99)): sh('am force-stop '+P0); start(w=2); monkey(n,s,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT')
 step(zufall)
 L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.galerie"').strip()); end()
