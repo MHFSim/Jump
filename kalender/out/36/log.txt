@@ -1,0 +1,122 @@
+install alt11.apk Performing Streamed Install
+Success
+--- alt
+--- anmelden
+install KlarKalender.apk Performing Streamed Install
+Success
+01_anmelden pid 4300 app.klar.kalender/.Join t9}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Neues Handy? Umzugscode verwenden']
+02_ohne_name pid 4300 app.klar.kalender/.Join t9}
+03_tastatur pid 4300 app.klar.kalender/.Join t9}
+04_falscher_code pid 4300 app.klar.kalender/.Join t9}
+OK     falscher Code gemeldet
+05_offline pid 4300 app.klar.kalender/.Main t9}
+FEHLT  Server weg wird gemeldet
+NICHT GEFUNDEN Los geht’s
+06_drin pid 4300 app.klar.kalender/.Main t9}
+  Texte ['Dezember', '2026', 'Heute', 'Eintragen', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Altbestand', '16:30 – 17:30', 'Offen', 'Altaufgabe', 'Eintragen', 'Monat', 'Monat', 'Termine', 'Termine', 'Neu', 'Neu', 'Widgets', 'Widgets']
+[('privat1', 'e', 'Altbestand', 1, 1), ('privat1', 't', 'Altaufgabe', 1, 1)]
+OK     Altbestand und Aufgabe am Server
+OK     erstes Mitglied verwaltet
+OK     Dienste am Server
+--- zweite
+OK     Anna sieht Dienstplan
+OK     kommt live an, Sekunden: 0.5
+10_zahl_am_reiter pid 4300 app.klar.kalender/.Main t9}
+OK     nicht im privaten Kalender
+--- wischen
+11_beim_wischen pid 4300 app.klar.kalender/.Main t9}
+12_partner pid 4300 app.klar.kalender/.Main t9}
+FEHLT  rauf: Partner sichtbar
+13_privat pid 4300 app.klar.kalender/.Main t9}
+FEHLT  runter: wieder privat
+FEHLT  rauf: Partner
+14_naechster_monat pid 4300 app.klar.kalender/.Main t9}
+OK     seitlich blättert weiter
+NICHT GEFUNDEN Partner-Kalender
+FEHLT  Tippen wechselt
+NICHT GEFUNDEN Privater Kalender
+--- eintragen
+20_auswahl pid 4300 app.klar.kalender/.Main t9}
+21_schnell pid 4300 app.klar.kalender/.Main t9}
+22_drin pid 4300 app.klar.kalender/.Main t9}
+OK     Kino beim Partner
+23_formular pid 4300 app.klar.kalender/.Main t9}
+24_privat pid 4300 app.klar.kalender/.Main t9}
+OK     Essen privat ('privat1', 'e', 'Essen', 1, 1)
+FEHLT  zeigt danach privat
+NICHT GEFUNDEN Privater Kalender
+25_aufgabe pid 4300 app.klar.kalender/.Main t9}
+--- neuzugang
+30_vorher pid 4300 app.klar.kalender/.Main t9}
+31_neu pid 4300 app.klar.kalender/.Main t9}
+  Texte ['Neu', 'Einstellungen', 'Heute', 'A', 'Anna', 'Yoga', 'Mo, 28. Dez., 18:00 – 19:00', 'Anna  ·  gerade eben', 'Max', 'M', 'Kino', 'Morgen, 20:00 – 21:00', 'Du  ·  gerade eben', 'A', 'Anna', 'Zahnarzt Anna', 'Heute, 10:00 – 11:00', 'Anna  ·  vor 1 Min', 'Monat', 'Monat', 'Termine', 'Termine', 'Neu', 'Neu', 'Widgets', 'Widgets']
+OK     nur Partner-Einträge
+OK     erscheint, während Neu offen ist
+32_live pid 4300 app.klar.kalender/.Main t9}
+33_termine pid 4300 app.klar.kalender/.Main t9}
+  Texte ['Termine', 'Privater Kalender', 'Privat', 'Eintragen', 'Einstellungen', 'Suchen', 'Aufgaben', 'Offen', 'Altaufgabe', 'Heute', 'Offen', 'Milch', 'Heute', 'Dezember 2026', 'Fr', '25', 'Essen', '15:00 – 16:00', 'Altbestand', '16:30 – 17:30', 'Monat', 'Monat', 'Termine', 'Termine', 'Neu', 'Neu', 'Widgets', 'Widgets']
+NICHT GEFUNDEN Partner-Kalender
+34_termine_privat pid 4300 app.klar.kalender/.Main t9}
+OK     Altaufgabe da
+35_erledigt pid 4300 app.klar.kalender/.Main t9}
+OK     erledigt am Server
+36_neu_gelesen pid 4300 app.klar.kalender/.Main t9}
+--- aendern
+40_bearbeiten pid 4300 app.klar.kalender/.Main t9}
+OK     Ersteller steht da
+OK     Änderung am Server ('Partner', 'e', 'Zahnarzt Anna2', 2, 1)
+OK     Löschen kommt an
+41_geloescht pid 4300 app.klar.kalender/.Main t9}
+--- offline
+45_ohne_netz pid 4300 app.klar.kalender/.Main t9}
+FEHLT  Pfeil für nicht gesendet
+OK     nachgeholt, Sekunden: 0.0
+OK     Pfeil weg
+--- hintergrund
+OK     Meldung im Hintergrund 0.0
+PERIODIC: interval=+15m0s0ms flex=+15m0s0ms
+      PERSISTED
+      Network type: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 UnderlyingNetworks: Null] ]
+    JobStatus{e865061 #u0a216/1 app.klar.kalender/.Abgleich u=0 s=10216 TIME=+25m47s277ms:+40m47s277ms NET PERIODIC PERSISTED satisfied:0x13600000 unsatisfied:0x80000000}: 23716583
+    JobStatus{f1f6172 #u0a203/-500 com.google.android.providers.media.module/com.android.providers.media.stableuris.job.StableUriIdleMaintenanceService u=0 s=10203 TIME=-5m18s6ms:+23h54m41s994ms CHARGING IDLE PERIODIC satisfied:0x83600003 unsatisfied:0x4}: 43271300
+46_meldung pid 4300 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+Prozess beendet
+OK     … auch wenn die App beendet war
+--- einst
+50_einst pid 7740 app.klar.kalender/.Main t9}
+  Texte ['Zurück', 'Einstellungen', 'Partner-Kalender', 'Max', 'M', 'Max', 'Du', 'A', 'Anna', 'Anna', 'Mitglied einladen', 'Zugangscode', '1357', 'Umzugscode', 'Anzeigen', 'Dienste für Partner sichtbar', 'Dienste für Partner sichtbar', 'Neue Einträge melden', 'Neue Einträge melden', 'Abgleich', 'gerade eben', 'Dienst', 'Dienste im privaten Kalender', 'Dienste im privaten Kalender']
+51_umzugscode pid 7740 app.klar.kalender/.Main t9}
+OK     Umzugscode angezeigt
+52_name pid 7740 app.klar.kalender/.Main t9}
+53_umbenannt pid 7740 app.klar.kalender/.Main t9}
+OK     Name geändert
+54_einst_unten pid 7740 app.klar.kalender/.Main t9}
+OK     Dienste verborgen
+OK     Dienste wieder da
+55_einst_ende pid 7740 app.klar.kalender/.Main t9}
+NICHT GEFUNDEN Neu
+--- umzug
+60_umzug pid 8416 app.klar.kalender/.Join t10}
+61_wieder_da pid 8416 app.klar.kalender/.Main t10}
+[('Altbestand', False), ('Kino', True), ('Essen', False), ('Milch', False), ('Yoga', True), ('Live dazu', True), ('Altaufgabe', False), ('Ohne Netz', True), ('Hallo Hintergrund', True), ('Prozess war weg', True)]
+OK     alles wieder da, nichts doppelt 10 11
+--- partnerin
+65_eva_privat pid 8646 app.klar.kalender/.Main t11}
+OK     Eva sieht nichts Privates 6
+66_eva_partner pid 8646 app.klar.kalender/.Main t11}
+67_eva_auswahl pid 8646 app.klar.kalender/.Main t11}
+68_eva_einst pid 8646 app.klar.kalender/.Main t11}
+OK     Entfernte landet bei der Anmeldung 2.8
+69_entfernt pid 8646 app.klar.kalender/.Join t11}
+OK     Partner-Einträge vom Handy weg
+--- zufall
+ZUFALLSTEST 1 fertig
+  pid 8646
+ZUFALLSTEST 2 fertig
+  pid 9174
+NICHT GEFUNDEN Termine
+ZUFALLSTEST 3 fertig
+  pid 9498
+90_ende pid 9639 app.klar.kalender/.Main t15}
+Absturz: 0
