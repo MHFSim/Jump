@@ -1,0 +1,32 @@
+install KlarGalerie.apk Performing Streamed Install
+Success
+--- scannen
+01_fotos pid 3983
+OK     Scan-Knopf da
+02_quelle pid 3983
+  Texte ['Seite scannen', 'Foto aufnehmen', 'Aus Galerie wählen']
+03_picker pid 3983
+  Picker tippt Photo taken on Dec 25, 2026, 9 177 1577
+10_ecken pid 3983
+  Texte ['Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Fotos', '2 Fotos', 'Suchen', 'Scannen', 'Einstellungen', 'Abbrechen', 'Ecken anpassen', 'Weiter', 'Automatisch', 'Automatisch', 'Alles', 'Alles', 'Drehen', 'Drehen', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+OK     Ecken-Ansicht
+11_auto pid 3983
+12_alles pid 3983
+13_gezogen pid 3983
+20_ueberblick pid 3983
+  Texte ['Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Fotos', '2 Fotos', 'Suchen', 'Scannen', 'Einstellungen', 'Zurück', '1 Seite', 'Speichern', 'Farbe', 'Graustufen', 'S/W', 'Aufhellen', 'Seite', 'Seite', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+OK     Überblick
+f_Graustufen pid 3983
+f_SW pid 3983
+f_Aufhellen pid 3983
+f_Farbe pid 3983
+30_quelle2 pid 3983
+  Picker tippt Photo taken on Dec 25, 2026 9: 179 1419
+31_zwei_seiten pid 3983
+OK     zwei Seiten
+40_gespeichert pid 3983
+  Texte ['Gespeichert', '2 Seiten als PDF in „Dokumente/Klar Scanner“', 'Öffnen', 'Teilen', 'Seiten auch als Bilder']
+OK     PDF gespeichert ['Scan_20261225_211340.pdf']
+FEHLT  auch als JPG []
+ZUFALLSTEST 1 fertig
+Absturz: 0
