@@ -1,0 +1,18 @@
+12-25 10:03:29.821  6046  6046 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 10:03:29.825  6046  6046 I AndroidRuntime: Using default boot image
+12-25 10:03:29.825  6046  6046 I AndroidRuntime: Leaving lock profiling enabled
+12-25 10:03:29.906  6046  6046 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 10:03:39.671  5942  5942 I klar    : geplant: Tagdienst Dienstag, 05:30 · 1
+12-25 10:03:48.681  5942  6077 I klar    : Klang 0: k0
+12-25 10:04:05.987  6046  6046 I AndroidRuntime: VM exiting with result code 0.
+12-25 10:04:06.523  6180  6180 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 10:04:06.530  6180  6180 I AndroidRuntime: Using default boot image
+12-25 10:04:06.530  6180  6180 I AndroidRuntime: Leaving lock profiling enabled
+12-25 10:04:06.841  6180  6180 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 10:04:07.248  6195  6195 I klar    : geplant: Tagdienst Dienstag, 05:30 · 1
+12-25 10:04:25.461  6195  6236 I klar    : Klang 0: k0
+12-25 10:04:26.263  6195  6250 I klar    : Klang 0: k0
+12-25 10:04:26.615  6195  6195 I klar    : geplant: Tagdienst Dienstag, 05:30, Wecker Heute, 10:05 · 2
+12-25 10:04:46.409  6195  6195 I klar    : geplant: Tagdienst Dienstag, 05:30, Wecker Heute, 10:05, HL@=. (🥰 Heute, 10:06 · 3
+12-25 10:04:50.417  6180  6180 I AndroidRuntime: VM exiting with result code 0.
+12-25 10:04:50.691  6195  6195 I klar    : geplant: Tagdienst Dienstag, 05:30, Wecker Heute, 10:05, HL@=. (🥰 Heute, 10:06 · 3

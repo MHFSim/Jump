@@ -1,0 +1,132 @@
+install KlarWecker.apk Performing Streamed Install
+Success
+Zeit Fri Dec 25 09:13:56 CET 2026 Zone Europe/Vienna
+android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.USE_EXACT_ALARM: granted=true
+      android.permission.USE_FULL_SCREEN_INTENT: granted=true
+      android.permission.SCHEDULE_EXACT_ALARM: granted=false
+      android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK: granted=true
+      android.permission.VIBRATE: granted=true
+--- erst
+01_frage pid 3742 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t8}
+02_leer pid 3742 app.klar.wecker/.Main t8}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'Kein Wecker gestellt', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', '05:30', 'Tagdienst wecken', 'Nachtdienst', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+  OK   Vollbild erlaubt No operations.
+Default mode: default
+--- dienst
+03_dienst pid 3742 app.klar.wecker/.Main t9}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'in 20 Std 16 Min', 'Morgen, 05:30  ·  Tagdienst', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', 'Morgen', '05:30', 'Tagdienst wecken', 'Nachtdienst', 'Sonntag', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+     | 09:14:06.735 I klar    : geplant:  · 0
+     | 09:14:14.891 I klar    : geplant:  · 0
+     | 09:14:20.691 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 09:14:25.402 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00 · 2
+  OK   Dienst-Wecker beim System geplant soll ['2026-12-26 05:30:00', '2026-12-27 16:00:00'] ist ['2026-12-26 05:30:00', '2026-12-27 16:00:00']
+Next alarm clock information: 
+    user:0 pendingSend:false time:1798259400000 = 2026-12-26 05:30:00.000 = +20h15m27s807ms
+  
+  65 pending alarms: 
+    ELAPSED #1: Alarm{ea419ab type 3 origWhen 98511 whenElapsed 98511 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE
+      type=ELAPSED origWhen=+17s587ms window=+18s698ms repeatInterval=0 count=0 flags=0x0
+--- kacheln
+install ../kalender/KlarLauncher.apk Performing Streamed Install
+Success
+79_halten pid  app.klar.launcher/.Home t11}
+80_auswahl_Uhr pid  app.klar.launcher/.Home t11}
+  Texte ['Klar Wecker', 'Uhr   4 × 1', 'Nächster Wecker   2 × 1']
+80b_Uhr pid 6295 app.klar.launcher/.Home t11}
+79_halten pid 6295 app.klar.launcher/.Home t11}
+80_auswahl_Näc pid 6295 app.klar.launcher/.Home t11}
+  Texte ['Klar Wecker', 'Uhr   4 × 1', 'Nächster Wecker   2 × 1']
+80b_Näc pid 6295 app.klar.launcher/.Home t11}
+81_widgets pid 6295 app.klar.launcher/.Home t11}
+82_widgets pid 6295 app.klar.launcher/.Home t11}
+83_widgets pid 6295 app.klar.launcher/.Home t11}
+[27] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{app.klar.wecker/app.klar.wecker.WUhr}}
+  [28] provider ProviderId{user:0, app:10192, cmp:ComponentInfo{app.klar.wecker/app.klar.wecker.WNext}}
+    provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{app.klar.wecker/app.klar.wecker.WUhr}}
+    provider=ProviderId{user:0, app:10192, cmp:ComponentInfo{app.klar.wecker/app.klar.wecker.WN
+--- neustart
+   Wecker für 25.12. 09:20:00 Neustart um 25.12. 09:16:20 ['2026-12-25 08:20:00', '2026-12-26 05:30:00']
+   oben um 25.12. 09:16:50 Nutzer User #0: state=RUNNING_LOCKED
+   
+  OK   klingelt nach Neustart vor dem Entsperren State: RUNNING_LOCKED state=RUNNING_LOCKED
+  OK   Ton vor dem Entsperren ['AudioPlaybackConfiguration piid:95 deviceId:2 type:android.media.MediaPlayer u/pid:10192/1386 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_S']
+  OK   Vordergrunddienst vor dem Entsperren 
+50_vor_entsperren pid 1386 app.klar.wecker/.Ring t6}
+     | 08:16:44.779 I klar    : System: android.intent.action.LOCKED_BOOT_COMPLETED
+     | 08:16:44.784 I klar    : geplant: Tagdienst Morgen, 05:30, Gesperrt Heute, 08:20 · 2
+     | 08:20:00.007 I klar    : Ereignis los
+     | 08:20:00.008 I klar    : fällig: Gesperrt Heute, 08:20, 7 ms danach
+     | 08:20:00.044 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 08:20:00.044 I klar    : klingelt: Gesperrt
+     | 08:20:00.112 I klar    : Klang 0: k0
+  OK   gestoppt 
+51_danach pid 1386 
+   nach dem Entsperren ['2026-12-26 05:30:00']
+52_nach_neustart pid 1386 app.klar.wecker/.Main t15}
+52b_nach_neustart pid 1386 app.klar.wecker/.Main t15}
+--- klingeln
+   Wecker für 25.12. 09:23:00 jetzt 25.12. 09:21:02
+   Prozess 4732 nach kill: beendet
+   Bildschirm mWakefulness=Asleep
+   erkannt 25.12. 09:23:00
+  OK   Wecker klingelt bei ausgeschaltetem Bildschirm 
+  OK   Ton läuft ['AudioPlaybackConfiguration piid:111 deviceId:2 type:android.media.MediaPlayer u/pid:10192/5238 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_']
+  OK   Bildschirm an mWakefulness=Awake
+  OK   Klingelbildschirm vorne ctivity=ActivityRecord{5162634 u0 app.klar.wecker/.Ring t19}
+  OK   Vordergrunddienst  isForeground=true foregroundId=1 types=00000002 foregroundNoti=Notification(channel=laufend shortcut=null contentView=null vibrate=null sound=null defaults=0x0
+40_klingelt pid 5238 app.klar.wecker/.Ring t19}
+  Texte ['Aufstehen', 'Schlummern', 'Schlummern', '9 Min', 'Stoppen']
+     | 09:21:00.333 I klar    : geplant: Tagdienst Morgen, 05:30, Aufstehen Heute, 09:23 · 2
+     | 09:23:00.080 I klar    : Ereignis los
+     | 09:23:00.080 I klar    : fällig: Aufstehen Heute, 09:23, 80 ms danach
+     | 09:23:00.084 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 09:23:00.085 I klar    : klingelt: Aufstehen
+     | 09:23:00.195 I klar    : Klang 0: k0
+  OK   Lautstärketaste schlummert 
+   geplant ['2026-12-25 09:32:11', '2026-12-26 05:30:00']
+41_schlummert pid 5238 app.klar.wecker/.Main t17}
+42_hinweise pid 5238 app.klar.wecker/.Main t17}
+--- schlummern
+  OK   klingelt nach dem Schlummern wieder 
+43_wieder pid 5238 app.klar.wecker/.Ring t20}
+  OK   Wischen stoppt 
+  OK   Klingelbildschirm geschlossen 
+     | 09:32:02.007 I klar    : System: android.intent.action.TIME_SET
+     | 09:32:02.011 I klar    : geplant: Tagdienst Morgen, 05:30 · 2
+     | 09:32:11.829 I klar    : Ereignis los
+     | 09:32:11.834 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 09:32:11.834 I klar    : klingelt: Aufstehen
+     | 09:32:11.886 I klar    : Klang 0: k0
+     | 09:32:22.148 I klar    : gestoppt
+     | 09:32:22.167 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+--- absturz
+  OK   klingelt nach Abschuss des Prozesses weiter 5665 -> 5802 ['AudioPlaybackConfiguration piid:135 deviceId:2 type:android.media.MediaPlayer u/pid:10192/5802 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_']
+  OK   nach 10 Minuten von selbst geschlummert 
+   geplant ['2026-12-25 09:53:18', '2026-12-26 05:30:00']
+  OK   klingelt danach noch einmal 
+  OK   danach als verpasst gemeldet 
+46_verpasst pid 5942 app.klar.launcher/.Home t14}
+     | 09:44:17.132 I klar    : klingelt: Zaeh
+     | 09:44:17.340 I klar    : Klang 0: k0
+     | 09:44:18.190 I klar    : keine Reaktion: Zaeh
+     | 09:44:18.231 I klar    : geplant: Tagdienst Morgen, 05:30 · 2
+     | 09:53:14.002 I klar    : System: android.intent.action.TIME_SET
+     | 09:53:14.003 I klar    : geplant: Tagdienst Morgen, 05:30 · 2
+     | 09:53:19.003 I klar    : Ereignis los
+     | 09:53:19.005 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 09:53:19.005 I klar    : klingelt: Zaeh
+     | 10:03:20.207 I klar    : System: android.intent.action.TIME_SET
+     | 10:03:20.210 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 10:03:20.211 I klar    : klingelt: Zaeh
+     | 10:03:20.317 I klar    : Klang 0: k0
+     | 10:03:21.235 I klar    : keine Reaktion: Zaeh (verpasst)
+     | 10:03:21.235 I klar    : verpasst: Zaeh Heute, 09:34
+     | 10:03:21.358 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+90_ende pid 6195 app.klar.wecker/.Main t24}
+  OK   kein Absturz 
+ERGEBNIS 20 erfüllt, 0 nicht
