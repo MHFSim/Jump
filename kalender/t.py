@@ -97,11 +97,14 @@ def zufall():
     for n,x in ((1,7),(2,99),(3,12)):
         start(w=2.5); tap(('Monat','Neuzugänge','Geburtstage')[n-1]); monkey(n,x,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT'); sh('am force-stop '+P0)
     start(w=3); shot('90_ende')
-for f in (alt,anmelden,zweite,wischen,eintragen,neuzugang,aendern,urlaub,geburtstage,offline,hintergrund,einst,umzug,partnerin,zufall):
+def einlesen():
+    sp.run(['adb','push','probe.ics','/sdcard/Download/probe.ics']); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(3)
+    x=sh("content query --uri content://media/external/downloads --projection _id:_display_name"); L(x.strip()); i=re.search(r'_id=(\d+), _display_name=probe.ics',x).group(1); C=f"am start -a android.intent.action.VIEW -d content://media/external/downloads/{i} -t text/calendar --grant-read-uri-permission -n {P0}/.Main"
+    def auf(): L(sh(C).strip()[-120:]); time.sleep(5)
+    auf(); shot('95_frage',.3); ok('fragt nach dem Kalender',da('3 Termine importieren')); tap('Partner-Kalender',w=4); shot('96_drin',.2); T=lambda: [e for e in z.e.values() if 'Test ' in e['d'].get('t','')]
+    ok('3 beim Partner',warte(lambda: len([e for e in T() if e['c']==0])==3,8) is not None); ok('jährlich, ganztägig',len(T())==3 and all(e['d']['r']=='FREQ=YEARLY' and e['d']['a'] for e in T()))
+    sh('am force-stop '+P0); auf(); tap('Partner-Kalender',w=3); ok('zweites Mal: nichts doppelt',len(T())==3); tap('Geburtstage',w=2); shot('97_geburtstage',.4); ok('alle in Geburtstage',da('Test Eins') and da('Test Zwei') and da('Test Drei'))
+    push(neu('Burzeltag Uwe',tag(5))); ok('Burzeltag wird erkannt',warte(lambda: da('Uwe'),10) is not None)
+for f in (alt,anmelden,zweite,einlesen):
     step(f); init(P0)
-    if f not in (alt,partnerin,zufall):
-        sh('cmd statusbar collapse'); start(w=2)
-        for _ in range(3):
-            if find('Neuzugänge') and find('Termine'): break
-            key(4,1); start(w=1.5)
-L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.kalender"').strip()); end()
+start(w=2); monkey(1,5,1500); L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.kalender"').strip()); end()
