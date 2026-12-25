@@ -24,6 +24,7 @@ sp.run(['adb','root']); time.sleep(4); sh('settings put secure show_ime_with_har
 sh('mkdir -p '+DC); [adb('push','b/'+f,DC+f) for f in ('beleg1.jpg','beleg2.jpg')]; sh('content call --uri content://media --method scan_volume --arg external_primary',120)
 install('KlarGalerie.apk'); [sh(f'pm grant {P0} android.permission.{p}') for p in ('READ_MEDIA_IMAGES','READ_MEDIA_VIDEO','ACCESS_MEDIA_LOCATION')]; sh('logcat -c')
 def scannen():
+    [tap('Wait',w=1) for _ in range(2) if da('Wait')]
     start(w=4); shot('01_fotos'); ok('Scan-Knopf da',da('Scannen')); tap('Scannen',w=1.5); shot('02_quelle'); texts(); 
     if not tap('Aus Galerie wählen',w=2): ok('Quelle-Dialog',False); return
     shot('03_picker'); 
@@ -32,7 +33,7 @@ def scannen():
     # eine Ecke ziehen (blind, oben links Bereich)
     sh('input swipe 300 500 420 640 600'); shot('13_gezogen',.4)
     tap('Weiter',w=1.5); shot('20_ueberblick'); texts(); ok('Überblick',da('Seite') or da('Speichern'))
-    for f in ('Graustufen','S/W','Aufhellen','Farbe'): tap(f,w=1.2); shot('f_'+f)
+    for f in ('Graustufen','S/W','Aufhellen','Farbe'): tap(f,w=1.2); shot('f_'+f.replace('/',''))
     tap('S/W',w=1)
     # zweite Seite
     tap('Seite',w=1.5); shot('30_quelle2'); 
