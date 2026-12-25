@@ -1,0 +1,112 @@
+install KlarLauncher.apk Performing Streamed Install
+Success
+install alt.apk Performing Streamed Install
+Success
+NICHT GEFUNDEN Fertig
+Zeit Fri Dec 25 11:29:10 CET 2026
+--- umzug
+No result found.
+FEHLER umzug AttributeError("'NoneType' object has no attribute 'group'")
+--- eintragen
+NICHT GEFUNDEN Eintragen
+03_auswahl pid 3061 app.klar.kalender/.Main t10}
+NICHT GEFUNDEN Termin
+04_formular pid 3061 app.klar.kalender/.Main t10}
+Titel []
+NICHT GEFUNDEN Fertig
+05_fertig pid 3061 app.klar.kalender/.Main t10}
+   Datei 
+NICHT GEFUNDEN Mit Tastatur
+06_bearbeiten_unten pid 3061 app.klar.kalender/.Main t10}
+NICHT GEFUNDEN Rot
+NICHT GEFUNDEN Speichern
+07_rot pid 3061 app.klar.kalender/.Main t10}
+--- serie
+NICHT GEFUNDEN Termine
+08_termine pid 3061 app.klar.kalender/.Main t11}
+NICHT GEFUNDEN Alte Serie
+NICHT GEFUNDEN Beginn Uhrzeit
+FEHLER serie TypeError('Value after * must be an iterable, not NoneType')
+--- neu
+NICHT GEFUNDEN Neu
+11_neu pid 3061 app.klar.kalender/.Main t12}
+  Texte ['Dezember', '2026', 'Heute', 'Neuer Termin', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Dienst ändern', 'Tagdienst', '07:00 – 19:00', 'D', 'C', 'Monat', 'Monat', 'Termine', 'Termine', 'Dienst', 'Dienst', 'TimeTree', 'TimeTree']
+NICHT GEFUNDEN Zahnarzt
+FEHLER neu TypeError("'NoneType' object is not subscriptable")
+--- monat
+(540, 972)
+20_halten pid 3061 app.klar.kalender/.Main t13}
+21_dienst pid 3061 app.klar.kalender/.Main t13}
+22_danach pid 3061 app.klar.kalender/.Main t13}
+--- widgets
+NICHT GEFUNDEN Widgets
+30_widgets pid 3061 app.klar.kalender/.Main t14}
+  Texte ['Dezember', '2026', 'Heute', 'Neuer Termin', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Dienst ändern', 'Tagdienst', '07:00 – 19:00', 'D', 'C', 'Monat', 'Monat', 'Termine', 'Termine', 'Dienst', 'Dienst', 'TimeTree', 'TimeTree']
+NICHT GEFUNDEN Calendar
+31_auswahl pid 3061 app.klar.kalender/.Main t14}
+NICHT GEFUNDEN Calendar schedule
+NICHT GEFUNDEN Create
+32_eins pid 3061 app.klar.kalender/.Main t14}
+NICHT GEFUNDEN Widget hinzufügen
+NICHT GEFUNDEN Calendar month view
+NICHT GEFUNDEN Create
+34_zwei pid 3061 app.klar.kalender/.Main t14}
+  Texte ['Dezember', '2026', 'Heute', 'Neuer Termin', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Dienst ändern', 'Tagdienst', '07:00 – 19:00', 'D', 'C', 'Monat', 'Monat', 'Termine', 'Termine', 'Dienst', 'Dienst', 'TimeTree', 'TimeTree']
+NICHT GEFUNDEN Widget entfernen
+NICHT GEFUNDEN Entfernen
+36_entfernt pid 3061 app.klar.kalender/.Main t14}
+--- einst
+40_einst pid 3061 app.klar.kalender/.Main t15}
+  Texte ['Zurück', 'Einstellungen', 'Dienst', 'Meine Gruppe', 'Gruppe D', 'Tagdienst', '07:00 – 19:00', 'Nachtdienst', '19:00 – 07:00', 'Rhythmus', '8 Tage', 'Dienste im Kalender', 'Dienste im Kalender', 'Alle Gruppen anzeigen', 'Alle Gruppen anzeigen', 'Feiertage', 'Feiertage', 'Kalenderwochen', 'Kalenderwochen', 'Kalender', 'Zugriff erlauben', 'Termine']
+41_rhythmus pid 3061 app.klar.kalender/.Main t15}
+NICHT GEFUNDEN Sicherung speichern
+42_speichern pid 3061 app.klar.kalender/.Main t15}
+NICHT GEFUNDEN SAVE
+NICHT GEFUNDEN Save
+43_gespeichert pid 3061 app.klar.kalender/.Main t15}
+NICHT GEFUNDEN Sicherung wiederherstellen
+44_oeffnen pid 3061 app.klar.kalender/.Main t15}
+NICHT GEFUNDEN Klar-Kalender-Sicherung.json
+45_frage pid 3061 app.klar.kalender/.Main t15}
+NICHT GEFUNDEN Wiederherstellen
+46_wieder pid 3061 app.klar.kalender/.Main t15}
+gleich nach Wiederherstellen: []
+--- erinnern
+NICHT GEFUNDEN Fertig
+
+Prozess beendet: True
+KEINE ERINNERUNG
+--- wecker
+install KlarWecker.apk Performing Streamed Install
+Success
+50_wecker pid 6838 app.klar.wecker/.Main t17}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'Kein Wecker gestellt', 'Dienst-Wecker', 'Tagdienst', '05:30', 'Tagdienst wecken', 'Nachtdienst', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+51_einst pid 6838 app.klar.wecker/.Main t17}
+52a pid 6838 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Klar Wecker
+NICHT GEFUNDEN Klar Wecker
+NICHT GEFUNDEN Klar Wecker
+NICHT GEFUNDEN Klar Wecker
+NICHT GEFUNDEN Klar Wecker
+NICHT GEFUNDEN Klar Wecker
+52_auswahl pid 6838 app.klar.launcher/.Home t8}
+53_widget pid 6838 app.klar.launcher/.Home t8}
+  Texte ['Dienst-Wecker', 'Dienst-Wecker', 'Tagdienst wecken: aus', 'Nachtdienst wecken: aus', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera']
+Schalter (699, 393)
+54_geschaltet pid 6838 app.klar.launcher/.Home t8}
+Next alarm clock information: 
+    user:0 pendingSend:false time:1798864200000 = 2027-01-02 05:30:00.000 = +7d17h52m54s664ms
+  
+  50 pending alarms:
+  Texte ['Dienst-Wecker', 'Dienst-Wecker', 'Tagdienst wecken: an', 'Nachtdienst wecken: aus', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera']
+--- dunkel
+60_monat pid 6584 app.klar.kalender/.Main t16}
+NICHT GEFUNDEN Neu
+61_neu pid 6584 app.klar.kalender/.Main t16}
+62_startseite pid 6584 app.klar.launcher/.Home t8}
+ZUFALLSTEST 1 fertig
+NICHT GEFUNDEN Neu
+ZUFALLSTEST 2 fertig
+NICHT GEFUNDEN Monat
+ZUFALLSTEST 3 fertig
+90_ende pid 8178 app.klar.kalender/.Main t22}
