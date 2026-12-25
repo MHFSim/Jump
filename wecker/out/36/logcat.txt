@@ -1,0 +1,35 @@
+12-25 08:46:27.199  4517  4517 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 08:46:27.203  4517  4517 I AndroidRuntime: Using default boot image
+12-25 08:46:27.203  4517  4517 I AndroidRuntime: Leaving lock profiling enabled
+12-25 08:46:27.317  4517  4517 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 08:46:41.598  4227  4579 I klar    : Klang 0: k0
+12-25 08:46:51.233  4227  4601 I klar    : Klang 0: k3
+12-25 08:47:16.160  4227  4227 I klar    : geplant: Tagdienst Morgen, 05:30, Freier Tag Dienstag, 09:00 · 3
+12-25 08:47:18.948  4227  4227 I klar    : geplant: Tagdienst Morgen, 05:30, Freier Tag Dienstag, 09:00 · 2
+12-25 08:47:25.932  4517  4517 I AndroidRuntime: VM exiting with result code 0.
+12-25 08:47:27.015  4690  4690 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 08:47:27.020  4690  4690 I AndroidRuntime: Using default boot image
+12-25 08:47:27.020  4690  4690 I AndroidRuntime: Leaving lock profiling enabled
+12-25 08:47:27.667  4690  4690 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 08:47:28.715  4704  4704 I klar    : System: android.intent.action.LOCKED_BOOT_COMPLETED
+12-25 08:47:28.770  4704  4704 I klar    : geplant: Tagdienst Morgen, 05:30, Freier Tag Dienstag, 09:00 · 2
+12-25 08:47:28.876  4704  4704 I klar    : geplant: Tagdienst Morgen, 05:30, Freier Tag Dienstag, 09:00 · 2
+12-25 08:47:29.305  4704  4704 I klar    : System: android.intent.action.BOOT_COMPLETED
+12-25 08:47:29.312  4704  4704 I klar    : geplant: Tagdienst Morgen, 05:30, Freier Tag Dienstag, 09:00 · 2
+12-25 08:47:39.071  4704  4781 I klar    : Klang 1: content://media/internal/audio/media/9?title=Cesium&canonical=1
+12-25 08:47:41.028  4704  4802 I klar    : Klang 1: content://media/internal/audio/media/16?title=Piezo%20Alarm&canonical=1
+12-25 08:47:42.636  4704  4812 I klar    : Klang 0: k3
+12-25 08:47:42.912  4704  4822 I klar    : Klang 0: k3
+12-25 08:47:43.383  4704  4838 I klar    : Klang 0: k0
+12-25 08:47:43.763  4704  4848 I klar    : Klang 0: k1
+12-25 08:47:44.209  4704  4860 I klar    : Klang 1: content://media/internal/audio/media/19?title=Carbon&canonical=1
+12-25 08:47:46.336  4704  4881 I klar    : Klang 1: content://media/internal/audio/media/17?title=Helium&canonical=1
+12-25 08:47:48.012  4704  4898 I klar    : Klang 1: content://media/internal/audio/media/15?title=Platinum&canonical=1
+12-25 08:47:51.528  4704  4915 I klar    : Klang 1: content://media/internal/audio/media/10?title=Barium&canonical=1
+12-25 08:47:52.432  4704  4928 I klar    : Klang 1: content://media/internal/audio/media/10?title=Barium&canonical=1
+12-25 08:48:10.065  4704  5045 I klar    : Klang 1: content://media/internal/audio/media/10?title=Barium&canonical=1
+12-25 08:48:10.562  4704  5055 I klar    : Klang 1: content://media/internal/audio/media/13?title=BeeBeep%20Alarm&canonical=1
+12-25 08:48:21.697  4704  4704 I klar    : geplant: Tagdienst Morgen, 05:30, Freier Tag Dienstag, 09:00 · 2
+12-25 08:48:31.974  4704  5072 I klar    : Klang 0: k0
+12-25 08:48:39.772  4704  5092 I klar    : Klang 1: content://media/internal/audio/media/19?title=Carbon&canonical=1
+12-25 08:48:39.880  4690  4690 I AndroidRuntime: VM exiting with result code 0.
