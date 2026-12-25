@@ -48,18 +48,18 @@ def erinnern():
     else: L('KEINE ERINNERUNG')
 def wecker():
     install('KlarWecker.apk','-g'); init(W); start(w=6); shot('50_wecker',.5); texts(); tap('Einstellungen',w=2); shot('51_einst',.3); key(3,1); key(3,2); hold(960,1500); shot('52a',.3); tap('Widgets',w=3)
-    for i in range(7):
+    for i in range(12):
         p=find('Klar Wecker')
         if p: break
-        sw(540,1700,540,900,300)
+        sw(540,1700,540,1000,400)
     tp(*p,2.5); shot('52_auswahl',.5); p=find('Dienst-Wecker',False); tp(*p,3); tap('Create',w=3); shot('53_widget',2); texts()
     p=find('Tagdienst wecken',False); L('Schalter',p)
     if p: tp(*p,3); shot('54_geschaltet',.5); L(sh('dumpsys alarm | grep -A3 -i "next alarm clock" | head -4').strip()); texts()
     init('app.klar.kalender')
 def dunkel():
     sh(f'am start -n {K}/.Settings --es page looks'); time.sleep(3); sw(540,1700,540,700,400); tap('Polarnacht',w=3); start(w=4); shot('60_monat',.5); tap('Neu',w=2); shot('61_neu',.5); key(3,3); shot('62_startseite',2)
-for f in [wecker,umzug,eintragen,serie,neu,monat,widgets,einst,erinnern,dunkel]:
-    step(f); key(4,.5); key(4,.5); key(4,.5); start(w=2.5)
+for f in [umzug,eintragen,serie,neu,monat,widgets,einst,erinnern,dunkel,wecker]:
+    step(f); init('app.klar.kalender'); key(4,.5); key(4,.5); key(4,.5); start(w=2.5)
     if f is not wecker and not sh('pidof app.klar.kalender').strip(): L('PROZESS WEG nach',f.__name__)
 for n,x in ((1,7),(2,99),(3,12)): tap('Neu') if n==2 else tap('Monat'); monkey(n,x,1500); sh('am force-stop '+lib.P); start(w=3)
 shot('90_ende'); end()
