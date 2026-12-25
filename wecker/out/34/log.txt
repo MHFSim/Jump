@@ -1,0 +1,229 @@
+install KlarWecker.apk Performing Streamed Install
+Success
+Zeit Fri Dec 25 07:48:35 CET 2026 Zone Europe/Vienna
+android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.USE_EXACT_ALARM: granted=true
+      android.permission.USE_FULL_SCREEN_INTENT: granted=true
+      android.permission.SCHEDULE_EXACT_ALARM: granted=false
+      android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK: granted=true
+      android.permission.VIBRATE: granted=true
+--- erst
+01_frage pid 3565 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t8}
+02_leer pid 3565 app.klar.wecker/.Main t8}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'Kein Wecker gestellt', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', '05:30', 'Tagdienst wecken', 'Nachtdienst', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+  OK   Vollbild erlaubt No operations.
+Default mode: default
+--- dienst
+03_dienst pid 3565 app.klar.wecker/.Main t9}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'in 21 Std 41 Min', 'Morgen, 05:30  ·  Tagdienst', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', 'Morgen', '05:30', 'Tagdienst wecken', 'Nachtdienst', 'Sonntag', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+     | 07:48:45.970 I klar    : geplant:  · 0
+     | 07:48:55.653 I klar    : geplant:  · 0
+     | 07:49:01.157 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 07:49:06.087 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00 · 2
+  OK   Dienst-Wecker beim System geplant soll ['2026-12-26 05:30:00', '2026-12-27 16:00:00'] ist ['2026-12-26 05:30:00', '2026-12-27 16:00:00']
+Next alarm clock information: 
+    user:0 pendingSend:false time:1798259400000 = 2026-12-26 05:30:00.000 = +21h40m47s699ms
+  
+  65 pending alarms: 
+    ELAPSED #1: Alarm{be637fb type 3 origWhen 82887 whenElapsed 82887 com.google.android.gms}
+      tag=*alarm*:com.google.android.location.ALARM_WAKEUP_IN_OUT_DOOR_COLLECTOR
+      type=ELAPSED origWhen=+2s860ms window=+30s705ms repeatInterval=0 count=
+--- ausnahme
+NICHT GEFUNDEN Nächste 8 Tage
+FEHLER ausnahme TypeError("'NoneType' object is not subscriptable")
+--- wecker
+08_liste pid 3565 app.klar.wecker/.Main t11}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'in 1 Std 41 Min', 'Heute, 09:30  ·  Medikamente nehmen', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', 'Morgen', '05:30', 'Tagdienst wecken', 'Nachtdienst', 'Sonntag', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker 06:45 Frühstück', '06:45', 'Wecker 06:45', 'Frühstück', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So', 'Wecker 07:00', '07:00', 'Wecker 07:00', 'Täglich', 'Wecker 09:30 Medikamente nehmen', '09:30', 'Wecker 09:30', 'Medikamente nehmen', 'Heute', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+09_liste_unten pid 3565 app.klar.wecker/.Main t11}
+--- editor
+NICHT GEFUNDEN Neuer Wecker
+10_neu pid 3565 app.klar.wecker/.Main t15}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'in 1 Std 41 Min', 'Heute, 09:30  ·  Medikamente nehmen', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', 'Morgen', '05:30', 'Tagdienst wecken', 'Nachtdienst', 'Sonntag', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker 06:45 Frühstück', '06:45', 'Wecker 06:45', 'Frühstück', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So', 'Wecker 07:00', '07:00', 'Wecker 07:00', 'Täglich', 'Wecker 09:30 Medikamente nehmen', '09:30', 'Wecker 09:30', 'Medikamente nehmen', 'Heute', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+NICHT GEFUNDEN Montag
+NICHT GEFUNDEN Mittwoch
+NICHT GEFUNDEN Samstag
+11_neu_unten pid 3565 app.klar.wecker/.Main t15}
+NICHT GEFUNDEN Klang
+12_klang pid 3565 app.klar.wecker/.Main t15}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', 'Morgen', '05:30', 'Tagdienst wecken', 'Nachtdienst', 'Sonntag', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker 06:45 Frühstück', '06:45', 'Wecker 06:45', 'Frühstück', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So', 'Wecker 07:00', '07:00', 'Wecker 07:00', 'Täglich', 'Wecker 09:30 Medikamente nehmen', '09:30', 'Wecker 09:30', 'Medikamente nehmen', 'Heute', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+NICHT GEFUNDEN Morgentau
+  FEHLT Hörprobe spielt []
+13_klang_wahl pid 3565 app.klar.wecker/.Main t15}
+13b_system pid 3565 app.klar.wecker/.Main t15}
+NICHT GEFUNDEN Fertig
+  OK   Hörprobe endet 
+NICHT GEFUNDEN Schlummern
+14_schlummern pid 3565 app.klar.wecker/.Main t15}
+NICHT GEFUNDEN 5 Minuten
+NICHT GEFUNDEN Speichern
+15_gespeichert pid 3565 app.klar.wecker/.Main t15}
+16_menue pid 3565 app.klar.wecker/.Main t15}
+17_geloescht pid 3565 app.klar.wecker/.Main t15}
+18_zurueck pid 3565 app.klar.wecker/.Main t15}
+--- timer
+20_timer pid 3565 app.klar.wecker/.Main t16}
+  Texte ['Timer', 'Einstellungen', 'Std', 'Min', 'Sek', '00', '05', '00', '1 Min', '3 Min', '5 Min', '10 Min', '15 Min', '30 Min', 'Name', 'Start', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+21_laeuft pid 3565 app.klar.wecker/.Main t16}
+22_hinweis pid 3565 app.klar.wecker/.Main t16}
+23_mehrere pid 3565 app.klar.wecker/.Main t16}
+24_neuer_timer pid 3565 app.klar.wecker/.Main t16}
+--- timerton
+   Prozess nach kill: 3565
+  OK   Timer klingelt bei beendeter App 
+  OK   Timer-Ton läuft ['AudioPlaybackConfiguration piid:111 deviceId:2 type:android.media.MediaPlayer u/pid:10192/3565 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_']
+25_timer_klingelt pid 3565 app.klar.wecker/.Ring t21}
+     | 07:51:19.868 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30 · 8
+     | 07:51:44.827 I klar    : Ereignis los
+     | 07:51:44.850 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30 · 7
+     | 07:51:44.850 I klar    : klingelt: Tee
+     | 07:51:44.889 I klar    : Klang 0: k2
+  OK   Timer gestoppt 
+26_danach pid 3565 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+--- stoppuhr
+27_stoppuhr pid 3565 app.klar.wecker/.Main t19}
+28_runden pid 3565 app.klar.wecker/.Main t19}
+  Texte ['Stoppuhr', 'Einstellungen', 'Runde', 'Stopp', 'Runde 3', 'Langsamste', '00:05,96', '00:15,57', 'Runde 2', 'Schnellste', '00:03,93', '00:09,61', 'Runde 1', '00:05,68', '00:05,68', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+29_laeuft_weiter pid 7466 app.klar.wecker/.Main t22}
+30_stopp pid 7466 app.klar.wecker/.Main t22}
+--- weltuhr
+31_welt pid 7466 app.klar.wecker/.Main t23}
+32_suche pid 7466 app.klar.wecker/.Main t23}
+33_york pid 7466 app.klar.wecker/.Main t23}
+34_staedte pid 7466 app.klar.wecker/.Main t23}
+  Texte ['Weltuhr', 'Stadt hinzufügen', 'Einstellungen', '07:54', 'Freitag, 25. Dezember', 'New York', 'Heute, −6 Std', '01:54', 'Tokio', 'Heute, +8 Std', '15:54', 'Sydney', 'Heute, +10 Std', '17:54', 'Los Angeles', 'Gestern, −9 Std', '22:54', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+35_unten pid 7466 app.klar.wecker/.Main t23}
+--- einst
+36_einst pid 7466 app.klar.wecker/.Ring t25}
+  Texte ['Pizza', 'Abgelaufen', '1 Minute mehr', '1 Minute', 'Stoppen']
+37_einst pid 7466 app.klar.wecker/.Ring t25}
+38_einst pid 7466 app.klar.wecker/.Ring t25}
+39_einst pid 7466 app.klar.wecker/.Ring t25}
+--- klingeln
+   Wecker für 25.12. 07:56:00 jetzt 25.12. 07:54:54
+   Prozess: 7466
+   Bildschirm mWakefulness=Awake
+   erkannt 25.12. 07:57:30
+  FEHLT Wecker klingelt bei ausgeschaltetem Bildschirm 
+  OK   Ton läuft ['AudioPlaybackConfiguration piid:127 deviceId:2 type:android.media.MediaPlayer u/pid:10192/7466 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_']
+  OK   Bildschirm an mWakefulness=Awake
+  FEHLT Klingelbildschirm vorne google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  OK   Vordergrunddienst  isForeground=true foregroundId=1 types=00000002 foregroundNoti=Notification(channel=klingeln shortcut=null contentView=null vibrate=null sound=null defaults=0x
+40_klingelt pid 7466 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  Texte ['Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Gmail', 'Predicted app: Gmail', 'Search', 'Google app', 'Voice search', 'Google Lens']
+     | 07:54:52.590 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Aufstehen Heute, 07:56 · 7
+     | 07:56:00.004 I klar    : Ereignis los
+     | 07:56:00.004 I klar    : fällig: Aufstehen Heute, 07:56, 4 ms danach
+     | 07:56:00.023 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30 · 6
+     | 07:56:00.023 I klar    : klingelt: Pizza · Aufstehen
+     | 07:56:00.115 I klar    : Klang 0: k0
+  FEHLT Lautstärketaste schlummert 
+   geplant ['2026-12-25 08:00:45', '2026-12-25 09:30:00', '2026-12-26 05:30:00', '2026-12-26 07:00:00', '2026-12-27 16:00:00', '2026-12-28 06:45:00']
+41_schlummert pid 7466 app.klar.wecker/.Ring t27}
+42_hinweise pid 7466 app.klar.wecker/.Ring t27}
+--- schlummern
+  FEHLT klingelt nach dem Schlummern wieder 
+43_wieder pid 7466 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+NICHT GEFUNDEN Stoppen
+  FEHLT Wischen stoppt 
+  OK   Klingelbildschirm geschlossen 
+     | 08:06:33.041 I klar    : System: android.intent.action.TIME_SET
+     | 08:06:33.084 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30 · 6
+     | 08:06:33.151 I klar    : Ereignis los
+     | 08:06:33.244 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30 · 6
+--- neustart
+   Wecker für 25.12. 08:10:00 Neustart um 25.12. 08:07:56 ['2026-12-25 08:09:22', '2026-12-25 08:10:00', '2026-12-25 09:30:00', '2026-12-26 05:30:00', '2026-12-26 07:00:00', '2026-12-27 16:00:00', '2026-12-28 06:45:00']
+   oben um 25.12. 07:59:46 Nutzer User #0: state=RUNNING_LOCKED
+   🏃 Running:
+    bcast_max_running_process_queues=4 
+    bcast_max_running_active_broadcasts=16
+  FEHLT klingelt nach Neustart vor dem Entsperren State: RUNNING_LOCKED state=RUNNING_LOCKED
+  OK   Ton vor dem Entsperren ['AudioPlaybackConfiguration piid:95 deviceId:2 type:android.media.MediaPlayer u/pid:10192/1363 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_S']
+  OK   Vordergrunddienst vor dem Entsperren 
+50_vor_entsperren pid 1363 app.klar.wecker/.Ring t6}
+     | 07:00:46.073 E klar    : 	at android.appwidget.AppWidgetManager.getAppWidgetIds(AppWidgetManager.java:1207)
+     | 07:00:46.073 E klar    : 	at app.klar.kit.W.ids(Kit.kt:226)
+     | 07:00:46.073 E klar    : 	at app.klar.wecker.Widgets.all(Widgets.kt:16)
+     | 07:00:46.073 E klar    : 	at app.klar.wecker.Plan$run$5.run(Plan.kt:51)
+     | 07:00:46.073 E klar    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+     | 07:00:46.073 E klar    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+     | 07:00:46.073 E klar    : 	at java.lang.Thread.run(Thread.java:1012)
+     | 07:00:46.073 E klar    : Caused by: android.os.RemoteException: Remote stack trace:
+     | 07:00:46.073 E klar    : 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:650)
+     | 07:00:46.073 E klar    : 	at com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked(AppWidgetServiceImpl.java:644)
+     | 07:00:46.073 E klar    : 	at com.android.server.appwidget.AppWidgetServiceImpl.getAppWidgetIds(AppWidgetServiceImpl.java:1171)
+     | 07:00:46.073 E klar    : 	at com.android.internal.appwidget.IAppWidgetService$Stub.onTransact(IAppWidgetService.java:606)
+     | 07:00:46.073 E klar    : 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+     | 07:00:46.073 E klar    : 
+NICHT GEFUNDEN Stoppen
+  OK   gestoppt 
+51_danach pid 1363 
+   nach dem Entsperren ['2026-12-25 08:10:00', '2026-12-25 09:30:00', '2026-12-26 05:30:00', '2026-12-26 07:00:00', '2026-12-27 16:00:00', '2026-12-28 06:45:00']
+52_nach_neustart pid 1363 app.klar.wecker/.Main t26}
+--- plan
+install ../kalender/KlarKalender.apk Performing Streamed Install
+Success
+NICHT GEFUNDEN Einstellungen
+60_kalender pid 1363 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t27}
+NICHT GEFUNDEN Meine Gruppe
+NICHT GEFUNDEN Gruppe B
+  FEHLT Dienstplan vom Kalender übernommen ['2026-12-25 08:10:00', '2026-12-25 09:30:00', '2026-12-26 05:30:00', '2026-12-26 07:00:00', '2026-12-27 16:00:00', '2026-12-28 06:45:00'] -> ['2026-12-25 08:10:00', '2026-12-25 09:30:00', '2026-12-26 05:30:00', '2026-12-26 07:00:00', '2026-12-27 16:00:00', '2026-12-28 06:45:00']
+     | 07:05:06.265 D klar    : Hintergrund in 321 ms
+61_gruppe_b pid 1363 app.klar.wecker/.Main t28}
+62_mit_kalender pid 1363 app.klar.wecker/.Main t28}
+--- zugleich
+  FEHLT zwei Wecker zur selben Zeit 
+44_zwei_offen pid 1363 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t25}
+45_zwei pid 1363 app.klar.wecker/.Main t29}
+NICHT GEFUNDEN Stoppen
+  OK   beide gestoppt 
+     | 07:05:32.082 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+     | 07:05:34.118 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+     | 07:06:45.006 I klar    : System: android.intent.action.TIME_SET
+     | 07:06:45.077 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+--- absturz
+  FEHLT klingelt nach Abschuss des Prozesses weiter 1363 ->  []
+  FEHLT nach 10 Minuten von selbst geschlummert 
+   geplant ['2026-12-25 08:07:00', '2026-12-25 08:09:00', '2026-12-25 08:10:00', '2026-12-25 09:30:00', '2026-12-26 05:30:00', '2026-12-26 07:00:00', '2026-12-27 16:00:00', '2026-12-28 06:45:00']
+  FEHLT klingelt danach noch einmal 
+  FEHLT danach als verpasst gemeldet 
+46_verpasst pid 6140 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t25}
+     | 07:07:46.731 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+     | 07:08:50.047 I klar    : System: android.intent.action.TIME_SET
+     | 07:08:50.110 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+     | 07:19:49.057 I klar    : System: android.intent.action.TIME_SET
+     | 07:19:49.061 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+     | 07:29:46.006 I klar    : System: android.intent.action.TIME_SET
+     | 07:29:46.017 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+     | 07:40:32.060 I klar    : System: android.intent.action.TIME_SET
+     | 07:40:32.065 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+     | 07:40:32.076 I klar    : Ereignis vorher
+     | 07:40:32.192 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Wecker Morgen, 07:00, Medikamente nehmen Heute, 09:30, Gesperrt Heute, 08:10, Eins Heute
+--- vorher
+  FEHLT Hinweis 30 Minuten vorher 
+47_vorher pid 6140 app.klar.wecker/.Ring t35}
+NICHT GEFUNDEN Skip
+NICHT GEFUNDEN Überspringen
+   vor/nach Überspringen ['2026-12-25 09:30:00', '2026-12-25 10:00:00', '2026-12-26 05:30:00', '2026-12-26 07:00:00', '2026-12-27 16:00:00', '2026-12-28 06:45:00'] ['2026-12-25 09:30:00', '2026-12-25 10:00:00', '2026-12-26 05:30:00', '2026-12-26 07:00:00', '2026-12-27 16:00:00', '2026-12-28 06:45:00']
+--- umstellung
+   Nacht der Zeitumstellung 27.03. 22:00:10
+    ['2027-03-28 07:00:00', '2027-03-28 10:00:00', '2027-03-29 06:45:00', '2027-03-31 05:30:00', '2027-04-02 16:00:00']
+  OK   7:00 am Umstellungstag 
+  FEHLT klingelt 7:00 Sommerzeit 28.03. 07:00:41
+   New York Sun Mar 28 01:00:53 EDT 2027 ['2027-03-28 07:00:00', '2027-03-28 10:00:00', '2027-03-29 06:45:00', '2027-03-31 05:30:00', '2027-04-02 16:00:00']
+  OK   Zeitzone: neu geplant 
+     | 06:59:45.089 I klar    : System: android.intent.action.TIME_SET
+     | 06:59:45.096 I klar    : geplant: Tagdienst Mittwoch, 05:30, Nachtdienst Freitag, 16:00, Frühstück Morgen, 06:45, Wecker Heute, 07:00, Termin Heute, 10:00 · 5
+     | 07:00:46.292 I klar    : gestoppt
+     | 07:00:46.379 I klar    : geplant: Tagdienst Mittwoch, 05:30, Nachtdienst Freitag, 16:00, Frühstück Morgen, 06:45, Wecker Heute, 07:00, Termin Heute, 10:00 · 5
+     | 07:00:48.928 I klar    : System: android.intent.action.TIMEZONE_CHANGED
+     | 07:00:48.935 I klar    : geplant: Tagdienst Mittwoch, 05:30, Nachtdienst Freitag, 16:00, Frühstück Morgen, 06:45, Wecker Heute, 07:00, Termin Heute, 10:00 · 5
+     | 07:00:53.998 I klar    : System: android.intent.action.TIMEZONE_CHANGED
+     | 07:00:54.001 I klar    : geplant: Tagdienst Mittwoch, 05:30, Nachtdienst Freitag, 16:00, Frühstück Morgen, 06:45, Wecker Morgen, 07:00, Termin Heute, 10:00 · 5
+--- dunkel
+70_dunkel pid 7251 app.klar.wecker/.Main t37}
+71_dunkel_timer pid 7251 app.klar.wecker/.Main t37}
+72_dunkel_stopp pid 7251 app.klar.wecker/.Main t37}
+73_dunkel_welt pid 7251 app.klar.wecker/.Main t37}
+74_dunkel_neu pid 7251 app.klar.wecker/.Main t37}
+75_dunkel_klingelt pid 7251 app.klar.wecker/.Ring t39}
