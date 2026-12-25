@@ -20,7 +20,9 @@ def daten():
     ev('Familie','Weihnachtsessen bei Oma',0,18,150); ev('Familie','Zahnarzt',4,9,45); ev('Arbeit','Teambesprechung',3,14,60); ev('Familie','Urlaub in Kärnten',10,0,5,ganz=1); ev('Familie','Geburtstag Mama',6,0,1,ganz=1); ev('Arbeit','Schulung Erste Hilfe',3,10,180); ev('Familie','Müllabfuhr',2,7,0,extra="--bind duration:s:P1800S --bind rrule:s:FREQ=WEEKLY")
     start(w=4); shot('03_mit_terminen',1)
 def blaettern():
-    sw(900,900,150,900,200,w=1.5); shot('04_wisch',.3); sw(150,900,900,900,200,w=1.5); tap('Heute'); p=find('Monatsansicht'); L('Monat',p); sw(540,1900,540,900,300); shot('05_unten',.8); sw(540,900,540,1900,300)
+    def m(t): L(t,[n[0] for n in nodes()][:3])
+    sw(900,900,150,900,200,w=1.5); shot('04_wisch',.3); m('200ms'); sw(900,900,150,900,500,w=1.5); m('500ms'); shot('04b',.1); sw(150,900,900,900,500,w=1.5); m('zurueck'); tap('Heute'); m('heute')
+    sh('input motionevent DOWN 900 900; input motionevent MOVE 700 900; input motionevent MOVE 500 900; input motionevent MOVE 450 900'); shot('04c_mitte',.2); sh('input motionevent UP 450 900'); time.sleep(1.5); m('gezogen'); tap('Heute')
 def dienst():
     tap('Dienst ändern'); shot('06_dienst_aendern',.6); tap('Urlaub',w=2); shot('07_urlaub',.3); tap('Dienst ändern'); tap('Wie im Dienstplan',w=1.5); tap('Dienst',w=2); shot('08_dienst',.3); sw(540,1900,540,700,300); shot('08b_dienst',.6)
 def termine():
@@ -34,7 +36,7 @@ def tree():
     if p: tp(*p,3); shot('26_erlauben',.3); tap('Create',w=3); shot('27_widget',1.5)
 def ics():
     open('t.ics','w').write('BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:Konzert\\, Stadthalle\nDTSTART;TZID=Europe/Vienna:20261230T193000\nDTEND;TZID=Europe/Vienna:20261230T220000\nLOCATION:Wien\nEND:VEVENT\nBEGIN:VEVENT\nSUMMARY:Skitag\nDTSTART;VALUE=DATE:20270102\nDTEND;VALUE=DATE:20270104\nEND:VEVENT\nEND:VCALENDAR\n')
-    sp.run(['adb','push','t.ics','/sdcard/Download/t.ics']); tap('Monat'); tap('Einstellungen',w=2); sw(540,1900,540,300,300); sw(540,1900,540,300,300); tap('Kalenderdatei importieren',w=4); tap('Show roots',w=2); tap('Downloads',w=3); shot('28_datei',.3); tap('t.ics',w=3); shot('29_import',.3); tap('Familie',w=3); shot('30_importiert',.2); L(sh("content query --uri content://com.android.calendar/events --projection title:dtstart:dtend:allDay --where \"title like 'Konz%' or title='Skitag'\"").strip()); key(4,1.5); shot('30b',.5)
+    sp.run(['adb','push','t.ics','/sdcard/Download/t.ics']); tap('Monat'); tap('Einstellungen',w=2); sw(540,1900,540,300,300); sw(540,1900,540,300,300); tap('Kalenderdatei importieren',w=4); tap('Show roots',w=2); tap('Downloads',w=3); shot('28_datei',.3); tap('t.ics',w=3); shot('29_import',.3); tap('Klar (nur auf diesem Handy)',w=3); shot('30_importiert',.2); L(sh("content query --uri content://com.android.calendar/events --projection title:dtstart:dtend:allDay --where \"title like 'Konz%' or title='Skitag'\"").strip()); key(4,1.5); shot('30b',.5)
 def erinnern():
     d=int(sh('date +%s').strip())+150; d-=d%60
     sh(f"am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/event -n {lib.P}/.Main --es title Tabletten --el beginTime {d}000 --el endTime {d+900}000"); time.sleep(3); shot('31_von_aussen',.3); tap('Kalender'); tap('Klar (nur auf diesem Handy)'); tap('Erinnerung'); tap('Zum Beginn'); sw(540,1900,540,700,300); tap('Speichern',w=2); key(3,2)
@@ -43,18 +45,21 @@ def erinnern():
         if 'app.klar.kalender' in sh('dumpsys notification | grep "pkg=app.klar.kalender"'): L('ERINNERUNG da',sh('date').strip()); break
     else: L('KEINE ERINNERUNG',sh('dumpsys notification | grep klar').strip()[:300])
     sh('cmd statusbar expand-notifications'); shot('32_nachricht',2); sh('cmd statusbar collapse'); time.sleep(1)
+W='Dienstplan'
+def monatw():
+    global W; W='Monat'; key(3,2); key(3,2); sw(900,2050,150,2050,150,w=1.5); hold(540,2010); texts(); key(4)
 def widgets():
     key(3,2); key(3,2); hold(960,1320); shot('33_klar',.5); tap('Widgets',w=3); shot('33b_auswahl',.3); texts()
     for i in range(6):
         p=find('Klar Kalender')
-        if p: tp(*p,2.5); shot('33b2',.3); p=find('Dienstplan',False); break
+        if p: tp(*p,2.5); shot('33b2',.3); p=find(W,False); break
         sw(540,1900,540,900,300)
     shot('33c',.3)
     if p: tp(*p,3); shot('33d',.5); tap('Create',w=2); shot('33e_widget',2); texts(); L(sh('dumpsys appwidget | grep -A3 app.klar.kalender | head -20'))
 def koppeln():
     # Aussehen vom Launcher übernehmen
     sh(f'am start -n {K}/.Settings --es page looks'); time.sleep(3); shot('34_designs',.3); sw(540,1900,540,900,400); tap('Polarnacht',w=3); start(w=4); shot('35_dunkel',1); tap('Dienst',w=2); shot('36_dunkel_dienst',.3); tap('Termine',w=2); shot('37_dunkel_termine',.3); tap('Einstellungen',w=2); shot('38_dunkel_einst',.3)
-for f in [erst,daten,blaettern,dienst,termine,serie,tree,ics,widgets,koppeln]:
+for f in [erst,daten,blaettern,termine,ics,widgets]:
     step(f); key(4,.5); key(4,.5); key(4,.5)
     if f not in (widgets,): start(w=2.5)
-tap('Monat'); monkey(1,7,1500); sh('am force-stop '+lib.P); monkey(2,99,1500); start(w=3); shot('90_ende'); end()
+tap('Monat'); monkey(1,17,1500); sh('am force-stop '+lib.P); monkey(2,199,1500); start(w=3); shot('90_ende'); end()
