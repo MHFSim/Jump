@@ -1,0 +1,86 @@
+install KlarLauncher.apk Performing Streamed Install
+Success
+install KlarKalender.apk Performing Streamed Install
+Success
+00_klar pid  app.klar.launcher/.Home t7}
+Zeit Fri Dec 25 08:20:51 CET 2026
+--- erst
+01_frage pid 3019 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t9}
+  Texte ['Allow Klar Kalender to access your calendar?', 'Allow', 'Don’t allow']
+01b_frage2 pid 3019 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t9}
+02_monat pid 3019 app.klar.kalender/.Main t9}
+  Texte ['Dezember', '2026', 'Heute', 'Neuer Termin', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Dienst ändern', 'Tagdienst', '07:00 – 19:00', 'D', 'C', 'Monat', 'Monat', 'Termine', 'Termine', 'Dienst', 'Dienst', 'TimeTree', 'TimeTree']
+--- daten
+Row: 0 _id=1, name=Klar
+Row: 1 _id=2, name=Familie
+Row: 0 _id=1, name=Klar
+Row: 1 _id=2, name=Familie
+Row: 2 _id=3, name=Arbeit
+03_mit_terminen pid 3019 app.klar.kalender/.Main t10}
+--- blaettern
+04_wisch pid 3019 app.klar.kalender/.Main t11}
+200ms ['Dezember', '2026', 'Heute']
+500ms ['Januar', '2027', 'Heute']
+04b pid 3019 app.klar.kalender/.Main t11}
+zurueck ['Dezember', '2026', 'Heute']
+heute ['Dezember', '2026', 'Heute']
+04c_mitte pid 3019 app.klar.kalender/.Main t11}
+gezogen ['Januar', '2027', 'Heute']
+--- termine
+09_termine pid 3019 app.klar.kalender/.Main t12}
+10_serie pid 3019 app.klar.kalender/.Main t12}
+  Texte ['Zurück', 'Termin bearbeiten', 'Löschen', 'Teilen', 'Müllabfuhr', 'Ganztägig', 'Ganztägig', 'Beginn', 'So., 27. Dez. 2026', 'Beginn Uhrzeit', '07:00', 'Ende', 'So., 27. Dez. 2026', '07:30', 'Ende Uhrzeit', 'Kalender', 'Familie', 'Wiederholen', 'Wöchentlich', 'Erinnerung', 'Keine', 'Ort', 'Notiz', 'Speichern']
+11_neu pid 3019 app.klar.kalender/.Main t12}
+12_zeit pid 3019 app.klar.kalender/.Main t12}
+12b_zeit pid 3019 app.klar.kalender/.Main t12}
+13_datum pid 3019 app.klar.kalender/.Main t12}
+14_erinnerung pid 3019 app.klar.kalender/.Main t12}
+15_form pid 3019 app.klar.kalender/.Main t12}
+16_gespeichert pid 3019 app.klar.kalender/.Main t12}
+Row: 0 _id=1, title=Weihnachtsessen bei Oma, dtstart=1798218000000, dtend=1798227000000, calendar_id=2, rrule=NULL
+Row: 1 _id=2, title=Zahnarzt, dtstart=1798531200000, dtend=1798533900000, calendar_id=2, rrule=NULL
+Row: 2 _id=3, title=Teambesprechung, dtstart=1798462800000, dtend=1798466400000, calendar_id=3, rrule=NULL
+Row: 3 _id=4, title=Urlaub in Kärnten, dtstart=1799020800000, dtend=1799452800000, calendar_id=2, rrule=NULL
+Row: 4 _id=5, title=Geburtstag Mama, dtstart=1798675200000, dtend=1798761600000, calendar_id=2, rrule=NULL
+Row: 5 _id=6, title=Schulung Erste Hilfe, dtstart=1798448400000, dtend=1798459200000, calendar_id=3, rrule=NULL
+Row: 6 _id=7, title=Müllabfuhr, dtstart=1798351200000, dtend=NULL, calendar_id=2, rrule=FREQ=WEEKLY
+Row: 7 _id=8, title=Friseur, dtstart=1798196400000, dtend=1798200000000, calendar_id=1, rrule=NULL
+  Texte ['Termine', 'Neuer Termin', 'Einstellungen', 'Suchen', 'Dezember 2026', 'Fr', '25', 'Friseur', '12:00 – 13:00', 'Weihnachtsessen bei Oma', '18:00 – 20:30', 'So', '27', 'Müllabfuhr', '07:00 – 07:30', 'Mo', '28', 'Schulung Erste Hilfe', '10:00 – 13:00', 'Teambesprechung', '14:00 – 15:00', 'Di', '29', 'Zahnarzt', '09:00 – 09:45', 'Do', '31', 'Geburtstag Mama', 'Ganztägig', 'Januar 2027', 'So', '3', 'Müllabfuhr', '07:00 – 07:30', 'Mo', '4', 'Urlaub in Kärnten', 'Ganztägig', 'Monat', 'Monat', 'Termine', 'Termine', 'Dienst', 'Dienst', 'TimeTree', 'TimeTree']
+--- ics
+28_datei pid 3019 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t13}
+29_import pid 3019 app.klar.kalender/.Main t13}
+30_importiert pid 3019 app.klar.kalender/.Main t13}
+Row: 0 title=Konzert, Stadthalle, dtstart=1798655400000, dtend=1798664400000, allDay=0
+Row: 1 title=Skitag, dtstart=1798848000000, dtend=1799020800000, allDay=1
+30b pid 3019 app.klar.kalender/.Main t13}
+--- widgets
+33_klar pid 3019 app.klar.launcher/.Home t7}
+33b_auswahl pid 3019 app.klar.launcher/.Home t7}
+  Texte ['Widgets', 'Widget-Seite hinzufügen', 'Schalter', 'Schalter', 'Musik', 'Musik', 'Akku', 'Akku', 'Countdown', 'Countdown', 'System', 'System', 'Aufgaben', 'Aufgaben', 'Notiz', 'Notiz', 'Kalender', 'Kalender']
+NICHT GEFUNDEN Klar Kalender
+NICHT GEFUNDEN Klar Kalender
+NICHT GEFUNDEN Klar Kalender
+NICHT GEFUNDEN Klar Kalender
+33b2 pid 3019 app.klar.launcher/.Home t7}
+33c pid 3019 app.klar.launcher/.Home t7}
+33d pid 3019 com.android.settings/.AllowBindAppWidgetActivity t7}
+33e_widget pid 3019 app.klar.launcher/.Home t7}
+  Texte ['Uhr und Datum', 'Suche', 'Settings', 'YouTube', 'Maps', 'Ordner Google', 'Dienstplan', 'Jetzt im Dienst: Tagdienst, Noch 10 Std 35 Min', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera']
+  [34] provider ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WDienst}}
+    min=(64001x38401)   minResize=(28161x15361) updatePeriodMillis=7200000 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f040000 initialKeyguardLayout=#0   zombie=false
+  [35] provider ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WMonat}}
+    min=(64001x64001)   minResize=(28161x15361) updatePeriodMillis=7200000 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f040000 initialKeyguardLayout=#0   zombie=false
+  [36] provider ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WTermine}}
+    min=(64001x38401)   minResize=(28161x15361) updatePeriodMillis=7200000 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f040000 initialKeyguardLayout=#0   zombie=false
+ 
+Widgets:
+--
+    provider=ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WDienst}}
+    host.callbacks=com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy@7d9299d
+    views=android.widget.RemoteViews@e92be12
+    views_bitmap_memory=1633040
+
+NICHT GEFUNDEN Monat
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+90_ende pid 7402 app.klar.kalender/.Main t16}
