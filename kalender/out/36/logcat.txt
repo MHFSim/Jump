@@ -1,0 +1,45 @@
+12-25 07:48:16.214   639  3171 E ActivityManager: ANR in app.klar.launcher (app.klar.launcher/.Home)
+12-25 07:48:17.568  3245  3245 D klar    : Hintergrund in 652 ms
+12-25 07:48:20.188  3424  3424 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:48:20.238  3424  3424 I AndroidRuntime: Using default boot image
+12-25 07:48:20.238  3424  3424 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:48:20.572  3424  3424 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:48:21.998  3424  3424 D AndroidRuntime: Shutting down VM
+12-25 07:48:23.172  3542  3542 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:48:23.187  3542  3542 I AndroidRuntime: Using default boot image
+12-25 07:48:23.187  3542  3542 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:48:23.581  3542  3542 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:48:24.993  3542  3542 D AndroidRuntime: Shutting down VM
+12-25 07:48:29.048  3806  3806 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:48:29.052  3806  3806 I AndroidRuntime: Using default boot image
+12-25 07:48:29.052  3806  3806 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:48:29.287  3806  3806 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:48:30.671  3806  3806 D AndroidRuntime: Shutting down VM
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: FATAL EXCEPTION: pool-4-thread-2
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: Process: app.klar.kalender, PID: 3245
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: java.lang.NoSuchMethodError: No static method metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; in class Ljava/lang/invoke/LambdaMetafactory; or its super classes (declaration of 'java.lang.invoke.LambdaMetafactory' appears in /apex/com.android.art/javalib/core-oj.jar)
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: 	at kotlin.comparisons.ComparisonsKt__ComparisonsKt.compareBy(Comparisons.kt:91)
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: 	at app.klar.kalender.Cal.calendars(Cal.kt:25)
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: 	at app.klar.kalender.Cal.load(Cal.kt:35)
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: 	at app.klar.kalender.Main$load$1.run(Main.kt:41)
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-25 07:48:32.206  3245  3298 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1119)
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: FATAL EXCEPTION: pool-4-thread-3
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: Process: app.klar.kalender, PID: 3245
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: java.lang.NoSuchMethodError: No static method metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; in class Ljava/lang/invoke/LambdaMetafactory; or its super classes (declaration of 'java.lang.invoke.LambdaMetafactory' appears in /apex/com.android.art/javalib/core-oj.jar)
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: 	at kotlin.comparisons.ComparisonsKt__ComparisonsKt.compareBy(Comparisons.kt:91)
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: 	at app.klar.kalender.Cal.calendars(Cal.kt:25)
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: 	at app.klar.kalender.Cal.own(Cal.kt:27)
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: 	at app.klar.kalender.Main$onRequestPermissionsResult$1.run(Main.kt:31)
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-25 07:48:32.295  3245  3337 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1119)
+12-25 07:48:32.955  3987  4021 I klar    : log: Prozess gestartet
+12-25 07:48:32.976  3987  4021 I klar    : log: letztes Ende: Grund 6, bg anr: Input dispatching timed out (d3bef13 app.klar.launcher/app.klar.launcher.Home is not responding. Waited 5000ms for FocusEvent(hasFocus=true))., Speicher 0 MB
+12-25 07:48:33.022  3987  3987 I klar    : log: Startbildschirm neu erstellt
+12-25 07:48:39.583  4114  4114 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:48:39.607  4114  4114 I AndroidRuntime: Using default boot image
+12-25 07:48:39.607  4114  4114 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:48:39.883  4114  4114 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:48:41.119  4114  4114 D AndroidRuntime: Shutting down VM
