@@ -2,7 +2,7 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
-NUR=('fotos','betrachter','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_kopie','ed_verwerfen','ed_gross','ed_formate','ed_video')
+NUR=('fotos','betrachter','auswahl','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_kopie','ed_schutz','ed_ersetzen','ed_video','ed_zufall')
 def step(f):
     if f.__name__ not in NUR: return
     weg(); L(f'[{time.time()-T0:.0f} s]'); step0(f)
@@ -188,7 +188,7 @@ def ed_filter():
     sh(f'input swipe 950 {y} 150 {y} 500'); time.sleep(1); tap('Tusche',w=1); shot('e21_Tusche')
     b=[z for z in nodes() if z[0].startswith('Stärke')]; b and zieh(540,b[0][2],700,b[0][2],400); shot('e22_staerke'); rueck(5)
 def ed_malen():
-    tap('Zeichnen',w=.8); tap('Rot',w=.4); zieh(300,700,800,760,500); zieh(300,820,760,980,500); tap('Marker',w=.4); tap('Gelb',w=.4); zieh(250,1050,850,1050,500); shot('e30_gemalt'); tap('Radierer',w=.4); zieh(540,650,540,1100,500); shot('e31_radiert')
+    tap('Zeichnen',w=.8); tap('Rot',w=.4); zieh(300,700,800,760,500); zieh(300,820,760,980,500); tap('Marker',w=.4); sw(1000,1500,1000,1500,1) if False else None; tap('Gelb',False) if False else None; zieh(250,1050,850,1050,500); shot('e30_gemalt'); tap('Radierer',w=.4); zieh(540,650,540,1100,500); shot('e31_radiert')
 def ed_text():
     tap('Text',w=.8); tap('Text hinzufügen',w=1); text('Urlaub'); shot('e40_eingabe'); tap('Fertig',w=1); shot('e41_text'); tap('Gelb',w=.5); tap('Hintergrund',w=.6); f=rect('Bildfläche'); cy=(f[1]+f[3])//2; zieh(540,cy,480,cy-260); pinch(480,cy-260,120,200); shot('e42_text_box')
 def ed_pixel():
