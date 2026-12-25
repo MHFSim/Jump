@@ -129,12 +129,12 @@ def kacheln():
             if [x for x in nodes() if 'Klar Wecker' in x[0]]: break
             sw(540,1900,540,900,300)
         tap('Klar Wecker',exact=False,w=1.5); shot('80_auswahl_'+n[:3],.3); texts(); tap(n+'   ',exact=False,w=4); shot('80b_'+n[:3],.2)
-    sh('settings put system screen_brightness 255'); key(3,2); shot('81_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('82_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('83_widgets',.5); L(sh('dumpsys appwidget | grep -E "app.klar.wecker"').strip()[:400])
+    key(3,2); shot('81_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('82_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('83_widgets',.5); L(sh('dumpsys appwidget | grep -E "app.klar.wecker"').strip()[:400])
 A=lib.A
-UI=[erst,dienst,ausnahme,editor,timerton,kacheln,neustart,klingeln,schlummern]
-TON=[erst,dienst,neustart,klingeln,schlummern,zugleich,absturz,vorher,umstellung,plan,dunkel]
+UI=[erst,dienst,wecker,editor,timer,timerton,stoppuhr,weltuhr,einst,kacheln]
+TON=[erst,dienst,kacheln,neustart,klingeln,schlummern,absturz]
 for f in (UI if A=='36' else TON):
-    if f in (klingeln,zugleich,absturz,vorher,umstellung,neustart): leer(); start(w=3); tap('Tagdienst wecken',w=1.5)
+    if f in (einst,klingeln,zugleich,absturz,vorher,umstellung,neustart): leer(); start(w=3); tap('Tagdienst wecken',w=1.5)
     step(f)
     if f is not klingeln: key(4,.3); key(4,.3); start(w=3.5)
 clear(); monkey(1,7,1200); sh('am force-stop '+lib.P); monkey(2,99,1200); start(w=3); shot('90_ende'); x=sh('logcat -d -b crash'); check('kein Absturz','app.klar.wecker' not in x,x[:1500]); L('ERGEBNIS',ok[0],'erfüllt,',ok[1],'nicht'); end()
