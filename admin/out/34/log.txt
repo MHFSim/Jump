@@ -1,0 +1,48 @@
+install KlarAdmin.apk Performing Streamed Install
+Success
+--- anmelden
+01_login pid 3094
+  Texte ['Klar Admin', 'Server-Fernzugriff', 'Mit dem Server verbinden', 'Am Server „Admin Verwaltung“ starten und den Code eingeben.', 'Code', 'Verbinden']
+OK     Login-Seite
+NICHT GEFUNDEN Verbinden
+02_dienste pid 3094
+  Texte ['Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Klar Admin', 'Predicted app: Klar Admin', 'Search', 'Google app', 'Voice search', 'Google Lens']
+FEHLT  Dienste geladen
+FEHLT  Status läuft
+--- dienste
+NICHT GEFUNDEN Alles neu starten
+03_alles_confirm pid 3094
+FEHLT  Alles-Abfrage
+NICHT GEFUNDEN Abbrechen
+--- pc
+NICHT GEFUNDEN Neu starten
+05_reboot_confirm pid 3094
+  Texte ['Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Klar Admin', 'Predicted app: Klar Admin', 'Search', 'Google app', 'Voice search', 'Google Lens']
+FEHLT  PC-Neustart-Abfrage
+FEHLT  Reboot gesendet
+--- docker
+NICHT GEFUNDEN Docker
+06_docker pid 3094
+  Texte ['Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Klar Admin', 'Predicted app: Klar Admin', 'Search', 'Google app', 'Voice search', 'Google Lens']
+FEHLT  Container geladen
+NICHT GEFUNDEN cache
+07_menu pid 3094
+FEHLT  Menü (gestoppt→Starten)
+NICHT GEFUNDEN Protokoll ansehen
+08_logs pid 3094
+FEHLT  Logs
+--- auslastung
+NICHT GEFUNDEN Auslastung
+09_auslastung pid 3094
+  Texte ['Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Klar Admin', 'Predicted app: Klar Admin', 'Search', 'Google app', 'Voice search', 'Google Lens']
+FEHLT  Auslastung
+--- mehr
+NICHT GEFUNDEN Mehr
+10_mehr pid 3094
+FEHLT  Abmelden da
+NICHT GEFUNDEN Dieses Handy abmelden
+NICHT GEFUNDEN Abmelden
+11_abgemeldet pid 3094
+FEHLT  wieder Login
+ZUFALLSTEST 1 fertig
+Absturz: 0
