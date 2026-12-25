@@ -1,0 +1,59 @@
+sdk 36 root 0 Physical size: 1080x2400
+  entpackt 
+Medien 79 2
+install KlarGalerie.apk Performing Streamed Install
+Success
+[101 s]
+--- fotos
+05_fotos pid 4607
+  Texte ['Video, 0:04, 25. Dezember 2026', 'Video, 0:06, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Screenshot, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Fotos', '79 Fotos  ·  2 Videos', 'Suchen', 'Einstellungen', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+06_fotos_unten pid 4607
+[122 s]
+--- oben
+o1 pid 5250
+o2 pid 5250
+--------- beginning of main
+12-25 08:40:34.990  5250  5250 D klar    : oben von 10727.887 max 237700.62 höhe 2400 an=true
+12-25 08:40:35.000  5250  5250 D klar    : roll 7100.0 -> 7200.0 true
+12-25 08:40:35.017  5250  5250 D klar    : roll 6446.0 -> 7200.0 true
+12-25 08:40:35.059  5250  5250 D klar    : roll 4019.0 -> 7200.0 true
+12-25 08:40:35.127  5250  5250 D klar    : roll 1119.0 -> 7200.0 true
+12-25 08:40:35.208  5250  5250 D klar    : roll 227.0 -> 7200.0 true
+12-25 08:40:35.292  5250  5250 D klar    : roll 43.0 -> 7200.0 true
+12-25 08:40:35.370  5250  5250 D klar    : roll 5.0 -> 7200.0 true
+12-25 08:40:35.440  5250  5250 D klar    : roll 0.0 -> 7200.0 true
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Foto, 22. Dezember 2026', 'Foto, 22. Dezember 2026', 'Foto, 22. Dezember 2026', 'Foto, 22. Dezember 2026', 'Foto, 22. Dezember 2026', 'Foto, 21. Dezember 2026', 'Foto, 21. Dezember 2026', 'Foto, 21. Dezember 2026']
+fehler_oben pid 5250
+[176 s]
+--- ausblenden
+74b_ausgeblendet pid 5461
+  Alben ['Downloads, 1', 'Menge0, 600', 'Drehung, 5', 'Menge1, 600', 'Menge2, 600', 'Menge3, 600', 'Menge4, 600']
+74c_ausgeblendete pid 5461
+  Alben ['Kamera, 38', 'Downloads, 1', 'Menge0, 600', 'Drehung, 5', 'Menge1, 600', 'Menge2, 600', 'Menge3, 600']
+[210 s]
+--- widget
+install b/KlarKalender.apk Performing Streamed Install
+Success
+  Dialog ['Create widget and allow access?', 'After you create the widget, the application can access everything displayed.&#10;&#10;Application: Klar Kalender&#10;Widget: Fotos&#10;', 'Always allow Klar Kalender to create widgets and access their data', 'Cancel', 'Create']
+77b_widget pid 5461
+  Texte ['Klar Galerie', 'App öffnen', 'Anderes Widget', 'Fotos', '24. Dezember 2026', 'Monat', 'Monat', 'Termine', 'Termine', 'Dienst', 'Dienst', 'TimeTree', 'TimeTree']
+77c_widget_geoeffnet pid 5461
+  oben ResumedActivity=ActivityRecord{10746977 u0 app.klar.galerie/.Main t10}
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Zurück', 'Gestern', '09:03  ·  Kamera', 'Infos', 'Teilen', 'Teilen', 'Favorit', 'Favorit']
+fehler_widget pid 5461
+[267 s]
+--- diashow
+NICHT GEFUNDEN Alben
+NICHT GEFUNDEN Wien, 1
+NICHT GEFUNDEN Mehr
+75_album_mehr pid 6191
+NICHT GEFUNDEN Diashow
+76_diashow pid 6191
+77_diashow_weiter pid 6191
+NICHT GEFUNDEN Fotos
+NICHT GEFUNDEN Einstellungen
+  Neustart ['At a glance', 'Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages']
+fehler_diashow pid 6191
+Absturz: 0
