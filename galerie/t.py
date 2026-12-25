@@ -23,6 +23,7 @@ def put(files):
 def q(what='_display_name:relative_path:is_favorite',where='',uri='images/media'): return sh(f'content query --uri content://media/external/{uri} --projection {what}'+(f' --where "{where}"' if where else ''))
 def rows(where='',uri='images/media'): return q('_display_name:relative_path:datetaken:date_modified:is_favorite:_size',where,uri).strip()
 def weg():
+    sh('cmd statusbar collapse')
     for n,x,y in nodes():
         if n in ('Close app','Wait'): sh(f'input tap {x} {y}'); time.sleep(1); return
 def tiles(): return [(n,x,y) for n,x,y in nodes() if re.match(r'(Foto|Video|Screenshot),',n)]
@@ -88,7 +89,7 @@ def auswahl():
     # lang drücken und in einem Zug ziehen
     sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8)
     for k in range(1,9): sh(f'input motionevent MOVE {a[1]+(b[1]-a[1])*k//8} {a[2]+(b[2]-a[2])*k//8}')
-    sh(f'input motionevent UP {b[1]} {b[2]}'); shot('39_auswahl'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); shot('40_alle'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); r=tiles(); tp(400,r[0][2]-170); shot('41_tag'); L('  Tag:',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Auswahl beenden'); r=[n for n in tiles() if n[0].startswith('Foto')]; a=r[0]; sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8); sh('input motionevent MOVE 500 1500'); sh('input motionevent MOVE 540 1990'); time.sleep(3); sh('input motionevent UP 540 1990'); n=[n[0] for n in nodes() if 'ausgewählt' in n[0]]; ok('Ziehen am Rand scrollt weiter',bool(n) and int(n[0].split()[0])>30,n); shot('41b_ziehen_am_rand'); tap('Auswahl beenden'); tap('Fotos')
+    sh(f'input motionevent UP {b[1]} {b[2]}'); shot('39_auswahl'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); shot('40_alle'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); sh('input swipe 540 700 540 1500 300'); time.sleep(1.5); r=tiles(); tp(400,r[0][2]-(r[1][1]-r[0][1])//2-60); shot('41_tag'); L('  Tag:',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Auswahl beenden'); r=[n for n in tiles() if n[0].startswith('Foto') and n[2]>600]; a=r[0]; sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8); sh('input motionevent MOVE 500 1500'); sh('input motionevent MOVE 540 1990'); time.sleep(3); sh('input motionevent UP 540 1990'); n=[n[0] for n in nodes() if 'ausgewählt' in n[0]]; ok('Ziehen am Rand scrollt weiter',bool(n) and int(n[0].split()[0])>30,n); shot('41b_ziehen_am_rand'); tap('Auswahl beenden'); tap('Fotos')
 step(auswahl)
 def favorit():
     suche('img_03_0','42_such_fav'); r=tiles(); tp(r[0][1],r[0][2],2); tap('Favorit'); shot('43_fav_abfrage'); allow(); shot('44_fav'); alive(); ok('Favorit gesetzt','is_favorite=1' in rows("_display_name='IMG_03_0.jpg'"),rows("_display_name='IMG_03_0.jpg'")); key(4); key(4); tap('Favoriten'); shot('45_favoriten'); tap('Fotos')
