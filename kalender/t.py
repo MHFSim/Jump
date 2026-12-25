@@ -28,12 +28,21 @@ def feld(n):
 def schreib(n,s,leer=False):
     p=feld(n)
     if p: tp(*p,.8); key(123,.2); [key(67,.05) for _ in range(12)] if leer else None; text(s)
+def oben(): return P0 in sh('dumpsys activity activities | grep -m1 topResumedActivity')
 def zu():
-    if "mInputShown=true" in sh("dumpsys input_method | grep mInputShown"): key(4,1)
+    # Tastatur nur schließen, wenn sie wirklich Platz einnimmt
+    x=sh('dumpsys window InputMethod | grep -m1 -E "isVisible|mViewVisibility"')
+    if re.search(r'isVisible=true|mViewVisibility=0x0',x) and 'mInputShown=true' in sh('dumpsys input_method | grep mInputShown'): key(4,1)
+    if not oben(): L('  App war weg, wieder geholt'); start(w=2)
+def vorn(t):
+    for n in range(8):
+        start(w=4)
+        if oben() and find(t): return
+        L('  Start',n,sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()[-70:]); time.sleep(4)
 def da(x): return any(x in n[0] for n in nodes())
 def datei(): return json.loads(sh('cat /data/data/app.klar.kalender/files/termine.json'))
 def meldung(t): return t in sh('dumpsys notification --noredact')
-sp.run(['adb','root']); time.sleep(5); sh('setprop persist.sys.timezone Europe/Vienna'); sh('service call alarm 3 s16 Europe/Vienna'); sh('settings put system time_12_24 24; settings put secure stylus_handwriting_enabled 0; settings put secure show_ime_with_hard_keyboard 0')
+sp.run(['adb','root']); time.sleep(5); sh('setprop persist.sys.timezone Europe/Vienna'); sh('service call alarm 3 s16 Europe/Vienna'); sh('settings put system time_12_24 24; settings put secure stylus_handwriting_enabled 0; settings put secure show_ime_with_hard_keyboard 1')
 sh('wm density 480'); sh('settings put system font_scale 1.15'); sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(3); S.an(); install('alt11.apk','-g'); key(3,2)
 def alt():
     for _ in range(8):
@@ -42,7 +51,7 @@ def alt():
         key(4,1); time.sleep(5)
     d=int(sh('date +%s').strip())+7200; d-=d%1800; sh(f"am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/event -n {P0}/.Main --es title Altbestand --el beginTime {d}000 --el endTime {d+3600}000"); time.sleep(3); tap('Fertig',w=3); tap('Neu',w=2); tap('Aufgabe',w=1.5); text('Altaufgabe'); tap('Speichern',w=2); key(3,1)
 def anmelden():
-    install('KlarKalender.apk','-g'); sh('logcat -c'); start(w=5); shot('01_anmelden',.5); texts(); tap('Los geht’s',w=1.5); shot('02_ohne_name',.2); schreib(0,'Max'); schreib(1,'9999'); shot('03_tastatur',.3); zu(); tap('Los geht’s',w=3); shot('04_falscher_code',.2); ok('falscher Code gemeldet',da('Der Code stimmt nicht')); S.aus(); schreib(1,'1357',True); zu(); tap('Los geht’s',w=4); shot('05_offline',.2); ok('Server weg wird gemeldet',da('nicht erreichbar')); S.an(); tap('Los geht’s',w=5); shot('06_drin',.5); texts(); L(alle()); ok('Altbestand und Aufgabe am Server',len([e for e in alle() if e[2] in ('Altbestand','Altaufgabe') and e[0]=='privat1'])==2); ok('erstes Mitglied verwaltet',z.m[0]['o']); ok('Dienste am Server','TTNNFFFF' in z.m[0]['d'])
+    install('KlarKalender.apk','-g'); sh('logcat -c'); vorn('Los geht’s'); shot('01_anmelden',.5); texts(); tap('Los geht’s',w=1.5); shot('02_ohne_name',.2); schreib(0,'Max'); schreib(1,'9999'); shot('03_tastatur',.3); zu(); tap('Los geht’s',w=3); shot('04_falscher_code',.2); ok('falscher Code gemeldet',da('Der Code stimmt nicht')); S.aus(); schreib(1,'1357',True); zu(); tap('Los geht’s',w=4); shot('05_offline',.2); ok('Server weg wird gemeldet',da('nicht erreichbar')); S.an(); tap('Los geht’s',w=5); shot('06_drin',.5); texts(); L(alle()); ok('Altbestand und Aufgabe am Server',len([e for e in alle() if e[2] in ('Altbestand','Altaufgabe') and e[0]=='privat1'])==2); ok('erstes Mitglied verwaltet',z.m[0]['o']); ok('Dienste am Server','TTNNFFFF' in z.m[0]['d'])
 def zweite():
     r=call('join',{'name':'Anna','code':'1357'}); X['anna']=r['token']; ok('Anna sieht Dienstplan','TTNNFFFF' in r['plan']); a=neu('Zahnarzt Anna',tag()); X['z']=a['u']; push(a); w=warte(lambda: any(e['t']=='Zahnarzt Anna' for e in datei()['l']),15); ok('kommt live an, Sekunden:',w is not None,w); shot('10_zahl_am_reiter',.6); ok('nicht im privaten Kalender',not da('Zahnarzt Anna'))
 def wischen():
@@ -62,9 +71,9 @@ def hintergrund():
 def einst():
     start(w=3); tap('Monat',w=1); tap('Einstellungen',w=2); shot('50_einst',.3); texts(); tap('Umzugscode',w=1.5); shot('51_umzugscode',.3); X['key']=z.m[0]['k']; ok('Umzugscode angezeigt',da(X['key'])); tap('Kopieren',w=1.5); tap('Max',w=1.5); shot('52_name',.3); key(123,.3); text('X'); tap('Speichern',w=3); shot('53_umbenannt',.2); ok('Name geändert',z.m[0]['n']=='MaxX'); sw(540,1800,540,1000,400); shot('54_einst_unten',.3); tap('Dienste für Partner sichtbar',w=3); ok('Dienste verborgen',push()['plan']==''); tap('Dienste für Partner sichtbar',w=3); ok('Dienste wieder da',push()['plan']!=''); sw(540,1700,540,500,400); shot('55_einst_ende',.3)
 def umzug():
-    n=len(alle()); sh('pm clear app.klar.kalender'); sh('pm grant app.klar.kalender android.permission.POST_NOTIFICATIONS'); start(w=4); tap('Neues Handy',w=1.5); schreib(0,X['key'].lower().replace('-','')); zu(); shot('60_umzug',.3); tap('Los geht’s',w=6); shot('61_wieder_da',.3); d=datei()['l']; L([(e['t'],e['p']) for e in d]); ok('alles wieder da, nichts doppelt',len(d)==len([e for e in alle() if e[2]!='GELÖSCHT']) and len(alle())==n,len(d),n)
+    n=len(alle()); sh('pm clear app.klar.kalender'); sh('pm grant app.klar.kalender android.permission.POST_NOTIFICATIONS'); vorn('Neues Handy'); tap('Neues Handy',w=1.5); schreib(0,X['key'].lower().replace('-','')); zu(); shot('60_umzug',.3); tap('Los geht’s',w=6); shot('61_wieder_da',.3); d=datei()['l']; L([(e['t'],e['p']) for e in d]); ok('alles wieder da, nichts doppelt',len(d)==len([e for e in alle() if e[2]!='GELÖSCHT']) and len(alle())==n,len(d),n)
 def partnerin():
-    sh('pm clear app.klar.kalender'); sh('pm grant app.klar.kalender android.permission.POST_NOTIFICATIONS'); start(w=4); schreib(0,'Eva'); schreib(1,'1357'); zu(); tap('Los geht’s',w=6); shot('65_eva_privat',.3); d=datei()['l']; ok('Eva sieht nichts Privates',d and all(e['p'] for e in d),len(d)); p=find('Monatsansicht')
+    sh('pm clear app.klar.kalender'); sh('pm grant app.klar.kalender android.permission.POST_NOTIFICATIONS'); vorn('Los geht’s'); schreib(0,'Eva'); schreib(1,'1357'); zu(); tap('Los geht’s',w=6); shot('65_eva_privat',.3); d=datei()['l']; ok('Eva sieht nichts Privates',d and all(e['p'] for e in d),len(d)); p=find('Monatsansicht')
     if da('Privater Kalender'): sw(p[0],p[1]+200,p[0],p[1]-300,180,w=1.2)
     shot('66_eva_partner',.3); tap('Eintragen',w=1.5); shot('67_eva_auswahl',.3); key(4,1); tap('Einstellungen',w=2); shot('68_eva_einst',.3); key(4,1.5)
     with S.cv: z.m[-1]['g']=True; z.info=S.nr(); S.cv.notify_all()
