@@ -1,0 +1,88 @@
+sdk 34 root 0 Physical size: 1080x2400
+  entpackt 
+Medien 83 3
+install KlarGalerie.apk Performing Streamed Install
+Success
+[49 s]
+--- fotos
+05_fotos pid 5201
+  Texte ['Video, 0:04, 25. Dezember 2026', 'Video, 0:06, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Screenshot, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Fotos', '83 Fotos  ·  3 Videos', 'Suchen', 'Einstellungen', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+06_fotos_unten pid 5201
+[76 s]
+--- betrachter
+  Kacheln 23
+11_betrachter pid 5201
+  Texte ['Zurück', 'Heute', '08:00  ·  Kamera', 'Infos', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+12_gewischt pid 5201
+13_doppeltipp pid 5201
+14_verschoben pid 5201
+15_mit_leiste pid 5201
+16_infos pid 5201
+  Texte ['Infos', 'Freitag, 25. Dezember 2026', '07:06 Uhr', 'DREH_6.jpg', '1,1 MP  ·  900 × 1200  ·  28 KB', 'Klar Testkamera', 'f/1,8  ·  1/250 s  ·  6,3 mm  ·  ISO 100', 'Drehung', '/storage/emulated/0/Pictures/Drehung/DREH_6.jpg']
+18_geschlossen pid 5201
+[116 s]
+--- ed_schnitt
+e01_editor pid 5201
+  Texte ['Schließen', 'Rückgängig', 'Wiederholen', 'Vergleichen', 'Speichern', 'Bildfläche', 'Geraderücken 0°', 'Drehen', 'Spiegeln', 'Frei', 'Original', '1:1', '4:3', '3:4', 'Zuschneiden', 'Zuschneiden', 'Anpassen', 'Anpassen', 'Filter', 'Filter', 'Zeichnen', 'Zeichnen', 'Text', 'Text', 'Verpixeln', 'Verpixeln', 'Zurück', '23. Dezember', '10:00  ·  Kamera', 'Infos', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+OK     Ecke am Rand gezogen, keine Zurück-Geste
+e02_ecke pid 5201
+e03_gerade pid 5201
+e04_quadrat pid 5201
+e05_gedreht pid 5201
+e06_gespiegelt pid 5201
+e07_zoom pid 5201
+e08_rueckgaengig pid 5201
+  12-25 12:04:55.764  5201  5201 D klar    : Editor PERSON.jpg: 1500×1125, Vorschau 1500×1125
+[185 s]
+--- ed_malen
+e30_gemalt pid 5201
+e31_radiert pid 5201
+[209 s]
+--- ed_text
+e40_eingabe pid 5201
+e41_text pid 5201
+e42_text_box pid 5201
+[240 s]
+--- ed_kopie
+e59_vor_speichern pid 5201
+e60_speichern pid 5201
+e61_kopie pid 5201
+  12-25 12:06:54.377  5201  5248 D klar    : Export PERSON.jpg: 1024×1024 97167 Byte, voll, 618 ms
+12-25 12:06:54.997  5201  5201 D klar    : Gespeichert Kopie 1000000109
+    Row: 0 _id=1000000068, _display_name=PERSON.jpg, relative_path=DCIM/Camera/, width=1500, height=1125, orientation=0, datetaken=1798020000000, mime_type=image/jpeg, _size=62497
+    Row: 1 _id=1000000109, _display_name=PERSON_bearbeitet_120654.jpg, relative_path=DCIM/Camera/, width=1024, height=1024, orientation=0, datetaken=1798020000000, mime_type=image/jpeg, _size=97167
+OK     Original unverändert
+OK     Kopie im selben Album, gleiches Datum
+  Texte ['Zurück', '23. Dezember', '10:00  ·  Kamera', 'Infos', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+[264 s]
+--- ed_schutz
+e51_unkenntlich pid 5201
+e52_unkenntlich_kopie pid 5201
+[316 s]
+--- ed_ersetzen
+    Row: 0 _id=1000000053, _display_name=IMG_12_0.jpg, relative_path=DCIM/Camera/, width=900, height=1200, orientation=0, datetaken=1797410160000, mime_type=image/jpeg, _size=77609
+  Systemabfrage: Deny
+OK     Ersetzen abgelehnt: Original unverändert
+  Systemabfrage: Allow
+e63_ersetzt pid 5201
+  12-25 12:08:54.021  5201  5248 D klar    : Export IMG_12_0.jpg: 1200×900 122526 Byte, voll, 376 ms
+12-25 12:08:54.071  5201  5248 D klar    : Ersetzt, geprüft: IMG_12_0.jpg
+12-25 12:08:54.071  5201  5201 D klar    : Gespeichert ersetzt 1000000053
+    Row: 0 _id=1000000053, _display_name=IMG_12_0.jpg, relative_path=DCIM/Camera/, width=1200, height=900, orientation=0, datetaken=1797410160000, mime_type=image/jpeg, _size=122526
+OK     ersetzt: gleiche Nummer und gleiches Datum
+OK     Maße gedreht
+OK     Sicherung aufgeräumt
+[381 s]
+--- ed_quer
+e90_quer pid 5201
+e91_hoch pid 5201
+  UI-Zeit Filterstärke ziehen: 35 Bilder, Median 0.5 ms, 90 % 4.7, 99 % 7.3, max 7.3
+  UI-Zeit Zeichnen: 59 Bilder, Median 0.2 ms, 90 % 0.7, 99 % 2.2, max 2.2
+  UI-Zeit Zuschneide-Zoom: 68 Bilder, Median 0.4 ms, 90 % 0.6, 99 % 3.8, max 3.8
+[443 s]
+--- ed_zufall
+ZUFALLSTEST E5 fertig
+  pid 9123
+ZUFALLSTEST E11 fertig
+  pid 9333
+Absturz: 0
