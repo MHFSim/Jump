@@ -20,9 +20,11 @@ def daten():
     ev('Familie','Weihnachtsessen bei Oma',0,18,150); ev('Familie','Zahnarzt',4,9,45); ev('Arbeit','Teambesprechung',3,14,60); ev('Familie','Urlaub in Kärnten',10,0,5,ganz=1); ev('Familie','Geburtstag Mama',6,0,1,ganz=1); ev('Arbeit','Schulung Erste Hilfe',3,10,180); ev('Familie','Müllabfuhr',2,7,0,extra="--bind duration:s:P1800S --bind rrule:s:FREQ=WEEKLY")
     start(w=4); shot('03_mit_terminen',1)
 def blaettern():
-    def m(t): L(t,[n[0] for n in nodes()][:3])
-    sw(900,900,150,900,200,w=1.5); shot('04_wisch',.3); m('200ms'); sw(900,900,150,900,500,w=1.5); m('500ms'); shot('04b',.1); sw(150,900,900,900,500,w=1.5); m('zurueck'); tap('Heute'); m('heute')
-    sh('input motionevent DOWN 900 900; input motionevent MOVE 700 900; input motionevent MOVE 500 900; input motionevent MOVE 450 900'); shot('04c_mitte',.2); sh('input motionevent UP 450 900'); time.sleep(1.5); m('gezogen'); tap('Heute')
+    def m(t): L(t,[n[0] for n in nodes()][:2])
+    time.sleep(3); m('start')
+    for k in range(5): sw(900,900,150,900,200,w=1.2); m(f'schnell {k}')
+    for k in range(5): sw(150,900,900,900,120,w=1.2); m(f'zurueck {k}')
+    sw(700,900,500,900,60,w=1.2); m('kurzer Schnipp')
 def dienst():
     tap('Dienst ändern'); shot('06_dienst_aendern',.6); tap('Urlaub',w=2); shot('07_urlaub',.3); tap('Dienst ändern'); tap('Wie im Dienstplan',w=1.5); tap('Dienst',w=2); shot('08_dienst',.3); sw(540,1900,540,700,300); shot('08b_dienst',.6)
 def termine():
@@ -59,7 +61,7 @@ def widgets():
 def koppeln():
     # Aussehen vom Launcher übernehmen
     sh(f'am start -n {K}/.Settings --es page looks'); time.sleep(3); shot('34_designs',.3); sw(540,1900,540,900,400); tap('Polarnacht',w=3); start(w=4); shot('35_dunkel',1); tap('Dienst',w=2); shot('36_dunkel_dienst',.3); tap('Termine',w=2); shot('37_dunkel_termine',.3); tap('Einstellungen',w=2); shot('38_dunkel_einst',.3)
-for f in [erst,daten,blaettern,erinnern,widgets,koppeln]:
+for f in [erst,blaettern]:
     step(f); key(4,.5); key(4,.5); key(4,.5)
     if f not in (widgets,): start(w=2.5)
-tap('Monat'); monkey(1,17,1500); sh('am force-stop '+lib.P); monkey(2,199,1500); start(w=3); shot('90_ende'); end()
+tap('Monat'); monkey(1,17,200); sh('am force-stop '+lib.P); monkey(2,199,200); start(w=3); shot('90_ende'); end()
