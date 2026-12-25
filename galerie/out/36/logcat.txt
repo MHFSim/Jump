@@ -1,0 +1,97 @@
+12-25 20:57:14.637  4544  4568 D klar    : Gesperrt: Verzeichnis neu aufgebaut, 0 Dateien
+12-25 20:57:15.231  4544  4570 D klar    : Mediathek: 2 in 492 ms
+12-25 20:57:15.461  4544  4544 D klar    : Hintergrund in 196 ms
+12-25 20:57:15.468  4544  4544 D klar    : Seite 0, Art 0
+12-25 20:57:18.074  4544  4544 D klar    : Seite 0, Art 0
+12-25 20:57:20.542  4639  4639 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:20.547  4639  4639 I AndroidRuntime: Using default boot image
+12-25 20:57:20.547  4639  4639 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:20.745  4639  4639 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:21.854  4639  4639 D AndroidRuntime: Shutting down VM
+12-25 20:57:22.809  4666  4666 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:22.814  4666  4666 I AndroidRuntime: Using default boot image
+12-25 20:57:22.814  4666  4666 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:22.932  4666  4666 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:23.983  4666  4666 D AndroidRuntime: Shutting down VM
+12-25 20:57:27.447  4544  4570 D klar    : Mediathek: 2 in 84 ms
+12-25 20:57:29.237  4708  4708 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:29.242  4708  4708 I AndroidRuntime: Using default boot image
+12-25 20:57:29.242  4708  4708 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:29.390  4708  4708 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:30.420  4708  4708 D AndroidRuntime: Shutting down VM
+12-25 20:57:31.368  4735  4735 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:31.373  4735  4735 I AndroidRuntime: Using default boot image
+12-25 20:57:31.373  4735  4735 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:31.489  4735  4735 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:32.537  4735  4735 D AndroidRuntime: Shutting down VM
+12-25 20:57:39.591  4846  4846 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:39.596  4846  4846 I AndroidRuntime: Using default boot image
+12-25 20:57:39.596  4846  4846 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:39.712  4846  4846 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:40.799  4846  4846 D AndroidRuntime: Shutting down VM
+12-25 20:57:41.829  4544  4570 D klar    : Mediathek: 2 in 122 ms
+12-25 20:57:45.815  4897  4897 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:45.822  4897  4897 I AndroidRuntime: Using default boot image
+12-25 20:57:45.822  4897  4897 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:45.937  4897  4897 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:47.006  4897  4897 D AndroidRuntime: Shutting down VM
+12-25 20:57:47.948  4914  4914 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:47.954  4914  4914 I AndroidRuntime: Using default boot image
+12-25 20:57:47.954  4914  4914 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:48.065  4914  4914 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:49.109  4914  4914 D AndroidRuntime: Shutting down VM
+12-25 20:57:50.062  4934  4934 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:50.067  4934  4934 I AndroidRuntime: Using default boot image
+12-25 20:57:50.067  4934  4934 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:50.182  4934  4934 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:51.228  4934  4934 D AndroidRuntime: Shutting down VM
+12-25 20:57:54.952  4965  4965 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:54.957  4965  4965 I AndroidRuntime: Using default boot image
+12-25 20:57:54.957  4965  4965 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:57:55.069  4965  4965 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:57:56.106  4965  4965 D AndroidRuntime: Shutting down VM
+12-25 20:57:59.927  5052  5052 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:57:59.933  5052  5052 I AndroidRuntime: Using default boot image
+12-25 20:57:59.933  5052  5052 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:58:00.142  5052  5052 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:58:01.200  5052  5052 D AndroidRuntime: Shutting down VM
+12-25 20:58:04.587  5339  5339 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:58:04.591  5339  5339 I AndroidRuntime: Using default boot image
+12-25 20:58:04.591  5339  5339 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:58:04.703  5339  5339 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:58:05.740  5339  5339 D AndroidRuntime: Shutting down VM
+12-25 20:58:09.743  5387  5387 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:58:09.747  5387  5387 I AndroidRuntime: Using default boot image
+12-25 20:58:09.747  5387  5387 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:58:09.883  5387  5387 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:58:10.950  5387  5387 D AndroidRuntime: Shutting down VM
+12-25 20:58:11.900  5405  5405 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:58:11.904  5405  5405 I AndroidRuntime: Using default boot image
+12-25 20:58:11.904  5405  5405 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:58:12.016  5405  5405 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:58:13.068  5405  5405 D AndroidRuntime: Shutting down VM
+12-25 20:58:14.017  5423  5423 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:58:14.021  5423  5423 I AndroidRuntime: Using default boot image
+12-25 20:58:14.021  5423  5423 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:58:14.132  5423  5423 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:58:15.168  5423  5423 D AndroidRuntime: Shutting down VM
+12-25 20:58:18.910  5453  5453 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:58:18.914  5453  5453 I AndroidRuntime: Using default boot image
+12-25 20:58:18.914  5453  5453 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:58:19.028  5453  5453 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 20:58:20.093  5453  5453 D AndroidRuntime: Shutting down VM
+12-25 20:58:25.160  5486  5505 D klar    : Mediathek: 2 in 259 ms
+12-25 20:58:26.395  5486  5486 D klar    : Seite 0, Art 0
+12-25 20:58:27.292  5520  5520 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 20:58:27.297  5520  5520 I AndroidRuntime: Using default boot image
+12-25 20:58:27.298  5520  5520 I AndroidRuntime: Leaving lock profiling enabled
+12-25 20:58:27.463  5520  5520 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 20:58:28.355  5486  5486 D klar    : Seite 0, Art 0
+12-25 20:58:28.488  5486  5505 D klar    : Mediathek: 2 in 45 ms
+12-25 20:58:38.280  5486  5505 D klar    : Mediathek: 2 in 39 ms
+12-25 20:58:41.651  5486  5505 D klar    : Mediathek: 2 in 4 ms
+12-25 20:58:41.653  5486  5505 D klar    : Mediathek: 2 in 2 ms
+12-25 20:58:45.494  5486  5505 D klar    : Mediathek: 2 in 3 ms
+12-25 20:58:53.179  5486  5505 D klar    : Mediathek: 2 in 198 ms
+12-25 20:58:59.015  5486  5505 D klar    : Mediathek: 2 in 21 ms
+12-25 20:59:14.463  5520  5520 I AndroidRuntime: VM exiting with result code 0.

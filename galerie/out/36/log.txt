@@ -1,0 +1,22 @@
+install KlarGalerie.apk Performing Streamed Install
+Success
+--- scannen
+01_fotos pid 4544
+OK     Scan-Knopf da
+02_quelle pid 4544
+  Texte ['Seite scannen', 'Foto aufnehmen', 'Aus Galerie wählen']
+03_picker pid 4544
+  Picker tippt Photo taken on Dec 25, 2026 8: 179 1419
+10_ecken pid 4544
+  Texte ['Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Fotos', '2 Fotos', 'Suchen', 'Scannen', 'Einstellungen', 'Abbrechen', 'Ecken anpassen', 'Weiter', 'Automatisch', 'Automatisch', 'Alles', 'Alles', 'Drehen', 'Drehen', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+OK     Ecken-Ansicht
+11_auto pid 4544
+12_alles pid 4544
+13_gezogen pid 4544
+20_ueberblick pid 4544
+  Texte ['Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Fotos', '2 Fotos', 'Suchen', 'Scannen', 'Einstellungen', 'Zurück', '1 Seite', 'Speichern', 'Farbe', 'Graustufen', 'S/W', 'Aufhellen', 'Seite', 'Seite', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+OK     Überblick
+f_Graustufen pid 4544
+FEHLER scannen FileNotFoundError(2, 'No such file or directory')
+ZUFALLSTEST 1 fertig
+Absturz: 0
