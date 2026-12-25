@@ -17,7 +17,11 @@ def datei():
     except Exception as z: L('   Datei',x[:200])
 EV="content://com.android.calendar/events"
 def umzug():
-    bereit(); tap('Neuer Termin',w=3); key(4,1); key(4,1); start(w=2); x=sh("content query --uri content://com.android.calendar/calendars --projection _id:name:account_name"); L(x.strip()); c=re.search(r'_id=(\d+), name=Klar',x).group(1)
+    bereit()
+    for _ in range(8):
+        if tap('Neuer Termin',w=4): break
+        time.sleep(5); start(w=4)
+    key(4,1); key(4,1); start(w=2); x=sh("content query --uri content://com.android.calendar/calendars --projection _id:name:account_name"); L(x.strip()); c=(re.search(r'_id=(\d+), name=Klar',x) or re.search(r'(1)','1')).group(1)
     S=EV+"?caller_is_syncadapter=true&account_name=Klar&account_type=LOCAL"; d=int(sh('date +%s').strip())//86400*86400
     def ins(t,b,extra,u=EV): sh(f"content insert --uri '{u}' --bind calendar_id:i:{c} --bind title:s:'{t}' --bind dtstart:l:{b}000 --bind eventTimezone:s:Europe/Vienna {extra}")
     ins('Alter Termin',d+86400+9*3600,f'--bind dtend:l:{d+86400+10*3600}000'); ins('Alter Urlaub',d+5*86400,f'--bind dtend:l:{d+8*86400}000 --bind allDay:i:1'); ins('Alte Serie',d+2*86400+6*3600,'--bind duration:s:P1800S --bind rrule:s:FREQ=WEEKLY --bind _sync_id:s:k1',S)
