@@ -2,7 +2,9 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
+NUR=('fotos','oben','ausblenden','widget','diashow')
 def step(f):
+    if NUR and f.__name__ not in NUR: return
     L(f'[{time.time()-T0:.0f} s]'); step0(f)
     if f.__name__ not in ('start_ohne','teil','zufall') and not find('Einstellungen'): L('  Neustart',[n[0] for n in nodes()][:8]); shot('fehler_'+f.__name__,0); sh('am force-stop '+P0); start()
 def shot(n,w=1.5):
@@ -59,6 +61,11 @@ def teil():
 step(teil)
 def fotos(): grant('READ_MEDIA_IMAGES','READ_MEDIA_VIDEO','ACCESS_MEDIA_LOCATION'); sh('am force-stop '+P0); start(w=4); shot('05_fotos'); texts(); sw(540,1800,540,700); shot('06_fotos_unten',.2); sw(540,700,540,1900); sw(540,700,540,1900)
 step(fotos)
+def oben():
+    k=sorted(glob.glob('b/k/*.jpg')); d=[open(x,'rb').read() for x in k]; pack('/tmp/y.tar',[(f'DCIM/Menge{i%5}/M_{i:05d}.jpg',d[i%len(d)],now-dt.timedelta(hours=1+i*1.1)) for i in range(3000)]); adb('push','/tmp/y.tar','/data/local/tmp/y.tar'); sh('cd /data/media/0 && tar -xf /data/local/tmp/y.tar; chown -R media_rw:media_rw DCIM',400); scan(); sh('am force-stop '+P0); start(w=6)
+    for _ in range(12): sh('input swipe 540 1900 540 500 90')
+    time.sleep(2); shot('o1'); sh('logcat -c'); tap('Fotos'); shot('o2'); L(sh('logcat -d -s klar').strip()[-2500:])
+step(oben)
 def zoom(): pinch(540,1200,120,420); shot('07_drei_spalten'); pinch(540,1200,420,120); pinch(540,1200,420,120); shot('08_fuenf_spalten'); pinch(540,1200,420,120); shot('09_monate'); pinch(540,1200,120,420); pinch(540,1200,120,420); shot('10_wieder_vier')
 step(zoom)
 def betrachter():
@@ -130,7 +137,11 @@ step(intents)
 def ausblenden(): tap('Alben'); hold(300,700); tap('Ausblenden',w=.5); shot('74b_ausgeblendet',.1); L('  Alben',[n[0] for n in nodes()][:7]); tap('Einstellungen'); tap('Ausgeblendete Alben'); shot('74c_ausgeblendete'); tap('Einblenden'); key(4); key(4); L('  Alben',[n[0] for n in nodes()][:7]); tap('Fotos')
 step(ausblenden)
 def widget():
-    K='app.klar.kalender'; install('b/KlarKalender.apk'); sh(f'am start -n {K}/.Main --ez ask false'); time.sleep(4); key(4); sh(f'am start -n {K}/.Main'); time.sleep(3); tap('TimeTree'); tap('Andere Kalender-App wählen'); time.sleep(1); tap('Fotos',w=3); r=[n for n in nodes() if n[0] in ('Create','CREATE','Add','ALLOW','Allow')]; L('  Dialog',[n[0] for n in nodes()][:12]); sh(f'input tap {r[-1][1]} {r[-1][2]}') if r else 0; shot('77b_widget',5); texts(); tp(540,1100,5); shot('77c_widget_geoeffnet'); L('  oben',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()[-70:]); sh('am force-stop '+K); start()
+    K='app.klar.kalender'; install('b/KlarKalender.apk'); sh(f'am start -n {K}/.Main --ez ask false'); time.sleep(4); key(4); sh(f'am start -n {K}/.Main'); time.sleep(3); tap('TimeTree'); tap('Andere Kalender-App wählen'); time.sleep(1);
+    for _ in range(4):
+        if any(n[0]=='Klar Galerie' for n in nodes()): break
+        sw(540,1900,540,900,500)
+    tap('Fotos',w=3); r=[n for n in nodes() if n[0] in ('Create','CREATE','Add','ALLOW','Allow')]; L('  Dialog',[n[0] for n in nodes()][:12]); sh(f'input tap {r[-1][1]} {r[-1][2]}') if r else 0; shot('77b_widget',5); texts(); tp(540,1100,5); shot('77c_widget_geoeffnet'); L('  oben',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()[-70:]); sh('am force-stop '+K); start()
 step(widget)
 def diashow(): tap('Alben'); tap('Wien, 1',False); tap('Mehr'); shot('75_album_mehr'); tap('Diashow',w=5.5); shot('76_diashow'); time.sleep(4); shot('77_diashow_weiter'); tp(540,900); key(4); key(4); tap('Fotos')
 step(diashow)
