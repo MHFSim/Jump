@@ -26,15 +26,15 @@ def dienst():
 def termine():
     tap('Termine',w=2); shot('09_termine',.5); tap('Müllabfuhr',exact=False,w=2.5); shot('10_serie',.3); texts(); key(4,1.5); tap('Neuer Termin',w=2.5); text('Friseur'); shot('11_neu',.5); key(4,1); tap('Beginn Uhrzeit',w=1.5); shot('12_zeit',.5); sw(420,1500,420,1300,200); shot('12b_zeit',.8); tap('Fertig'); tap('Beginn'); shot('13_datum',.5); key(4,1); tap('Erinnerung'); shot('14_erinnerung',.5); tap('Zum Beginn'); sw(540,1900,540,700,300); shot('15_form',.5); tap('Speichern',w=3); shot('16_gespeichert',.3); L(sh("content query --uri content://com.android.calendar/events --projection _id:title:dtstart:dtend:calendar_id:rrule").strip()); texts()
 def serie():
-    tap('Termine',w=2); tap('Müllabfuhr',exact=False,w=2.5); tap('Löschen'); shot('17_serie_loeschen',.5); tap('Nur diesen Termin',w=2); shot('18_weg',.3)
+    tap('Termine',w=2); tap('Müllabfuhr',exact=False,w=2.5); tap('Löschen'); shot('17_serie_loeschen',.5); tap('Nur diesen Termin',w=2); shot('18_weg',.3); L('Serie nach Löschen',[n[0] for n in nodes() if 'Müll' in n[0] or n[0] in ('27','3','10')]); L(sh("content query --uri content://com.android.calendar/events --projection _id:title:original_id:original_sync_id:eventStatus:_sync_id").strip()); tap('Müllabfuhr',exact=False,w=2.5); p=find('Beginn Uhrzeit'); tp(*p,1.5); sw(420,1500,420,1300,200); tap('Fertig'); sw(540,1900,540,700,300); tap('Speichern'); shot('18b_welche',.3); tap('Nur diesen Termin',w=3); start(w=2); tap('Termine',w=2); shot('18c_verschoben',.3); texts()
 def einstellungen():
     tap('Monat',w=1.5); tap('Einstellungen',w=2); shot('19_einst',.3); sw(540,1900,540,500,300); shot('20_einst',.8); sw(540,1900,540,500,300); shot('21_einst',.8); sw(540,600,540,2200,200); sw(540,600,540,2200,200); tap('Rhythmus',w=2); shot('22_rhythmus',.3); key(4,1); tap('Kalenderwochen'); key(4,1.5); shot('23_kw',.3)
 def tree():
-    tap('TimeTree',w=2); shot('24_tree',.3); tap('Andere Kalender-App wählen',w=3); shot('25_widgets',1); L([n[0] for n in nodes()][:40]); p=find('Digital clock') or find('Search') or find('Schedule'); 
+    tap('TimeTree',w=2); shot('24_tree',.3); tap('Andere Kalender-App wählen',w=3); shot('25_widgets',1); L([n[0] for n in nodes()][:40]); p=find('Calendar schedule'); 
     if p: tp(*p,3); shot('26_erlauben',.3); tap('Create',w=3); shot('27_widget',1.5)
 def ics():
     open('t.ics','w').write('BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:Konzert\\, Stadthalle\nDTSTART;TZID=Europe/Vienna:20261230T193000\nDTEND;TZID=Europe/Vienna:20261230T220000\nLOCATION:Wien\nEND:VEVENT\nBEGIN:VEVENT\nSUMMARY:Skitag\nDTSTART;VALUE=DATE:20270102\nDTEND;VALUE=DATE:20270104\nEND:VEVENT\nEND:VCALENDAR\n')
-    sp.run(['adb','push','t.ics','/sdcard/Download/t.ics']); tap('Monat'); tap('Einstellungen',w=2); sw(540,1900,540,300,300); sw(540,1900,540,300,300); tap('Kalenderdatei importieren',w=4); shot('28_datei',.3); tap('t.ics',w=3); shot('29_import',.3); tap('Familie',w=3); shot('30_importiert',.2); L(sh("content query --uri content://com.android.calendar/events --projection title:dtstart:dtend:allDay --where \"title like 'Konz%' or title='Skitag'\"").strip()); key(4,1.5); shot('30b',.5)
+    sp.run(['adb','push','t.ics','/sdcard/Download/t.ics']); tap('Monat'); tap('Einstellungen',w=2); sw(540,1900,540,300,300); sw(540,1900,540,300,300); tap('Kalenderdatei importieren',w=4); tap('Show roots',w=2); tap('Downloads',w=3); shot('28_datei',.3); tap('t.ics',w=3); shot('29_import',.3); tap('Familie',w=3); shot('30_importiert',.2); L(sh("content query --uri content://com.android.calendar/events --projection title:dtstart:dtend:allDay --where \"title like 'Konz%' or title='Skitag'\"").strip()); key(4,1.5); shot('30b',.5)
 def erinnern():
     d=int(sh('date +%s').strip())+150; d-=d%60
     sh(f"am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/event -n {lib.P}/.Main --es title Tabletten --el beginTime {d}000 --el endTime {d+900}000"); time.sleep(3); shot('31_von_aussen',.3); tap('Kalender'); tap('Klar (nur auf diesem Handy)'); tap('Erinnerung'); tap('Zum Beginn'); sw(540,1900,540,700,300); tap('Speichern',w=2); key(3,2)
@@ -46,15 +46,15 @@ def erinnern():
 def widgets():
     key(3,2); key(3,2); hold(960,1320); shot('33_klar',.5); tap('Widgets',w=3); shot('33b_auswahl',.3); texts()
     for i in range(6):
-        p=find('Dienstplan',False)
-        if p: break
+        p=find('Klar Kalender')
+        if p: tp(*p,2.5); shot('33b2',.3); p=find('Dienstplan',False); break
         sw(540,1900,540,900,300)
     shot('33c',.3)
-    if p: tp(*p,3); shot('33d',.5); tap('Create',w=2); shot('33e_widget',2); texts()
+    if p: tp(*p,3); shot('33d',.5); tap('Create',w=2); shot('33e_widget',2); texts(); L(sh('dumpsys appwidget | grep -A3 app.klar.kalender | head -20'))
 def koppeln():
     # Aussehen vom Launcher übernehmen
     sh(f'am start -n {K}/.Settings --es page looks'); time.sleep(3); shot('34_designs',.3); sw(540,1900,540,900,400); tap('Polarnacht',w=3); start(w=4); shot('35_dunkel',1); tap('Dienst',w=2); shot('36_dunkel_dienst',.3); tap('Termine',w=2); shot('37_dunkel_termine',.3); tap('Einstellungen',w=2); shot('38_dunkel_einst',.3)
-for f in [erst,daten,blaettern,dienst,termine,serie,einstellungen,tree,ics,erinnern,widgets,koppeln]:
+for f in [erst,daten,blaettern,dienst,termine,serie,tree,ics,widgets,koppeln]:
     step(f); key(4,.5); key(4,.5); key(4,.5)
     if f not in (widgets,): start(w=2.5)
 tap('Monat'); monkey(1,7,1500); sh('am force-stop '+lib.P); monkey(2,99,1500); start(w=3); shot('90_ende'); end()
