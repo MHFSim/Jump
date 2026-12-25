@@ -1,0 +1,95 @@
+sdk 34 root 0 Physical size: 1080x2400
+  entpackt 
+Medien 79 2
+install KlarGalerie.apk Performing Streamed Install
+Success
+[47 s]
+--- fotos
+05_fotos pid 5133
+  Texte ['Video, 0:04, 25. Dezember 2026', 'Video, 0:06, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Screenshot, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Foto, 23. Dezember 2026', 'Fotos', '79 Fotos  ·  2 Videos', 'Suchen', 'Einstellungen', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+06_fotos_unten pid 5133
+[76 s]
+--- zoom
+07_drei_spalten pid 5133
+08_fuenf_spalten pid 5133
+09_monate pid 5133
+10_wieder_vier pid 5133
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Foto, 19. Dezember 2026', 'Foto, 19. Dezember 2026', 'Foto, 18. Dezember 2026', 'Foto, 18. Dezember 2026', 'Foto, 16. Dezember 2026', 'Foto, 16. Dezember 2026', 'Foto, 15. Dezember 2026', 'Foto, 15. Dezember 2026']
+fehler_zoom pid 5133
+[123 s]
+--- betrachter
+  Kacheln 16
+11_betrachter pid 6341
+  Texte ['Zurück', 'Heute', '08:00  ·  Kamera', 'Infos', 'Teilen', 'Teilen', 'Favorit', 'Favorit', 'Bearbeiten', 'Bearbeiten', 'Löschen', 'Löschen', 'Mehr', 'Mehr']
+12_gewischt pid 6341
+13_doppeltipp pid 6341
+14_verschoben pid 6341
+15_mit_leiste pid 6341
+16_infos pid 6341
+  Texte ['Infos', 'Freitag, 25. Dezember 2026', '07:06 Uhr', 'DREH_6.jpg', '1,1 MP  ·  900 × 1200  ·  28 KB', 'Klar Testkamera', 'f/1,8  ·  1/250 s  ·  6,3 mm  ·  ISO 100', 'Drehung', '/storage/emulated/0/Pictures/Drehung/DREH_6.jpg']
+18_geschlossen pid 6341
+[162 s]
+--- auswahl
+39_auswahl pid 6341
+   ['15 ausgewählt']
+40_alle pid 6341
+   ['81 ausgewählt']
+41_tag pid 6341
+  Tag: []
+FEHLT  Ziehen am Rand scrollt weiter []
+41b_ziehen_am_rand pid 6341
+NICHT GEFUNDEN Auswahl beenden
+NICHT GEFUNDEN Fotos
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight']
+fehler_auswahl pid 6341
+[220 s]
+--- loeschen
+NICHT GEFUNDEN Suchen
+46_such pid 7354
+  Treffer ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth']
+FEHLER loeschen IndexError('list index out of range')
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight']
+fehler_loeschen pid 7354
+[242 s]
+--- sperren
+  vorher ['2965c4dd68da442667e6c77ad59100dad40539cd', 'e20f4a23d3f13c37813a78de5550b017b32a8b58'] Row: 0 _display_name=IMG_08_0.jpg, relative_path=DCIM/Camera/, datetaken=1797870240000, date_modified=1797870240, is_favorite=0, _size=24409
+NICHT GEFUNDEN Suchen
+62_x pid 7564
+  Treffer ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth']
+FEHLER sperren IndexError('list index out of range')
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight']
+fehler_sperren pid 7564
+[265 s]
+--- abbruch
+NICHT GEFUNDEN Suchen
+69_x pid 7787
+  Treffer ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth']
+FEHLER abbruch IndexError('list index out of range')
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight']
+fehler_abbruch pid 7787
+[288 s]
+--- menge
+  Medien 20079 50 s
+TotalTime: 989
+WaitTime: 1024
+   0:05.271  8163  8185 D klar    : Mediathek: 20081 in 2078 ms
+86_menge pid 8163
+  Texte ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight', 'Flashlight', 'Do Not Disturb, Off', 'Do Not Disturb.', 'Do Not Disturb', 'Silent', 'Android System', 'Expand', '2', 'Serial console enabled', 'Performance is impacted. To disable, check bootloader.', 'Configure AT Translated Set 2 keyboard', 'Tap to select language and layout', 'Manage', '9:20\u202f', '9:20\u202fAM', 'Fri, Dec 25', 'Wifi signal full.', 'Phone signal full.', 'Battery charging, 100 percent.', '100%']
+FEHLER menge IndexError('list index out of range')
+NICHT GEFUNDEN Einstellungen
+  Neustart ['Internet,AndroidWifi', 'Internet, AndroidWifi', 'Internet', 'Bluetooth.', 'Bluetooth, On', 'Bluetooth', 'Flashlight, Off', 'Flashlight']
+fehler_menge pid 8163
+[366 s]
+--- zufall
+ZUFALLSTEST 1 fertig
+  pid 8498
+ZUFALLSTEST 2 fertig
+  pid 8619
+ZUFALLSTEST 3 fertig
+  pid 8719
+Absturz: 0

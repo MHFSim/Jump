@@ -1,0 +1,15 @@
+intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=app.klar.galerie/.Main;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.klar.galerie/.Main } in package app.klar.galerie
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(916.0,983.0)
+:Sending Touch (ACTION_UP): 0:(924.1416,1055.3896)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(857.0,1641.0)
+:Sending Touch (ACTION_UP): 0:(863.95215,1630.9355)
+:Sending Touch (ACTION_DOWN): 0:(482.0,425.0)
+:Sending Touch (ACTION_UP): 0:(484.51465,426.7373)
+Events injected: 1500
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=1 trackballs=0 flips=4 rotations=0
+## Network stats: elapsed time=53907ms (0ms mobile, 0ms wifi, 53907ms not connected)
+// Monkey finished
