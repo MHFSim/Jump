@@ -6,6 +6,7 @@ install('KlarLauncher.apk'); install('KlarKalender.apk'); sh('cmd role add-role-
 L('Zeit',sh('date').strip()); sh('logcat -c')
 def erst():
     start(w=4); shot('01_frage'); texts(); tap('Allow',w=1.5) or tap('Zulassen'); shot('01b_frage2',.5); tap('Allow',w=2); shot('02_monat',2); texts()
+    if not sh('pidof '+lib.P).strip(): end(); sys.exit()
 cals={}
 def kal(name,col):
     u="'content://com.android.calendar/calendars?caller_is_syncadapter=true&account_name=Test&account_type=LOCAL'"
@@ -43,10 +44,16 @@ def erinnern():
     else: L('KEINE ERINNERUNG',sh('dumpsys notification | grep klar').strip()[:300])
     sh('cmd statusbar expand-notifications'); shot('32_nachricht',2); sh('cmd statusbar collapse'); time.sleep(1)
 def widgets():
-    key(3,2); sw(900,1100,150,1100,150,w=1.5); hold(540,1400); shot('33_klar',.5); texts()
+    key(3,2); key(3,2); hold(960,1320); shot('33_klar',.5); tap('Widgets',w=3); shot('33b_auswahl',.3); texts()
+    for i in range(6):
+        p=find('Dienstplan',False)
+        if p: break
+        sw(540,1900,540,900,300)
+    shot('33c',.3)
+    if p: tp(*p,3); shot('33d',.5); tap('Create',w=2); shot('33e_widget',2); texts()
 def koppeln():
     # Aussehen vom Launcher übernehmen
-    sh(f'am start -n {K}/.Settings --es page looks'); time.sleep(3); shot('34_designs',.3); tap('Polarnacht',w=3); start(w=4); shot('35_dunkel',1); tap('Dienst',w=2); shot('36_dunkel_dienst',.3); tap('Termine',w=2); shot('37_dunkel_termine',.3); tap('Einstellungen',w=2); shot('38_dunkel_einst',.3)
+    sh(f'am start -n {K}/.Settings --es page looks'); time.sleep(3); shot('34_designs',.3); sw(540,1900,540,900,400); tap('Polarnacht',w=3); start(w=4); shot('35_dunkel',1); tap('Dienst',w=2); shot('36_dunkel_dienst',.3); tap('Termine',w=2); shot('37_dunkel_termine',.3); tap('Einstellungen',w=2); shot('38_dunkel_einst',.3)
 for f in [erst,daten,blaettern,dienst,termine,serie,einstellungen,tree,ics,erinnern,widgets,koppeln]:
     step(f); key(4,.5); key(4,.5); key(4,.5)
     if f not in (widgets,): start(w=2.5)
