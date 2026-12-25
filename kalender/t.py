@@ -57,11 +57,16 @@ def zweite():
 def wischen():
     p=find('Monatsansicht'); sh(f'input motionevent DOWN {p[0]} {p[1]+200}'); [sh(f'input motionevent MOVE {p[0]} {p[1]+200-i*60}') for i in range(1,8)]; shot('11_beim_wischen',.1); sh(f'input motionevent UP {p[0]} {p[1]-220}'); shot('12_partner',1); ok('rauf: Partner sichtbar',da('Partner-Kalender') and da('Zahnarzt Anna')); sw(p[0],p[1]-200,p[0],p[1]+300,180,w=1.2); shot('13_privat',.2); ok('runter: wieder privat',da('Privater Kalender')); sw(p[0],p[1]+200,p[0],p[1]-300,180,w=1.2); ok('rauf: Partner',da('Partner-Kalender')); sw(p[0]+300,p[1],p[0]-300,p[1]+20,180,w=1.2); shot('14_naechster_monat',.2); ok('seitlich blättert weiter',da('Januar') or da('Februar')); tap('Heute',w=1.5); tap('Partner-Kalender',w=1.2); ok('Tippen wechselt',da('Privater Kalender')); tap('Privater Kalender',w=1.2)
 def eintragen():
-    tap('Eintragen',w=1.5); shot('20_auswahl',.3); schreib(0,'Kino morgen 20 Uhr'); shot('21_schnell',.5); tap('Schnell eintragen',w=3); shot('22_drin',.2); ok('Kino beim Partner',warte(lambda: any(e[0]=='Partner' and e[2]=='Kino' for e in alle()),8) is not None); tap('Heute',w=1); tap('Eintragen',w=1.5); tap('Termin',w=2.5); text('Essen'); zu(); shot('23_formular',.3); tap('Partner',w=1.2); shot('24_privat',.3); tap('Fertig',w=3); ok('Essen privat',warte(lambda: any(e[0]=='privat1' and e[2]=='Essen' for e in alle()),8) is not None,alle()[-1]); ok('zeigt danach privat',da('Privater Kalender')); tap('Privater Kalender',w=1.2); tap('Heute',w=1); tap('Eintragen',w=1.5); tap('Aufgabe',w=1.5); text('Milch'); tap('Speichern',w=2.5); shot('25_aufgabe',.2); push(neu('Yoga',tag(3),r='FREQ=WEEKLY',fm=1080)); time.sleep(2)
+    tap('Eintragen',w=1.5); shot('20_auswahl',.3); schreib(0,'Turnen morgen 20 Uhr'); shot('21_schnell',.5); tap('Schnell eintragen',w=3); shot('22_drin',.2); ok('Turnen beim Partner',warte(lambda: any(e[0]=='Partner' and e[2]=='Turnen' for e in alle()),8) is not None); tap('Heute',w=1); tap('Eintragen',w=1.5); tap('Termin',w=2.5); text('Essen'); zu(); shot('23_formular',.3); tap('Partner',w=1.2); shot('24_privat',.3); tap('Fertig',w=3); ok('Essen privat',warte(lambda: any(e[0]=='privat1' and e[2]=='Essen' for e in alle()),8) is not None,alle()[-1]); ok('zeigt danach privat',da('Privater Kalender')); tap('Privater Kalender',w=1.2); tap('Heute',w=1); tap('Eintragen',w=1.5); tap('Aufgabe',w=1.5); text('Milch'); tap('Speichern',w=2.5); shot('25_aufgabe',.2); push(neu('Yoga',tag(3),r='FREQ=WEEKLY',fm=1080)); time.sleep(2)
 def neuzugang():
-    shot('30_vorher',.3); tap('Neu',w=2); shot('31_neu',.5); texts(); ok('nur Partner-Einträge',da('Zahnarzt Anna') and da('Kino') and da('Yoga') and not da('Essen') and not da('Altbestand')); push(neu('Live dazu',tag(1))); ok('erscheint, während Neu offen ist',warte(lambda: da('Live dazu'),12) is not None); shot('32_live',.3); tap('Termine',w=2); shot('33_termine',.3); texts(); tap('Partner-Kalender',w=1.5); shot('34_termine_privat',.3); ok('Altaufgabe da',da('Altaufgabe')); tap('Offen',w=2.5); shot('35_erledigt',.2); ok('erledigt am Server',warte(lambda: any(e['k']=='t' and e['d'].get('x') for e in z.e.values()),8) is not None); tap('Neu',w=2); shot('36_neu_gelesen',.3)
+    shot('30_vorher',.3); tap('Neuzugänge',w=2); shot('31_neu',.5); texts(); ok('nur Partner-Einträge',da('Zahnarzt Anna') and da('Turnen') and da('Yoga') and not da('Essen') and not da('Altbestand')); push(neu('Live dazu',tag(1))); ok('erscheint, während Neu offen ist',warte(lambda: da('Live dazu'),12) is not None); shot('32_live',.3); tap('Termine',w=2); shot('33_termine',.3); texts(); tap('Partner-Kalender',w=1.5); shot('34_termine_privat',.3); ok('Altaufgabe da',da('Altaufgabe')); tap('Offen',w=2.5); shot('35_erledigt',.2); ok('erledigt am Server',warte(lambda: any(e['k']=='t' and e['d'].get('x') for e in z.e.values()),8) is not None); tap('Neuzugänge',w=2); shot('36_neu_gelesen',.3)
+def geburtstage():
+    d=tag(); L('ohne Plus in Neuzugänge:',not da('Eintragen')); tap('Termine',w=2); ok('kein Anlegen in Termine',not da('Eintragen')); tap('Neuzugänge',w=2); ok('kein Anlegen in Neuzugänge',not da('Eintragen'))
+    tap('Geburtstage',w=2); shot('70_leer',.3); ok('leer und kein Anlegen',da('Keine Geburtstage') and not da('Eintragen'))
+    def g(t,f,c='s'): x=neu(t,f,c,r='FREQ=YEARLY'); x['d'].update(a=True,c=-1817491); return x
+    push(g('Geburtstag Anna',d+12),g('Oma Geburtstag',d-13144+40),g('Geburtstagsfeier Tom',d+12),g('Papa',d+3)); ok('erscheint live',warte(lambda: da('Oma'),12) is not None); tap('Monat',w=1.5); tap('Eintragen',w=1.5); schreib(0,'Geburtstag Paul 3.3.'); shot('71_schnell',.3); tap('Schnell eintragen',w=3); tap('Geburtstage',w=2); shot('72_geburtstage',.4); texts(); ok('eigener dabei, Papa nicht',da('Paul') and not da('Papa')); ok('jährlich',any(e['d'].get('t')=='Geburtstag Paul' and 'YEARLY' in e['d']['r'] for e in z.e.values())); tap('Paul',w=2); shot('73_bearbeiten',.3); key(4,1.5); ok('zurück in Geburtstage',da('Paul')); tap('Monat',w=1)
 def aendern():
-    tap('Neu',w=2); tap('Zahnarzt Anna',False,w=2.5); shot('40_bearbeiten',.3); ok('Ersteller steht da',da('von Anna')); schreib(0,'2'); zu(); tap('Fertig',w=3); ok('Änderung am Server',warte(lambda: ('Partner','e','Zahnarzt Anna2',2,1) in alle(),8) is not None,alle()[-1]); push({'u':X['z'],'g':True,'m':S.now(),'v':10**9}); ok('Löschen kommt an',warte(lambda: not any('Zahnarzt' in e['t'] for e in datei()['l']),12) is not None); shot('41_geloescht',.5)
+    tap('Neuzugänge',w=2); tap('Zahnarzt Anna',False,w=2.5); shot('40_bearbeiten',.3); ok('Ersteller steht da',da('von Anna')); schreib(0,'2'); zu(); tap('Fertig',w=3); ok('Änderung am Server',warte(lambda: ('Partner','e','Zahnarzt Anna2',2,1) in alle(),8) is not None,alle()[-1]); push({'u':X['z'],'g':True,'m':S.now(),'v':10**9}); ok('Löschen kommt an',warte(lambda: not any('Zahnarzt' in e['t'] for e in datei()['l']),12) is not None); shot('41_geloescht',.5)
 def offline():
     S.aus(); time.sleep(1); tap('Monat',w=1.5)
     if da('Privater Kalender'): tap('Privater Kalender',w=1.2)
@@ -81,13 +86,13 @@ def partnerin():
 def zufall():
     schreib(0,'Tom'); schreib(1,'1357'); zu(); tap('Los geht’s',w=6)
     for n,x in ((1,7),(2,99),(3,12)):
-        start(w=2.5); tap(('Monat','Neu','Termine')[n-1]); monkey(n,x,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT'); sh('am force-stop '+P0)
+        start(w=2.5); tap(('Monat','Neuzugänge','Geburtstage')[n-1]); monkey(n,x,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT'); sh('am force-stop '+P0)
     start(w=3); shot('90_ende')
-for f in (alt,anmelden,zweite,wischen,eintragen,neuzugang,aendern,offline,hintergrund,einst,umzug,partnerin,zufall):
+for f in (alt,anmelden,zweite,wischen,eintragen,neuzugang,geburtstage,aendern,offline,hintergrund,einst,umzug,partnerin,zufall):
     step(f); init(P0)
     if f not in (alt,partnerin,zufall):
         sh('cmd statusbar collapse'); start(w=2)
         for _ in range(3):
-            if find('Neu') and find('Termine'): break
+            if find('Neuzugänge') and find('Termine'): break
             key(4,1); start(w=1.5)
 L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.kalender"').strip()); end()
