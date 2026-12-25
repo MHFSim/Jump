@@ -1,0 +1,149 @@
+install KlarWecker.apk Performing Streamed Install
+Success
+Zeit Fri Dec 25 08:18:32 CET 2026 Zone Europe/Vienna
+android.permission.FOREGROUND_SERVICE: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.USE_EXACT_ALARM: granted=true
+      android.permission.USE_FULL_SCREEN_INTENT: granted=true
+      android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK: granted=true
+      android.permission.VIBRATE: granted=true
+--- erst
+01_frage pid 2545 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t8}
+02_leer pid 2545 app.klar.wecker/.Main t8}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'Kein Wecker gestellt', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', '05:30', 'Tagdienst wecken', 'Nachtdienst', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+  OK   Vollbild erlaubt No operations.
+Default mode: default
+--- dienst
+03_dienst pid 2545 app.klar.wecker/.Main t9}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'in 21 Std 11 Min', 'Morgen, 05:30  ·  Tagdienst', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', 'Morgen', '05:30', 'Tagdienst wecken', 'Nachtdienst', 'Sonntag', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+     | 08:18:44.127 I klar    : geplant:  · 0
+     | 08:18:53.039 I klar    : geplant:  · 0
+     | 08:18:59.275 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 08:19:04.267 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00 · 2
+  OK   Dienst-Wecker beim System geplant soll ['2026-12-26 05:30:00', '2026-12-27 16:00:00'] ist ['2026-12-26 05:30:00', '2026-12-27 16:00:00']
+Next alarm clock information: 
+    user:0 pendingSend:false time:1798259400000 = 2026-12-26 05:30:00.000 = +21h10m47s936ms
+  
+  49 pending alarms: 
+    ELAPSED #1: Alarm{efe1d37 type 3 origWhen 100082 whenElapsed 103868 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.gcm.ACTION_CHECK_QUEUE
+      type=ELAPSED origWhen=+455ms window=0 repeatInterval=0 count=0 flags=0x0
+--- ausnahme
+04_tag pid 2545 app.klar.wecker/.Main t10}
+05_ausnahme pid 2545 app.klar.wecker/.Main t10}
+  OK   Tag auslassen ändert Planung ['2026-12-26 05:30:00', '2026-12-27 16:00:00'] -> ['2026-12-27 16:00:00', '2027-01-02 05:30:00']
+06_zeit pid 2545 app.klar.wecker/.Main t10}
+07_andere_zeit pid 2545 app.klar.wecker/.Main t10}
+   danach ['2026-12-26 07:30:00', '2026-12-27 16:00:00']
+  OK   Ausnahme zurückgenommen ['2026-12-26 05:30:00', '2026-12-27 16:00:00']
+--- wecker
+08_liste pid 2545 app.klar.wecker/.Main t11}
+09_liste_unten pid 2545 app.klar.wecker/.Main t11}
+--- editor
+10_neu pid 2545 app.klar.wecker/.Main t15}
+  Texte ['Zurück', 'Neuer Wecker', '08', ':', '21', 'Heute, 08:21  ·  in 1 Min', 'Mo', 'Montag', 'Di', 'Dienstag', 'Mittwoch', 'Mi', 'Do', 'Donnerstag', 'Fr', 'Freitag', 'Sa', 'Samstag', 'So', 'Sonntag', 'Einmalig', 'Name', 'Klang', 'Klar', 'Lautstärke', '80 %', 'Lautstärke', 'Sanft lauter werden', 'Sanft lauter werden', 'Vibration', 'Vibration', 'Speichern']
+11_neu_unten pid 2545 app.klar.wecker/.Main t15}
+12_klang pid 2545 app.klar.wecker/.Main t15}
+  Texte ['Klang', 'Klar', 'Morgentau', 'Signal', 'Gong', 'Kein Ton', 'System', 'Argon', 'Barium', 'BeeBeep Alarm', 'Beep-Beep-Beep Alarm', 'Buzzer Alarm', 'Carbon', 'Cesium', 'Helium', 'Eigene Datei', 'Fertig']
+  OK   Hörprobe spielt ['AudioPlaybackConfiguration piid:159 deviceIds:[2] type:android.media.MediaPlayer u/pid:10216/2545 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TY']
+13_klang_wahl pid 2545 app.klar.wecker/.Main t15}
+13b_system pid 2545 app.klar.wecker/.Main t15}
+  OK   Hörprobe endet 
+14_schlummern pid 2545 app.klar.wecker/.Main t15}
+15_gespeichert pid 2545 app.klar.wecker/.Main t15}
+16_menue pid 2545 app.klar.wecker/.Main t15}
+17_geloescht pid 2545 app.klar.wecker/.Main t15}
+18_zurueck pid 2545 app.klar.wecker/.Main t15}
+--- timer
+20_timer pid 2545 app.klar.wecker/.Main t16}
+  Texte ['Timer', 'Einstellungen', 'Std', 'Min', 'Sek', '00', '05', '00', '1 Min', '3 Min', '5 Min', '10 Min', '15 Min', '30 Min', 'Name', 'Start', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+21_laeuft pid 2545 app.klar.wecker/.Main t16}
+22_hinweis pid 2545 app.klar.wecker/.Main t16}
+23_mehrere pid 2545 app.klar.wecker/.Main t16}
+24_neuer_timer pid 2545 app.klar.wecker/.Main t16}
+--- timerton
+   Prozess 2545 nach kill: beendet
+  OK   Timer klingelt bei beendeter App 
+  OK   Timer-Ton läuft ['AudioPlaybackConfiguration piid:167 deviceIds:[2] type:android.media.MediaPlayer u/pid:10216/6431 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TY']
+25_timer_klingelt pid 6431 app.klar.wecker/.Ring t21}
+     | 08:22:13.185 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Medikamente nehmen Heute, 09:30, Wecker Morgen, 08:21, Wecker Morgen, 07:00 · 9
+     | 08:22:38.215 I klar    : Ereignis los
+     | 08:22:38.232 I klar    : geplant: Tagdienst Morgen, 05:30, Nachtdienst Sonntag, 16:00, Frühstück Montag, 06:45, Medikamente nehmen Heute, 09:30, Wecker Morgen, 08:21, Wecker Morgen, 07:00 · 8
+     | 08:22:38.232 I klar    : klingelt: Tee
+     | 08:22:38.253 I klar    : Klang 0: k2
+  OK   Timer gestoppt 
+26_danach pid 6431 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+--- stoppuhr
+27_stoppuhr pid 6431 app.klar.wecker/.Main t22}
+28_runden pid 6431 app.klar.wecker/.Main t22}
+  Texte ['Stoppuhr', 'Einstellungen', 'Runde', 'Stopp', 'Runde 3', 'Langsamste', '00:05,77', '00:16,15', 'Runde 2', 'Schnellste', '00:04,71', '00:10,38', 'Runde 1', '00:05,66', '00:05,66', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+29_laeuft_weiter pid 6822 app.klar.wecker/.Main t23}
+30_stopp pid 6822 app.klar.wecker/.Main t23}
+--- weltuhr
+31_welt pid 6822 app.klar.wecker/.Main t24}
+32_suche pid 6822 app.klar.wecker/.Main t24}
+33_york pid 6822 app.klar.wecker/.Main t24}
+34_staedte pid 6822 app.klar.wecker/.Main t24}
+  Texte ['Weltuhr', 'Stadt hinzufügen', 'Einstellungen', '08:25', 'Freitag, 25. Dezember', 'New York', 'Heute, −6 Std', '02:25', 'Tokio', 'Heute, +8 Std', '16:25', 'Sydney', 'Heute, +10 Std', '18:25', 'Los Angeles', 'Gestern, −9 Std', '23:25', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+35_unten pid 6822 app.klar.wecker/.Main t24}
+--- einst
+NICHT GEFUNDEN Einstellungen
+36_einst pid 6822 app.klar.wecker/.Ring t26}
+  Texte ['Pizza', 'Abgelaufen', '1 Minute mehr', '1 Minute', 'Stoppen']
+37_einst pid 6822 app.klar.wecker/.Ring t26}
+38_einst pid 6822 app.klar.wecker/.Ring t26}
+39_einst pid 6822 app.klar.wecker/.Ring t26}
+--- klingeln
+   Wecker für 25.12. 08:28:00 jetzt 25.12. 08:26:03
+   Prozess 7671 nach kill: beendet
+   Bildschirm mWakefulness=Asleep
+   erkannt 25.12. 08:28:00
+  OK   Wecker klingelt bei ausgeschaltetem Bildschirm 
+  OK   Ton läuft ['AudioPlaybackConfiguration piid:183 deviceIds:[2] type:android.media.MediaPlayer u/pid:10216/7936 state:started attr:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TY']
+  OK   Bildschirm an mWakefulness=Awake
+  OK   Klingelbildschirm vorne ivity=ActivityRecord{187683655 u0 app.klar.wecker/.Ring t29}
+  OK   Vordergrunddienst  isForeground=true foregroundId=1 types=0x00000002 foregroundNoti=Notification(channel=laufend shortcut=null contentView=null vibrate=null sound=null defaults=0
+40_klingelt pid 7936 app.klar.wecker/.Ring t29}
+  Texte ['Aufstehen', 'Schlummern', 'Schlummern', '9 Min', 'Stoppen']
+     | 08:26:01.533 I klar    : geplant: Tagdienst Morgen, 05:30, Aufstehen Heute, 08:28 · 2
+     | 08:28:00.071 I klar    : Ereignis los
+     | 08:28:00.071 I klar    : fällig: Aufstehen Heute, 08:28, 71 ms danach
+     | 08:28:00.086 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 08:28:00.086 I klar    : klingelt: Aufstehen
+     | 08:28:00.126 I klar    : Klang 0: k0
+  OK   Lautstärketaste schlummert 
+   geplant ['2026-12-25 08:37:13', '2026-12-26 05:30:00']
+41_schlummert pid 7936 app.klar.wecker/.Main t27}
+42_hinweise pid 7936 app.klar.wecker/.Main t27}
+--- schlummern
+  OK   klingelt nach dem Schlummern wieder 
+43_wieder pid 7936 app.klar.wecker/.Ring t30}
+  OK   Wischen stoppt 
+  OK   Klingelbildschirm geschlossen 
+     | 08:37:03.040 I klar    : System: android.intent.action.TIME_SET
+     | 08:37:03.087 I klar    : geplant: Tagdienst Morgen, 05:30 · 2
+     | 08:37:13.243 I klar    : Ereignis los
+     | 08:37:13.248 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+     | 08:37:13.248 I klar    : klingelt: Aufstehen
+     | 08:37:13.274 I klar    : Klang 0: k0
+     | 08:37:21.109 I klar    : gestoppt
+     | 08:37:21.167 I klar    : geplant: Tagdienst Morgen, 05:30 · 1
+--- kacheln
+install ../kalender/KlarLauncher.apk Performing Streamed Install
+Success
+NICHT GEFUNDEN Widgets
+80_auswahl_Uhr pid 8650 app.klar.wecker/.Main t32}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'in 20 Std 52 Min', 'Morgen, 05:30  ·  Tagdienst', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', 'Morgen', '05:30', 'Tagdienst wecken', 'Nachtdienst', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker 08:28 Aufstehen', '08:28', 'Wecker 08:28', 'Aufstehen', 'Einmalig', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+NICHT GEFUNDEN Uhr
+NICHT GEFUNDEN Widgets
+80_auswahl_Näc pid 8650 app.klar.wecker/.Main t32}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'in 20 Std 52 Min', 'Morgen, 05:30  ·  Tagdienst', 'Dienst-Wecker', 'Gruppe D', 'Tagdienst', 'Morgen', '05:30', 'Tagdienst wecken', 'Nachtdienst', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker 08:28 Aufstehen', '08:28', 'Wecker 08:28', 'Aufstehen', 'Einmalig', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+81_widgets pid 8650 app.klar.launcher/.Home t31}
+82_widgets pid 8650 app.klar.launcher/.Home t31}
+[34] provider ProviderId{user:0, app:10216, cmp:ComponentInfo{app.klar.wecker/app.klar.wecker.WUhr}}
+  [35] provider ProviderId{user:0, app:10216, cmp:ComponentInfo{app.klar.wecker/app.klar.wecker.WNext}}
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+90_ende pid 9115 app.klar.wecker/.Main t33}
+  OK   kein Absturz 
+ERGEBNIS 19 erfüllt, 0 nicht
