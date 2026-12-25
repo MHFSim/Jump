@@ -2,7 +2,9 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
-def step(f): L(f'[{time.time()-T0:.0f} s]'); step0(f)
+def step(f):
+    L(f'[{time.time()-T0:.0f} s]'); step0(f)
+    if f.__name__ not in ('start_ohne','teil','zufall') and not find('Einstellungen'): L('  Neustart',[n[0] for n in nodes()][:8]); shot('fehler_'+f.__name__,0); sh('am force-stop '+P0); start()
 def shot(n,w=1.5):
     time.sleep(w); d=sp.run(['adb','exec-out','screencap','-j'],capture_output=True).stdout; j=d[:2]==b'\xff\xd8'
     if not j: d=sp.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout
@@ -48,11 +50,11 @@ def frames(n):
     v.sort(); L(f'  UI-Zeit {n}: {len(v)} Bilder, Median {statistics.median(v):.1f} ms, 90 % {v[int(len(v)*.9)]:.1f}, 99 % {v[int(len(v)*.99)]:.1f}, max {v[-1]:.1f}' if v else f'  UI-Zeit {n}: nichts')
 def reset(): sh('dumpsys gfxinfo app.klar.galerie reset')
 
-adb('root'); time.sleep(3); adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true'); L('sdk',api,'root',sh('id -u').strip(),sh('wm size').strip())
+adb('root'); time.sleep(3); adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global hide_error_dialogs 1; settings put secure immersive_mode_confirmations confirmed; settings put secure stylus_handwriting_enabled 0; settings put secure show_ime_with_hard_keyboard 0'); L('sdk',api,'root',sh('id -u').strip(),sh('wm size').strip())
 g=sh('getevent -pl'); PT=['/dev/input/event1',32767,32767]
-for b in g.split('add device')[1:]:
+for b in sorted(g.split('add device')[1:],key=lambda b:'multi_touch_1"' not in b):
     if 'ABS_MT_POSITION_X' in b: PT=[re.search(r'(/dev/\S+)',b).group(1)]+[int(re.search(k+r'.*max (\d+)',b).group(1)) for k in ('ABS_MT_POSITION_X','ABS_MT_POSITION_Y')]; break
-L('Eingabe',PT)
+L('Eingabe',PT,re.findall(r'name: +(".*?")',g))
 F=[]
 for n in range(18):
     for k in range(4): t=old([0,0,1,1,1,3,3,3,4,6,6,9,9,12,12,20,25,31][n]+k*[0,1,35,370][k],8+n%12,n*3%60); F.append((f'DCIM/{["Camera","Camera","Urlaub","Wien"][k]}/IMG_{n:02d}_{k}.jpg',jpg(f'IMG_{n:02d}.jpg',t),t))
@@ -73,9 +75,9 @@ step(fotos)
 def zoom(): pinch(540,1200,120,420); shot('07_drei_spalten'); pinch(540,1200,420,120); pinch(540,1200,420,120); shot('08_fuenf_spalten'); pinch(540,1200,420,120); shot('09_monate'); pinch(540,1200,120,420); pinch(540,1200,120,420); shot('10_wieder_vier')
 step(zoom)
 def betrachter():
-    r=tiles(); L('  Kacheln',len(r)); i=[n for n in r if n[0].startswith('Foto')][2]; sh(f'input tap {i[1]} {i[2]}'); shot('11_betrachter'); texts(); sw(900,1200,150,1200,250); shot('12_gewischt'); sw(900,1200,150,1200,250); sh('input tap 540 900; input tap 540 900'); shot('13_doppeltipp'); sw(700,1300,300,900,300); shot('14_verschoben'); sh('input tap 540 900; input tap 540 900'); time.sleep(1); tp(540,900); shot('15_mit_leiste'); tap('Infos'); shot('16_infos'); texts(); key(4); sh('input swipe 540 900 560 1500 700 & sleep 0.45; screencap -p /sdcard/z.png'); adb('pull','/sdcard/z.png',f'{O}/17_ziehen.png'); sh('rm /sdcard/z.png'); shot('18_geschlossen')
+    r=tiles(); L('  Kacheln',len(r)); i=[n for n in r if n[0].startswith('Foto')][2]; sh(f'input tap {i[1]} {i[2]}'); shot('11_betrachter'); texts(); sw(900,1200,150,1200,250); shot('12_gewischt'); sw(900,1200,150,1200,250); sh('input tap 540 900; input tap 540 900'); shot('13_doppeltipp'); sw(700,1300,300,900,300); shot('14_verschoben'); sh('input tap 540 900; input tap 540 900'); time.sleep(1); tp(540,900); shot('15_mit_leiste'); tap('Infos'); shot('16_infos'); texts(); key(4); sh('input swipe 540 900 560 1500 700 & sleep 0.45; screencap -p /data/local/tmp/z.png'); adb('pull','/data/local/tmp/z.png',f'{O}/17_ziehen.png'); shot('18_geschlossen')
 step(betrachter)
-def suche(x,name): tap('Suchen'); time.sleep(1); text(x); key(111); time.sleep(1.2); shot(name); L('  Treffer',[n[0] for n in nodes()][:6])
+def suche(x,name): tap('Suchen'); time.sleep(.8); text(x); key(66); time.sleep(1); shot(name); L('  Treffer',[n[0] for n in nodes()][:6])
 def gross():
     suche('gross','19_suche'); r=tiles(); tp(r[0][1],r[0][2],2.5); shot('20_gross'); pinch(540,1200,100,800); pinch(540,1200,150,800); time.sleep(1.5); shot('21_gross_zoom'); L('  ',sh('logcat -d -s klar | grep Ausschnitt | tail -3').strip()); key(4); time.sleep(1); key(4)
 step(gross)
@@ -146,7 +148,7 @@ def menge():
     sw(540,1500,540,1200,200,w=.3); sh('input motionevent DOWN 1060 460'); 
     for y in range(500,1500,60): sh(f'input motionevent MOVE 1060 {y}')
     shot('89_schnellscroller',.4); sh('input motionevent UP 1060 1500'); shot('90_danach'); pinch(540,1200,420,120); pinch(540,1200,420,120); reset(); [sh('input swipe 540 1900 540 500 90') for _ in range(6)]; frames('Monate wischen'); shot('91_monate')
-    pinch(540,1200,120,420); pinch(540,1200,120,420); r=tiles(); tp(r[3][1],r[3][2],2); reset(); [sw(900,1200,200,1200,130,w=.5) for _ in range(8)]; frames('Betrachter wischen'); shot('92_betrachter'); key(4); L('  Speicher',sh('dumpsys meminfo app.klar.galerie | grep -E "TOTAL PSS|Graphics:"').split('\n')); suche('dezember m_00','93_suche_menge'); key(4)
+    pinch(540,1200,120,420); pinch(540,1200,120,420); sh('input swipe 540 700 540 1500 200'); time.sleep(1.5); r=tiles(); tp(r[3][1],r[3][2],2); reset(); [sw(900,1200,200,1200,130,w=.5) for _ in range(8)]; frames('Betrachter wischen'); shot('92_betrachter'); key(4); L('  Speicher',sh('dumpsys meminfo app.klar.galerie | grep -E "TOTAL PSS|Graphics:"').split('\n')); suche('dezember m_00','93_suche_menge'); key(4)
 step(menge)
 sh('locksettings clear --old 1234')
 def zufall():
