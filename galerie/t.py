@@ -2,7 +2,7 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
-NUR=('fotos','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_kopie','ed_verwerfen','ed_ersetzen','ed_gross','ed_formate','ed_video','ed_quer','ed_zufall')
+NUR=('fotos','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_kopie','ed_schutz','betrachter','sperren','ed_verwerfen','ed_ersetzen','ed_gross','ed_formate','ed_video','ed_quer','ed_zufall')
 def step(f):
     if f.__name__ not in NUR: return
     weg(); L(f'[{time.time()-T0:.0f} s]'); step0(f)
@@ -119,12 +119,13 @@ def sperren():
     L('  private Kopie',sh(f'ls -la {vault}; sha1sum {vault}/*.bin').strip()); allow(False,4); alive(); ok('abgelehnt: Original da',sha(f)==s[0]); ok('abgelehnt: private Kopie weg',sh(f'ls {vault}/*.bin 2>/dev/null').strip()=='',sh(f'ls {vault}').split())
     r=tiles(); (hold(r[0][1],r[0][2]) if not find('Sperren') else 0); tap('Sperren',w=3); allow(w=4); alive(); ok('Original gelöscht',sh(f'ls {f} 2>/dev/null').strip()==''); ok('Prüfsumme der Kopie',s[0] in sh(f'sha1sum {vault}/*.bin')); key(4)
     suche('vid_2','66_x'); r=tiles(); hold(r[0][1],r[0][2]); tap('Sperren',w=3); allow(w=4); ok('Video gesperrt',s[1] in sh(f'sha1sum {vault}/*.bin')); key(4); L(sh(f'cat {vault}/index.json').strip()[:700])
-    tap('Gesperrt'); tap('Entsperren',w=3); L('  ',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()[-90:]); time.sleep(2); text('1234'); key(66,4); shot('67_gesperrt_offen'); L('  secure',sh('dumpsys window windows | grep -A25 "app.klar.galerie/app.klar.galerie.Main" | grep -m1 -o SECURE').strip()); L('  Inhalt',[n[0] for n in tiles()]); r=tiles(); tp(r[0][1],r[0][2],2); L('  Betrachter',[n[0] for n in nodes()][:14]); key(4)
+    tap('Gesperrt'); tap('Entsperren',w=3); L('  ',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()[-90:]); time.sleep(2); text('1234'); key(66,4); shot('67_gesperrt_offen'); L('  secure',sh('dumpsys window windows | grep -A25 "app.klar.galerie/app.klar.galerie.Main" | grep -m1 -o SECURE').strip()); L('  Inhalt',[n[0] for n in tiles()]); r=tiles(); tp(r[0][1],r[0][2],2); L('  Betrachter',[n[0] for n in nodes()][:14]); ok('gesperrt: kein Bearbeiten',find('Bearbeiten') is None and find('Entsperren') is not None); key(4)
     key(3); start(w=2); shot('68_wieder_zu'); ok('nach Verlassen zu',not tiles() and find('Entsperren') is not None)
     # Verzeichnis beschädigen → Wiederaufbau
     sh('am force-stop '+P0); sh(f'echo kaputt > {vault}/index.json; ls -la {vault}'); start(); L('  ',sh('logcat -d -s klar | grep Verzeichnis | tail -1').strip()); tap('Gesperrt'); tap('Entsperren',w=2); time.sleep(2); text('1234'); key(66,4); r=tiles(); ok('Wiederaufbau',len(r)==2,r)
     hold(r[0][1],r[0][2]); tap('Alle'); tap('Entsperren',w=5); alive(); ok('Foto zurück, bitgleich',sha(f)==s[0]); ok('Video zurück, bitgleich',sha(g)==s[1]); L('  nachher',rows("_display_name='IMG_08_0.jpg'"),rows("_display_name='VID_2.mp4'",'video/media')); ok('Bereich leer',sh(f'ls {vault}/*.bin 2>/dev/null').strip()=='',sh(f'ls {vault}').split()); tap('Fotos')
 step(sperren)
+if 'sperren' in NUR: sh('locksettings clear --old 1234')
 def oeffnen(): tap('Gesperrt'); tap('Entsperren',w=3); time.sleep(2); text('1234'); key(66,4)
 def abbruch():
     f=DC+'Camera/IMG_09_0.jpg'; s=sha(f); suche('img_09_0','69_x'); r=tiles(); hold(r[0][1],r[0][2]); tap('Sperren',w=3); L('  Abfrage offen',sh(f'ls {vault}').split()); sh('am force-stop '+P0); start(w=4); ok('Abbruch: Original unverändert',sha(f)==s); ok('Abbruch: Kopie bleibt, solange die Abfrage noch bestätigt werden könnte',s in sh(f'sha1sum {vault}/*.bin'))
@@ -175,14 +176,16 @@ def ed_schnitt():
 def ed_farbe():
     tap('Anpassen',w=.8); tap('Automatisch',w=1); shot('e10_automatisch'); rueck()
     for n,u in (('Helligkeit',60),('Kontrast',80),('Lichter',-120)): tap(n,w=.5); b=[z for z in nodes() if z[0].startswith(n+' ')]; b and zieh(540,b[0][2],540-u,b[0][2],400)
-    shot('e11_angepasst'); sh('input swipe 900 1960 200 1960 300'); time.sleep(.6)
+    shot('e11_angepasst'); y=rect('Kontrast')[3]-20; sh(f'input swipe 900 {y} 200 {y} 400'); time.sleep(1)
     for n,u in (('Sättigung',140),('Wärme',120),('Schärfe',150),('Vignette',200)):
         p=tap(n,w=.5); b=[z for z in nodes() if z[0].startswith(n+' ')]; b and zieh(540,b[0][2],540-u,b[0][2],400)
     shot('e12_angepasst2'); b=rect('Vergleichen'); sh(f'input motionevent DOWN {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); shot('e13_vergleich',.4); sh(f'input motionevent UP {(b[0]+b[2])//2} {(b[1]+b[3])//2}')
 def ed_filter():
     tap('Filter',w=1.2); shot('e20_filter')
-    for n in ('Kino','Tusche'): tap(n,w=.8); shot('e21_'+n)
-    b=[z for z in nodes() if z[0].startswith('Stärke')]; b and zieh(540,b[0][2],700,b[0][2],400); shot('e22_staerke'); rueck(2)
+    tap('Kräftig',w=1); shot('e21_Kraeftig'); y=rect('Kräftig')[1]+60; sh(f'input swipe 950 {y} 150 {y} 500'); time.sleep(1)
+    for n in ('Kino','Album'): tap(n,w=1); shot('e21_'+n)
+    sh(f'input swipe 950 {y} 150 {y} 500'); time.sleep(1); tap('Tusche',w=1); shot('e21_Tusche')
+    b=[z for z in nodes() if z[0].startswith('Stärke')]; b and zieh(540,b[0][2],700,b[0][2],400); shot('e22_staerke'); rueck(5)
 def ed_malen():
     tap('Zeichnen',w=.8); tap('Rot',w=.4); zieh(300,700,800,760,500); zieh(300,820,760,980,500); tap('Marker',w=.4); tap('Gelb',w=.4); zieh(250,1050,850,1050,500); shot('e30_gemalt'); tap('Radierer',w=.4); zieh(540,650,540,1100,500); shot('e31_radiert')
 def ed_text():
@@ -191,6 +194,11 @@ def ed_pixel():
     tap('Verpixeln',w=.8); f=rect('Bildfläche'); cy=(f[1]+f[3])//2; zieh(350,cy,500,cy+30,500); tap('Pixel',w=.4); zieh(650,cy+150,950,cy+170,500); shot('e50_verpixelt')
 def ed_kopie():
     h=sha(DC+'Camera/PERSON.jpg'); shot('e59_vor_speichern',.2); tap('Speichern',w=1.2); shot('e60_speichern'); tap('Als Kopie speichern',w=5); shot('e61_kopie'); logs('Export|Gespeichert|Speichern'); r=neu('PERSON'); ok('Original unverändert',sha(DC+'Camera/PERSON.jpg')==h); ok('Kopie im selben Album, gleiches Datum',len(r)==2 and len({re.search(r'datetaken=(\d+)',z).group(1) for z in r})==1 and all('DCIM/Camera/' in z for z in r)); f=sh('ls /sdcard/DCIM/Camera/PERSON_b*').strip(); adb('pull',f,f'{O}/kopie.jpg'); texts(); key(4); key(4)
+def ed_schutz():
+    oeffne('person.jpg'); tap('Verpixeln',w=.8); cx,cy,a,b=feld(1500,1125,10); X=lambda x:cx-a+2*a*x/1500; Y=lambda y:cy-b+2*b*y/1125
+    for y in (420,520,620): zieh(X(400),Y(y),X(580),Y(y+20),400,.3)
+    tap('Pixel',w=.5); zieh(X(930),Y(710),X(1300),Y(710),500); shot('e51_unkenntlich'); speichern(w=5); f=sh('ls -t /sdcard/DCIM/Camera/PERSON_b* | head -1').strip(); adb('pull',f,f'{O}/unkenntlich.jpg'); shot('e52_unkenntlich_kopie'); key(4); key(4)
+step(ed_schutz) if False else None
 def ed_verwerfen():
     n=len(neu('PERSON')); oeffne('person.jpg'); tap('Spiegeln',w=.6); key(4); shot('e62_verwerfen'); tap('Abbrechen',w=.6); ok('Editor bleibt offen',find('Zuschneiden') is not None); tap('Schließen',w=.8); tap('Verwerfen',w=1); ok('verworfen, nichts gespeichert',len(neu('PERSON'))==n and find('Teilen') is not None); key(4); key(4)
 def ed_ersetzen():
@@ -216,6 +224,7 @@ step(ed_malen)
 step(ed_text)
 step(ed_pixel)
 step(ed_kopie)
+step(ed_schutz)
 step(ed_verwerfen)
 step(ed_ersetzen)
 step(ed_gross)
@@ -233,7 +242,7 @@ def menge():
     shot('89_schnellscroller',.4); sh('input motionevent UP 1060 1500'); shot('90_danach'); pinch(540,1200,420,120); pinch(540,1200,420,120); reset(); [sh('input swipe 540 1900 540 500 90') for _ in range(6)]; frames('Monate wischen'); shot('91_monate')
     pinch(540,1200,120,420); pinch(540,1200,120,420); sh('input swipe 540 700 540 1500 200'); time.sleep(1.5); r=tiles(); tp(r[3][1],r[3][2],2); reset(); [sw(900,1200,200,1200,130,w=.5) for _ in range(8)]; frames('Betrachter wischen'); shot('92_betrachter'); key(4); L('  Speicher',sh('dumpsys meminfo app.klar.galerie | grep -E "TOTAL PSS|Graphics:"').split('\n')); sh('input swipe 540 700 540 1700 300'); tap('Fotos'); time.sleep(1); suche('dezember m_00','93_suche_menge'); key(4)
 step(menge)
-sh('locksettings clear --old 1234')
+
 def zufall():
     for n,s in ((1,7),(2,21)): sh('am force-stop '+P0); start(w=2); monkey(n,s,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT')
 step(zufall)
