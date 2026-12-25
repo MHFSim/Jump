@@ -46,7 +46,13 @@ def code(b,m): z.code=b['code']; return about(m)
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(s,*a): pass
-    def out(s,st,o): t=json.dumps(o).encode(); s.send_response(st); s.send_header('content-type','application/json'); s.send_header('content-length',str(len(t))); s.end_headers(); s.wfile.write(t)
+    def handle_one_request(s):
+        if tot: s.close_connection=True; return
+        super().handle_one_request()
+        if tot: s.close_connection=True
+    def out(s,st,o):
+        if tot: s.close_connection=True; return
+        t=json.dumps(o).encode(); s.send_response(st); s.send_header('content-type','application/json'); s.send_header('content-length',str(len(t))); s.end_headers(); s.wfile.write(t)
     def who(s):
         t=(s.headers.get('authorization') or '')[7:]; m=next((x for x in z.m if x.get('t')==t and not x['g']),None)
         if not m: raise Bad(410,'abgemeldet')
@@ -71,9 +77,11 @@ class H(http.server.BaseHTTPRequestHandler):
             s.out(200,r)
         except Bad as e: s.out(e.st,{'error':e.w})
         except OSError: pass
-srv=None
+srv=None; tot=False
 class S(http.server.ThreadingHTTPServer): daemon_threads=True; allow_reuse_address=True
 def an(port=4555):
-    global srv
-    srv=S(('0.0.0.0',port),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
-def aus(): srv.shutdown(); srv.server_close()
+    global srv,tot
+    tot=False; srv=S(('0.0.0.0',port),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
+def aus():
+    global tot
+    tot=True; srv.shutdown(); srv.server_close()
