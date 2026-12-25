@@ -1,0 +1,14 @@
+android.intent.category.LAUNCHER] cmp=com.google.android.apps.maps/com.google.android.maps.MapsActivity } in package com.google.android.apps.maps
+:Sending Touch (ACTION_DOWN): 0:(465.0,192.0)
+:Sending Touch (ACTION_UP): 0:(539.2529,180.67285)
+:Sending Touch (ACTION_DOWN): 0:(295.0,2018.0)
+:Sending Touch (ACTION_UP): 0:(297.33496,2010.4287)
+:Sending Touch (ACTION_DOWN): 0:(154.0,246.0)
+:Sending Touch (ACTION_UP): 0:(163.96973,226.89746)
+    // Rejecting start of Intent { act=android.intent.action.SHOW_ALARMS cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls } in package com.google.android.deskclock
+:Sending Trackball (ACTION_MOVE): 0:(3.0,2.0)
+Events injected: 1500
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=3 rotations=0
+## Network stats: elapsed time=74437ms (0ms mobile, 0ms wifi, 74437ms not connected)
+// Monkey finished
