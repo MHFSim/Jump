@@ -1,0 +1,150 @@
+12-25 07:44:03.808  7385  7385 I AndroidRuntime: Using default boot image
+12-25 07:44:03.808  7385  7385 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:44:03.891  7385  7385 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:44:04.919  7385  7385 D AndroidRuntime: Shutting down VM
+12-25 07:44:05.917  7404  7404 D AndroidRuntime: Shutting down VM
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: Process: app.klar.kalender, PID: 7404
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: java.lang.RuntimeException: Unable to get provider app.klar.kit.LinkProvider: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8647)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:8157)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7814)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateProvider(AppComponentFactory.java:147)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8631)
+12-25 07:44:05.917  7404  7404 E AndroidRuntime: 	... 11 more
+12-25 07:44:11.122  7433  7433 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:44:11.125  7433  7433 I AndroidRuntime: Using default boot image
+12-25 07:44:11.125  7433  7433 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:44:11.206  7433  7433 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:44:12.231  7433  7433 D AndroidRuntime: Shutting down VM
+12-25 07:44:13.738  7461  7461 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:44:13.741  7461  7461 I AndroidRuntime: Using default boot image
+12-25 07:44:13.741  7461  7461 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:44:13.824  7461  7461 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:44:14.854  7461  7461 D AndroidRuntime: Shutting down VM
+12-25 07:44:16.335  7489  7489 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:44:16.337  7489  7489 I AndroidRuntime: Using default boot image
+12-25 07:44:16.337  7489  7489 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:44:16.422  7489  7489 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:44:17.462  7489  7489 D AndroidRuntime: Shutting down VM
+12-25 07:44:19.114  2786  2786 D klar    : Seite looks in 1 ms
+12-25 07:44:21.223  7536  7536 D AndroidRuntime: Shutting down VM
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: Process: app.klar.kalender, PID: 7536
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: java.lang.RuntimeException: Unable to get provider app.klar.kit.LinkProvider: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8647)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:8157)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7814)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateProvider(AppComponentFactory.java:147)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8631)
+12-25 07:44:21.226  7536  7536 E AndroidRuntime: 	... 11 more
+12-25 07:44:23.724  7553  7553 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:44:23.727  7553  7553 I AndroidRuntime: Using default boot image
+12-25 07:44:23.727  7553  7553 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:44:23.810  7553  7553 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:44:24.862  7553  7553 D AndroidRuntime: Shutting down VM
+12-25 07:44:25.756  7567  7567 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:44:25.759  7567  7567 I AndroidRuntime: Using default boot image
+12-25 07:44:25.759  7567  7567 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:44:25.842  7567  7567 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 07:44:25.994  7579  7579 D AndroidRuntime: Shutting down VM
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: Process: app.klar.kalender, PID: 7579
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: java.lang.RuntimeException: Unable to get provider app.klar.kit.LinkProvider: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8647)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:8157)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7814)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateProvider(AppComponentFactory.java:147)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8631)
+12-25 07:44:25.995  7579  7579 E AndroidRuntime: 	... 11 more
+12-25 07:44:26.345  7567  7567 I AndroidRuntime: VM exiting with result code 2.
+12-25 07:44:26.931  7598  7598 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 07:44:26.934  7598  7598 I AndroidRuntime: Using default boot image
+12-25 07:44:26.934  7598  7598 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:44:27.020  7598  7598 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 07:44:27.463  7609  7609 D AndroidRuntime: Shutting down VM
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: Process: app.klar.kalender, PID: 7609
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: java.lang.RuntimeException: Unable to get provider app.klar.kit.LinkProvider: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8647)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:8157)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7814)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateProvider(AppComponentFactory.java:147)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8631)
+12-25 07:44:27.463  7609  7609 E AndroidRuntime: 	... 11 more
+12-25 07:44:27.921  7598  7598 I AndroidRuntime: VM exiting with result code 2.
+12-25 07:44:28.673  7629  7629 D AndroidRuntime: Shutting down VM
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: Process: app.klar.kalender, PID: 7629
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: java.lang.RuntimeException: Unable to get provider app.klar.kit.LinkProvider: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8647)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.app.ActivityThread.installContentProviders(ActivityThread.java:8157)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7814)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "app.klar.kit.LinkProvider" on path: DexPathList[[zip file "/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/base.apk"],nativeLibraryDirectories=[/data/app/~~nGHBbLCqYppM0GLy2secpg==/app.klar.kalender-Ztc_fnPBkYhsm4tg54luOg==/lib/x86_64, /system/lib64, /system_ext/lib64]]
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.app.AppComponentFactory.instantiateProvider(AppComponentFactory.java:147)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	at android.app.ActivityThread.installProvider(ActivityThread.java:8631)
+12-25 07:44:28.673  7629  7629 E AndroidRuntime: 	... 11 more
