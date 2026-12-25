@@ -59,7 +59,7 @@ def widgets():
 def koppeln():
     # Aussehen vom Launcher übernehmen
     sh(f'am start -n {K}/.Settings --es page looks'); time.sleep(3); shot('34_designs',.3); sw(540,1900,540,900,400); tap('Polarnacht',w=3); start(w=4); shot('35_dunkel',1); tap('Dienst',w=2); shot('36_dunkel_dienst',.3); tap('Termine',w=2); shot('37_dunkel_termine',.3); tap('Einstellungen',w=2); shot('38_dunkel_einst',.3)
-for f in [erst,daten,blaettern,termine,ics,widgets]:
+for f in [erst,daten,blaettern,erinnern,widgets,koppeln]:
     step(f); key(4,.5); key(4,.5); key(4,.5)
     if f not in (widgets,): start(w=2.5)
 tap('Monat'); monkey(1,17,1500); sh('am force-stop '+lib.P); monkey(2,199,1500); start(w=3); shot('90_ende'); end()
