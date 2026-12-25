@@ -1,9 +1,0 @@
-install alt11.apk Performing Streamed Install
-Success
---- alt
---- anmelden
-install KlarKalender.apk Performing Streamed Install
-Success
-01_anmelden pid 5317 app.klar.kalender/.Join t9}
-  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Umzugscode verwenden']
-02_ohne_name pid 5317 app.klar.kalender/.Join t9}
