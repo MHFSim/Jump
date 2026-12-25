@@ -11,7 +11,7 @@ def datei():
     except Exception as z: L('   Datei',x[:200])
 EV="content://com.android.calendar/events"
 def umzug():
-    start(w=5); x=sh("content query --uri content://com.android.calendar/calendars --projection _id:name:account_name"); L(x.strip()); c=re.search(r'_id=(\d+), name=Klar',x).group(1)
+    start(w=5); tap('Neuer Termin',w=3); key(4,1); key(4,1); start(w=2); x=sh("content query --uri content://com.android.calendar/calendars --projection _id:name:account_name"); L(x.strip()); c=re.search(r'_id=(\d+), name=Klar',x).group(1)
     S=EV+"?caller_is_syncadapter=true&account_name=Klar&account_type=LOCAL"; d=int(sh('date +%s').strip())//86400*86400
     def ins(t,b,extra,u=EV): sh(f"content insert --uri '{u}' --bind calendar_id:i:{c} --bind title:s:'{t}' --bind dtstart:l:{b}000 --bind eventTimezone:s:Europe/Vienna {extra}")
     ins('Alter Termin',d+86400+9*3600,f'--bind dtend:l:{d+86400+10*3600}000'); ins('Alter Urlaub',d+5*86400,f'--bind dtend:l:{d+8*86400}000 --bind allDay:i:1'); ins('Alte Serie',d+2*86400+6*3600,'--bind duration:s:P1800S --bind rrule:s:FREQ=WEEKLY --bind _sync_id:s:k1',S)
@@ -58,8 +58,8 @@ def wecker():
     init('app.klar.kalender')
 def dunkel():
     sh(f'am start -n {K}/.Settings --es page looks'); time.sleep(3); sw(540,1700,540,700,400); tap('Polarnacht',w=3); start(w=4); shot('60_monat',.5); tap('Neu',w=2); shot('61_neu',.5); key(3,3); shot('62_startseite',2)
-for f in [umzug,eintragen,serie,neu,monat,widgets,einst,erinnern,wecker,dunkel]:
+for f in [wecker,umzug,eintragen,serie,neu,monat,widgets,einst,erinnern,dunkel]:
     step(f); key(4,.5); key(4,.5); key(4,.5); start(w=2.5)
-    if not sh('pidof app.klar.kalender').strip(): L('PROZESS WEG nach',f.__name__)
+    if f is not wecker and not sh('pidof app.klar.kalender').strip(): L('PROZESS WEG nach',f.__name__)
 for n,x in ((1,7),(2,99),(3,12)): tap('Neu') if n==2 else tap('Monat'); monkey(n,x,1500); sh('am force-stop '+lib.P); start(w=3)
 shot('90_ende'); end()
