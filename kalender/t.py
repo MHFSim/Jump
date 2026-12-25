@@ -4,6 +4,12 @@ init('app.klar.kalender'); K='app.klar.launcher'; W='app.klar.wecker'
 sp.run(['adb','root']); time.sleep(5); sh('setprop persist.sys.timezone Europe/Vienna'); sh('service call alarm 3 s16 Europe/Vienna'); sh('settings put system time_12_24 24')
 sh('wm density 480'); sh('settings put system font_scale 1.1'); sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(3)
 install('KlarLauncher.apk'); install('alt.apk','-g'); sh('cmd role add-role-holder android.app.role.HOME '+K); time.sleep(3); key(3,6); tap('Fertig'); L('Zeit',sh('date').strip())
+def bereit():
+    for _ in range(12):
+        start(w=3)
+        if 'app.klar.kalender' in sh('dumpsys activity activities | grep -m1 topResumedActivity'): return
+        key(4,1); key(3,3); time.sleep(8)
+    L('App kommt nicht nach vorn',sh('dumpsys activity activities | grep -m1 topResumedActivity'))
 def datei():
     x=sh('cat /data/data/app.klar.kalender/files/termine.json').strip()
     try:
@@ -11,7 +17,7 @@ def datei():
     except Exception as z: L('   Datei',x[:200])
 EV="content://com.android.calendar/events"
 def umzug():
-    start(w=5); tap('Neuer Termin',w=3); key(4,1); key(4,1); start(w=2); x=sh("content query --uri content://com.android.calendar/calendars --projection _id:name:account_name"); L(x.strip()); c=re.search(r'_id=(\d+), name=Klar',x).group(1)
+    bereit(); tap('Neuer Termin',w=3); key(4,1); key(4,1); start(w=2); x=sh("content query --uri content://com.android.calendar/calendars --projection _id:name:account_name"); L(x.strip()); c=re.search(r'_id=(\d+), name=Klar',x).group(1)
     S=EV+"?caller_is_syncadapter=true&account_name=Klar&account_type=LOCAL"; d=int(sh('date +%s').strip())//86400*86400
     def ins(t,b,extra,u=EV): sh(f"content insert --uri '{u}' --bind calendar_id:i:{c} --bind title:s:'{t}' --bind dtstart:l:{b}000 --bind eventTimezone:s:Europe/Vienna {extra}")
     ins('Alter Termin',d+86400+9*3600,f'--bind dtend:l:{d+86400+10*3600}000'); ins('Alter Urlaub',d+5*86400,f'--bind dtend:l:{d+8*86400}000 --bind allDay:i:1'); ins('Alte Serie',d+2*86400+6*3600,'--bind duration:s:P1800S --bind rrule:s:FREQ=WEEKLY --bind _sync_id:s:k1',S)
@@ -21,7 +27,7 @@ def umzug():
 def eintragen():
     tap('Eintragen',w=1.5); shot('03_auswahl',.3); tap('Termin',w=2.5); text('Mit Tastatur'); shot('04_formular',.5); L('Titel',[n[0] for n in nodes() if 'Tastatur' in n[0]]); tap('Fertig',w=2.5); shot('05_fertig',.1); key(4,1); start(w=2)
     if sh('dumpsys activity activities | grep -m1 topResumed').find('permission')>0: shot('05b_hinweise'); tap('Allow')
-    datei(); tap('Mit Tastatur',exact=False,w=2); sw(540,1800,540,700,300); shot('06_bearbeiten_unten',.3); tap('Rot'); tap('Speichern',w=2.5); shot('07_rot',.2)
+    datei(); tap('Mit Tastatur',exact=False,w=2); sw(540,1800,540,700,300); shot('06_bearbeiten_unten',.3); tap('Türkis'); tap('Speichern',w=2.5); shot('07_rot',.2)
 def serie():
     tap('Termine',w=2); shot('08_termine',.3); tap('Alte Serie',exact=False,w=2); p=find('Beginn Uhrzeit'); tp(*p,1.5); sw(400,1450,400,1250,200); tap('Fertig',w=1.5); tap('Fertig',w=1.5); shot('09_serie',.3); tap('Alle Termine der Serie',w=2.5); datei(); tap('Termine',w=2); tap('Alte Serie',exact=False,w=2); tap('Löschen',w=1.5); tap('Nur diesen Termin',w=2.5); datei(); shot('10_danach',.2); texts()
 def neu():
@@ -32,7 +38,7 @@ def neu():
         tap('Schnell eintragen',w=2.5)
         if 'Zahn' in q: shot('13_gemeldet',.1); tap('Allow')
     datei(); shot('14_neuzugaenge',.5); tap('Aufgabe',w=1.5); text('Reifen wechseln'); shot('15_aufgabe',.3); tap('Speichern',w=2); sw(540,1700,540,900,300); shot('16_aufgaben',.5); tap('Offen',w=1.2); shot('17_abgehakt',.2)
-    start(w=1); tap('Geburtstag',w=2.5); text('Anna'); shot('18_geburtstag',.3); tap('Fertig',w=3); tap('Neu',w=1.5); tap('Urlaub',w=1.5); tap('Heute',w=1.5); tap('Heute',w=2.5); shot('19_urlaub',.2); tap('Rückgängig',w=1.5); shot('19b_zurueck',.2)
+    start(w=1); tap('Monat'); tap('Neu',w=2); tap('Geburtstag',w=2.5); text('Anna'); shot('18_geburtstag',.3); tap('Fertig',w=3); tap('Neu',w=1.5); tap('Urlaub',w=1.5); tap('Heute',w=1.5); tap('Heute',w=2.5); shot('19_urlaub',.2); tap('Rückgängig',w=1.5); shot('19b_zurueck',.2)
 def monat():
     tap('Monat'); p=find('Monatsansicht'); L(p); hold(int(1080*5.5/7),p[1]+60,1.5); shot('20_halten',.3); tap('Dienst ändern',w=1.5); shot('21_dienst',.3); tap('Nachtdienst',w=2); shot('22_danach',.3)
 def widgets():
@@ -47,7 +53,7 @@ def erinnern():
         if 'app.klar.kalender' in sh('dumpsys notification | grep "pkg=app.klar.kalender"'): L('ERINNERUNG da',sh('date').strip()); break
     else: L('KEINE ERINNERUNG')
 def wecker():
-    install('KlarWecker.apk','-g'); init(W); start(w=6); shot('50_wecker',.5); texts(); tap('Einstellungen',w=2); shot('51_einst',.3); key(3,1); key(3,2); hold(960,1500); shot('52a',.3); tap('Widgets',w=3)
+    install('KlarWecker.apk','-g'); init(W); start(w=6); shot('50_wecker',.5); texts(); tap('Einstellungen',w=2); shot('51_einst',.3); key(3,1); key(3,2); hold(960,1450); shot('52a',.3); tap('Widgets',w=3)
     for i in range(12):
         p=find('Klar Wecker')
         if p: break
