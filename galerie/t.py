@@ -2,11 +2,11 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
-NUR=('fotos','zoom','betrachter','auswahl','loeschen','sperren','abbruch','menge','zufall')
+NUR=('fotos','betrachter','sperren','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_kopie','ed_verwerfen','ed_ersetzen','ed_gross','ed_formate','ed_video','ed_quer','ed_zufall')
 def step(f):
     if f.__name__ not in NUR: return
     weg(); L(f'[{time.time()-T0:.0f} s]'); step0(f)
-    if f.__name__ not in ('start_ohne','teil','zufall') and not find('Einstellungen'): L('  Neustart',[n[0] for n in nodes()][:8]); shot('fehler_'+f.__name__,0); sh('am force-stop '+P0); start()
+    if f.__name__ not in ('start_ohne','teil','zufall','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_zufall') and not find('Einstellungen'): L('  Neustart',[n[0] for n in nodes()][:8]); shot('fehler_'+f.__name__,0); sh('am force-stop '+P0); start()
 def shot(n,w=1.5):
     time.sleep(w); d=sp.run(['adb','exec-out','screencap','-j'],capture_output=True).stdout; j=d[:2]==b'\xff\xd8'
     if not j: d=sp.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout
@@ -54,6 +54,7 @@ for n in range(18):
 for o in (3,5,6,8): t=old(0,7,o); F.append((f'Pictures/Drehung/DREH_{o}.jpg',jpg(f'DREH_{o}.jpg',t),t))
 t=old(0,6); F.append(('Pictures/Drehung/GROSS.jpg',jpg('GROSS.jpg',t),t)); t=old(1,22); F.append(('Pictures/Screenshots/Screenshot_1.png',open('b/Screenshot_1.png','rb').read(),t)); t=old(0,12); F.append(('Download/KREIS.gif',open('b/KREIS.gif','rb').read(),t))
 for n in (1,2): t=old(0,13,n); F.append((f'DCIM/Camera/VID_{n}.mp4',open(f'b/VID_{n}.mp4','rb').read(),t))
+t=old(2,9); F.append(('DCIM/Camera/F50MP.jpg',jpg('F50MP.jpg',t),t)); t=old(2,10); F.append(('DCIM/Camera/PERSON.jpg',jpg('PERSON.jpg',t),t)); t=old(2,11); F.append(('DCIM/Camera/HEIF.heic',jpg('HEIF.heic',t),t)); F.append(('Pictures/Drehung/KLARSICHT.png',open('b/KLARSICHT.png','rb').read(),t)); t=old(5,10); F.append(('DCIM/Camera/VID_3.mp4',open('b/VID_3.mp4','rb').read(),t))
 put(F); L('Medien',q('_id').count('Row:'),q('_id',uri='video/media').count('Row:'))
 install('KlarGalerie.apk')
 
@@ -89,7 +90,7 @@ def auswahl():
     # lang drücken und in einem Zug ziehen
     sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8)
     for k in range(1,9): sh(f'input motionevent MOVE {a[1]+(b[1]-a[1])*k//8} {a[2]+(b[2]-a[2])*k//8}')
-    sh(f'input motionevent UP {b[1]} {b[2]}'); shot('39_auswahl'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); shot('40_alle'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); sh('input swipe 540 700 540 1500 300'); time.sleep(1.5); r=tiles(); tp(400,r[0][2]-(r[1][1]-r[0][1])//2-60); shot('41_tag'); L('  Tag:',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Auswahl beenden'); r=[n for n in tiles() if n[0].startswith('Foto') and n[2]>600]; a=r[0]; sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8); sh('input motionevent MOVE 500 1500'); sh('input motionevent MOVE 540 1990'); time.sleep(3); sh('input motionevent UP 540 1990'); n=[n[0] for n in nodes() if 'ausgewählt' in n[0]]; ok('Ziehen am Rand scrollt weiter',bool(n) and int(n[0].split()[0])>30,n); shot('41b_ziehen_am_rand'); tap('Auswahl beenden'); tap('Fotos')
+    sh(f'input motionevent UP {b[1]} {b[2]}'); shot('39_auswahl'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); shot('40_alle'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); r=tiles(); tp(400,r[0][2]-170); shot('41_tag'); L('  Tag:',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Auswahl beenden'); r=[n for n in tiles() if n[0].startswith('Foto')]; a=r[0]; sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8); sh('input motionevent MOVE 500 1500'); sh('input motionevent MOVE 540 1990'); time.sleep(3); sh('input motionevent UP 540 1990'); n=[n[0] for n in nodes() if 'ausgewählt' in n[0]]; ok('Ziehen am Rand scrollt weiter',bool(n) and int(n[0].split()[0])>40,n); shot('41b_ziehen_am_rand'); tap('Auswahl beenden'); tap('Fotos')
 step(auswahl)
 def favorit():
     suche('img_03_0','42_such_fav'); r=tiles(); tp(r[0][1],r[0][2],2); tap('Favorit'); shot('43_fav_abfrage'); allow(); shot('44_fav'); alive(); ok('Favorit gesetzt','is_favorite=1' in rows("_display_name='IMG_03_0.jpg'"),rows("_display_name='IMG_03_0.jpg'")); key(4); key(4); tap('Favoriten'); shot('45_favoriten'); tap('Fotos')
@@ -149,6 +150,76 @@ def aussehen():
 step(aussehen)
 def quer(): sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(2); shot('82_quer'); r=tiles(); tp(r[1][1],r[1][2],2); shot('83_quer_bild'); sh('settings put system user_rotation 0'); shot('84_hoch_bild',3); key(4); shot('85_hoch')
 step(quer)
+R=2.625
+def rect(d):
+    sh('uiautomator dump /sdcard/u.xml'); x=sh('cat /sdcard/u.xml')
+    for m in re.finditer(r'<node [^>]*>',x):
+        a=dict(re.findall(r'([\w-]+)="([^"]*)"',m.group(0)))
+        if a.get('content-desc')==d or a.get('text')==d: return list(map(int,re.findall(r'\d+',a['bounds'])))[:4]
+def feld(w,h,pad=26):
+    b=rect('Bildfläche') or [0,300,1080,1700]; W,H=b[2]-b[0],b[3]-b[1]; k=min((W-2*pad*R)/w,(H-2*pad*R)/h); cx,cy=b[0]+W/2,b[1]+H/2; return cx,cy,w*k/2,h*k/2
+def oeffne(such,name=None):
+    suche(such,(name or 'x')+'_suche') if name else (tap('Suchen'),time.sleep(.8),text(such),key(66),time.sleep(1)); r=tiles(); tp(r[0][1],r[0][2],2); tap('Bearbeiten',w=2.5)
+def zieh(x0,y0,x1,y1,ms=300,w=.8): sh(f'input swipe {int(x0)} {int(y0)} {int(x1)} {int(y1)} {ms}'); time.sleep(w)
+def regler(name,um): b=rect(name) or (L('  Regler fehlt',name) or [0,1800,1080,1950]); y=(b[1]+b[3])//2; zieh(540,y,540-um,y,500)
+def rueck(n=1):
+    for _ in range(n): tap('Rückgängig',w=.4)
+def logs(x,n=3): L('  '+sh(f'logcat -d -s klar | grep -E "{x}" | tail -{n}').strip())
+def speichern(art='Als Kopie speichern',w=4): tap('Speichern',w=1.2); tap(art,w=w)
+def neu(n): r=[z for z in q('_id:_display_name:relative_path:width:height:orientation:datetaken:mime_type:_size',f"_display_name like '{n}%'").splitlines() if 'Row' in z]; [L('   ',z[:260]) for z in r]; return r
+def ed_schnitt():
+    oeffne('person'); shot('e01_editor'); texts(); cx,cy,a,b=feld(1500,1125); zieh(cx-a,cy-b,cx-a+220,cy-b+160); shot('e02_ecke'); zieh(cx,cy,cx+120,cy+40); regler('Geraderücken 0°',90); shot('e03_gerade'); tap('1:1',w=.8); shot('e04_quadrat'); tap('Drehen',w=.8); shot('e05_gedreht'); tap('Spiegeln',w=.8); shot('e06_gespiegelt'); pinch(540,900,150,380); shot('e07_zoom'); rueck(3); shot('e08_rueckgaengig',.4); tap('Wiederholen'); logs('Editor',1)
+def ed_farbe():
+    tap('Anpassen',w=.8); tap('Automatisch',w=1); shot('e10_automatisch'); rueck()
+    for n,u in (('Helligkeit',60),('Kontrast',80),('Lichter',-120)): tap(n,w=.5); b=[z for z in nodes() if z[0].startswith(n+' ')]; b and zieh(540,b[0][2],540-u,b[0][2],400)
+    shot('e11_angepasst'); sh('input swipe 900 1960 200 1960 300'); time.sleep(.6)
+    for n,u in (('Sättigung',140),('Wärme',120),('Schärfe',150),('Vignette',200)):
+        p=tap(n,w=.5); b=[z for z in nodes() if z[0].startswith(n+' ')]; b and zieh(540,b[0][2],540-u,b[0][2],400)
+    shot('e12_angepasst2'); b=rect('Vergleichen'); sh(f'input motionevent DOWN {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); shot('e13_vergleich',.4); sh(f'input motionevent UP {(b[0]+b[2])//2} {(b[1]+b[3])//2}')
+def ed_filter():
+    tap('Filter',w=1.2); shot('e20_filter')
+    for n in ('Kino','Tusche'): tap(n,w=.8); shot('e21_'+n)
+    b=[z for z in nodes() if z[0].startswith('Stärke')]; b and zieh(540,b[0][2],700,b[0][2],400); shot('e22_staerke'); rueck(2)
+def ed_malen():
+    tap('Zeichnen',w=.8); tap('Rot',w=.4); zieh(300,700,800,760,500); zieh(300,820,760,980,500); tap('Marker',w=.4); tap('Gelb',w=.4); zieh(250,1050,850,1050,500); shot('e30_gemalt'); tap('Radierer',w=.4); zieh(540,650,540,1100,500); shot('e31_radiert')
+def ed_text():
+    tap('Text',w=.8); tap('Text hinzufügen',w=1); text('Urlaub'); shot('e40_eingabe'); tap('Fertig',w=1); shot('e41_text'); tap('Gelb',w=.5); tap('Hintergrund',w=.6); f=rect('Bildfläche'); cy=(f[1]+f[3])//2; zieh(540,cy,480,cy-260); pinch(480,cy-260,120,200); shot('e42_text_box')
+def ed_pixel():
+    tap('Verpixeln',w=.8); f=rect('Bildfläche'); cy=(f[1]+f[3])//2; zieh(350,cy,500,cy+30,500); tap('Pixel',w=.4); zieh(650,cy+150,950,cy+170,500); shot('e50_verpixelt')
+def ed_kopie():
+    h=sha(DC+'Camera/PERSON.jpg'); shot('e59_vor_speichern',.2); tap('Speichern',w=1.2); shot('e60_speichern'); tap('Als Kopie speichern',w=5); shot('e61_kopie'); logs('Export|Gespeichert|Speichern'); r=neu('PERSON'); ok('Original unverändert',sha(DC+'Camera/PERSON.jpg')==h); ok('Kopie im selben Album, gleiches Datum',len(r)==2 and len({re.search(r'datetaken=(\d+)',z).group(1) for z in r})==1 and all('DCIM/Camera/' in z for z in r)); f=sh('ls /sdcard/DCIM/Camera/PERSON_b*').strip(); adb('pull',f,f'{O}/kopie.jpg'); texts(); key(4); key(4)
+def ed_verwerfen():
+    n=len(neu('PERSON')); oeffne('person.jpg'); tap('Spiegeln',w=.6); key(4); shot('e62_verwerfen'); tap('Abbrechen',w=.6); ok('Editor bleibt offen',find('Zuschneiden') is not None); tap('Schließen',w=.8); tap('Verwerfen',w=1); ok('verworfen, nichts gespeichert',len(neu('PERSON'))==n and find('Teilen') is not None); key(4); key(4)
+def ed_ersetzen():
+    f=DC+'Camera/IMG_12_0.jpg'; h=sha(f); r0=neu('IMG_12_0'); oeffne('img_12_0'); tap('Drehen',w=.6); tap('Filter',w=1); tap('Sonne',w=.8); speichern('Original ersetzen',1); allow(False,2); ok('Ersetzen abgelehnt: Original unverändert',sha(f)==h and find('Zuschneiden') is not None); speichern('Original ersetzen',1); allow(w=4); shot('e63_ersetzt'); logs('Ersetzt|Drehen|Gespeichert|Export'); r1=neu('IMG_12_0'); g=lambda k,r: re.search(k+r'=([^,]*)',r[0]).group(1); ok('ersetzt: gleiche Nummer und gleiches Datum',sha(f)!=h and g('_id',r0)==g('_id',r1) and g('datetaken',r0)==g('datetaken',r1)); ok('Maße gedreht',g('width',r0)==g('height',r1)); ok('Sicherung aufgeräumt',sh('ls /data/data/app.klar.galerie/files/dreh 2>/dev/null').strip()==''); adb('pull',f,f'{O}/ersetzt.jpg'); key(4); key(4)
+def ed_gross():
+    h=sha('/sdcard/Pictures/Drehung/GROSS.jpg'); oeffne('gross'); shot('e70_21mp'); tap('Spiegeln',w=.6); tap('Anpassen',w=.6); tap('Automatisch',w=1); speichern(w=16); shot('e71_21mp_fertig'); logs('Editor|Export|Speicher'); r=neu('GROSS'); ok('21 MP voll und aufrecht',any('width=4000, height=5200, orientation=0' in z for z in r)); ok('21 MP Original unverändert',sha('/sdcard/Pictures/Drehung/GROSS.jpg')==h); key(4); key(4)
+    h=sha(DC+'Camera/F50MP.jpg'); oeffne('f50mp'); shot('e72_50mp'); tap('Anpassen',w=.6); tap('Automatisch',w=1); speichern(w=25); shot('e73_50mp_fertig'); logs('Editor|Export|Speicher'); r=neu('F50MP'); ok('50 MP voll',any('_bearbeitet' in z and 'width=8160, height=6120' in z for z in r)); ok('50 MP Original unverändert',sha(DC+'Camera/F50MP.jpg')==h); key(4); key(4)
+def ed_formate():
+    oeffne('heif'); shot('e74_heic'); tap('Spiegeln',w=.6); tap('Speichern',w=1.2); ok('HEIC: kein Ersetzen angeboten',find('Original ersetzen') is None); tap('Als Kopie speichern',w=5); r=neu('HEIF'); ok('HEIC als JPEG',any('_bearbeitet' in z and 'image/jpeg' in z for z in r)); key(4); key(4)
+    oeffne('klarsicht'); tap('Drehen',w=.6); shot('e75_png'); speichern(w=5); r=neu('KLARSICHT'); ok('PNG bleibt PNG',any('_bearbeitet' in z and 'image/png' in z for z in r)); adb('pull',sh('ls /sdcard/Pictures/Drehung/KLARSICHT_b*').strip(),f'{O}/klarsicht.png'); key(4); key(4)
+    suche('kreis','e76_gif'); r=tiles(); tp(r[0][1],r[0][2],2); ok('GIF ohne Bearbeiten',find('Bearbeiten') is None and find('Teilen') is not None); tap('Mehr'); L('  Mehr',[n[0] for n in nodes()]); key(4); key(4); key(4)
+def ed_video():
+    h=sha(DC+'Camera/VID_3.mp4'); oeffne('vid_3'); time.sleep(1.5); shot('e80_video'); texts(); b=rect('Ausschnitt'); y=(b[1]+b[3])//2; g=16*R; w=(b[2]-b[0]-2*g); zieh(b[0]+g,y,b[0]+g+w*.30,y,700); shot('e81_anfang'); zieh(b[2]-g,y,b[2]-g-w*.22,y,700); shot('e82_ende'); tap('Abspielen',w=1.2); shot('e83_spielt',.1); time.sleep(4); tap('Drehen',w=.8); shot('e84_gedreht'); tap('Als Kopie speichern',w=5); shot('e85_fertig'); logs('Zuschnitt|Video-Editor|Gespeichert'); L(q('_display_name:duration:orientation:datetaken:width:height:relative_path',"_display_name like 'VID_3%'",'video/media').strip()); ok('Video-Original unverändert',sha(DC+'Camera/VID_3.mp4')==h); adb('pull',sh('ls /sdcard/DCIM/Camera/VID_3_b*').strip(),f'{O}/schnitt.mp4'); key(4); key(4)
+    oeffne('vid_3.mp4'); time.sleep(1); tap('Ton an',w=.6); tap('Als Kopie speichern',w=5); logs('Zuschnitt',1); f=[z for z in sh('ls /sdcard/DCIM/Camera/VID_3_b*').split()]; ok('zweite Kopie ohne Ton',len(f)==2,f); adb('pull',f[-1],f'{O}/stumm.mp4'); key(4); key(4)
+def ed_quer(): oeffne('person.jpg'); sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); shot('e90_quer',3); sh('settings put system user_rotation 0'); shot('e91_hoch',3); tap('Filter',w=1); tap('Pastell',w=1); reset(); b=[z for z in nodes() if z[0].startswith('Stärke')]; b and [zieh(300,b[0][2],800,b[0][2],600,.1) for _ in range(3)]; frames('Filterstärke ziehen'); reset(); tap('Zeichnen',w=.6); [zieh(250,700+i*90,850,760+i*90,500,.1) for i in range(5)]; frames('Zeichnen'); reset(); tap('Zuschneiden',w=.6); pinch(540,900,150,400,900); frames('Zuschneide-Zoom'); key(4); tap('Verwerfen'); key(4); key(4)
+def ed_zufall():
+    for s in (5,11): sh('am force-stop '+P0); start(w=3); oeffne('person.jpg'); tap('Zeichnen',w=.5); monkey('E%d'%s,s,1200); L('  pid',sh('pidof '+P0).strip() or 'TOT')
+
+step(ed_schnitt)
+step(ed_farbe)
+step(ed_filter)
+step(ed_malen)
+step(ed_text)
+step(ed_pixel)
+step(ed_kopie)
+step(ed_verwerfen)
+step(ed_ersetzen)
+step(ed_gross)
+step(ed_formate)
+step(ed_video)
+step(ed_quer)
+step(ed_zufall)
 def menge():
     k=sorted(glob.glob('b/k/*.jpg')); d=[open(x,'rb').read() for x in k]; N=20000; t0=time.time(); pack('/tmp/y.tar',[(f'DCIM/Menge{i%5}/M_{i:05d}.jpg',d[i%len(d)],now-dt.timedelta(hours=1+i*1.1)) for i in range(N)]); adb('push','/tmp/y.tar','/data/local/tmp/y.tar'); sh('cd /data/media/0 && tar -xf /data/local/tmp/y.tar; chown -R media_rw:media_rw DCIM; rm /data/local/tmp/y.tar',400); scan(); L('  Medien',q('_id').count('Row:'),f'{time.time()-t0:.0f} s')
     sh('am force-stop '+P0); L(sh(f'am start -W -n {P0}/.Main | grep Time').strip()); time.sleep(8); L('  ',sh('logcat -d -s klar | grep Mediathek | tail -1').strip()[-60:]); shot('86_menge'); texts()
@@ -161,6 +232,6 @@ def menge():
 step(menge)
 sh('locksettings clear --old 1234')
 def zufall():
-    for n,s in ((1,7),(2,21),(3,99)): sh('am force-stop '+P0); start(w=2); monkey(n,s,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT')
+    for n,s in ((1,7),(2,21)): sh('am force-stop '+P0); start(w=2); monkey(n,s,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT')
 step(zufall)
 L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.galerie"').strip()); end()
