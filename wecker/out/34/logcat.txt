@@ -1,0 +1,18 @@
+12-25 08:33:16.480  5742  5742 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 08:33:16.484  5742  5742 I AndroidRuntime: Using default boot image
+12-25 08:33:16.484  5742  5742 I AndroidRuntime: Leaving lock profiling enabled
+12-25 08:33:16.571  5742  5742 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 08:33:53.600  5327  5327 I klar    : geplant: Tagdienst Dienstag, 05:30, Gesperrt So., 28. März, 05:05, ZXqBv(K0obLhpydw. 3zm Montag, 08:37 · 3
+12-25 08:33:59.468  5742  5742 I AndroidRuntime: VM exiting with result code 0.
+12-25 08:34:00.290  5939  5939 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 08:34:00.311  5939  5939 I AndroidRuntime: Using default boot image
+12-25 08:34:00.311  5939  5939 I AndroidRuntime: Leaving lock profiling enabled
+12-25 08:34:00.519  5939  5939 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 08:34:00.834  5952  5952 I klar    : geplant: Tagdienst Dienstag, 05:30, Gesperrt So., 28. März, 05:05, ZXqBv(K0obLhpydw. 3zm Montag, 08:37 · 3
+12-25 08:34:05.570  5952  5952 I klar    : geplant: Gesperrt So., 28. März, 05:05, ZXqBv(K0obLhpydw. 3zm Montag, 08:37 · 2
+12-25 08:34:17.305  5952  5952 I klar    : geplant: ZXqBv(K0obLhpydw. 3zm Montag, 08:37, PMvHe's perry Morgen, 05:07 · 2
+12-25 08:34:21.384  5952  6017 I klar    : Klang 0: k0
+12-25 08:34:21.492  5952  5952 I klar    : geplant: ZXqBv(K0obLhpydw. 3zm Montag, 08:37, PMvHe's perry Morgen, 05:07, Nachtwache Morgen, 08:33 · 3
+12-25 08:34:44.998  5952  5952 I klar    : geplant: ZXqBv(K0obLhpydw. 3zm Montag, 08:37, PMvHe's perry Morgen, 05:07, Nachtwache Morgen, 08:33, HL@🥰( Heute, 08:36 · 4
+12-25 08:34:49.805  5952  6075 I klar    : Klang 0: k0
+12-25 08:34:50.634  5939  5939 I AndroidRuntime: VM exiting with result code 0.
