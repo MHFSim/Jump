@@ -1,0 +1,112 @@
+--- anfang
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 5675
+  Texte ['Dateien', 'Einstellungen', 'Zugriff auf alle Dateien', 'Erlauben', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+02_android_frage pid 5675
+oben    topResumedActivity=ActivityRecord{54bc202 u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 5979
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,1 GB belegt  ·  5,1 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '3', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Lied.mp3', 'Video.mp4', 'Bild 4.jpg', 'Bild 5.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     Startseite
+--- ordner
+04_orte pid 5979
+  Texte ['Orte', 'Suchen', 'Einstellungen', 'Handyspeicher', 'Handyspeicher', '5,1 GB frei von 6,2 GB', 'Netzwerk', 'Server-PC', 'Server-PC', 'Verbinden', 'PC im WLAN hinzufügen', 'PC im WLAN hinzufügen', 'Freigegebene Windows-Ordner', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+05_ordner pid 5979
+  Texte ['Zurück', 'Handyspeicher', '14 Ordner  ·  1 Datei', 'Suchen', 'Menü', 'Alarms', 'Android', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'Mein Ordner', 'Movies', 'Music', 'Notifications', 'Pictures']
+06_mein_ordner pid 5979
+OK     versteckt nicht da
+07_pfad pid 5979
+OK     Notiz da
+OK     Pfad springt
+OK     zurück im Speicher
+--- dateien
+10_neuer_ordner pid 5979
+OK     Ordner angelegt
+11_auswahl pid 5979
+12_einfuegen pid 5979
+13_eingefuegt pid 5979
+OK     kopiert ['Bild 6.jpg']
+OK     gleich
+14_gibt_es pid 5979
+OK     beide ['Bild 6 (2).jpg', 'Bild 6.jpg']
+OK     Quelle weg
+15_mehr pid 5979
+16_umbenennen pid 5979
+OK     umbenannt ['Bild 6 (2).jpg', 'Neuer Name.jpg']
+17_geloescht pid 5979
+OK     gelöscht
+OK     rückgängig
+18_details pid 5979
+OK     gepackt
+19_entpackt pid 5979
+OK     entpackt ['.versteckt', 'Kopie von Bild.jpg', 'Neu hier', 'Neu hier (2)', 'Neu hier.zip', 'Tief']
+OK     keine Reste
+20_ansicht pid 5979
+21_kacheln pid 5979
+--- vorschau
+30_bilder pid 7918
+31_bild pid 7918
+32_naechstes pid 7918
+33_zoom pid 7918
+OK     wieder in Bilder
+34_video pid 7918
+35_video_blank pid 7918
+36_musik pid 7918
+OK     spielt
+37_dokumente pid 7918
+38_pdf pid 7918
+39_pdf_zoom pid 7918
+40_text pid 7918
+41_im_archiv pid 7918
+  Texte ['Zurück', 'Unterlagen.zip', '1 Ordner  ·  2 Dateien', 'Suchen', 'Menü', 'Notizen', 'Foto.jpg', 'raus.txt']
+OK     Ausbruch entschärft
+42_bild_im_archiv pid 7918
+OK     Umlaute ['Foto.jpg', 'Notizen', 'raus.txt']
+--- speicher
+50_speicher pid 8799
+51_gross pid 8799
+OK     große Datei
+52_doppelt pid 8799
+OK     doppelt
+53_kopien pid 8799
+54_ordner pid 8799
+55_tiefer pid 8799
+56_suche pid 8799
+OK     gefunden
+--- sperren
+60_gesperrt pid 9207
+61_ohne_pin pid 9207
+62_hinweis pid 9207
+OK     gesperrt ['Bild 5.jpg']
+  Texte ['Gesperrt', '1 Datei', 'Suchen', 'Neuer Ordner', 'Ansicht', 'Bild 5.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     offen
+OK     wieder zu
+63_wieder_zu pid 9207
+OK     entsperrt zurück
+Mediathek Row: 0 _display_name=Bild 4.jpg, _size=49195, relative_path=Download/
+Row: 1 _display_name=Bild 5.jpg, _size=57967, relative_path=Download/
+Row: 2 _display_name=Bild doppelt.jpg, _size=55099, relative_path=Download/
+Row: 3 _display_name=Bild 1.jpg, _size=55099, relative_path=DCIM/Camera/
+Row: 4 _display_name=Bild 2.jpg, _size=50750, relative_path=DCIM/Camera/
+Row: 5 _display_name=Bild 3.jpg, _size=50273, relative_path=DCIM/Camera/
+Row: 6 _display_name=Bild 6 (2).jpg, _size=52471, relative_path=Mein Ordner/Neu hier/
+Row: 7 _display_name=Kopie von Bild.jpg, _size=55099, relative_path=Mein Ordner/
+Row: 8 _display_name=Bild 6 (2).jpg, _size=52471, relative_path=Mein Ordner/Neu hier (2)/
+Row: 9 _display_name=Foto.jpg, _size=55099, relative_path=Download/Unterlagen/
+
+--- server
+80_code_falsch pid 9970
+OK     falscher Code
+81_server_leer pid 9970
+82_orte_server pid 9970
+83_hochladen pid 9970
+OK     oben ['Bild 4.jpg', 'Grosse Datei.bin', 'Anleitung.pdf']
+84_oben pid 9970
+85_server_bild pid 9970
+86_server_pdf pid 9970
+OK     gleich
+OK     Server-Papierkorb
+OK     Server zurück
+ZUFALLSTEST 1 fertig
+Absturz: 0
