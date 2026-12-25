@@ -9,7 +9,7 @@ now=lambda:int(time.time()*1000)
 def nr(): z.rev+=1; return z.rev
 def about(m):
     o=next((x for x in z.m if x['o'] and not x['g']),None)
-    return dict(me=m['i'],name=m['n'],owner=m['o'],members=[dict(i=x['i'],n=x['n'],o=x['o'],g=x['g']) for x in z.m],plan=o['d'] if o and o['s'] else '',mine=m['d'],share=m['s'],code=z.code if m['o'] else '',app=z.app,time=now())
+    return dict(me=m['i'],name=m['n'],owner=m['o'],members=[dict(i=x['i'],n=x['n'],c=x.get('col',0),o=x['o'],g=x['g']) for x in z.m],plan=o['d'] if o and o['s'] else '',mine=m['d'],share=m['s'],code=z.code if m['o'] else '',app=z.app,time=now())
 def latest(m): return max([z.info]+[e['v'] for e in z.e.values() if e['c'] in (0,m['i'])])
 def frei(n,i=0):
     if any(x['n'].lower()==n.lower() and not x['g'] and x['i']!=i for x in z.m): raise Bad(409,'vergeben')
@@ -40,6 +40,7 @@ def sync(b,m):
     l=sorted(((u,e) for u,e in z.e.items() if e['c'] in (0,m['i']) and e['v']>since and (since>0 or not e['g'])),key=lambda x:x[1]['v'])
     return dict(rev=latest(m),more=False,ack=ack,items=[dict(u=u,g=1,v=e['v']) if e['g'] else dict(u=u,c='p' if e['c'] else 's',k=e['k'],d=e['d'],b=e['by'],e=e['ed'],t=e['cr'],v=e['v']) for u,e in l],**about(m))
 def name(b,m): frei(b['name'],m['i']); m['n']=b['name']; z.info=nr(); return about(m)
+def color(b,m): m['col']=b['color']; z.info=nr(); return about(m)
 def key(b,m): neu(m); return dict(key=m['k'])
 def remove(b,m):
     if not m['o']: raise Bad(403,'recht')
@@ -75,7 +76,7 @@ class H(http.server.BaseHTTPRequestHandler):
         try:
             b=json.loads(s.rfile.read(int(s.headers.get('content-length') or 0))); n=s.path[5:]
             with cv:
-                r={'join':join,'move':move}[n](b) if n in('join','move') else {'sync':sync,'name':name,'key':key,'remove':remove,'code':code}[n](b,s.who()); cv.notify_all()
+                r={'join':join,'move':move}[n](b) if n in('join','move') else {'sync':sync,'name':name,'color':color,'key':key,'remove':remove,'code':code}[n](b,s.who()); cv.notify_all()
             s.out(200,r)
         except Bad as e: s.out(e.st,{'error':e.w})
         except OSError: pass

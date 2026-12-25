@@ -60,6 +60,15 @@ def eintragen():
     tap('Eintragen',w=1.5); shot('20_auswahl',.3); schreib(0,'Turnen morgen 20 Uhr'); shot('21_schnell',.5); tap('Schnell eintragen',w=3); shot('22_drin',.2); ok('Turnen beim Partner',warte(lambda: any(e[0]=='Partner' and e[2]=='Turnen' for e in alle()),8) is not None); tap('Heute',w=1); tap('Eintragen',w=1.5); tap('Termin',w=2.5); text('Essen'); zu(); shot('23_formular',.3); tap('Partner',w=1.2); shot('24_privat',.3); tap('Fertig',w=3); ok('Essen privat',warte(lambda: any(e[0]=='privat1' and e[2]=='Essen' for e in alle()),8) is not None,alle()[-1]); ok('zeigt danach privat',da('Privater Kalender')); tap('Privater Kalender',w=1.2); tap('Heute',w=1); tap('Eintragen',w=1.5); tap('Aufgabe',w=1.5); text('Milch'); tap('Speichern',w=2.5); shot('25_aufgabe',.2); push(neu('Yoga',tag(3),r='FREQ=WEEKLY',fm=1080)); time.sleep(2)
 def neuzugang():
     shot('30_vorher',.3); tap('Neuzugänge',w=2); shot('31_neu',.5); texts(); ok('nur Partner-Einträge',da('Zahnarzt Anna') and da('Turnen') and da('Yoga') and not da('Essen') and not da('Altbestand')); push(neu('Live dazu',tag(1))); ok('erscheint, während Neu offen ist',warte(lambda: da('Live dazu'),12) is not None); shot('32_live',.3); tap('Termine',w=2); shot('33_termine',.3); texts(); tap('Partner-Kalender',w=1.5); shot('34_termine_privat',.3); ok('Altaufgabe da',da('Altaufgabe')); tap('Offen',w=2.5); shot('35_erledigt',.2); ok('erledigt am Server',warte(lambda: any(e['k']=='t' and e['d'].get('x') for e in z.e.values()),8) is not None); tap('Neuzugänge',w=2); shot('36_neu_gelesen',.3)
+def urlaub():
+    start(w=2); tap('Monat',w=1.5)
+    if da('Privater Kalender'): tap('Privater Kalender',w=1.2)
+    tap('Heute',w=1); anna=2
+    for t,h in (('Elternabend Schule',1080),('Reifen',480),('Frisör',720)): push(neu(t,tag(1),fm=h))
+    tap('Eintragen',w=1.5); sw(540,1800,540,1200,300); tap('Urlaub',w=1.5); shot('80_wer',.3); ok('Auswahl der Mitglieder',da('Urlaub für') and da('Anna') and da('Max')); tap('Anna',w=1.5); tap('Heute',w=1.5); shot('81_bis',.3); tap('Heute',w=3); shot('82_urlaub_anna',.3); u=[e for e in z.e.values() if e['d'].get('h')=='U']; ok('Urlaub Anna am Server',warte(lambda: any(e['d'].get('h')=='U' and e['d']['w']==2 and e['c']==0 for e in z.e.values()),8) is not None); ok('mein Dienst unverändert','"U"' not in z.m[0]['d'])
+    x=neu('Urlaub Anna',tag(3)); x['d'].update(a=True,z=tag(12),h='U',w=2,fm=0,zm=0); push(x); y=neu('Krank Max',tag(1)); y['d'].update(a=True,h='K',w=1); push(y); time.sleep(3); ok('Eintrag von Anna über mich ändert meinen Dienst nicht','"K"' not in z.m[0]['d'])
+    tap('Heute',w=1); tap('Eintragen',w=1.5); sw(540,1800,540,1200,300); tap('Krank',w=1.5); tap('Max',w=1.5); tap('Heute',w=1.5); tap('Heute',w=3); ok('eigener Krankenstand gilt im Dienstplan',warte(lambda: '"K"' in z.m[0]['d'],10) is not None); shot('83_krank',.3); tap('Krank Max',w=1.5); shot('84_blatt',.3); tap('Löschen',w=3); ok('… und ist nach dem Löschen wieder weg',warte(lambda: '"K"' not in z.m[0]['d'],10) is not None); shot('85_wieder',.3)
+    tap('Einstellungen',w=2); sw(540,1500,540,1000,400); shot('86_farbe',.3); tap('Orange',w=3) or tap('Türkis',w=3); ok('Farbe am Server',z.m[0].get('col',0)!=0,z.m[0].get('col')); shot('87_farbe',.3); key(4,1.5); shot('88_monat',.5); tap('Neuzugänge',w=2); shot('89_neuzugaenge',.3); tap('Monat',w=1); tap('Partner-Kalender',w=1.5); shot('89b_privat',.3); tap('Privater Kalender',w=1)
 def geburtstage():
     d=tag(); L('ohne Plus in Neuzugänge:',not da('Eintragen')); tap('Termine',w=2); ok('kein Anlegen in Termine',not da('Eintragen')); tap('Neuzugänge',w=2); ok('kein Anlegen in Neuzugänge',not da('Eintragen'))
     tap('Geburtstage',w=2); shot('70_leer',.3); ok('leer und kein Anlegen',da('Keine Geburtstage') and not da('Eintragen'))
@@ -88,7 +97,7 @@ def zufall():
     for n,x in ((1,7),(2,99),(3,12)):
         start(w=2.5); tap(('Monat','Neuzugänge','Geburtstage')[n-1]); monkey(n,x,1500); L('  pid',sh('pidof '+P0).strip() or 'TOT'); sh('am force-stop '+P0)
     start(w=3); shot('90_ende')
-for f in (alt,anmelden,zweite,wischen,eintragen,neuzugang,geburtstage,aendern,offline,hintergrund,einst,umzug,partnerin,zufall):
+for f in (alt,anmelden,zweite,wischen,eintragen,neuzugang,aendern,urlaub,geburtstage,offline,hintergrund,einst,umzug,partnerin,zufall):
     step(f); init(P0)
     if f not in (alt,partnerin,zufall):
         sh('cmd statusbar collapse'); start(w=2)
