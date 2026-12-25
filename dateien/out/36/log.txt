@@ -1,0 +1,112 @@
+--- anfang
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 4631
+  Texte ['Dateien', 'Einstellungen', 'Zugriff auf alle Dateien', 'Erlauben', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+02_android_frage pid 4631
+oben  topResumedActivity=ActivityRecord{245754224 u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 4824
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,4 GB belegt  ·  4,8 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '3', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Kopie von Bild.jpg', 'Bild 6.jpg', 'Versteck Notiz.txt', 'Notiz.txt', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     Startseite
+--- ordner
+04_orte pid 4824
+  Texte ['Orte', 'Suchen', 'Einstellungen', 'Handyspeicher', 'Handyspeicher', '4,8 GB frei von 6,2 GB', 'Netzwerk', 'Server-PC', 'Server-PC', 'Verbinden', 'PC im WLAN hinzufügen', 'PC im WLAN hinzufügen', 'Freigegebene Windows-Ordner', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+05_ordner pid 4824
+  Texte ['Zurück', 'Handyspeicher', '14 Ordner  ·  1 Datei', 'Suchen', 'Menü', 'Alarms', 'Android', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'Mein Ordner', 'Movies', 'Music', 'Notifications', 'Pictures']
+06_mein_ordner pid 4824
+OK     versteckt nicht da
+07_pfad pid 4824
+OK     Notiz da
+OK     Pfad springt
+OK     zurück im Speicher
+--- dateien
+10_neuer_ordner pid 4824
+OK     Ordner angelegt
+11_auswahl pid 4824
+12_einfuegen pid 4824
+13_eingefuegt pid 4824
+OK     kopiert ['Bild 6.jpg']
+OK     gleich
+14_gibt_es pid 4824
+OK     beide ['Bild 6 (2).jpg', 'Bild 6.jpg']
+OK     Quelle weg
+15_mehr pid 4824
+16_umbenennen pid 4824
+OK     umbenannt ['Bild 6 (2).jpg', 'Neuer Name.jpg']
+17_geloescht pid 4824
+OK     gelöscht
+OK     rückgängig
+18_details pid 4824
+OK     gepackt
+19_entpackt pid 4824
+OK     entpackt ['.versteckt', 'Kopie von Bild.jpg', 'Neu hier', 'Neu hier (2)', 'Neu hier.zip', 'Tief']
+OK     keine Reste
+20_ansicht pid 4824
+21_kacheln pid 4824
+--- vorschau
+30_bilder pid 6952
+31_bild pid 6952
+32_naechstes pid 6952
+33_zoom pid 6952
+OK     wieder in Bilder
+34_video pid 6952
+35_video_blank pid 6952
+36_musik pid 6952
+OK     spielt
+37_dokumente pid 6952
+38_pdf pid 6952
+39_pdf_zoom pid 6952
+40_text pid 6952
+41_im_archiv pid 6952
+  Texte ['Zurück', 'Unterlagen.zip', '1 Ordner  ·  2 Dateien', 'Suchen', 'Menü', 'Notizen', 'Foto.jpg', 'raus.txt']
+OK     Ausbruch entschärft
+42_bild_im_archiv pid 6952
+OK     Umlaute ['Foto.jpg', 'Notizen', 'raus.txt']
+--- speicher
+50_speicher pid 7699
+51_gross pid 7699
+OK     große Datei
+52_doppelt pid 7699
+OK     doppelt
+53_kopien pid 7699
+54_ordner pid 7699
+55_tiefer pid 7699
+56_suche pid 7699
+OK     gefunden
+--- sperren
+60_gesperrt pid 8072
+61_ohne_pin pid 8072
+62_hinweis pid 8072
+OK     gesperrt ['Bild 5.jpg']
+  Texte ['Gesperrt', '1 Datei', 'Suchen', 'Neuer Ordner', 'Ansicht', 'Bild 5.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     offen
+OK     wieder zu
+63_wieder_zu pid 8072
+OK     entsperrt zurück
+Mediathek Row: 0 _display_name=Bild 4.jpg, _size=49195, relative_path=Download/
+Row: 1 _display_name=Bild 5.jpg, _size=57967, relative_path=Download/
+Row: 2 _display_name=Bild doppelt.jpg, _size=55099, relative_path=Download/
+Row: 3 _display_name=Bild 1.jpg, _size=55099, relative_path=DCIM/Camera/
+Row: 4 _display_name=Bild 2.jpg, _size=50750, relative_path=DCIM/Camera/
+Row: 5 _display_name=Bild 3.jpg, _size=50273, relative_path=DCIM/Camera/
+Row: 6 _display_name=Bild 6 (2).jpg, _size=52471, relative_path=Mein Ordner/Neu hier/
+Row: 7 _display_name=Kopie von Bild.jpg, _size=55099, relative_path=Mein Ordner/
+Row: 8 _display_name=Bild 6 (2).jpg, _size=52471, relative_path=Mein Ordner/Neu hier (2)/
+Row: 9 _display_name=Foto.jpg, _size=55099, relative_path=Download/Unterlagen/
+
+--- server
+80_code_falsch pid 8828
+OK     falscher Code
+81_server_leer pid 8828
+82_orte_server pid 8828
+83_hochladen pid 8828
+OK     oben ['Bild 4.jpg', 'Grosse Datei.bin', 'Anleitung.pdf']
+84_oben pid 8828
+85_server_bild pid 8828
+86_server_pdf pid 8828
+OK     gleich
+OK     Server-Papierkorb
+OK     Server zurück
+ZUFALLSTEST 1 fertig
+Absturz: 0
