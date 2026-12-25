@@ -1,0 +1,39 @@
+install KlarAdmin.apk Performing Streamed Install
+Success
+--- anmelden
+01_login pid 2307
+  Texte ['Klar Admin', 'Server-Fernzugriff', 'Mit dem Server verbinden', 'Am Server „Admin Verwaltung“ starten und den Code eingeben.', 'Code', 'Verbinden']
+OK     Login-Seite
+02_dienste pid 2307
+  Texte ['Dienste', 'Aktualisieren', 'Webserver', 'läuft', 'Neu starten', 'Spielserver', 'läuft', 'Neu starten', 'Datenbank', 'läuft', 'Neu starten', 'Cache', 'läuft', 'Neu starten', 'Admin', 'läuft', 'Tunnel', 'läuft', 'Neu starten', 'Alles neu starten', 'PC', 'Neu starten', 'Der PC fährt hoch und alle Dienste starten wieder', 'Herunterfahren', 'Achtung: Der PC lässt sich dann nur vor Ort wieder einschalten', 'Dienste', 'Dienste', 'Docker', 'Docker', 'Auslastung', 'Auslastung', 'Mehr', 'Mehr']
+OK     Dienste geladen
+OK     Status läuft
+--- dienste
+03_alles_confirm pid 2307
+OK     Alles-Abfrage
+04_dienst_confirm pid 2307
+OK     Dienst-Neustart gesendet
+--- pc
+05_reboot_confirm pid 2307
+  Texte ['„Webserver“ neu starten?', 'Der Dienst ist dabei kurz nicht erreichbar.', 'Abbrechen', 'Neu starten']
+FEHLT  PC-Neustart-Abfrage
+FEHLT  Reboot gesendet
+--- docker
+06_docker pid 2307
+  Texte ['Docker', 'Aktualisieren', 'spiel', '2.5%  ·  120MiB', 'Mehr', 'db', '0.4%  ·  300MiB', 'Mehr', 'cache', 'Exited (0) 1 hour ago', 'Mehr', 'Dienste', 'Dienste', 'Docker', 'Docker', 'Auslastung', 'Auslastung', 'Mehr', 'Mehr']
+OK     Container geladen
+07_menu pid 2307
+OK     Menü (gestoppt→Starten)
+08_logs pid 2307
+OK     Logs
+--- auslastung
+09_auslastung pid 2307
+  Texte ['Auslastung', 'Aktualisieren', 'Prozessor', '23 %', 'Arbeitsspeicher', '12 GB / 32 GB', 'Laufwerk C:', '412 GB / 500 GB belegt', 'Laufwerk D:', '988 GB / 1000 GB belegt', 'Läuft seit 2 Tg. 3 Std.', 'Dienste', 'Dienste', 'Docker', 'Docker', 'Auslastung', 'Auslastung', 'Mehr', 'Mehr']
+OK     Auslastung
+--- mehr
+10_mehr pid 2307
+OK     Abmelden da
+11_abgemeldet pid 2307
+OK     wieder Login
+ZUFALLSTEST 1 fertig
+Absturz: 0
