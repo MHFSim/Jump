@@ -2,7 +2,7 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
-NUR=('fotos','betrachter','ed_schnitt','ed_malen','ed_text','ed_kopie','ed_schutz','ed_ersetzen','ed_quer','ed_zufall')
+NUR=('fotos','betrachter','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_kopie','ed_verwerfen','ed_gross','ed_formate','ed_video')
 def step(f):
     if f.__name__ not in NUR: return
     weg(); L(f'[{time.time()-T0:.0f} s]'); step0(f)
@@ -50,6 +50,7 @@ def frames(n):
 def reset(): sh('dumpsys gfxinfo app.klar.galerie reset')
 
 adb('root'); time.sleep(3); adb('wait-for-device'); sh('settings put system screen_off_timeout 1800000; svc power stayon true; settings put global hide_error_dialogs 1; settings put secure immersive_mode_confirmations confirmed; settings put secure stylus_handwriting_enabled 0; settings put secure show_ime_with_hard_keyboard 0'); L('sdk',api,'root',sh('id -u').strip(),sh('wm size').strip())
+sh('wm density 480'); sh('settings put system font_scale 1.3'); sh('cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(4)
 adb('push','b/pinch.jar','/data/local/tmp/pinch.jar')
 F=[]
 for n in range(18):
@@ -154,7 +155,7 @@ def aussehen():
 step(aussehen)
 def quer(): sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(2); shot('82_quer'); r=tiles(); tp(r[1][1],r[1][2],2); shot('83_quer_bild'); sh('settings put system user_rotation 0'); shot('84_hoch_bild',3); key(4); shot('85_hoch')
 step(quer)
-R=2.625
+R=3.0
 def rect(d):
     sh('uiautomator dump /sdcard/u.xml'); x=sh('cat /sdcard/u.xml')
     for m in re.finditer(r'<node [^>]*>',x):
