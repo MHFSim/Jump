@@ -2,10 +2,8 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
-NUR=('fotos','oben','ausblenden','widget','diashow')
 def step(f):
-    if NUR and f.__name__ not in NUR: return
-    L(f'[{time.time()-T0:.0f} s]'); step0(f)
+    weg(); L(f'[{time.time()-T0:.0f} s]'); step0(f)
     if f.__name__ not in ('start_ohne','teil','zufall') and not find('Einstellungen'): L('  Neustart',[n[0] for n in nodes()][:8]); shot('fehler_'+f.__name__,0); sh('am force-stop '+P0); start()
 def shot(n,w=1.5):
     time.sleep(w); d=sp.run(['adb','exec-out','screencap','-j'],capture_output=True).stdout; j=d[:2]==b'\xff\xd8'
@@ -22,6 +20,9 @@ def put(files):
     pack('/tmp/x.tar',files); adb('push','/tmp/x.tar','/data/local/tmp/x.tar'); L('  entpackt',sh('cd /sdcard && tar -xf /data/local/tmp/x.tar 2>&1 | tail -2; rm /data/local/tmp/x.tar',400).strip()); scan()
 def q(what='_display_name:relative_path:is_favorite',where='',uri='images/media'): return sh(f'content query --uri content://media/external/{uri} --projection {what}'+(f' --where "{where}"' if where else ''))
 def rows(where='',uri='images/media'): return q('_display_name:relative_path:datetaken:date_modified:is_favorite:_size',where,uri).strip()
+def weg():
+    for n,x,y in nodes():
+        if n in ('Close app','Wait'): sh(f'input tap {x} {y}'); time.sleep(1); return
 def tiles(): return [(n,x,y) for n,x,y in nodes() if re.match(r'(Foto|Video|Screenshot),',n)]
 def allow(yes=True,w=2.5):
     time.sleep(1.5); r=[n for n in nodes() if n[0].lower() in (('allow','move to trash','delete','restore') if yes else ('deny','cancel',"don't allow",'don’t allow'))]
@@ -61,11 +62,6 @@ def teil():
 step(teil)
 def fotos(): grant('READ_MEDIA_IMAGES','READ_MEDIA_VIDEO','ACCESS_MEDIA_LOCATION'); sh('am force-stop '+P0); start(w=4); shot('05_fotos'); texts(); sw(540,1800,540,700); shot('06_fotos_unten',.2); sw(540,700,540,1900); sw(540,700,540,1900)
 step(fotos)
-def oben():
-    k=sorted(glob.glob('b/k/*.jpg')); d=[open(x,'rb').read() for x in k]; pack('/tmp/y.tar',[(f'DCIM/Menge{i%5}/M_{i:05d}.jpg',d[i%len(d)],now-dt.timedelta(hours=1+i*1.1)) for i in range(3000)]); adb('push','/tmp/y.tar','/data/local/tmp/y.tar'); sh('cd /data/media/0 && tar -xf /data/local/tmp/y.tar; chown -R media_rw:media_rw DCIM',400); scan(); sh('am force-stop '+P0); start(w=6)
-    for _ in range(12): sh('input swipe 540 1900 540 500 90')
-    time.sleep(2); shot('o1'); sh('logcat -c'); tap('Fotos'); shot('o2'); L(sh('logcat -d -s klar').strip()[-2500:])
-step(oben)
 def zoom(): pinch(540,1200,120,420); shot('07_drei_spalten'); pinch(540,1200,420,120); pinch(540,1200,420,120); shot('08_fuenf_spalten'); pinch(540,1200,420,120); shot('09_monate'); pinch(540,1200,120,420); pinch(540,1200,120,420); shot('10_wieder_vier')
 step(zoom)
 def betrachter():
@@ -90,7 +86,7 @@ def auswahl():
     # lang drücken und in einem Zug ziehen
     sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8)
     for k in range(1,9): sh(f'input motionevent MOVE {a[1]+(b[1]-a[1])*k//8} {a[2]+(b[2]-a[2])*k//8}')
-    sh(f'input motionevent UP {b[1]} {b[2]}'); shot('39_auswahl'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); shot('40_alle'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); r=tiles(); tp(400,r[0][2]-170); shot('41_tag'); L('  Tag:',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Auswahl beenden')
+    sh(f'input motionevent UP {b[1]} {b[2]}'); shot('39_auswahl'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); shot('40_alle'); L('  ',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Alle'); r=tiles(); tp(400,r[0][2]-170); shot('41_tag'); L('  Tag:',[n[0] for n in nodes() if 'ausgewählt' in n[0]]); tap('Auswahl beenden'); r=[n for n in tiles() if n[0].startswith('Foto')]; a=r[0]; sh(f'input motionevent DOWN {a[1]} {a[2]}'); time.sleep(.8); sh('input motionevent MOVE 500 1500'); sh('input motionevent MOVE 540 1990'); time.sleep(3); sh('input motionevent UP 540 1990'); n=[n[0] for n in nodes() if 'ausgewählt' in n[0]]; ok('Ziehen am Rand scrollt weiter',bool(n) and int(n[0].split()[0])>40,n); shot('41b_ziehen_am_rand'); tap('Auswahl beenden'); tap('Fotos')
 step(auswahl)
 def favorit():
     suche('img_03_0','42_such_fav'); r=tiles(); tp(r[0][1],r[0][2],2); tap('Favorit'); shot('43_fav_abfrage'); allow(); shot('44_fav'); alive(); ok('Favorit gesetzt','is_favorite=1' in rows("_display_name='IMG_03_0.jpg'"),rows("_display_name='IMG_03_0.jpg'")); key(4); key(4); tap('Favoriten'); shot('45_favoriten'); tap('Fotos')
@@ -153,7 +149,8 @@ step(quer)
 def menge():
     k=sorted(glob.glob('b/k/*.jpg')); d=[open(x,'rb').read() for x in k]; N=20000; t0=time.time(); pack('/tmp/y.tar',[(f'DCIM/Menge{i%5}/M_{i:05d}.jpg',d[i%len(d)],now-dt.timedelta(hours=1+i*1.1)) for i in range(N)]); adb('push','/tmp/y.tar','/data/local/tmp/y.tar'); sh('cd /data/media/0 && tar -xf /data/local/tmp/y.tar; chown -R media_rw:media_rw DCIM; rm /data/local/tmp/y.tar',400); scan(); L('  Medien',q('_id').count('Row:'),f'{time.time()-t0:.0f} s')
     sh('am force-stop '+P0); L(sh(f'am start -W -n {P0}/.Main | grep Time').strip()); time.sleep(8); L('  ',sh('logcat -d -s klar | grep Mediathek | tail -1').strip()[-60:]); shot('86_menge'); texts()
-    reset(); [sh('input swipe 540 1900 540 500 90') for _ in range(6)]; shot('87_menge_wischen',.3); frames('Wischen'); time.sleep(2); reset(); [sh('input swipe 540 1900 540 500 90') for _ in range(6)]; frames('Wischen, zweiter Durchgang'); reset(); [sh('input swipe 540 1900 540 700 700') for _ in range(4)]; frames('langsam'); time.sleep(1); shot('88_menge_ruhe')
+    a=tiles()[0][0]; sh('input swipe 540 1500 540 1300 40'); time.sleep(.15); b=tiles(); time.sleep(2); c=tiles(); L('  Schwung nach kurzem Wisch (200 px): vorher',a,'danach',c[0][0],len(c)); sh('input swipe 540 1700 540 900 60'); time.sleep(3); L('  Schwung nach kräftigem Wisch (800 px):',tiles()[0][0]); tap('Fotos',w=2); ok('zurück nach oben',find('Suchen') is not None)
+    reset(); [sh('input swipe 540 1900 540 500 90') for _ in range(6)]; shot('87_menge_wischen',.3); frames('Wischen'); time.sleep(2); reset(); [sh('input swipe 540 1900 540 500 90') for _ in range(6)]; time.sleep(2.5); frames('Wischen, zweiter Durchgang'); reset(); [sh('input swipe 540 1900 540 700 700') for _ in range(4)]; frames('langsam'); time.sleep(1); shot('88_menge_ruhe')
     sw(540,1500,540,1200,200,w=.3); sh('input motionevent DOWN 1060 460'); 
     for y in range(500,1500,60): sh(f'input motionevent MOVE 1060 {y}')
     shot('89_schnellscroller',.4); sh('input motionevent UP 1060 1500'); shot('90_danach'); pinch(540,1200,420,120); pinch(540,1200,420,120); reset(); [sh('input swipe 540 1900 540 500 90') for _ in range(6)]; frames('Monate wischen'); shot('91_monate')
