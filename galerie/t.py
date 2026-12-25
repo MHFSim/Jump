@@ -11,10 +11,10 @@ def allnodes():
         r.append((a.get('text',''),a.get('content-desc',''),a.get('class',''),a.get('clickable',''),b))
     return r
 def pickfirst():
-    time.sleep(2.5)
+    time.sleep(3.5)
     for t,desc,cls,clk,b in allnodes():
         if ('Photo' in desc or 'Foto' in desc or 'Bild' in desc) and b[2]>b[0]:
-            x,y=(b[0]+b[2])//2,(b[1]+b[3])//2; L('  Picker tippt',desc[:30],x,y); sh(f'input tap {x} {y}'); time.sleep(2.5); return True
+            x,y=(b[0]+b[2])//2,(b[1]+b[3])//2; L('  Picker tippt',desc[:30],x,y); sh(f'input tap {x} {y}'); time.sleep(3.5); [tap('Hinzufügen',w=1) for _ in range(1) if da('Hinzufügen')]; [tap('Add',w=1) for _ in range(1) if da('Add')]; return True
     # Fallback: erstes quadratisches ImageView im Raster
     for t,desc,cls,clk,b in allnodes():
         if 'ImageView' in cls and b[2]-b[0]>150 and abs((b[2]-b[0])-(b[3]-b[1]))<80 and b[1]>300:
