@@ -1,0 +1,66 @@
+sdk 34 root 0 Physical size: 1080x2400
+  entpackt 
+Medien 79 2
+install KlarGalerie.apk Performing Streamed Install
+Success
+[27 s]
+--- fotos
+05_fotos pid 4888
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+06_fotos_unten pid 4888
+NICHT GEFUNDEN Einstellungen
+  Neustart ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+fehler_fotos pid 4888
+[51 s]
+--- oben
+o1 pid 5635
+NICHT GEFUNDEN Fotos
+o2 pid 5635
+
+NICHT GEFUNDEN Einstellungen
+  Neustart ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+fehler_oben pid 5635
+[84 s]
+--- ausblenden
+NICHT GEFUNDEN Alben
+NICHT GEFUNDEN Ausblenden
+74b_ausgeblendet pid 6331
+  Alben ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Einstellungen
+NICHT GEFUNDEN Ausgeblendete Alben
+74c_ausgeblendete pid 6331
+NICHT GEFUNDEN Einblenden
+  Alben ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Fotos
+NICHT GEFUNDEN Einstellungen
+  Neustart ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+fehler_ausblenden pid 6331
+[115 s]
+--- widget
+install b/KlarKalender.apk Performing Streamed Install
+Success
+NICHT GEFUNDEN TimeTree
+NICHT GEFUNDEN Andere Kalender-App wählen
+NICHT GEFUNDEN Fotos
+  Dialog ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+77b_widget pid 6709
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+77c_widget_geoeffnet pid 6709
+  oben ResumedActivity=ActivityRecord{fd3094e u0 app.klar.kalender/.Main t13}
+NICHT GEFUNDEN Einstellungen
+  Neustart ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+fehler_widget pid 6709
+[175 s]
+--- diashow
+NICHT GEFUNDEN Alben
+NICHT GEFUNDEN Wien, 1
+NICHT GEFUNDEN Mehr
+75_album_mehr pid 7295
+NICHT GEFUNDEN Diashow
+76_diashow pid 7295
+77_diashow_weiter pid 7295
+NICHT GEFUNDEN Fotos
+NICHT GEFUNDEN Einstellungen
+  Neustart ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+fehler_diashow pid 7295
+Absturz: 0
