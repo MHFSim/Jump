@@ -1,0 +1,17 @@
+e com.android.intentresolver
+:Sending Trackball (ACTION_MOVE): 0:(3.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(129.0,336.0)
+:Sending Touch (ACTION_UP): 0:(128.93457,335.31543)
+    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivity } in package com.android.intentresolver
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
+:Sending Touch (ACTION_DOWN): 0:(236.0,1297.0)
+:Sending Touch (ACTION_UP): 0:(225.65137,1287.75)
+:Sending Touch (ACTION_DOWN): 0:(1076.0,1410.0)
+:Sending Touch (ACTION_UP): 0:(1073.8086,1388.0625)
+:Sending Touch (ACTION_DOWN): 0:(275.0,1439.0)
+Events injected: 2500
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=10 rotations=0
+## Network stats: elapsed time=75621ms (0ms mobile, 0ms wifi, 75621ms not connected)
+// Monkey finished
