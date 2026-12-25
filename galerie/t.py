@@ -2,7 +2,7 @@ from lib import *
 import datetime as dt, tarfile, io, glob, statistics
 init('app.klar.galerie'); api=int(A); DC='/sdcard/DCIM/'; now=dt.datetime.now()
 P0='app.klar.galerie'; T0=time.time(); step0=step
-NUR=('fotos','betrachter','sperren','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_kopie','ed_verwerfen','ed_ersetzen','ed_gross','ed_formate','ed_video','ed_quer','ed_zufall')
+NUR=('fotos','ed_schnitt','ed_farbe','ed_filter','ed_malen','ed_text','ed_pixel','ed_kopie','ed_verwerfen','ed_ersetzen','ed_gross','ed_formate','ed_video','ed_quer','ed_zufall')
 def step(f):
     if f.__name__ not in NUR: return
     weg(); L(f'[{time.time()-T0:.0f} s]'); step0(f)
@@ -168,7 +168,7 @@ def logs(x,n=3): L('  '+sh(f'logcat -d -s klar | grep -E "{x}" | tail -{n}').str
 def speichern(art='Als Kopie speichern',w=4): tap('Speichern',w=1.2); tap(art,w=w)
 def neu(n): r=[z for z in q('_id:_display_name:relative_path:width:height:orientation:datetaken:mime_type:_size',f"_display_name like '{n}%'").splitlines() if 'Row' in z]; [L('   ',z[:260]) for z in r]; return r
 def ed_schnitt():
-    oeffne('person'); shot('e01_editor'); texts(); cx,cy,a,b=feld(1500,1125); zieh(cx-a,cy-b,cx-a+220,cy-b+160); shot('e02_ecke'); zieh(cx,cy,cx+120,cy+40); regler('Geraderücken 0°',90); shot('e03_gerade'); tap('1:1',w=.8); shot('e04_quadrat'); tap('Drehen',w=.8); shot('e05_gedreht'); tap('Spiegeln',w=.8); shot('e06_gespiegelt'); pinch(540,900,150,380); shot('e07_zoom'); rueck(3); shot('e08_rueckgaengig',.4); tap('Wiederholen'); logs('Editor',1)
+    oeffne('person'); shot('e01_editor'); texts(); cx,cy,a,b=feld(1500,1125); zieh(cx-a,cy-b,cx-a+220,cy-b+160); ok('Ecke am Rand gezogen, keine Zurück-Geste',find('Zuschneiden') is not None); shot('e02_ecke'); zieh(cx,cy,cx+120,cy+40); regler('Geraderücken 0°',90); shot('e03_gerade'); tap('1:1',w=.8); shot('e04_quadrat'); tap('Drehen',w=.8); shot('e05_gedreht'); tap('Spiegeln',w=.8); shot('e06_gespiegelt'); pinch(540,900,150,380); shot('e07_zoom'); rueck(3); shot('e08_rueckgaengig',.4); tap('Wiederholen'); logs('Editor',1)
 def ed_farbe():
     tap('Anpassen',w=.8); tap('Automatisch',w=1); shot('e10_automatisch'); rueck()
     for n,u in (('Helligkeit',60),('Kontrast',80),('Lichter',-120)): tap(n,w=.5); b=[z for z in nodes() if z[0].startswith(n+' ')]; b and zieh(540,b[0][2],540-u,b[0][2],400)
