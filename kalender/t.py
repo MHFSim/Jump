@@ -105,6 +105,8 @@ def einlesen():
     ok('3 beim Partner',warte(lambda: len([e for e in T() if e['c']==0])==3,8) is not None); ok('jährlich, ganztägig',len(T())==3 and all(e['d']['r']=='FREQ=YEARLY' and e['d']['a'] for e in T()))
     sh('am force-stop '+P0); auf(); tap('Partner-Kalender',w=3); ok('zweites Mal: nichts doppelt',len(T())==3); tap('Geburtstage',w=2); shot('97_geburtstage',.4); ok('alle in Geburtstage',da('Test Eins') and da('Test Zwei') and da('Test Drei'))
     push(neu('Burzeltag Uwe',tag(5))); ok('Burzeltag wird erkannt',warte(lambda: da('Uwe'),10) is not None)
+    tap('Monat',w=2); tap('Eintragen',w=1.5); tap('Termin',w=2.5); text('Geburtstag Ida'); zu(); tap('Fertig',w=3); ok('Formular: Geburtstag wird jährlich',warte(lambda: any(e['d'].get('t')=='Geburtstag Ida' and e['d']['r']=='FREQ=YEARLY' for e in z.e.values()),8) is not None)
+    tap('Heute',w=1); tap('Eintragen',w=1.5); schreib(0,'Geburtstagsessen Ida 19 Uhr'); tap('Schnell eintragen',w=3); ok('Essen bleibt einmalig',warte(lambda: any('Geburtstagsessen' in e['d'].get('t','') and e['d']['r']=='' for e in z.e.values()),8) is not None)
 for f in (alt,anmelden,zweite,einlesen):
     step(f); init(P0)
 start(w=2); monkey(1,5,1500); L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.kalender"').strip()); end()
