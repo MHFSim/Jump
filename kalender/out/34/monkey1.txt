@@ -1,0 +1,16 @@
+ON_UP): 0:(597.458,1045.3164)
+:Sending Touch (ACTION_DOWN): 0:(87.0,1939.0)
+:Sending Touch (ACTION_UP): 0:(150.16016,1972.2461)
+:Sending Touch (ACTION_DOWN): 0:(453.0,478.0)
+:Sending Touch (ACTION_UP): 0:(454.91797,472.96973)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.dialer/.extensions.GoogleDialtactsActivity } in package com.google.android.dialer
+:Sending Touch (ACTION_DOWN): 0:(18.0,1061.0)
+:Sending Touch (ACTION_UP): 0:(0.0,1121.7734)
+:Sending Touch (ACTION_DOWN): 0:(9.0,783.0)
+:Sending Touch (ACTION_UP): 0:(11.049805,793.96875)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+Events injected: 1500
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=2 rotations=0
+## Network stats: elapsed time=62424ms (0ms mobile, 0ms wifi, 62424ms not connected)
+// Monkey finished

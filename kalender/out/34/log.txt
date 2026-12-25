@@ -1,0 +1,107 @@
+install KlarLauncher.apk Performing Streamed Install
+Success
+install alt.apk Performing Streamed Install
+Success
+Zeit Fri Dec 25 11:14:43 CET 2026
+--- update
+install KlarKalender.apk Performing Streamed Install
+Success
+01_nach_update pid 4881 app.klar.kalender/.Main t11}
+  Texte ['Dezember', '2026', 'Heute', 'Eintragen', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Eintragen', 'Termine vom Handy anzeigen', 'Monat', 'Monat', 'Termine', 'Termine', 'Neu', 'Neu', 'Widgets', 'Widgets']
+--- ohne_zugriff
+02_eintragen pid 4881 app.klar.kalender/.Main t12}
+  Texte ['Heute, 25. Dezember', 'Termin', 'Aufgabe', 'Geburtstag', 'Urlaub', 'Dienst ändern', 'Krank']
+02b_frage pid 4881 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t12}
+02c_frage pid 4881 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t12}
+03_formular pid 4881 app.klar.kalender/.Main t12}
+Formular nach Erlaubnis (980, 212)
+04_tastatur pid 4881 app.klar.kalender/.Main t12}
+Titel im Feld ['Mit Tastatur']
+05_eingetragen pid 4881 app.klar.kalender/.Main t12}
+Row: 0 _id=1, title=Mit Tastatur, dtstart=1798196400000, dtend=1798200000000, allDay=0, calendar_id=1, rrule=NULL
+--- daten
+Row: 0 _id=1, name=Klar
+Row: 1 _id=2, name=Familie
+Row: 0 _id=1, name=Klar
+Row: 1 _id=2, name=Familie
+Row: 2 _id=3, name=Arbeit
+03_mit_terminen pid 4881 app.klar.kalender/.Main t13}
+--- samsung
+Titel ['Zurück', 'Neuer Termin', 'Fertig', 'Leistenwechsel', 'Ganztägig', 'Ganztägig', 'Beginn', 'Fr., 25. Dez. 2026', 'Beginn Uhrzeit', '12:00', 'Ende', 'Fr., 25. Dez. 2026', '13:00', 'Ende Uhrzeit']
+06_leiste pid 4881 app.klar.kalender/.Main t14}
+Titel danach ['Zurück', 'Neuer Termin', 'Fertig', 'Leistenwechsel', 'Ganztägig', 'Ganztägig', 'Beginn', 'Fr., 25. Dez. 2026', 'Beginn Uhrzeit', '12:00', 'Ende', 'Fr., 25. Dez. 2026', '13:00', 'Ende Uhrzeit']
+Row: 0 _id=9, title=Leistenwechsel, dtstart=1798196400000, dtend=1798200000000, allDay=0, calendar_id=1, rrule=NULL
+--- fremd
+Row: 0 _id=1, name=Klar, account_type=LOCAL
+Row: 1 _id=2, name=Familie, account_type=LOCAL
+Row: 2 _id=3, name=Arbeit, account_type=LOCAL
+Row: 3 _id=4, name=Geb, account_type=local.samsungbirthday
+10_neu pid 4881 app.klar.kalender/.Main t15}
+  Texte ['Neu', 'Einstellungen', 'Zahnarzt morgen 14:30', 'Termin', 'Termin', 'Aufgabe', 'Aufgabe', 'Geburtstag', 'Geburtstag', 'Urlaub', 'Urlaub', 'Dienst ändern', 'Dienst ändern', 'Krank', 'Krank', 'Neuzugänge', 'Leistenwechsel', 'Fr., 25. Dez., 12:00 – 13:00', 'Müllabfuhr', 'So., 27. Dez., 07:00 – 07:30', 'Schulung Erste Hilfe', 'Mo., 28. Dez., 10:00 – 13:00', 'Geburtstag Mama', 'Do., 31. Dez., Ganztägig', 'Urlaub in Kärnten', 'Mo., 4. Jan., Ganztägig', 'Teambesprechung', 'Mo., 28. Dez., 14:00 – 15:00', 'Zahnarzt', 'Di., 29. Dez., 09:00 – 09:45', 'Weihnachtsessen bei Oma', 'Fr., 25. Dez., 18:00 – 20:30', 'Monat', 'Monat', 'Termine', 'Termine', 'Neu', 'Neu', 'Widgets', 'Widgets']
+  versteht: Zahnarzt morgen 14:30 -> ['Zahnarzt  ·  Morgen, 14:30 – 15:30']
+11_schnell pid 4881 app.klar.kalender/.Main t15}
+12_gemeldet pid 4881 app.klar.kalender/.Main t15}
+  versteht: Kino Freitag um 20 Uhr -> ['Kino  ·  Fr., 1. Jan., 20:00 – 21:00']
+  versteht: Skitag 2.1. bis 4.1. -> ['Skitag  ·  Sa., 2. Jan. – 4. Jan.']
+  versteht: Friseur 28.12. von 9 bis 10 Uhr -> ['Friseur  ·  Mo., 28. Dez., 09:00 – 10:00']
+  versteht: Training jeden Tag 18:15 -> ['Training  ·  Heute, 18:15 – 19:15  ·  wiederholt']
+  versteht: Einkaufen -> ['Einkaufen  ·  Heute']
+13_neuzugaenge pid 4881 app.klar.kalender/.Main t15}
+Row: 0 _id=1, title=Mit Tastatur, dtstart=1798196400000, dtend=1798200000000, allDay=0, calendar_id=1, rrule=NULL
+Row: 1 _id=2, title=Weihnachtsessen bei Oma, dtstart=1798218000000, dtend=1798227000000, allDay=0, calendar_id=2, rrule=NULL
+Row: 2 _id=3, title=Zahnarzt, dtstart=1798531200000, dtend=1798533900000, allDay=0, calendar_id=2, rrule=NULL
+Row: 3 _id=4, title=Teambesprechung, dtstart=1798462800000, dtend=1798466400000, allDay=0, calendar_id=3, rrule=NULL
+Row: 4 _id=5, title=Urlaub in Kärnten, dtstart=1799020800000, dtend=1799452800000, allDay=1, calendar_id=2, rrule=NULL
+Row: 5 _id=6, title=Geburtstag Mama, dtstart=1798675200000, dtend=1798761600000, allDay=1, calendar_id=2, rrule=NULL
+Row: 6 _id=7, title=Schulung Erste Hilfe, dtstart=1798448400000, dtend=1798459200000, allDay=0, calendar_id=3, rrule=NULL
+Row: 7 _id=8, title=Müllabfuhr, dtstart=1798351200000, dtend=NULL, allDay=0, calendar_id=2, rrule=FREQ=WEEKLY
+Row: 8 _id=9, title=Leistenwechsel, dtstart=1798196400000, dtend=1798200000000, allDay=0, calendar_id=1, rrule=NULL
+Row: 9 _id=10, title=Zahnarzt, dtstart=1798291800000, dtend=1798295400000, allDay=0, calendar_id=1, rrule=NULL
+Row: 10 _id=11, title=Kino, dtstart=1798830000000, dtend=1798833600000, allDay=0, calendar_id=1, rrule=NULL
+Row: 11 _id=12, title=Skitag, dtstart=1798848000000, dtend=1799107200000, allDay=1, calendar_id=1, rrule=NULL
+Row: 12 _id=13, title=Friseur, dtstart=1798444800000, dtend=1798448400000, allDay=0, calendar_id=1, rrule=NULL
+Row: 13 _id=14, title=Training, dtstart=1798218900000, dtend=NULL, allDay=0, calendar_id=1, rrule=FREQ=DAILY
+Row: 14 _id=15, title=Einkaufen, dtstart=1798156800000, dtend=1798243200000, allDay=1, calendar_id=1, rrule=NULL
+--- rest
+14_aufgabe pid 4881 app.klar.kalender/.Main t16}
+15_aufgaben pid 4881 app.klar.kalender/.Main t16}
+16_abgehakt pid 4881 app.klar.kalender/.Main t16}
+17_geburtstag pid 4881 app.klar.kalender/.Main t16}
+18_urlaub pid 4881 app.klar.kalender/.Main t16}
+19_monat pid 4881 app.klar.kalender/.Main t16}
+19b_zurueck pid 4881 app.klar.kalender/.Main t16}
+Row: 0 _id=6, title=Geburtstag Mama, dtstart=1798675200000, dtend=1798761600000, allDay=1, calendar_id=2, rrule=NULL
+Row: 1 _id=16, title=Geburtstag Anna, dtstart=1798156800000, dtend=NULL, allDay=1, calendar_id=1, rrule=FREQ=YEARLY
+--- halten
+20_halten pid 4881 app.klar.kalender/.Main t17}
+  Texte ['Morgen, 26. Dezember', 'Termin', 'Aufgabe', 'Geburtstag', 'Urlaub', 'Dienst ändern', 'Krank']
+21_dienst pid 4881 app.klar.kalender/.Main t17}
+22_danach pid 4881 app.klar.kalender/.Main t17}
+--- widgets
+30_widgets pid 4881 app.klar.kalender/.Main t18}
+  Texte ['Widgets', 'Widget hinzufügen', 'Calendar', 'Monat', 'Monat', 'Termine', 'Termine', 'Neu', 'Neu', 'Widgets', 'Widgets']
+31_auswahl pid 4881 app.klar.kalender/.Main t18}
+  Texte ['Calendar', 'Calendar month view', 'Calendar schedule', 'Alle Widgets']
+32_eins pid 4881 app.klar.kalender/.Main t18}
+33_liste pid 4881 app.klar.kalender/.Main t18}
+34_zwei pid 4881 app.klar.kalender/.Main t18}
+  Texte ['Widgets', 'App öffnen', 'Widget entfernen', 'Widget hinzufügen', 'Calendar schedule', 'Calendar month view', 'Calendar month view', 'December', 'Create new event', 'Previous month', 'Next month', 'S', 'M', 'T', 'W', 'T', 'F', 'S', '29', '30', '1', '2', '3', '4', '5', '29 November 2026 selected', '30 November 2026 selected', '01 December 2026 selected', '02 December 2026 selected', '03 December 2026 selected', '04 December 2026 selected', '05 December 2026 selected', '6', '7', '8', '9', '10', '11', '12', '06 December 2026 selected', '07 December 2026 selected', '08 December 2026 selected', '09 December 2026 selected', '10 December 2026 selected', '11 December 2026 selected', '12 December 2026 selected', '13', '14', '15', '16', '17', '18', '19', '13 December 2026 selected', '14 December 2026 selected', '15 December 2026 selected', '16 December 2026 selected', '17 December 2026 selected', '18 December 2026 selected', '19 December 2026 selected']
+35_gewechselt pid 4881 app.klar.kalender/.Main t18}
+36_entfernt pid 4881 app.klar.kalender/.Main t18}
+--- einst
+40_einst pid 4881 app.klar.kalender/.Main t19}
+41_rhythmus pid 4881 app.klar.kalender/.Main t19}
+42_unten pid 4881 app.klar.kalender/.Main t19}
+43_termine pid 4881 com.android.intentresolver/.ChooserActivity t20}
+--- wecker
+install KlarWecker.apk Performing Streamed Install
+Success
+50_wecker pid 9278 app.klar.wecker/.Main t22}
+  Texte ['Wecker', 'Neuer Wecker', 'Einstellungen', 'Nächster Wecker', 'Kein Wecker gestellt', 'Dienst-Wecker', 'Tagdienst', '05:30', 'Tagdienst wecken', 'Nachtdienst', '16:00', 'Nachtdienst wecken', 'Nächste 8 Tage', 'Wecker', 'Wecker', 'Timer', 'Timer', 'Stoppuhr', 'Stoppuhr', 'Weltuhr', 'Weltuhr']
+--- dunkel
+60_monat pid 4881 app.klar.kalender/.Main t23}
+61_neu pid 4881 app.klar.kalender/.Main t23}
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+ZUFALLSTEST 3 fertig
+90_ende pid 10050 app.klar.kalender/.Main t29}
