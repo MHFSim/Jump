@@ -1,0 +1,5 @@
+sign.keystore
+.gradle/
+build/
+app/build/
+app/src/main/assets/

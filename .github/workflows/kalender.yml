@@ -1,0 +1,28 @@
+name: kalender
+on: { push: { branches: [klar-apps-test], paths: ['kalender/**', '!kalender/out/**'] } }
+permissions: { contents: write }
+concurrency: { group: kalender, cancel-in-progress: true }
+jobs:
+  t:
+    strategy: { fail-fast: false, matrix: { api: [34, 36] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          working-directory: kalender
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: PYTHONPATH=.. timeout 1500 python3 t.py ${{ matrix.api }} || true
+      - if: always()
+        run: |
+          git config user.name klar-test; git config user.email noreply@github.com
+          git add -f kalender/out/${{ matrix.api }}; git commit -qm "Testergebnis kalender ${{ matrix.api }}"; for i in 1 2 3 4 5 6; do git pull -q --rebase origin klar-apps-test && git push origin HEAD:klar-apps-test && break; sleep 5; done
