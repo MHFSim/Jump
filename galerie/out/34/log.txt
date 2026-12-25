@@ -1,0 +1,180 @@
+sdk 34 root 0 Physical size: 1080x2400
+Eingabe ['/dev/input/event12', 32767, 32767]
+  entpackt 
+Medien 79 2
+install KlarGalerie.apk Performing Streamed Install
+Success
+[37 s]
+--- start_ohne
+01_anfrage pid 4870
+02_ohne_zugriff pid 4870
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+[48 s]
+--- teil
+03_teilzugriff pid 5157
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Mehr auswählen
+04_mehr_auswaehlen pid 5157
+  oben topResumedActivity=ActivityRecord{87f355c u0 app.klar.galerie/.Main t8}
+[65 s]
+--- fotos
+05_fotos pid 5635
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+06_fotos_unten pid 5635
+[84 s]
+--- zoom
+07_drei_spalten pid 5635
+08_fuenf_spalten pid 5635
+09_monate pid 5635
+10_wieder_vier pid 5635
+[117 s]
+--- betrachter
+  Kacheln 0
+FEHLER betrachter IndexError('list index out of range')
+[119 s]
+--- gross
+NICHT GEFUNDEN Suchen
+19_suche pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER gross IndexError('list index out of range')
+[131 s]
+--- drehung
+NICHT GEFUNDEN Suchen
+22_drehung pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER drehung IndexError('list index out of range')
+[144 s]
+--- gif
+NICHT GEFUNDEN Suchen
+26_gif_suche pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER gif IndexError('list index out of range')
+[156 s]
+--- video
+NICHT GEFUNDEN Suchen
+29_video_suche pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER video IndexError('list index out of range')
+[169 s]
+--- alben
+NICHT GEFUNDEN Alben
+34_alben pid 5635
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Wien, 18
+35_album pid 5635
+36_alben_auswahl pid 5635
+NICHT GEFUNDEN Favoriten
+37_favoriten pid 5635
+NICHT GEFUNDEN Gesperrt
+38_gesperrt_zu pid 5635
+NICHT GEFUNDEN Fotos
+[195 s]
+--- auswahl
+FEHLER auswahl IndexError('list index out of range')
+[197 s]
+--- favorit
+NICHT GEFUNDEN Suchen
+42_such_fav pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER favorit IndexError('list index out of range')
+[210 s]
+--- loeschen
+NICHT GEFUNDEN Suchen
+46_such pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER loeschen IndexError('list index out of range')
+[222 s]
+--- endgueltig
+NICHT GEFUNDEN Suchen
+52_x pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER endgueltig IndexError('list index out of range')
+[235 s]
+--- verschieben
+NICHT GEFUNDEN Suchen
+54_x pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER verschieben IndexError('list index out of range')
+[247 s]
+--- drehen
+NICHT GEFUNDEN Suchen
+58_x pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER drehen IndexError('list index out of range')
+[259 s]
+--- sperren
+  vorher ['2965c4dd68da442667e6c77ad59100dad40539cd', 'e20f4a23d3f13c37813a78de5550b017b32a8b58'] Row: 0 _display_name=IMG_08_0.jpg, relative_path=DCIM/Camera/, datetaken=1797870240000, date_modified=1797870240, is_favorite=0, _size=24409
+NICHT GEFUNDEN Suchen
+62_x pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER sperren IndexError('list index out of range')
+[273 s]
+--- abbruch
+NICHT GEFUNDEN Suchen
+69_x pid 5635
+  Treffer ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLER abbruch IndexError('list index out of range')
+[285 s]
+--- intents
+70_ansehen pid 8397
+71_ansehen_weiter pid 8397
+72_auswaehlen pid 8397
+73_mehrere pid 8397
+74_vom_widget pid 8397
+[317 s]
+--- diashow
+NICHT GEFUNDEN Alben
+NICHT GEFUNDEN Wien, 1
+NICHT GEFUNDEN Mehr
+75_album_mehr pid 8397
+NICHT GEFUNDEN Diashow
+76_diashow pid 8397
+77_diashow_weiter pid 8397
+NICHT GEFUNDEN Fotos
+[343 s]
+--- aussehen
+NICHT GEFUNDEN Einstellungen
+78_einstellungen_unten pid 8397
+NICHT GEFUNDEN Dunkel
+79_dunkel_einst pid 8397
+80_fotos_dunkel pid 8397
+NICHT GEFUNDEN Alben
+81_alben_dunkel pid 8397
+NICHT GEFUNDEN Fotos
+NICHT GEFUNDEN Einstellungen
+NICHT GEFUNDEN Automatisch
+[372 s]
+--- quer
+82_quer pid 8397
+FEHLER quer IndexError('list index out of range')
+[379 s]
+--- menge
+  Medien 20079 50 s
+TotalTime: 1677
+WaitTime: 1696
+   2:40.228  9206  9229 D klar    : Mediathek: 20081 in 3087 ms
+86_menge pid 9206
+  Texte ['Video, 0:04, 25. Dezember 2026', 'Video, 0:06, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 25. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Screenshot, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Foto, 24. Dezember 2026', 'Fotos', '20.079 Fotos  ·  2 Videos', 'Suchen', 'Einstellungen', 'Fotos', 'Fotos', 'Alben', 'Alben', 'Favoriten', 'Favoriten', 'Gesperrt', 'Gesperrt']
+87_menge_wischen pid 9206
+  UI-Zeit Wischen: 59 Bilder, Median 0.4 ms, 90 % 1.8, 99 % 73.2, max 73.2
+  UI-Zeit langsam: 44 Bilder, Median 0.5 ms, 90 % 3.0, 99 % 18.2, max 18.2
+88_menge_ruhe pid 9206
+89_schnellscroller pid 9206
+90_danach pid 9206
+  UI-Zeit Monate wischen: 29 Bilder, Median 0.4 ms, 90 % 0.7, 99 % 11.5, max 11.5
+91_monate pid 9206
+  UI-Zeit Betrachter wischen: 120 Bilder, Median 0.1 ms, 90 % 0.5, 99 % 22.0, max 28.3
+92_betrachter pid 9206
+  Speicher ['            Graphics:        0                              0', '           TOTAL PSS:    72278            TOTAL RSS:   173168       TOTAL SWAP PSS:      223', '']
+NICHT GEFUNDEN Suchen
+93_suche_menge pid 9206
+  Treffer ['Foto, 21. Dezember 2026', 'Foto, 21. Dezember 2026', 'Foto, 21. Dezember 2026', 'Foto, 21. Dezember 2026', 'Foto, 21. Dezember 2026', 'Foto, 21. Dezember 2026']
+[517 s]
+--- zufall
+ZUFALLSTEST 1 fertig
+  pid 10320
+ZUFALLSTEST 2 fertig
+  pid 10429
+ZUFALLSTEST 3 fertig
+  pid 10648
+Absturz: 0
