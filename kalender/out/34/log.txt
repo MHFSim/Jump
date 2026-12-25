@@ -1,0 +1,28 @@
+install KlarLauncher.apk Performing Streamed Install
+Success
+install KlarKalender.apk Performing Streamed Install
+Success
+00_klar pid  app.klar.launcher/.Home t8}
+Zeit Fri Dec 25 09:02:26 CET 2026
+--- erst
+01_frage pid 4742 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t9}
+  Texte ['Allow Klar Kalender to access your calendar?', 'Allow', 'Don’t allow']
+01b_frage2 pid 4742 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t9}
+02_monat pid 4742 app.klar.kalender/.Main t9}
+  Texte ['Dezember', '2026', 'Heute', 'Neuer Termin', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Dienst ändern', 'Tagdienst', '07:00 – 19:00', 'D', 'C', 'Monat', 'Monat', 'Termine', 'Termine', 'Dienst', 'Dienst', 'TimeTree', 'TimeTree']
+--- blaettern
+start ['Dezember', '2026']
+schnell 0 ['Januar', '2027']
+schnell 1 ['Februar', '2027']
+schnell 2 ['März', '2027']
+schnell 3 ['April', '2027']
+schnell 4 ['Mai', '2027']
+zurueck 0 ['April', '2027']
+zurueck 1 ['März', '2027']
+zurueck 2 ['Februar', '2027']
+zurueck 3 ['Januar', '2027']
+zurueck 4 ['Dezember', '2026']
+kurzer Schnipp ['Januar', '2027']
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+90_ende pid 6458 app.klar.kalender/.Main t12}
