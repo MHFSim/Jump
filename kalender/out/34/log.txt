@@ -1,0 +1,12 @@
+install KlarGalerie.apk Performing Streamed Install
+Success
+install KlarWecker.apk Performing Streamed Install
+Success
+01 pid 4854 app.klar.galerie/.Main t8}
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+ZUFALLSTEST 3 fertig
+02 pid 6812 app.klar.galerie/.Main t11}
+ZUFALLSTEST 4 fertig
+ZUFALLSTEST 5 fertig
+03 pid 6875 app.klar.wecker/.Ring t14}
