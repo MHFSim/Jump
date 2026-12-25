@@ -36,7 +36,11 @@ def alarm(h,m,name='',days='',skip=True): sh(f"am start -a android.intent.action
 def in_min(n): t=(now()//60+n)*60; d=datetime.datetime.fromtimestamp(t,TZ); return t,d.hour,d.minute
 def playing():
     x=sh('dumpsys audio'); return [l.strip()[:170] for l in x.splitlines() if 'USAGE_ALARM' in l and 'state:started' in l]
-def zug(): sw(150,2168,970,2168,500,w=2.5)
+def zug():
+    for _ in range(10):
+        if vorne(): break
+        time.sleep(1)
+    time.sleep(1.5); sw(150,2168,970,2168,500,w=2.5)
 def kill(): p=sh('pidof '+lib.P).strip(); sh('kill -9 '+p); time.sleep(1); L('   Prozess',p,'nach kill:',sh('pidof '+lib.P).strip() or 'beendet')
 def vorne(): return '.Ring' in sh('dumpsys activity activities | grep -m1 topResumedActivity')
 def leer():
@@ -106,7 +110,7 @@ def neustart():
         if sh('getprop sys.boot_completed').strip()=='1': break
         time.sleep(2)
     adb('root'); time.sleep(3); sh('settings put global stay_on_while_plugged_in 0'); L('   oben um',hm(now()),'Nutzer',sh('dumpsys activity users | grep -E "State|state"').strip()[:120]); r=wait('klingelt: Gesperrt',240); time.sleep(4); u=sh('dumpsys activity | grep -m3 -iE "mUserLru|RUNNING"').strip()[:200]; L('  ',u); check('klingelt nach Neustart vor dem Entsperren',r and 'RUNNING_LOCKED' in sh('dumpsys activity users')+sh('dumpsys user'),re.sub(r'\s+',' ',' '.join(re.findall(r'(?:State|state)[:=]\s*RUNNING\w*',sh('dumpsys user')+sh('dumpsys activity users'))))[:120]); check('Ton vor dem Entsperren',bool(playing()),str(playing())); check('Vordergrunddienst vor dem Entsperren','isForeground=true' in sh('dumpsys activity services app.klar.wecker')); shot('50_vor_entsperren',.5); dumplog(14); zug(); check('gestoppt',not playing()); shot('51_danach',.5)
-    key(224,1); key(82,1); sw(540,1900,540,500,200); text('1234'); key(66,3); sh('locksettings clear --old 1234'); sh('cmd alarm set-timezone Europe/Vienna'); time.sleep(4); L('   nach dem Entsperren',alarms()); start(w=5); shot('52_nach_neustart',.3)
+    key(224,1); key(82,1); sw(540,1900,540,500,200); text('1234'); key(66,3); sh('locksettings clear --old 1234'); sh('cmd alarm set-timezone Europe/Vienna'); time.sleep(4); L('   nach dem Entsperren',alarms()); start(w=5); shot('52_nach_neustart',.3); shot('52b_nach_neustart',6)
 def plan():
     """Dienstplan vom Klar Kalender"""
     f='../kalender/KlarKalender.apk'
@@ -124,10 +128,10 @@ def kacheln():
         for _ in range(6):
             if [x for x in nodes() if 'Klar Wecker' in x[0]]: break
             sw(540,1900,540,900,300)
-        tap('Klar Wecker',exact=False,w=1.5); shot('80_auswahl_'+n[:3],.3); texts(); tap(n,w=3); shot('80b_'+n[:3],.2)
+        tap('Klar Wecker',exact=False,w=1.5); shot('80_auswahl_'+n[:3],.3); texts(); tap(n+'   ',exact=False,w=4); shot('80b_'+n[:3],.2)
     sh('settings put system screen_brightness 255'); key(3,2); shot('81_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('82_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('83_widgets',.5); L(sh('dumpsys appwidget | grep -E "app.klar.wecker"').strip()[:400])
 A=lib.A
-UI=[erst,dienst,wecker,einst,kacheln,neustart,klingeln]
+UI=[erst,dienst,ausnahme,editor,timerton,kacheln,neustart,klingeln,schlummern]
 TON=[erst,dienst,neustart,klingeln,schlummern,zugleich,absturz,vorher,umstellung,plan,dunkel]
 for f in (UI if A=='36' else TON):
     if f in (klingeln,zugleich,absturz,vorher,umstellung,neustart): leer(); start(w=3); tap('Tagdienst wecken',w=1.5)
