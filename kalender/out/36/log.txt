@@ -1,0 +1,45 @@
+install alt11.apk Performing Streamed Install
+Success
+--- alt
+NICHT GEFUNDEN Eintragen
+--- anmelden
+install KlarKalender.apk Performing Streamed Install
+Success
+01_anmelden pid 4307 app.klar.kalender/.Join t10}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Umzugscode verwenden']
+02_ohne_name pid 4307 app.klar.kalender/.Join t10}
+03_tastatur pid 4307 app.klar.kalender/.Join t10}
+04_falscher_code pid 4307 app.klar.kalender/.Join t10}
+OK     falscher Code gemeldet
+05_offline pid 4307 app.klar.kalender/.Join t10}
+OK     Server weg wird gemeldet
+06_drin pid 4307 app.klar.kalender/.Main t10}
+  Texte ['Dezember', '2026', 'Privater Kalender', 'Privat', 'Heute', 'Eintragen', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Altbestand', '19:30 – 20:30', 'Offen', 'Altaufgabe', 'Eintragen', 'Monat', 'Monat', 'Termine', 'Termine', 'Neuzugänge', 'Neuzugänge', 'Geburtstage', 'Geburtstage', 'Widgets', 'Widgets']
+[('privat1', 'e', 'Altbestand', 1, 1), ('privat1', 't', 'Altaufgabe', 1, 1)]
+OK     Altbestand und Aufgabe am Server
+OK     erstes Mitglied verwaltet
+OK     Dienste am Server
+--- zweite
+OK     Anna sieht Dienstplan
+OK     kommt live an, Sekunden: 4.7
+10_zahl_am_reiter pid 4307 app.klar.kalender/.Main t10}
+OK     nicht im privaten Kalender
+--- einlesen
+Row: 0 _id=19, _display_name=probe.ics
+ Intent { act=android.intent.action.VIEW dat=content://media/... typ=text/calendar flg=0x1 cmp=app.klar.kalender/.Main }
+95_frage pid 4307 app.klar.kalender/.Main t10}
+FEHLT  fragt nach dem Kalender
+NICHT GEFUNDEN Partner-Kalender
+96_drin pid 4307 app.klar.kalender/.Main t10}
+FEHLT  3 beim Partner
+FEHLT  jährlich, ganztägig
+ Intent { act=android.intent.action.VIEW dat=content://media/... typ=text/calendar flg=0x1 cmp=app.klar.kalender/.Main }
+NICHT GEFUNDEN Partner-Kalender
+FEHLT  zweites Mal: nichts doppelt
+97_geburtstage pid 5960 app.klar.kalender/.Main t11}
+FEHLT  alle in Geburtstage
+OK     Burzeltag wird erkannt
+OK     Formular: Geburtstag wird jährlich
+OK     Essen bleibt einmalig
+ZUFALLSTEST 1 fertig
+Absturz: 0
