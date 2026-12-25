@@ -23,6 +23,9 @@ def put(files):
 def q(what='_display_name:relative_path:is_favorite',where='',uri='images/media'): return sh(f'content query --uri content://media/external/{uri} --projection {what}'+(f' --where "{where}"' if where else ''))
 def rows(where='',uri='images/media'): return q('_display_name:relative_path:datetaken:date_modified:is_favorite:_size',where,uri).strip()
 def weg():
+    try: r=sp.run(['adb','get-state'],capture_output=True,text=True,timeout=20).stdout.strip()
+    except Exception: r='?'
+    if r!='device': L('  ADB:',r); sp.run(['adb','reconnect','offline'],timeout=30); sp.run(['adb','wait-for-device'],timeout=120); time.sleep(3)
     sh('cmd statusbar collapse')
     for n,x,y in nodes():
         if n in ('Close app','Wait'): sh(f'input tap {x} {y}'); time.sleep(1); return
