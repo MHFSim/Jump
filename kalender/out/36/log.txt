@@ -1,0 +1,169 @@
+install alt11.apk Performing Streamed Install
+Success
+--- alt
+--- anmelden
+install KlarKalender.apk Performing Streamed Install
+Success
+01_anmelden pid  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+  Texte ['At a glance', 'Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Klar Kalender', 'Predicted app: Klar Kalender', 'Google search', 'Google app', 'Voice search', 'Google Lens']
+NICHT GEFUNDEN Los geht’s
+02_ohne_name pid  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+KEIN FELD
+KEIN FELD
+03_tastatur pid  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+NICHT GEFUNDEN Los geht’s
+04_falscher_code pid  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+FEHLT  falscher Code gemeldet
+KEIN FELD
+NICHT GEFUNDEN Los geht’s
+05_offline pid  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+FEHLT  Server weg wird gemeldet
+NICHT GEFUNDEN Los geht’s
+06_drin pid  com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+  Texte ['At a glance', 'Fri, Dec 25', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Klar Kalender', 'Predicted app: Klar Kalender', 'Google search', 'Google app', 'Voice search', 'Google Lens']
+[]
+FEHLT  Altbestand und Aufgabe am Server
+FEHLER anmelden IndexError('list index out of range')
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- zweite
+FEHLT  Anna sieht Dienstplan
+FEHLT  kommt live an, Sekunden: None
+10_zahl_am_reiter pid 5194 app.klar.kalender/.Join t13}
+OK     nicht im privaten Kalender
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- wischen
+NICHT GEFUNDEN Monatsansicht
+FEHLER wischen TypeError("'NoneType' object is not subscriptable")
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- eintragen
+NICHT GEFUNDEN Eintragen
+20_auswahl pid 5194 app.klar.kalender/.Join t13}
+21_schnell pid 5194 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Schnell eintragen
+22_drin pid 5194 app.klar.kalender/.Join t13}
+FEHLT  Kino beim Partner
+NICHT GEFUNDEN Heute
+NICHT GEFUNDEN Eintragen
+NICHT GEFUNDEN Termin
+23_formular pid 5194 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Partner
+24_privat pid 5194 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Fertig
+FEHLT  Essen privat ('Partner', 'e', 'Zahnarzt Anna', 1, 1)
+FEHLT  zeigt danach privat
+NICHT GEFUNDEN Privater Kalender
+NICHT GEFUNDEN Heute
+NICHT GEFUNDEN Eintragen
+NICHT GEFUNDEN Aufgabe
+NICHT GEFUNDEN Speichern
+25_aufgabe pid 5194 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- neuzugang
+30_vorher pid 5194 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Neu
+31_neu pid 5194 app.klar.kalender/.Join t13}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Neues Handy']
+FEHLT  nur Partner-Einträge
+FEHLT  erscheint, während Neu offen ist
+32_live pid 5194 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Termine
+33_termine pid 5194 app.klar.kalender/.Join t13}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Neues Handy']
+NICHT GEFUNDEN Partner-Kalender
+34_termine_privat pid 5194 app.klar.kalender/.Join t13}
+FEHLT  Altaufgabe da
+NICHT GEFUNDEN Offen
+35_erledigt pid 5194 app.klar.kalender/.Join t13}
+FEHLT  erledigt am Server
+NICHT GEFUNDEN Neu
+36_neu_gelesen pid 5194 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- aendern
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Zahnarzt Anna
+40_bearbeiten pid 5194 app.klar.kalender/.Join t13}
+FEHLT  Ersteller steht da
+NICHT GEFUNDEN Fertig
+FEHLT  Änderung am Server ('Partner', 'e', 'Live dazu', 1, 1)
+OK     Löschen kommt an
+41_geloescht pid 5194 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- offline
+NICHT GEFUNDEN Monat
+NICHT GEFUNDEN Heute
+NICHT GEFUNDEN Eintragen
+NICHT GEFUNDEN Schnell eintragen
+45_ohne_netz pid 5194 app.klar.kalender/.Join t13}
+FEHLT  Pfeil für nicht gesendet
+FEHLT  nachgeholt, Sekunden: None
+OK     Pfeil weg
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- hintergrund
+FEHLT  Meldung im Hintergrund None
+
+46_meldung pid 5194 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+Prozess beendet
+FEHLT  … auch wenn die App beendet war
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- einst
+NICHT GEFUNDEN Monat
+NICHT GEFUNDEN Einstellungen
+50_einst pid 7880 app.klar.kalender/.Join t13}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Neues Handy']
+NICHT GEFUNDEN Umzugscode
+51_umzugscode pid 7880 app.klar.kalender/.Join t13}
+FEHLT  Umzugscode angezeigt
+NICHT GEFUNDEN Kopieren
+NICHT GEFUNDEN Max
+52_name pid 7880 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Speichern
+53_umbenannt pid 7880 app.klar.kalender/.Join t13}
+FEHLT  Name geändert
+54_einst_unten pid 7880 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Dienste für Partner sichtbar
+OK     Dienste verborgen
+NICHT GEFUNDEN Dienste für Partner sichtbar
+FEHLT  Dienste wieder da
+55_einst_ende pid 7880 app.klar.kalender/.Join t13}
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+NICHT GEFUNDEN Neu
+--- umzug
+60_umzug pid 8457 app.klar.kalender/.Join t14}
+61_wieder_da pid 8457 app.klar.kalender/.Main t14}
+[('Yoga', True), ('Live dazu', True), ('Hallo Hintergrund', True), ('Prozess war weg', True)]
+OK     alles wieder da, nichts doppelt 4 5
+--- partnerin
+65_eva_privat pid 8710 app.klar.kalender/.Main t15}
+OK     Eva sieht nichts Privates 4
+66_eva_partner pid 8710 app.klar.kalender/.Main t15}
+67_eva_auswahl pid 8710 app.klar.kalender/.Main t15}
+68_eva_einst pid 8710 app.klar.kalender/.Main t15}
+OK     Entfernte landet bei der Anmeldung 3.1
+69_entfernt pid 8710 app.klar.kalender/.Join t15}
+OK     Partner-Einträge vom Handy weg
+--- zufall
+ZUFALLSTEST 1 fertig
+  pid 8710
+ZUFALLSTEST 2 fertig
+  pid 9245
+ZUFALLSTEST 3 fertig
+  pid 9502
+90_ende pid 9656 app.klar.kalender/.Main t18}
+Absturz: 0
