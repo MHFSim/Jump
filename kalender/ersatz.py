@@ -16,7 +16,9 @@ def frei(n,i=0):
 def neu(m): m['t']=uuid.uuid4().hex*2; m['k']='-'.join(uuid.uuid4().hex[:4].upper() for _ in range(3)); return dict(token=m['t'],key=m['k'],**about(m))
 def join(b):
     if b.get('code')!=z.code: raise Bad(403,'code')
-    n=' '.join(b['name'].split())[:24]; frei(n); m=dict(i=len(z.m)+1,n=n,o=not any(x['o'] and not x['g'] for x in z.m),g=False,d='',s=True); z.m.append(m); z.info=nr(); return neu(m)
+    n=' '.join(b['name'].split())[:24]; alt=next((x for x in z.m if x.get('at') and x['at']==b.get('attempt') and not x['g']),None)
+    if alt: return neu(alt)
+    frei(n); m=dict(i=len(z.m)+1,n=n,o=not any(x['o'] and not x['g'] for x in z.m),g=False,d='',s=True,at=b.get('attempt')); z.m.append(m); z.info=nr(); return neu(m)
 def move(b):
     k=''.join(c for c in b['key'].upper() if c.isalnum())
     for m in z.m:
