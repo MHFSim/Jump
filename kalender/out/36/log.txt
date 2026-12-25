@@ -1,0 +1,68 @@
+install KlarLauncher.apk Performing Streamed Install
+Success
+install KlarKalender.apk Performing Streamed Install
+Success
+00_klar pid  app.klar.launcher/.Home t8}
+Zeit Fri Dec 25 08:51:21 CET 2026
+--- erst
+01_frage pid 3277 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t9}
+  Texte ['Allow Klar Kalender to access your calendar?', 'Allow', 'Don’t allow']
+01b_frage2 pid 3277 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t9}
+02_monat pid 3277 app.klar.kalender/.Main t9}
+  Texte ['Dezember', '2026', 'Heute', 'Neuer Termin', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Dienst ändern', 'Tagdienst', '07:00 – 19:00', 'D', 'C', 'Monat', 'Monat', 'Termine', 'Termine', 'Dienst', 'Dienst', 'TimeTree', 'TimeTree']
+--- daten
+Row: 0 _id=1, name=Klar
+Row: 1 _id=2, name=Familie
+Row: 0 _id=1, name=Klar
+Row: 1 _id=2, name=Familie
+Row: 2 _id=3, name=Arbeit
+03_mit_terminen pid 3277 app.klar.kalender/.Main t10}
+--- blaettern
+04_wisch pid 3277 app.klar.kalender/.Main t11}
+200ms ['Dezember', '2026', 'Heute']
+500ms ['Januar', '2027', 'Heute']
+04b pid 3277 app.klar.kalender/.Main t11}
+zurueck ['Dezember', '2026', 'Heute']
+heute ['Dezember', '2026', 'Heute']
+04c_mitte pid 3277 app.klar.kalender/.Main t11}
+gezogen ['Januar', '2027', 'Heute']
+--- erinnern
+31_von_aussen pid 3277 app.klar.kalender/.Main t12}
+ERINNERUNG da Fri Dec 25 08:55:01 CET 2026
+32_nachricht pid 3277 app.klar.launcher/.Home t8}
+--- widgets
+33_klar pid 3277 app.klar.launcher/.Home t8}
+33b_auswahl pid 3277 app.klar.launcher/.Home t8}
+  Texte ['Widgets', 'Widget-Seite hinzufügen', 'Schalter', 'Schalter', 'Musik', 'Musik', 'Akku', 'Akku', 'Countdown', 'Countdown', 'System', 'System', 'Aufgaben', 'Aufgaben', 'Notiz', 'Notiz', 'Kalender', 'Kalender']
+NICHT GEFUNDEN Klar Kalender
+NICHT GEFUNDEN Klar Kalender
+NICHT GEFUNDEN Klar Kalender
+NICHT GEFUNDEN Klar Kalender
+33b2 pid 3277 app.klar.launcher/.Home t8}
+33c pid 3277 app.klar.launcher/.Home t8}
+33d pid 3277 com.android.settings/.AllowBindAppWidgetActivity t8}
+33e_widget pid 3277 app.klar.launcher/.Home t8}
+  Texte ['Uhr und Datum', 'Suche', 'Settings', 'YouTube', 'Maps', 'Ordner Google', 'Dienstplan', 'Jetzt im Dienst: Tagdienst, Noch 10 Std 5 Min', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera']
+  [34] provider ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WDienst}}
+    min=(64001x38401)   minResize=(28161x15361) updatePeriodMillis=7200000 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f040000 initialKeyguardLayout=#0   zombie=false
+  [35] provider ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WMonat}}
+    min=(64001x64001)   minResize=(28161x15361) updatePeriodMillis=7200000 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f040000 initialKeyguardLayout=#0   zombie=false
+  [36] provider ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WTermine}}
+    min=(64001x38401)   minResize=(28161x15361) updatePeriodMillis=7200000 resizeMode=3 widgetCategory=1 autoAdvanceViewId=-1 initialLayout=#7f040000 initialKeyguardLayout=#0   zombie=false
+ 
+Widgets:
+--
+    provider=ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WDienst}}
+    host.callbacks=com.android.internal.appwidget.IAppWidgetHost$Stub$Proxy@fd166bb
+    views=android.widget.RemoteViews@917e7d8
+    views_bitmap_memory=1633040
+
+--- koppeln
+34_designs pid 3277 app.klar.launcher/.Settings t13}
+35_dunkel pid 3277 app.klar.kalender/.Main t12}
+36_dunkel_dienst pid 3277 app.klar.kalender/.Main t12}
+37_dunkel_termine pid 3277 app.klar.kalender/.Main t12}
+38_dunkel_einst pid 3277 app.klar.kalender/.Main t12}
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+90_ende pid 7011 app.klar.kalender/.Main t16}
