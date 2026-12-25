@@ -1,0 +1,138 @@
+install alt11.apk Performing Streamed Install
+Success
+--- alt
+NICHT GEFUNDEN Eintragen
+--- anmelden
+install KlarKalender.apk Performing Streamed Install
+Success
+01_anmelden pid 4489 app.klar.kalender/.Join t10}
+  Texte ['Klar Kalender', 'Dein Name', 'Code', 'Los geht’s', 'Umzugscode verwenden']
+02_ohne_name pid 4489 app.klar.kalender/.Join t10}
+03_tastatur pid 4489 app.klar.kalender/.Join t10}
+04_falscher_code pid 4489 app.klar.kalender/.Join t10}
+OK     falscher Code gemeldet
+05_offline pid 4489 app.klar.kalender/.Join t10}
+OK     Server weg wird gemeldet
+06_drin pid 4489 app.klar.kalender/.Main t10}
+  Texte ['Dezember', '2026', 'Privater Kalender', 'Privat', 'Heute', 'Eintragen', 'Einstellungen', 'Monatsansicht', 'Heute, 25. Dezember', 'Christtag', 'Altbestand', '18:30 – 19:30', 'Offen', 'Altaufgabe', 'Eintragen', 'Monat', 'Monat', 'Termine', 'Termine', 'Neuzugänge', 'Neuzugänge', 'Geburtstage', 'Geburtstage', 'Widgets', 'Widgets']
+[('privat1', 'e', 'Altbestand', 1, 1), ('privat1', 't', 'Altaufgabe', 1, 1)]
+OK     Altbestand und Aufgabe am Server
+OK     erstes Mitglied verwaltet
+OK     Dienste am Server
+--- zweite
+OK     Anna sieht Dienstplan
+OK     kommt live an, Sekunden: 0.5
+10_zahl_am_reiter pid 4489 app.klar.kalender/.Main t10}
+OK     nicht im privaten Kalender
+--- wischen
+11_beim_wischen pid 4489 app.klar.kalender/.Main t10}
+12_partner pid 4489 app.klar.kalender/.Main t10}
+OK     rauf: Partner sichtbar
+13_privat pid 4489 app.klar.kalender/.Main t10}
+OK     runter: wieder privat
+OK     rauf: Partner
+14_naechster_monat pid 4489 app.klar.kalender/.Main t10}
+OK     seitlich blättert weiter
+OK     Tippen wechselt
+--- eintragen
+20_auswahl pid 4489 app.klar.kalender/.Main t10}
+21_schnell pid 4489 app.klar.kalender/.Main t10}
+22_drin pid 4489 app.klar.kalender/.Main t10}
+OK     Turnen beim Partner
+23_formular pid 4489 app.klar.kalender/.Main t10}
+24_privat pid 4489 app.klar.kalender/.Main t10}
+OK     Essen privat ('privat1', 'e', 'Essen', 1, 1)
+OK     zeigt danach privat
+25_aufgabe pid 4489 app.klar.kalender/.Main t10}
+--- neuzugang
+30_vorher pid 4489 app.klar.kalender/.Main t10}
+31_neu pid 4489 app.klar.kalender/.Main t10}
+  Texte ['Neuzugänge', 'Einstellungen', 'Heute', 'A', 'Anna', 'Yoga', 'Mo, 28. Dez., 18:00 – 19:00', 'Anna  ·  gerade eben', 'M', 'Max', 'Milch', 'Heute', 'Du  ·  gerade eben', 'M', 'Max', 'Turnen', 'Morgen, 20:00 – 21:00', 'Du  ·  vor 1 Min', 'A', 'Anna', 'Zahnarzt Anna', 'Heute, 10:00 – 11:00', 'Anna  ·  vor 2 Min', 'Monat', 'Monat', 'Termine', 'Termine', 'Neuzugänge', 'Neuzugänge', 'Geburtstage', 'Geburtstage', 'Widgets', 'Widgets']
+OK     nur Partner-Einträge
+OK     erscheint, während Neu offen ist
+32_live pid 4489 app.klar.kalender/.Main t10}
+33_termine pid 4489 app.klar.kalender/.Main t10}
+  Texte ['Termine', 'Partner-Kalender', 'Partner', 'Einstellungen', 'Suchen', 'Aufgaben', 'Offen', 'Milch', 'Heute', 'M', 'Max', 'Dezember 2026', 'Sa', '26', 'Live dazu', '10:00 – 11:00', 'A', 'Anna', 'Turnen', '20:00 – 21:00', 'M', 'Max', 'Mo', '28', 'Yoga', '18:00 – 19:00', 'A', 'Anna', 'Januar 2027', 'Mo', '4', 'Yoga', '18:00 – 19:00', 'A', 'Anna', 'Mo', '11', 'Yoga', '18:00 – 19:00', 'A', 'Anna', 'Mo', 'Yoga', 'A', 'Anna', 'Monat', 'Monat', 'Termine', 'Termine', 'Neuzugänge', 'Neuzugänge', 'Geburtstage', 'Geburtstage', 'Widgets', 'Widgets']
+34_termine_privat pid 4489 app.klar.kalender/.Main t10}
+OK     Altaufgabe da
+35_erledigt pid 4489 app.klar.kalender/.Main t10}
+OK     erledigt am Server
+36_neu_gelesen pid 4489 app.klar.kalender/.Main t10}
+--- geburtstage
+ohne Plus in Neuzugänge: True
+OK     kein Anlegen in Termine
+OK     kein Anlegen in Neuzugänge
+70_leer pid 4489 app.klar.kalender/.Main t10}
+OK     leer und kein Anlegen
+OK     erscheint live
+71_schnell pid 4489 app.klar.kalender/.Main t10}
+72_geburtstage pid 4489 app.klar.kalender/.Main t10}
+  Texte ['Geburtstage', 'Einstellungen', 'in 12 Tagen', 'Anna', 'Mittwoch, 6. Januar', 'A', 'Anna', 'Januar 2027', '6', 'Tom', 'in 12 Tagen', 'A', 'Anna', 'Februar 2027', '8', 'Oma', 'in 45 Tagen  ·  wird 36', 'A', 'Anna', 'März 2027', '3', 'Paul', 'in 68 Tagen', 'Privat', 'Monat', 'Monat', 'Termine', 'Termine', 'Neuzugänge', 'Neuzugänge', 'Geburtstage', 'Geburtstage', 'Widgets', 'Widgets']
+OK     eigener dabei, Papa nicht
+OK     jährlich
+73_bearbeiten pid 4489 app.klar.kalender/.Main t10}
+OK     zurück in Geburtstage
+--- aendern
+NICHT GEFUNDEN Zahnarzt Anna
+40_bearbeiten pid 4489 app.klar.kalender/.Main t10}
+FEHLT  Ersteller steht da
+KEIN FELD
+NICHT GEFUNDEN Fertig
+FEHLT  Änderung am Server ('privat1', 'e', 'Geburtstag Paul', 1, 1)
+OK     Löschen kommt an
+41_geloescht pid 4489 app.klar.kalender/.Main t10}
+--- offline
+45_ohne_netz pid 4489 app.klar.kalender/.Main t10}
+OK     Pfeil für nicht gesendet
+OK     nachgeholt, Sekunden: 2.0
+OK     Pfeil weg
+--- hintergrund
+OK     Meldung im Hintergrund 0.0
+PERIODIC: interval=+15m0s0ms flex=+15m0s0ms
+      PERSISTED
+      Network type: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 UnderlyingNetworks: Null] ]
+    JobStatus{2936e56 #u0a216/1 app.klar.kalender/.Abgleich u=0 s=10216 TIME=+24m10s46ms:+39m10s46ms NET PERIODIC PERSISTED satisfied:0x13600000 unsatisfied:0x80000000}: 23752618
+    JobStatus{9c0d090 #1000/204561367 android/com.android.server.people.data.DataMaintenanceService u=0 s=1000 TIME=-7m20s712ms:+23h52m39s288ms IDLE PERIODIC satisfied:0x83600000 unsatisfied:0x4}: 43281860
+46_meldung pid 4489 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+Prozess beendet
+OK     … auch wenn die App beendet war
+NICHT GEFUNDEN Neuzugänge
+NICHT GEFUNDEN Neuzugänge
+NICHT GEFUNDEN Neuzugänge
+--- einst
+50_einst pid 8520 app.klar.kalender/.Main t13}
+  Texte ['Zurück', 'Einstellungen', 'Partner-Kalender', 'M', 'Max', 'Max', 'Du', 'A', 'Anna', 'Anna', 'Mitglied einladen', 'Zugangscode', '1357', 'Umzugscode', 'Anzeigen', 'Dienste für Partner sichtbar', 'Dienste für Partner sichtbar', 'Neue Einträge melden', 'Neue Einträge melden', 'Abgleich', 'gerade eben', 'Dienst', 'Eigene Dienste', 'Eigene Dienste']
+51_umzugscode pid 8520 app.klar.kalender/.Main t13}
+OK     Umzugscode angezeigt
+52_name pid 8520 app.klar.kalender/.Main t13}
+53_umbenannt pid 8520 app.klar.kalender/.Main t13}
+OK     Name geändert
+54_einst_unten pid 8520 app.klar.kalender/.Main t13}
+OK     Dienste verborgen
+OK     Dienste wieder da
+55_einst_ende pid 8520 app.klar.kalender/.Main t13}
+NICHT GEFUNDEN Neuzugänge
+--- umzug
+60_umzug pid 9236 app.klar.kalender/.Join t14}
+61_wieder_da pid 9236 app.klar.kalender/.Main t14}
+[('Altbestand', False), ('Turnen', True), ('Essen', False), ('Milch', True), ('Yoga', True), ('Live dazu', True), ('Altaufgabe', False), ('Geburtstag Anna', True), ('Oma Geburtstag', True), ('Geburtstagsfeier Tom', True), ('Papa', True), ('Geburtstag Paul', False), ('Ohne Netz', True), ('Hallo Hintergrund', True), ('Prozess war weg', True)]
+OK     alles wieder da, nichts doppelt 15 16
+--- partnerin
+65_eva_privat pid 9540 app.klar.kalender/.Main t15}
+OK     Eva sieht nichts Privates 11
+66_eva_partner pid 9540 app.klar.kalender/.Main t15}
+67_eva_auswahl pid 9540 app.klar.kalender/.Main t15}
+68_eva_einst pid 9540 app.klar.kalender/.Main t15}
+OK     Entfernte landet bei der Anmeldung 3.1
+69_entfernt pid 9540 app.klar.kalender/.Join t15}
+OK     Partner-Einträge vom Handy weg
+--- zufall
+ZUFALLSTEST 1 fertig
+  pid 9540
+NICHT GEFUNDEN Neuzugänge
+ZUFALLSTEST 2 fertig
+  pid 10151
+ZUFALLSTEST 3 fertig
+  pid 10399
+90_ende pid 10550 app.klar.kalender/.Main t19}
+Absturz: 0
