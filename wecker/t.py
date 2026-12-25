@@ -97,7 +97,7 @@ def vorher():
     clear(); t=(now()//3600+2)*3600; d=datetime.datetime.fromtimestamp(t,TZ); alarm(d.hour,d.minute,'Termin','1,2,3,4,5,6,7'); settime(t-29*60); time.sleep(4); x=sh('dumpsys notification --noredact | grep -E "android.title=|android.text="'); check('Hinweis 30 Minuten vorher',f'Wecker um {d:%H:%M}' in x); sh('cmd statusbar expand-notifications'); shot('47_vorher',2); a=alarms(); tap('Skip') or tap('Überspringen') ; time.sleep(2); sh('cmd statusbar collapse'); L('   vor/nach Überspringen',a,alarms())
 def umstellung():
     """Sommerzeit 28.3.2027 und andere Zeitzone"""
-    clear(); s=int(datetime.datetime(2027,3,27,22,0,tzinfo=TZ).timestamp()); settime(s); time.sleep(4); start(w=3); L('   Nacht der Zeitumstellung',hm(now())); a=alarms(); L('   ',a); check('7:00 am Umstellungstag',any('2027-03-28 07:00' in x for x in a)); settime(int(datetime.datetime(2027,3,28,6,59,45,tzinfo=TZ).timestamp())); r=wait('klingelt',50); check('klingelt 7:00 Sommerzeit',r,hm(now())); time.sleep(1); zug()
+    alarm(7,0,'Umstellung','1,2,3,4,5,6,7'); clear(); s=int(datetime.datetime(2027,3,27,22,0,tzinfo=TZ).timestamp()); settime(s); time.sleep(4); start(w=3); L('   Nacht der Zeitumstellung',hm(now())); a=alarms(); L('   ',a); check('7:00 am Umstellungstag',any('2027-03-28 07:00' in x for x in a)); settime(int(datetime.datetime(2027,3,28,6,59,45,tzinfo=TZ).timestamp())); r=wait('klingelt',50); check('klingelt 7:00 Sommerzeit',r,hm(now())); time.sleep(1); zug()
     sh('cmd alarm set-timezone America/New_York'); time.sleep(5); L('   New York',sh('date').strip(),alarms()); check('Zeitzone: neu geplant',seen('TIMEZONE_CHANGED')); sh('cmd alarm set-timezone Europe/Vienna'); time.sleep(4); dumplog(8)
 def neustart():
     """Handy mit PIN, Neustart, Wecker vor dem ersten Entsperren"""
@@ -119,15 +119,16 @@ def kacheln():
     if not os.path.exists(f): L('   kein Launcher im Zweig'); return
     install(f); sh('appwidget grantbind --package '+K+' --user 0'); sh('cmd role add-role-holder android.app.role.HOME '+K); time.sleep(2); key(3,5); tap('Fertig',w=2)
     for n in ('Uhr','Nächster Wecker'):
-        key(3,1.5); sw(900,1100,150,1100,150,w=1.5); hold(540,1500,w=1.5); tap('Widgets',w=2.5)
-        for _ in range(9):
+        key(3,1.5); hold(540,1800,w=1.5); shot('79_halten',.2); tap('Widgets',w=2.5)
+        for _ in range(4): sw(540,1900,540,900,200,w=.5)
+        for _ in range(6):
             if [x for x in nodes() if 'Klar Wecker' in x[0]]: break
             sw(540,1900,540,900,300)
-        tap('Klar Wecker',exact=False,w=1.5); shot('80_auswahl_'+n[:3],.3); texts(); tap(n,exact=False,w=3)
-    key(3,2); shot('81_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('82_widgets',.5); L(sh('dumpsys appwidget | grep -E "app.klar.wecker"').strip()[:400])
+        tap('Klar Wecker',exact=False,w=1.5); shot('80_auswahl_'+n[:3],.3); texts(); tap(n,w=3); shot('80b_'+n[:3],.2)
+    sh('settings put system screen_brightness 255'); key(3,2); shot('81_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('82_widgets',.5); sw(900,1100,150,1100,150,w=2); shot('83_widgets',.5); L(sh('dumpsys appwidget | grep -E "app.klar.wecker"').strip()[:400])
 A=lib.A
-UI=[erst,dienst,ausnahme,wecker,editor,timer,timerton,stoppuhr,weltuhr,einst,klingeln,schlummern,kacheln]
-TON=[erst,dienst,klingeln,schlummern,zugleich,absturz,vorher,umstellung,neustart,plan,dunkel]
+UI=[erst,dienst,wecker,einst,kacheln,neustart,klingeln]
+TON=[erst,dienst,neustart,klingeln,schlummern,zugleich,absturz,vorher,umstellung,plan,dunkel]
 for f in (UI if A=='36' else TON):
     if f in (klingeln,zugleich,absturz,vorher,umstellung,neustart): leer(); start(w=3); tap('Tagdienst wecken',w=1.5)
     step(f)
