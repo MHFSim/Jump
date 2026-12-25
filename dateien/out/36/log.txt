@@ -1,0 +1,157 @@
+--- anfang
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 4196
+  Texte ['Dateien', 'Einstellungen', 'Zugriff auf alle Dateien', 'Erlauben', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+02_android_frage pid 4196
+oben    topResumedActivity=ActivityRecord{5659238 u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 4648
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,3 GB belegt  ·  4,9 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '3', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Kopie von Bild.jpg', 'Bild 6.jpg', 'Versteck Notiz.txt', 'Notiz.txt', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     Startseite
+--- ordner
+04_orte pid 4648
+  Texte ['Orte', 'Suchen', 'Einstellungen', 'Handyspeicher', 'Handyspeicher', '4,9 GB frei von 6,2 GB', 'Netzwerk', 'Server-PC', 'Server-PC', 'Verbinden', 'PC im WLAN hinzufügen', 'PC im WLAN hinzufügen', 'Freigegebene Windows-Ordner', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+05_ordner pid 4648
+  Texte ['Zurück', 'Handyspeicher', '14 Ordner  ·  1 Datei', 'Suchen', 'Menü', 'Alarms', 'Android', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'Mein Ordner', 'Movies', 'Music', 'Notifications', 'Pictures']
+06_mein_ordner pid 4648
+OK     versteckt nicht da
+07_pfad pid 4648
+OK     Notiz da
+OK     Pfad springt
+OK     zurück im Speicher
+--- dateien
+10_neuer_ordner pid 4648
+OK     Ordner angelegt
+11_auswahl pid 4648
+12_einfuegen pid 4648
+13_eingefuegt pid 4648
+OK     kopiert ['Bild 6.jpg']
+OK     gleich
+14_gibt_es pid 4648
+OK     beide ['Bild 6 (2).jpg', 'Bild 6.jpg']
+OK     Quelle weg
+15_mehr pid 4648
+16_umbenennen pid 4648
+OK     umbenannt ['Bild 6 (2).jpg', 'Neuer Name.jpg']
+17_geloescht pid 4648
+OK     gelöscht
+OK     rückgängig
+18_details pid 4648
+OK     gepackt
+19_entpackt pid 4648
+OK     entpackt ['.versteckt', 'Kopie von Bild.jpg', 'Neu hier', 'Neu hier (2)', 'Neu hier.zip', 'Tief']
+OK     keine Reste
+20_ansicht pid 4648
+21_kacheln pid 4648
+--- korb
+22_papierkorb pid 6959
+  Texte ['Papierkorb', '1 Element', 'Papierkorb leeren', 'Einstellungen', 'Neuer Name.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     drin
+23_korb_auswahl pid 6959
+OK     zurück
+OK     leer
+24_korb_leer pid 6959
+--- vorschau
+30_bilder pid 7189
+31_bild pid 7189
+32_naechstes pid 7189
+33_zoom pid 7189
+OK     wieder in Bilder
+34_video pid 7189
+35_video_blank pid 7189
+36_musik pid 7189
+OK     spielt
+37_dokumente pid 7189
+38_pdf pid 7189
+39_pdf_zoom pid 7189
+40_text pid 7189
+41_im_archiv pid 7189
+  Texte ['Zurück', 'Unterlagen.zip', '1 Ordner  ·  2 Dateien', 'Suchen', 'Menü', 'Notizen', 'Foto.jpg', 'raus.txt']
+OK     Ausbruch entschärft
+42_bild_im_archiv pid 7189
+OK     Umlaute ['Foto.jpg', 'Notizen', 'raus.txt']
+--- speicher
+50_speicher pid 7924
+51_gross pid 7924
+OK     große Datei
+52_doppelt pid 7924
+OK     doppelt
+53_kopien pid 7924
+54_ordner pid 7924
+55_tiefer pid 7924
+56_suche pid 7924
+OK     gefunden
+--- sperren
+60_gesperrt pid 8300
+61_ohne_pin pid 8300
+62_hinweis pid 8300
+OK     gesperrt ['Bild 5.jpg']
+  Texte ['Gesperrt', '1 Datei', 'Suchen', 'Neuer Ordner', 'Ansicht', 'Bild 5.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     offen
+OK     wieder zu
+63_wieder_zu pid 8300
+NICHT GEFUNDEN Orte
+['Gesperrt', '1 Datei', 'Suchen', 'Neuer Ordner', 'Ansicht', 'Bild 5.jpg', 'Abbrechen', 'Bild 5.jpg', 'Verschieben', 'Hier einfügen']
+--- karte
+Karte private mounted null
+public:7,433 mounted 3B4D-1B1B
+emulated;0 mounted null
+ 3B4D-1B1B
+emulated
+self
+
+70_karte pid 9033
+  Texte ['Orte', 'Suchen', 'Einstellungen', 'Handyspeicher', 'Handyspeicher', '4,8 GB frei von 6,2 GB', 'Virtual SD card', 'Virtual SD card', '535 MB frei von 536 MB', 'Netzwerk', 'Server-PC', 'Server-PC', 'Verbinden', 'PC im WLAN hinzufügen', 'PC im WLAN hinzufügen', 'Freigegebene Windows-Ordner', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+['Virtual SD card', 'Virtual SD card']
+71_karte_leer pid 9033
+72_fortschritt pid 9033
+73_auf_karte pid 9033
+OK     auf Karte gleich ['Alarms', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'Grosse Datei.bin', 'LOST.DIR', 'Movies', 'Music', 'Notifications', 'Pictures', 'Podcasts', 'Recordings', 'Ringtones']
+OK     Papierkorb auf Karte ['.KlarPapierkorb', 'Alarms', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'LOST.DIR', 'Movies', 'Music', 'Notifications', 'Pictures', 'Podcasts', 'Recordings', 'Ringtones']
+74_karte_weg pid 9033
+OK     Karte weg, App lebt
+--- server
+80_code_falsch pid 9469
+OK     falscher Code
+81_server_leer pid 9469
+82_orte_server pid 9469
+83_hochladen pid 9469
+OK     oben ['Bild 4.jpg', 'Grosse Datei.bin', 'Anleitung.pdf']
+84_oben pid 9469
+NICHT GEFUNDEN Bild 4.jpg
+85_server_bild pid 9469
+86_server_pdf pid 9469
+OK     gleich
+OK     Server-Papierkorb
+OK     Server zurück
+--- pc
+samba active
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+LISTEN 0      50                0.0.0.0:445        0.0.0.0:*   
+LISTEN 0      50                   [::]:445           [::]:*   
+
+90_suche_pc pid 10157
+91_gefunden pid 10157
+  Texte ['PC im WLAN', 'WOHNZIMMER', 'WOHNZIMMER', '10.0.2.2', 'Adresse eingeben']
+92_falsch pid 10157
+OK     falsches Passwort
+93_freigaben pid 10157
+  Texte ['Zurück', 'WOHNZIMMER', '2 Freigaben', 'Menü', 'Daten', 'Nur Lesen']
+OK     Freigaben
+94_daten pid 10157
+95_musik_vom_pc pid 10157
+OK     spielt vom PC
+96_video_vom_pc pid 10157
+OK     vom PC geholt ['.versteckt', 'Kopie von Bild.jpg', 'Neu hier', 'Neu hier (2)', 'Neu hier.zip', 'Tief', 'Video.mp4']
+OK     gleich
+97_orte_alles pid 10157
+--- teilen
+98_speichern_aus pid 11027
+99_gespeichert pid 11027
+OK     gespeichert ['Foto.jpg', 'Notiz.txt']
+99a_einstellungen pid 11188
+99b_normal pid 11307
+ZUFALLSTEST 1 fertig
+Absturz: 0
