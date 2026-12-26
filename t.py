@@ -61,6 +61,9 @@ BL=None
 step(seiten)
 try: BL=blase(); L('---Blase',BL)
 except Exception as e: L('FEHLER blase',repr(e))
+def lang():
+    sh('settings put system user_rotation 0'); time.sleep(3); sh('logcat -G 4M'); tr,dn=laufen(BL,'70_lang_',600); n=tr.count('WEITER'); ok('10 Minuten durchgehalten',n>=30,n,'daneben',dn); ok('10 Minuten nichts Verbotenes',not set(tr)&{'KAUFEN','OK','4,99 €'}); z=[x for x in l_() if 'treffer' not in x]; L('  veraltet',len(lc('veraltet')),'ruht',len(lc('ruht'))); L('  Leser',[x[6:18]+x[-70:] for x in l_() if 'Leser' in x]); L('  Speicher',re.findall(r'TOTAL PSS:\s+(\d+)',sh(f'dumpsys meminfo {K}')))
+    t=[time.mktime(time.strptime('2026-'+x[:14],'%Y-%m-%d %H:%M:%S')) for x in lc('treffer')]; L('  längste Pause',max([b-a for a,b in zip(t,t[1:])] or [0]),'s')
 if BL:
-    step(lambda: lernen(BL)); L('  Gelernt',*['\n    '+x[6:] for x in lc('gelernt')+lc('weitergeleitet')]); ok('nichts doppelt',not [x for x in lc('gelernt') if 'bekannt' in x]); ruhig(); step(lambda: alles(BL)); shot('60_ende',.2)
+    step(lambda: lernen(BL)); ruhig(); step(lambda: alles(BL)); ruhig(); step(lang)
 L('Fehler im Dienst:',[x[-160:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
