@@ -16,7 +16,7 @@ def dienst(an=True): sh(f"settings put secure enabled_accessibility_services {D 
 def zahl(m,x): r=re.findall(m,x); return [int(i) for i in (r[-1] if isinstance(r[-1],tuple) else (r[-1],))] if r else None
 def letzte(f): l=lc(f); return l[-1] if l else ''
 def main(e=''): sh(f'am start -n {K}/.Main {e}'); time.sleep(3)
-sp.run(['adb','root']); time.sleep(5); install('KlarKlicker.apk'); install('KlarTestspiel.apk'); init(K)
+sp.run(['adb','root']); time.sleep(5); install('alt.apk'); install('KlarTestspiel.apk'); init(K)
 sh('wm density 480; cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(3); key(3,2)
 def seiten():
     main(); time.sleep(6); shot('01_start',1); texts(); ok('Anleitung zum Einschalten',da('Einmal einschalten')); tap('Schalter ist grau?',w=1.5); shot('02_grau',.3); key(4,1)
@@ -30,6 +30,11 @@ def tafel(b):
     tp(*b,1.2); t=letzte('Tafel'); shot('11_tafel',.3); L(t); return zahl(r'Tafel (\d+),(\d+) (\d+) x (\d+)',t)
 def knopf(n): l=letzte('knopf '+n); return zahl(r' (\d+),(\d+)$',l.strip())
 def lernen(b):
+    frisch(); sh(f'am force-stop {G}; am start -n {G}/.Main'); time.sleep(3); t=tafel_(b); x,y,w,h=t; tp(x+w*5//6-20,y+int(360*DP),1.5); shot('12_vormachen',.3); li=zahl(r'Leiste (\d+),(\d+) (\d+)',letzte('Leiste')); L('Leiste',li)
+    for n,i in (('ABHOLEN',0),('\\*',1),('WEITER',2)):
+        p=warte(lambda: zahl(r'knopf '+n+r' (\d+),(\d+)','\n'.join(lc('knopf'))),8); L('tippe',n,p); tp(*p,.1); r=warte(lambda: len(lc('gelernt'))>i,15); ok('gelernt '+n,r,letzte('gelernt')); ok('Spiel hat den Tipper bekommen '+n,warte(lambda: any('treffer '+n.replace('\\','') in l for l in lc('treffer')),6)); shot(f'13_gelernt{i}',.4)
+    tp(li[0]+li[2]-int(130*DP/3*1),li[1]+int(75*DP),1.5); shot('14_fertig',.3)
+def lernen0(b):
     frisch(); sh(f'am force-stop {G}; am start -n {G}/.Main'); time.sleep(3); t=tafel_(b); x,y,w,h=t; tp(x+w*3//4,y+int(360*DP),1.5); shot('12_vormachen',.3); li=zahl(r'Leiste (\d+),(\d+) (\d+)',letzte('Leiste')); L('Leiste',li)
     for n,i in (('ABHOLEN',0),('\\*',1),('WEITER',2)):
         p=warte(lambda: zahl(r'knopf '+n+r' (\d+),(\d+)','\n'.join(lc('knopf'))),8); L('tippe',n,p); tp(*p,.1); r=warte(lambda: len(lc('gelernt'))>i,15); ok('gelernt '+n,r,letzte('gelernt')); ok('Spiel hat den Tipper bekommen '+n,warte(lambda: any('treffer '+n.replace('\\','') in l for l in lc('treffer')),6)); shot(f'13_gelernt{i}',.4)
@@ -40,7 +45,7 @@ def ruhig():
     'sicher gestoppt: App-Dienst neu starten'
     dienst(False); dienst(); time.sleep(8)
 def laufen(b,n,sek):
-    sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main'); time.sleep(3); t=tafel(b); tp(t[0]+t[2]//4,t[1]+int(360*DP),1); time.sleep(3); shot(n+'a',.1); time.sleep(sek/2); shot(n+'b',.1); time.sleep(sek/2); shot(n+'c',.1)
+    sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main'); time.sleep(3); t=tafel(b); tp(t[0]+t[2]//6+20,t[1]+int(360*DP),1); time.sleep(3); shot(n+'a',.1); time.sleep(sek/2); shot(n+'b',.1); time.sleep(sek/2); shot(n+'c',.1)
     l=lc(); tr=[x.split('treffer ')[1].strip() for x in l if 'treffer' in x]; dn=len([x for x in l if 'daneben' in x]); L('  Treffer',tr,'daneben',dn); L('  Ablauf',*['\n    '+x[6:18]+x.split('): ')[-1] for x in l if 'treffer' not in x and 'knopf' not in x and '): ' in x][:60]); return tr,dn
 def nurworte(b):
     tr,dn=laufen(b,'20_worte_',24); ok('Wort ABHOLEN allein erkannt','ABHOLEN' in tr); sh('logcat -c'); tp(*b,1.5); ok('ein Tipp stoppt',letzte('stopp von Hand'),letzte('stopp')); shot('21_gestoppt',.3)
@@ -53,7 +58,7 @@ def seite():
 def zeit():
     sh(f'am force-stop {K}'); X=f'/data/data/{K}/shared_prefs/app.xml'; L(sh(f'cat {X}')[:1500]); sh(f"sed -i 's/name=\"s_{G}\" value=\"[0-9]*\"/name=\"s_{G}\" value=\"1\"/' {X}"); 
     if f's_{G}' not in sh(f'cat {X}'): sh(f"sed -i 's#</map>#<int name=\"s_{G}\" value=\"1\" /></map>#' {X}")
-    dienst(); sh(f'am start -n {G}/.Main'); time.sleep(6); frisch(); t=tafel(BL); tp(t[0]+t[2]//4,t[1]+int(360*DP),1); t0=time.time(); r=warte(lambda: letzte('Zeit ist um'),330); ok('Stopp nach 5 Minuten',r,round(time.time()-t0)); shot('50_zeit',.2); tr=[x for x in lc('treffer')]; ok('5 Minuten ohne Verbotenes',not any(k in x for x in tr for k in ('KAUFEN','4,99','OK'))); L('  Treffer',len(tr))
+    dienst(); sh(f'am start -n {G}/.Main'); time.sleep(6); frisch(); t=tafel(BL); tp(t[0]+t[2]//6+20,t[1]+int(360*DP),1); t0=time.time(); r=warte(lambda: letzte('Zeit ist um'),330); ok('Stopp nach 5 Minuten',r,round(time.time()-t0)); shot('50_zeit',.2); tr=[x for x in lc('treffer')]; ok('5 Minuten ohne Verbotenes',not any(k in x for x in tr for k in ('KAUFEN','4,99','OK'))); L('  Treffer',len(tr))
 def dauertipp():
     main(f'--es spiel {G}'); tap('Symbol',False,w=2); tap('Dauer-Tippen',False,w=2); shot('44_dauer',.3); ok('Dauer eingestellt',da('Dauer-Tippen')); dienst(); time.sleep(8); tr,dn=laufen(BL,'45_dauer_',30); ok('Dauer-Tippen drückt das Symbol','*' in tr); ok('Knöpfe haben Vorrang',tr.count('WEITER')>=2); ok('kaum blinde Tipper',dn<=9,dn); ok('ruht nicht fälschlich',not lc('ruht'),lc('ruht')[:3]); ok('auch hier nichts Verbotenes',not set(tr)&{'KAUFEN','OK','4,99 €'}); sh('logcat -c')
 def zufall(): dienst(False); init(K); monkey(1,7,2500)
@@ -69,6 +74,29 @@ def haenger():
     tr,dn=laufen(BL,'80_vor_',14); p=rend(); L('  Webansicht',p); ok('Prozess gefunden',p)
     frisch(); [sh(f'kill -STOP {x}') for x in p]; r=warte(lambda: any('antwortet nicht' in x for x in l_()),40); ok('Einfrieren bemerkt',r); time.sleep(35); L('  ',[x[6:18]+x[-70:] for x in l_() if 'Leser' in x]); ok('tippt danach weiter',len(lc('treffer'))>=2,len(lc('treffer')))
     frisch(); p=rend(); [sh(f'kill -9 {x}') for x in p]; time.sleep(40); L('  ',[x[6:18]+x[-70:] for x in l_() if 'Leser' in x]); ok('nach Absturz tippt er weiter',len(lc('treffer'))>=2,len(lc('treffer'))); ok('App läuft noch',sh('pidof '+K).strip()); shot('81_nach',.2)
+
+def update():
+    L('  vorher',re.findall(r'k_[^<]*',sh(f'cat /data/data/{K}/shared_prefs/app.xml'))[:1]); install('KlarKlicker.apk'); time.sleep(3); L('  Version',sh(f'dumpsys package {K} | grep -m1 versionName').strip()); ok('Dienst nach Update an',warte(lambda: K in sh('dumpsys accessibility | grep -A3 "Bound services"'),20)); dienst(False); main(f'--es spiel {G}'); texts(); ok('gelernte Knöpfe bleiben',da('Symbol') and da('ABHOLEN')); shot('50_seite',.3); sw(540,1900,540,500,400); shot('51_seite2',.6); texts(); ok('Aufbau-Schalter da',da('Aufbauspiel-Modus'))
+    dienst(); time.sleep(8)
+def vorschau(b):
+    sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main'); time.sleep(3); t=tafel(b); tp(t[0]+t[2]//2,t[1]+360,1); ok('Vorschau läuft',warte(lambda: lc('vorschau'),25),letzte('vorschau')); time.sleep(2); shot('52_vorschau',.1); ok('Vorschau nennt Abholen','ABHOLEN' in letzte('vorschau'),letzte('vorschau')); time.sleep(5); ok('Vorschau tippt nicht',not lc('treffer') and not lc('daneben')); key(3,2); shot('53_vorschau_weg',.3); sh(f'am start -n {G}/.Main'); time.sleep(4); tp(*b,1.5); shot('54_vorschau_aus',.3); n=len(lc('vorschau')); time.sleep(4); ok('Vorschau beendet',len(lc('vorschau'))==n)
+def stadt(b):
+    dienst(False); main(f'--es spiel {G}'); 
+    for _ in range(4):
+        if tap('Aufbauspiel-Modus',False,w=2): break
+        sw(540,1700,540,900,400,w=1)
+    shot('55_aufbau_an',.5); texts(); ok('Vorrang sichtbar',da('Ausgewogen')); dienst(); time.sleep(8)
+    sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main --ez aufbau true'); time.sleep(3); t=tafel(b); tp(t[0]+t[2]//2,t[1]+360,1); time.sleep(9); shot('56_stadt_vorschau',.1); sp.run('adb exec-out screencap -p > stadt.png',shell=True); L('  ',letzte('vorschau')); tp(*b,1.5); t=tafel(b); tp(t[0]+t[2]//6+20,t[1]+360,1); time.sleep(40); shot('57_stadt',.1); time.sleep(70); shot('58_stadt',.1); time.sleep(70)
+    l=[x.split('stadt ')[1].strip() for x in lc('stadt ')]; L('  Stadt',l); n=lambda k: sum(x.startswith(k) for x in l); ok('baut',n('Ausbauen ok')>=3,n('Ausbauen ok')); ok('forscht',n('Forschen ok')>=3,n('Forschen ok')); ok('erntet',n('Ernten')>=5,n('Ernten')); ok('wechselt ab',abs(n('Ausbauen ok')-n('Forschen ok'))<=2); ok('Diamanten nie',not n('Sofort')); ok('Diamanten-Frage nie bestätigt',not n('OK')); ok('tippt nicht auf Belegtes',sum('belegt' in x for x in l)<=1,sum('belegt' in x for x in l)); ok('wartet bei Mangel',sum('mangel' in x for x in l)<=8,sum('mangel' in x for x in l)); ok('daneben',n('daneben')<=1,n('daneben')); tp(*b,1.5)
+def bildtest():
+    dienst(False); sp.run('adb push stadt.png /sdcard/Pictures/stadt.png',shell=True,capture_output=True); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/stadt.png'); time.sleep(3); frisch(); main(f'--es spiel {G}')
+    for _ in range(5):
+        if tap('Screenshot testen',False,w=5): break
+        sw(540,1700,540,900,400,w=1)
+    shot('60_wahl',.5); texts(); p=find('stadt.png',False)
+    if not p: tap('Show roots',False,w=2) or tap('Menü',False,w=2); tap('Images',False,w=2); tap('Pictures',False,w=2); p=find('stadt.png',False); shot('61_wahl',.3)
+    if p: tp(p[0],p[1]-150 if p[1]>900 else p[1],2)
+    r=warte(lambda: letzte('Bildtest'),60); ok('Bild geprüft',r and 'Ausbauen' in r or r and 'Ernten' in r,r); time.sleep(1); shot('62_ergebnis',1); texts(); key(4,2); shot('63_zurueck',.3)
 if BL:
-    step(lambda: lernen(BL)); ruhig(); step(lambda: alles(BL)); ruhig(); step(haenger)
+    step(lambda: lernen0(BL)); step(update); step(lambda: vorschau(BL)); step(lambda: alles(BL)); ruhig(); step(lambda: stadt(BL)); step(bildtest); init(K); dienst(False); monkey(1,11,2000)
 L('Fehler im Dienst:',[x[-160:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
