@@ -50,7 +50,7 @@ def abhaken():
     tap('Milch, 2 l',False,w=.6); shot('21_abgehakt',.1); ok('abgehakt am Server',warte(lambda: d('k:milch')['o'] is False,8)); ok('Zuletzt verwendet',da('Zuletzt verwendet')); tap('Butter',False,w=.8); tap('Rückgängig',w=2.5); ok('Rückgängig',d('k:butter')['o'] is True); shot('22_zurueck',.3)
     anna('k:tomaten',o=False); time.sleep(3); shot('23_anna_hakt_ab',.3); ok('anderes Mitglied hakt ab',not any('Tomaten' in n[0] and 'auf der Liste' in n[0] for n in nodes()))
 def blatt():
-    p=find('Kaffee',False); hold(*p,2); shot('30_blatt',.3); texts(); ok('wer und wann',da('Von Max, heute')); tap('500 g',w=1); shot('31_menge',.2); tap('Fertig',w=2.5); ok('Menge ergänzt',d('k:kaffee')['q']=='500 g, ganze Bohnen',d('k:kaffee')['q'])
+    p=find('Kaffee',False); hold(*p,2); shot('30_blatt',.3); texts(); ok('wer und wann',da('Von Max, heute')); y=find('250 g',False) or find('1 kg',False) or (540,1530); sw(900,y[1],300,y[1],300); tap('500 g',w=1); shot('31_menge',.2); tap('Fertig',w=2.5); ok('Menge ergänzt',d('k:kaffee')['q']=='500 g, ganze Bohnen',d('k:kaffee')['q'])
     p=find('Grillzange',False); hold(*p,2); shot('32_eigener',.3); tap('Kategorie',w=1.5); shot('33_kategorie',.3); tap('Haushalt',w=2.5); ok('Kategorie geändert',d('e:grillzange')['c']=='ha')
 def foto():
     sp.run(['adb','push','foto.jpg','/sdcard/Pictures/foto.jpg']); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/foto.jpg'); time.sleep(3)
@@ -58,7 +58,7 @@ def foto():
     q=next(((x,y) for n,x,y in nodes() if 'Photo taken' in n or 'Foto' in n and 'aufgenommen' in n),None) or (180,900); tp(*q,4)
     for t in ('Add','Done','Hinzufügen','Fertig'):
         if 'einkauf' not in sh('dumpsys activity activities | grep -m1 topResumedActivity'): tap(t,False,w=3)
-    shot('41_foto_im_blatt',1); ok('Foto hochgeladen',warte(lambda: d('k:kaffee').get('p') in S.fotos and d('k:kaffee')['p'],12)); tap('Fertig',w=2) or key(4,2); shot('42_foto_kachel',.8)
+    shot('41_foto_im_blatt',1); ok('Foto hochgeladen',warte(lambda: d('k:kaffee').get('p') in S.fotos and d('k:kaffee')['p'],12)); tap('Foto ändern',w=1.5); shot('41b_aendern',.3); ok('Galerie auch beim Ändern',da('Foto aus der Galerie')); key(4,2); shot('42_foto_kachel',.8)
     r=S.fotos.get(d('k:kaffee').get('p')); open(O+'/hochgeladen.jpg','wb').write(r or b''); L('  Größe',len(r or b''),'GPS' if b'GPS' in (r or b'')[:3000] or b'Exif' in (r or b'')[:3000] else 'ohne Aufnahmedaten')
     p=find('Topfen',False); hold(*p,2); tap('Foto aufnehmen',w=8); shot('43_kamera',.3); texts()
     for t in ('NEXT','Next','Weiter'):
@@ -67,10 +67,10 @@ def foto():
     if 'einkauf' not in sh('dumpsys activity activities | grep -m1 topResumedActivity'): key(4,2); auf(E)
     else: key(4,2)
 def kategorien():
-    auf(E,2); sw(540,1900,540,500,300,w=1.5); shot('50_kategorien',.5); texts(); tap('Milch, Käse & Eier',False,w=2) ; shot('51_offen',.5); tap('Parmesan',w=2); ok('aus Kategorie',warte(lambda: d('k:parmesan').get('o'),6)); shot('52_haken',.3)
+    auf(E,2); sw(540,1700,540,1200,400,w=1.5); shot('50_kategorien',.5); texts(); tap('Milch, Käse & Eier',w=2); sw(540,1700,540,900,400); shot('51_offen',.5); tap('Parmesan',w=2); ok('aus Kategorie',warte(lambda: d('k:parmesan').get('o'),6)); shot('52_haken',.3)
     sh(f'dumpsys gfxinfo {E} reset'); [sw(540,1800,540,600,180,w=.35) for _ in range(5)]; [sw(540,700,540,1900,180,w=.35) for _ in range(6)]; L('  Scrollen',re.findall(r'(Total frames[^\n]*|Janky frames:[^\n]*|50th[^\n]*|90th[^\n]*)',sh(f'dumpsys gfxinfo {E}'))); shot('53_oben',.8)
 def offline():
-    S.aus(); such('Honig'); key(66,2); zu(); shot('60_offline',1); ok('offline sofort sichtbar',da('Honig')); ok('Server weiß nichts',not d('k:honig')); sh(f'am force-stop {E}'); auf(E,4); ok('nach Neustart noch da',da('Honig')); time.sleep(8); shot('61_grau',.3); S.an(); ok('nachgereicht',warte(lambda: d('k:honig').get('o'),45)); time.sleep(3); shot('62_wieder',.3)
+    S.aus(); such('Honig'); key(66,2); zu(); shot('60_offline',1); ok('offline sofort sichtbar',da('Honig')); ok('Server weiß nichts',not d('k:honig')); sh(f'am force-stop {E}'); auf(E,9); ok('nach Neustart noch da',da('Honig')); time.sleep(4); shot('61_grau',.3); S.an(); ok('nachgereicht',warte(lambda: d('k:honig').get('o'),45)); time.sleep(3); shot('62_wieder',.3)
 def einstellungen():
     tap('Einstellungen',w=2); shot('70_einstellungen',.4); texts(); tap('5',w=1.5); sw(540,1900,540,500,300); shot('71_aussehen',.4); sw(540,600,540,1900,300); key(4,2); shot('72_fuenf',.5); tap('Einstellungen',w=2); tap('3',w=1); key(4,2); shot('73_drei',.5); tap('Einstellungen',w=2); tap('4',w=1); sw(540,1900,540,500,300); tap('Dunkel',w=3); key(4,2); shot('74_dunkel',.8); tap('Einstellungen',w=2); sw(540,1900,540,500,300); tap('Automatisch',w=3); key(4,2)
     sh('settings put system font_scale 1.3'); time.sleep(4); auf(E,2); shot('75_grosse_schrift',.8); sh('settings put system font_scale 1.0'); time.sleep(4); auf(E,2)
