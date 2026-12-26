@@ -58,7 +58,7 @@ def einkaufen():
 def ende():
     auf(E,2); tap('Einkaufen',w=2)
     for k in [k for k,o in it.items() if o['d']['o']]: anna(k,w=True)
-    time.sleep(3); shot('77_alles_im_wagen',.4); texts(); ok('alles im Wagen',da('Alles im Wagen')); sw(540,1800,540,600,300,w=1.2); tap('Liste löschen',w=1.5); shot('78_bestaetigen',.3); tap('Löschen',w=2.5); shot('79_leer',.3); ok('ganze Liste gelöscht',warte(lambda: not any(o['d']['o'] for o in it.values()),8) and da('Die Liste ist leer')); tap('Rückgängig',w=3); ok('Liste wieder da',warte(lambda: d('k:kaffee')['o'],8)); tap('Planen',w=2)
+    time.sleep(3); shot('77_alles_im_wagen',.4); texts(); ok('alles im Wagen',da('Alles im Wagen')); sw(540,1800,540,600,300,w=1.2); tap('Liste löschen',w=1.5); shot('78_bestaetigen',.3); tap('Löschen',w=1); shot('79_leer',.1); tap('Rückgängig',w=3); ok('Liste wieder da',warte(lambda: d('k:kaffee')['o'],8)); sw(540,1800,540,600,300,w=1.2); tap('Liste löschen',w=1.5); tap('Löschen',w=2.5); ok('ganze Liste gelöscht',warte(lambda: not any(o['d']['o'] for o in it.values()),8) and da('Die Liste ist leer')); anna('k:kaffee',o=True); tap('Planen',w=2)
 def blatt():
     p=find('Kaffee',False); hold(*p,2); shot('30_blatt',.3); texts(); ok('wer und wann',da('Von Max, heute')); y=find('250 g',False) or find('1 kg',False) or (540,1530); sw(900,y[1],300,y[1],300); tap('500 g',w=1); shot('31_menge',.2); tap('Fertig',w=2.5); ok('Menge ergänzt',d('k:kaffee')['q']=='500 g, ganze Bohnen',d('k:kaffee')['q'])
     p=find('Grillzange',False); hold(*p,2); shot('32_eigener',.3); tap('Kategorie',w=1.5); shot('33_kategorie',.3); tap('Haushalt',w=2.5); ok('Kategorie geändert',d('e:grillzange')['c']=='ha')
@@ -77,7 +77,7 @@ def foto():
     if 'einkauf' not in sh('dumpsys activity activities | grep -m1 topResumedActivity'): key(4,2); auf(E)
     else: key(4,2)
 def kategorien():
-    auf(E,2); sw(540,1700,540,1200,400,w=1.5); shot('50_kategorien',.5); texts(); tap('Milch, K',False,w=2); shot('51_offen',.5); sw(540,1700,540,1100,400); tap('Hafermilch',False,w=2); ok('aus Kategorie',warte(lambda: d('k:hafermilch').get('o'),6)); shot('52_haken',.3)
+    auf(E,2); sw(540,1600,540,700,500,w=1.5); shot('50_kategorien',.5); texts(); tap('Milch, K',False,w=2); shot('51_offen',.5); sw(540,1700,540,1100,400); tap('Hafermilch',False,w=2); ok('aus Kategorie',warte(lambda: d('k:hafermilch').get('o'),6)); shot('52_haken',.3)
     sh(f'dumpsys gfxinfo {E} reset'); [sw(540,1800,540,600,180,w=.35) for _ in range(5)]; [sw(540,700,540,1900,180,w=.35) for _ in range(6)]; L('  Scrollen',re.findall(r'(Total frames[^\n]*|Janky frames:[^\n]*|50th[^\n]*|90th[^\n]*)',sh(f'dumpsys gfxinfo {E}'))); shot('53_oben',.8)
 def offline():
     S.aus(); such('Honig'); key(66,2); zu(); shot('60_offline',1); ok('offline sofort sichtbar',da('Honig')); ok('Server weiß nichts',not d('k:honig')); sh(f'am force-stop {E}'); auf(E,9); ok('nach Neustart noch da',da('Honig')); time.sleep(4); shot('61_grau',.3); S.an(); ok('nachgereicht',warte(lambda: d('k:honig').get('o'),45)); time.sleep(3); shot('62_wieder',.3)
