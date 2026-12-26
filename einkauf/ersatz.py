@@ -7,13 +7,13 @@ def person(m): return dict(me=m['i'],name=m['n'],members=[dict(i=x['i'],n=x['n']
 def sync(b,m):
     off=now()-b.get('now',now())
     for x in b.get('push',[]):
-        o=it.setdefault(x['k'],dict(d=dict(n='',c='ei',i='',q='',p='',o=False,g=False),ts={},v=0)); at=min(now(),x['m']+off); ch=o['v']==0
+        o=it.setdefault(x['k'],dict(d=dict(n='',c='ei',i='',q='',p='',o=False,w=False,g=False),ts={},v=0)); at=min(now(),x['m']+off); ch=o['v']==0
         for f,v in x['d'].items():
             if at>=o['ts'].get(f,0):
                 o['ts'][f]=at
                 if o['d'][f]!=v:
                     o['d'][f]=v; ch=True
-                    if f=='o': o['d'].update(b=m['i'],a=at)
+                    if f=='o': o['d'].update(b=m['i'],a=at,w=False)
         if ch: st['rev']+=1; o['v']=st['rev']
     s=b.get('since',0); l=sorted((o['v'],k,o['d']) for k,o in it.items() if o['v']>s)
     return dict(rev=st['rev'],more=False,items=[dict(k=k,**d) for v,k,d in l],**person(m))

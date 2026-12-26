@@ -37,7 +37,7 @@ def anmeldung():
     install('../kalender/KlarKalender.apk','-g'); sh(f'am force-stop {E}'); auf(E); shot('02_alter_kalender',.3); ok('fremder/alter Kalender',da('aktualisieren')); sh(f'pm uninstall {K}')
     install('KlarKalender.apk','-g'); sh(f'am force-stop {E}'); auf(E); shot('03_nicht_angemeldet',.3); ok('Kalender nicht angemeldet',da('Bitte zuerst im Klar Kalender anmelden')); tap('Klar Kalender öffnen',w=7)
     p=feld(0); tp(*p,1); text('Max'); p=feld(1); tp(*p,1); text('1357'); zu(); tap('Los geht’s',w=6); shot('04_kalender',.3); ok('Kalender angemeldet',len(z.m)==1)
-    X['anna']=call('join',{'name':'Anna','code':'1357'})['token']; auf(E,6); shot('05_leer',.3); texts(); ok('automatisch angemeldet',da('Alles eingekauft')); ok('Mitglieder',da('Mitglieder: Max, Anna'))
+    X['anna']=call('join',{'name':'Anna','code':'1357'})['token']; auf(E,6); shot('05_leer',.3); texts(); ok('automatisch angemeldet',da('Die Liste ist leer')); ok('Mitglieder',da('Mitglieder: Max, Anna'))
 def hinzu():
     such('2 l mil'); shot('10_suche',.3); texts(); tap('Milch',False,w=2.5); ok('Milch mit Menge',d('k:milch').get('q')=='2 l' and d('k:milch').get('o'),d('k:milch')); shot('11_milch',.2)
     text('brotchen',1.5); shot('12_synonym',.2); ok('Suchwort findet Semmeln',da('Semmeln')); key(66,2.5); ok('Eingabetaste nimmt Semmeln',d('k:semmeln').get('o'),list(it))
@@ -47,8 +47,18 @@ def live():
     for k,n,c,q in [('tomaten','Tomaten','ob','500 g'),('bananen','Bananen','ob','6 Stück'),('eier','Eier','mi','10er'),('topfen','Topfen','mi',''),('faschiertes','Faschiertes','fl','500 g'),('klopapier','Klopapier','ha',''),('geschirrspuelsalz','Geschirrspülsalz','ha',''),('butter','Butter','mi','')]: anna('k:'+k,n=n,c=c,i=k,q=q,o=True)
     ok('erscheint live',warte(lambda: da('Tomaten') and da('Klopapier'),12)); shot('20_voll',.8); texts()
 def abhaken():
-    tap('Milch, 2 l',False,w=.6); shot('21_abgehakt',.1); ok('abgehakt am Server',warte(lambda: d('k:milch')['o'] is False,8)); ok('Zuletzt verwendet',da('Zuletzt verwendet')); tap('Butter',False,w=.8); tap('Rückgängig',w=2.5); ok('Rückgängig',d('k:butter')['o'] is True); shot('22_zurueck',.3)
-    anna('k:tomaten',o=False); time.sleep(3); shot('23_anna_hakt_ab',.3); ok('anderes Mitglied hakt ab',not any('Tomaten' in n[0] and 'auf der Liste' in n[0] for n in nodes()))
+    tap('Milch, 2 l',False,w=.6); shot('21_entfernt',.1); ok('in Planen entfernt',warte(lambda: d('k:milch')['o'] is False,8)); ok('Zuletzt verwendet',da('Zuletzt verwendet')); tap('Butter',False,w=.8); tap('Rückgängig',w=2.5); ok('Rückgängig',d('k:butter')['o'] is True)
+def einkaufen():
+    tap('Einkaufen',w=3); shot('24_einkaufen',.4); texts(); ok('Fortschritt',da('0 von')); ok('noch offen',da('Noch offen') and not da('Im Wagen'))
+    for x in ('Tomaten','Butter','Eier'): tap(x,False,w=1.2)
+    shot('25_drei_im_wagen',.6); texts(); ok('im Wagen am Server',warte(lambda: d('k:tomaten')['w'] and d('k:butter')['w'] and d('k:eier')['w'] and d('k:butter')['o'],8)); ok('drei im Wagen',da('3 von') and da('Tomaten, 500 g, im Wagen'))
+    tap('Eier',False,w=1.5); ok('zurücklegen',warte(lambda: d('k:eier')['w'] is False,8)); anna('k:semmeln',w=True); time.sleep(3); ok('Anna legt etwas in den Wagen',da('Semmeln, im Wagen'))
+    tap('Planen',w=2); shot('26_planen_mit_wagen',.4); ok('Planen zeigt Wagen',da('Tomaten, 500 g, im Wagen')); tap('Einkaufen',w=2)
+    sw(540,1800,540,600,300,w=1.2); shot('27_unten',.3); tap('Liste löschen',w=1.5); shot('28_loeschen',.3); texts(); tap('Nur was im Wagen ist',w=2); shot('29_nur_wagen',.3); ok('nur Wagen gelöscht',warte(lambda: not d('k:tomaten')['o'] and d('k:kaffee')['o'],8)); tap('Rückgängig',w=2.5); ok('Rückgängig stellt Wagen wieder her',warte(lambda: d('k:tomaten')['o'] and d('k:tomaten')['w'],8)); anna('k:tomaten',o=False); time.sleep(2); tap('Planen',w=2)
+def ende():
+    auf(E,2); tap('Einkaufen',w=2)
+    for k in [k for k,o in it.items() if o['d']['o']]: anna(k,w=True)
+    time.sleep(3); shot('77_alles_im_wagen',.4); texts(); ok('alles im Wagen',da('Alles im Wagen')); sw(540,1800,540,600,300,w=1.2); tap('Liste löschen',w=1.5); shot('78_bestaetigen',.3); tap('Löschen',w=2.5); shot('79_leer',.3); ok('ganze Liste gelöscht',warte(lambda: not any(o['d']['o'] for o in it.values()),8) and da('Die Liste ist leer')); tap('Rückgängig',w=3); ok('Liste wieder da',warte(lambda: d('k:kaffee')['o'],8)); tap('Planen',w=2)
 def blatt():
     p=find('Kaffee',False); hold(*p,2); shot('30_blatt',.3); texts(); ok('wer und wann',da('Von Max, heute')); y=find('250 g',False) or find('1 kg',False) or (540,1530); sw(900,y[1],300,y[1],300); tap('500 g',w=1); shot('31_menge',.2); tap('Fertig',w=2.5); ok('Menge ergänzt',d('k:kaffee')['q']=='500 g, ganze Bohnen',d('k:kaffee')['q'])
     p=find('Grillzange',False); hold(*p,2); shot('32_eigener',.3); tap('Kategorie',w=1.5); shot('33_kategorie',.3); tap('Haushalt',w=2.5); ok('Kategorie geändert',d('e:grillzange')['c']=='ha')
@@ -79,5 +89,5 @@ def loeschen():
     p=find('Grillzange',False); hold(*p,2); tap('Artikel löschen',w=2.5); ok('gelöscht',d('e:grillzange')['g'] is True and not da('Grillzange, auf')); shot('76_geloescht',.2)
 def raus():
     z.m[0]['g']=True; anna('k:milch',o=True); time.sleep(6); shot('80_entfernt',.3); texts(); ok('entferntes Mitglied sieht nichts mehr',not da('Kaffee')); z.m[0]['g']=False; sh(f'am force-stop {E}'); auf(E,6); ok('wieder dabei, Liste kommt zurück',da('Kaffee')); shot('81_wieder',.3)
-for f in (anmeldung,hinzu,live,abhaken,blatt,foto,kategorien,offline,einstellungen,loeschen,raus): step(f)
+for f in (anmeldung,hinzu,live,abhaken,einkaufen,blatt,foto,kategorien,offline,einstellungen,loeschen,ende,raus): step(f)
 monkey(1,11,2500); auf(E,3); shot('90_nach_zufall',.5); ok('läuft noch',bool(sh('pidof '+E).strip())); end()
