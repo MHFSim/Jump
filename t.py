@@ -34,10 +34,13 @@ def lernen(b):
         p=warte(lambda: zahl(r'knopf '+n+r' (\d+),(\d+)','\n'.join(lc('knopf'))),8); L('tippe',n,p); tp(*p,.1); r=warte(lambda: len(lc('gelernt'))>i,15); ok('gelernt '+n,r,letzte('gelernt')); ok('Spiel hat den Tipper bekommen '+n,warte(lambda: any('treffer '+n.replace('\\','') in l for l in lc('treffer')),6)); shot(f'13_gelernt{i}',.4)
     tp(li[0]+li[2]-int(130*DP/3*1),li[1]+int(75*DP),1.5); shot('14_fertig',.3)
 DP=1.0
-def tafel_(b): t=tafel(b); return t
+def tafel_(b): return tafel(b)
+def ruhig():
+    'sicher gestoppt: App-Dienst neu starten'
+    dienst(False); dienst(); time.sleep(8)
 def laufen(b,n,sek):
     sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main'); time.sleep(3); t=tafel(b); tp(t[0]+t[2]//4,t[1]+int(360*DP),1); time.sleep(3); shot(n+'a',.1); time.sleep(sek/2); shot(n+'b',.1); time.sleep(sek/2); shot(n+'c',.1)
-    l=lc(); tr=[x.split('treffer ')[1].strip() for x in l if 'treffer' in x]; dn=len([x for x in l if 'daneben' in x]); L('  Treffer',tr,'daneben',dn); L('  Ablauf',*[x[6:18]+x.split('):')[1] for x in l if 'treffer' not in x and 'knopf' not in x][:60],sep='\n    '); return tr,dn
+    l=lc(); tr=[x.split('treffer ')[1].strip() for x in l if 'treffer' in x]; dn=len([x for x in l if 'daneben' in x]); L('  Treffer',tr,'daneben',dn); L('  Ablauf',*[x[6:18]+x.split('): ')[-1] for x in l if 'treffer' not in x and 'knopf' not in x and '): ' in x][:60],sep='\n    '); return tr,dn
 def nurworte(b):
     tr,dn=laufen(b,'20_worte_',24); ok('Wort ABHOLEN allein erkannt','ABHOLEN' in tr); sh('logcat -c'); tp(*b,1.5); ok('ein Tipp stoppt',letzte('stopp von Hand'),letzte('stopp')); shot('21_gestoppt',.3)
 def alles(b):
@@ -45,17 +48,20 @@ def alles(b):
     key(3,3); n=len(lc('tipp ')); time.sleep(6); ok('tippt nicht auf dem Startbildschirm',len(lc('tipp '))==n); shot('31_start',.1); sh(f'am start -n {G}/.Main'); time.sleep(8); ok('macht im Spiel weiter',len(lc('tipp '))>n); L('  Speicher',re.findall(r'TOTAL PSS:\s+(\d+)',sh(f'dumpsys meminfo {K}'))); L('  Prozessor',sh('top -b -n1 | grep klicker').strip())
     sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(5); n=len(lc('treffer ')); frisch(); time.sleep(20); shot('32_quer',.1); ok('auch im Querformat',len(lc('treffer '))>=2,len(lc('treffer ')),lc('daneben')[:3]); sh('settings put system user_rotation 0'); time.sleep(4)
 def seite():
-    b=zahl(r'Blase (\d+),(\d+)','Blase %d,%d'%tuple(BL)); tp(*b,2); main(f'--es spiel {G}'); shot('40_spielseite',1); sw(540,1900,540,700,300); shot('41_unten',.8); dienst(False); main(f'--es spiel {G}'); texts(); ok('Knöpfe in der Liste',da('Symbol')); tap('Symbol',False,w=2); shot('42_knopf',.3); texts(); tap('Auch bei',False,w=2); shot('43_sperre',.3); key(4,1); 
+    main(f'--es spiel {G}'); shot('40_spielseite',1); sw(540,1900,540,700,300); shot('41_unten',.8); dienst(False); main(f'--es spiel {G}'); texts(); ok('Knöpfe in der Liste',da('Symbol')); tap('Symbol',False,w=2); shot('42_knopf',.3); texts(); tap('Auch bei',False,w=2); shot('43_sperre',.3); key(4,1); 
 def zeit():
     sh(f'am force-stop {K}'); X=f'/data/data/{K}/shared_prefs/app.xml'; L(sh(f'cat {X}')[:1500]); sh(f"sed -i 's/name=\"s_{G}\" value=\"[0-9]*\"/name=\"s_{G}\" value=\"1\"/' {X}"); 
     if f's_{G}' not in sh(f'cat {X}'): sh(f"sed -i 's#</map>#<int name=\"s_{G}\" value=\"1\" /></map>#' {X}")
     dienst(); sh(f'am start -n {G}/.Main'); time.sleep(6); frisch(); t=tafel(BL); tp(t[0]+t[2]//4,t[1]+int(360*DP),1); t0=time.time(); r=warte(lambda: letzte('Zeit ist um'),330); ok('Stopp nach 5 Minuten',r,round(time.time()-t0)); shot('50_zeit',.2); tr=[x for x in lc('treffer')]; ok('5 Minuten ohne Verbotenes',not any(k in x for x in tr for k in ('KAUFEN','4,99','OK'))); L('  Treffer',len(tr))
+def dauertipp():
+    main(f'--es spiel {G}'); tap('Symbol',False,w=2); tap('Dauer-Tippen',False,w=2); shot('44_dauer',.3); ok('Dauer eingestellt',da('Dauer-Tippen')); dienst(); time.sleep(8); tr,dn=laufen(BL,'45_dauer_',30); ok('Dauer-Tippen drückt das Symbol','*' in tr); ok('Knöpfe haben Vorrang',tr.count('WEITER')>=2); ok('auch hier nichts Verbotenes',not set(tr)&{'KAUFEN','OK','4,99 €'}); sh('logcat -c')
 def zufall(): dienst(False); init(K); monkey(1,7,2500)
 BL=None
 step(seiten)
 try: BL=blase(); L('---Blase',BL)
 except Exception as e: L('FEHLER blase',repr(e))
 if BL:
-    step(lambda: nurworte(BL)); step(lambda: lernen(BL)); step(lambda: alles(BL)); step(seite)
+    step(lambda: nurworte(BL)); ruhig(); step(lambda: lernen(BL)); ruhig(); step(lambda: alles(BL)); ruhig(); step(seite)
+    step(dauertipp)
     if A=='36': step(zeit)
 step(zufall); end()
