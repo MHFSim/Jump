@@ -64,6 +64,11 @@ except Exception as e: L('FEHLER blase',repr(e))
 def lang():
     sh('settings put system user_rotation 0'); time.sleep(3); sh('logcat -G 4M'); tr,dn=laufen(BL,'70_lang_',600); n=tr.count('WEITER'); ok('10 Minuten durchgehalten',n>=30,n,'daneben',dn); ok('10 Minuten nichts Verbotenes',not set(tr)&{'KAUFEN','OK','4,99 €'}); z=[x for x in l_() if 'treffer' not in x]; L('  veraltet',len(lc('veraltet')),'ruht',len(lc('ruht'))); L('  Leser',[x[6:18]+x[-70:] for x in l_() if 'Leser' in x]); L('  Speicher',re.findall(r'TOTAL PSS:\s+(\d+)',sh(f'dumpsys meminfo {K}')))
     t=[time.mktime(time.strptime('2026-'+x[:14],'%Y-%m-%d %H:%M:%S')) for x in lc('treffer')]; L('  längste Pause',max([b-a for a,b in zip(t,t[1:])] or [0]),'s')
+def rend(): return [l.split()[1] for l in sh('ps -A').splitlines() if 'webview' in l and 'sandboxed' in l]
+def haenger():
+    tr,dn=laufen(BL,'80_vor_',14); p=rend(); L('  Webansicht',p); ok('Prozess gefunden',p)
+    frisch(); [sh(f'kill -STOP {x}') for x in p]; r=warte(lambda: any('antwortet nicht' in x for x in l_()),40); ok('Einfrieren bemerkt',r); time.sleep(35); L('  ',[x[6:18]+x[-70:] for x in l_() if 'Leser' in x]); ok('tippt danach weiter',len(lc('treffer'))>=2,len(lc('treffer')))
+    frisch(); p=rend(); [sh(f'kill -9 {x}') for x in p]; time.sleep(40); L('  ',[x[6:18]+x[-70:] for x in l_() if 'Leser' in x]); ok('nach Absturz tippt er weiter',len(lc('treffer'))>=2,len(lc('treffer'))); ok('App läuft noch',sh('pidof '+K).strip()); shot('81_nach',.2)
 if BL:
-    step(lambda: lernen(BL)); ruhig(); step(lambda: alles(BL)); ruhig(); step(lang)
+    step(lambda: lernen(BL)); ruhig(); step(haenger)
 L('Fehler im Dienst:',[x[-160:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
