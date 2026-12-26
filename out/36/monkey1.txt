@@ -1,15 +1,17 @@
-.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.klar.klicker/.Main } in package app.klar.klicker
-:Sending Trackball (ACTION_MOVE): 0:(1.0,1.0)
-    //[calendar_time:2026-12-26 15:49:09.025  system_uptime:866612]
-    // Sending event #1900
-    //[calendar_time:2026-12-26 15:49:09.096  system_uptime:866683]
-    // Sending event #1900
-:Sending Trackball (ACTION_MOVE): 0:(3.0,3.0)
-    // Rejecting start of Intent { act=android.settings.ACCESSIBILITY_SETTINGS cmp=com.android.settings/.Settings$AccessibilitySettingsActivity } in package com.android.settings
-:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
-:Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
-Events injected: 2000
+ing Trackball (ACTION_MOVE): 0:(0.0,4.0)
+    //[calendar_time:2026-12-26 16:03:08.380  system_uptime:676990]
+    // Sending event #2400
+    //[calendar_time:2026-12-26 16:03:08.452  system_uptime:677062]
+    // Sending event #2400
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,4.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,0.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,2.0)
+    // Rejecting start of Intent { act=android.settings.SETTINGS cmp=com.android.settings/.homepage.SettingsHomepageActivity } in package com.android.settings
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,-1.0)
+Events injected: 2500
 :Sending rotation degree=0, persist=false
-:Dropped: keys=0 pointers=0 trackballs=0 flips=2 rotations=0
-## Network stats: elapsed time=79796ms (0ms mobile, 0ms wifi, 79796ms not connected)
+:Dropped: keys=0 pointers=0 trackballs=0 flips=7 rotations=0
+## Network stats: elapsed time=84812ms (0ms mobile, 0ms wifi, 84812ms not connected)
 // Monkey finished
