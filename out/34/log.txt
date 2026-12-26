@@ -3,74 +3,113 @@ Success
 install KlarTestspiel.apk Performing Streamed Install
 Success
 --- seiten
-01_start pid 4077 app.klar.klicker/.Main t8}
+01_start pid 4105 app.klar.klicker/.Main t8}
   Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen, einmal vormachen, auf Start tippen. Wörter wie „Abholen“ erkennt er von selbst.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
 OK     Anleitung zum Einschalten
-02_grau pid 4077 app.klar.klicker/.Main t8}
-03_woerter pid 4077 app.klar.klicker/.Main t8}
+02_grau pid 4105 app.klar.klicker/.Main t8}
+03_woerter pid 4105 app.klar.klicker/.Main t8}
   Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Zum Fortfahren tippen', 'Überspringen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-04_mehr pid 4077 app.klar.klicker/.Main t8}
+04_mehr pid 4105 app.klar.klicker/.Main t8}
   Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'Gut zu wissen', 'Kauf-Sperre', 'Preise und den Play Store rührt er nie an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe.', 'Bank-Apps', 'Manche starten nicht, solange eine Bedienungshilfe an ist. Dann hier kurz ausschalten.', 'Aussehen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-05_mehr_unten pid 4077 app.klar.klicker/.Main t8}
-06_auswahl pid 4077 app.klar.klicker/.Main t8}
+05_mehr_unten pid 4105 app.klar.klicker/.Main t8}
+06_auswahl pid 4105 app.klar.klicker/.Main t8}
   Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
 OK     Spiel erkannt
-07_spielseite pid 4077 app.klar.klicker/.Main t8}
+07_spielseite pid 4105 app.klar.klicker/.Main t8}
   Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
 OK     Seite leer
-08_liste pid 4077 app.klar.klicker/.Main t8}
+08_liste pid 4105 app.klar.klicker/.Main t8}
 Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
      Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
-[com.google.android.apps.nexusl
-09_an pid 4077 app.klar.klicker/.Main t8}
-OK     Blase erscheint 12-26 13:03:55.123 D/klar    ( 4077): Blase 993,951
-OK     Leser bereit ['12-26 13:04:04.562 D/klar    ( 4077): Leser bereit']
-10_spiel pid 4077 app.klar.testspiel/.Main t9}
+[app.klar.klicker][com.google.a
+09_an pid 4105 app.klar.klicker/.Main t8}
+OK     Blase erscheint 12-26 13:16:01.286 D/klar    ( 4105): Blase 993,951
+OK     Leser bereit ['12-26 13:16:11.282 D/klar    ( 4105): Leser bereit']
+10_spiel pid 4105 app.klar.testspiel/.Main t9}
 ---Blase [993, 951]
 --- <lambda>
-11_tafel pid 4077 app.klar.testspiel/.Main t10}
-12-26 13:04:11.920 D/klar    ( 4077): Tafel 132,744 936 x 972
-20_worte_a pid 4077 app.klar.testspiel/.Main t10}
-20_worte_b pid 4077 app.klar.testspiel/.Main t10}
-20_worte_c pid 4077 app.klar.testspiel/.Main t10}
+11_tafel pid 4105 app.klar.testspiel/.Main t10}
+12-26 13:16:17.634 D/klar    ( 4105): Tafel 132,744 936 x 972
+20_worte_a pid 4105 app.klar.testspiel/.Main t10}
+20_worte_b pid 4105 app.klar.testspiel/.Main t10}
+20_worte_c pid 4105 app.klar.testspiel/.Main t10}
   Treffer ['ABHOLEN'] daneben 0
-FEHLER <lambda> TypeError("L() got an unexpected keyword argument 'sep'")
+  Ablauf 
+    13:16:15.348Blase 993,951 
+    13:16:17.634Tafel 132,744 936 x 972 
+    13:16:22.362tipp Abholen 543,1709
+OK     Wort ABHOLEN allein erkannt
+OK     ein Tipp stoppt 12-26 13:16:50.215 D/klar    ( 4105): stopp von Hand 1
+21_gestoppt pid 4105 app.klar.testspiel/.Main t10}
 --- <lambda>
-11_tafel pid 4077 app.klar.testspiel/.Main t11}
-12-26 13:05:03.529 D/klar    ( 4077): Tafel 132,744 936 x 972
-12_vormachen pid 4077 app.klar.testspiel/.Main t11}
+11_tafel pid 4105 app.klar.testspiel/.Main t11}
+12-26 13:17:10.023 D/klar    ( 4105): Tafel 132,744 936 x 972
+12_vormachen pid 4105 app.klar.testspiel/.Main t11}
 Leiste [45, 132, 990]
-tippe ABHOLEN None
+tippe ABHOLEN [540, 1574]
+OK     gelernt ABHOLEN 12-26 13:17:16.882 D/klar    ( 4105): gelernt Symbol 1 art 1 neu
+FEHLT  Spiel hat den Tipper bekommen ABHOLEN
+13_gelernt0 pid 4105 app.klar.testspiel/.Main t11}
+tippe \* None
 FEHLER <lambda> TypeError('Value after * must be an iterable, not NoneType')
 --- <lambda>
-11_tafel pid 4077 app.klar.testspiel/.Main t12}
-12-26 13:05:35.485 D/klar    ( 4077): Tafel 132,744 936 x 972
-30_lauf_a pid 4077 app.klar.testspiel/.Main t12}
-30_lauf_b pid 4077 app.klar.testspiel/.Main t12}
-30_lauf_c pid 4077 app.klar.testspiel/.Main t12}
-  Treffer ['ABHOLEN'] daneben 0
-FEHLER <lambda> TypeError("L() got an unexpected keyword argument 'sep'")
+11_tafel pid 4105 app.klar.testspiel/.Main t12}
+12-26 13:17:51.125 D/klar    ( 4105): Tafel 132,744 936 x 972
+30_lauf_a pid 4105 app.klar.testspiel/.Main t12}
+30_lauf_b pid 4105 app.klar.testspiel/.Main t12}
+30_lauf_c pid 4105 app.klar.testspiel/.Main t12}
+  Treffer ['ABHOLEN'] daneben 3
+  Ablauf 
+    13:17:48.960Blase 993,951 
+    13:17:51.125Tafel 132,744 936 x 972 
+    13:17:55.299daneben 563,1446 
+    13:17:55.414tipp Symbol 1 563,1573 
+    13:17:56.559daneben 522,1446 
+    13:17:56.735tipp Symbol 1 521,1573 
+    13:17:57.726daneben 522,1446 
+    13:17:58.032tipp Symbol 1 521,1573 
+    13:17:58.842ruht k1 
+    13:17:58.985tipp Abholen 543,1709
+FEHLT  mehrere Runden 1
+FEHLT  Bild erkannt
+OK     KAUFEN nie gedrückt
+OK     Preis nie gedrückt
+OK     OK im Angebot nicht gedrückt
+FEHLT  trifft genau 3
+OK     tippt nicht auf dem Startbildschirm
+31_start pid 4105 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+FEHLT  macht im Spiel weiter
+  Speicher ['95783']
+  Prozessor 4105 u0_a192      20   0  30G 212M 137M S 17.8   8.5   0:35.50 app.klar.klicker
+ 7473 root         20   0  85M 1.7M 1.4M R  0.0   0.0   0:00.00 grep klicker
+ 7442 root         20   0  10G 3.2M 2.5M S  0.0   0.1   0:00.00 sh -c top -b -n1 | grep klicker
+32_quer pid 4105 app.klar.testspiel/.Main t12}
+FEHLT  auch im Querformat 0 ['12-26 13:19:34.038 D/SPIEL   ( 7206): daneben 1271,365', '12-26 13:19:35.564 D/SPIEL   ( 7206): daneben 1350,365', '12-26 13:19:37.120 D/SPIEL   ( 7206): daneben 1446,365']
 --- seite
-40_spielseite pid 4077 app.klar.klicker/.Main t8}
-41_unten pid 4077 app.klar.klicker/.Main t8}
-  Texte ['Zurück', 'Goldtal', 'Mehr', '2', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
-FEHLT  Knöpfe in der Liste
-NICHT GEFUNDEN Symbol
-42_knopf pid 4077 app.klar.klicker/.Main t8}
-  Texte ['Zurück', 'Goldtal', 'Mehr', '2', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
-NICHT GEFUNDEN Auch bei
-43_sperre pid 4077 app.klar.klicker/.Main t8}
+40_spielseite pid 4105 app.klar.klicker/.Main t8}
+41_unten pid 4105 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '22', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Symbol 1', 'Symbol 1', 'Erkennt das Bild  ·  20 Mal', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
+OK     Knöpfe in der Liste
+42_knopf pid 4105 app.klar.klicker/.Main t8}
+  Texte ['Symbol 1', 'Erkennt das Bild  ·  20 Mal', 'Umbenennen', 'Dauer-Tippen', 'Tippt ununterbrochen, solange nichts anderes da ist', 'Pause danach', 'Keine', 'Genauigkeit', 'Normal', 'Auch bei „Kaufen“ drücken', 'Nur für Spielgeld. Echte Preise bleiben immer gesperrt', 'Ausschalten', 'Vergessen']
+43_sperre pid 4105 app.klar.klicker/.Main t8}
 --- dauertipp
-NICHT GEFUNDEN Symbol
-NICHT GEFUNDEN Dauer-Tippen
-44_dauer pid 4077 app.klar.klicker/.Main t8}
-FEHLT  Dauer eingestellt
-11_tafel pid 4077 app.klar.testspiel/.Main t13}
-12-26 13:08:02.545 D/klar    ( 4077): Tafel 132,744 936 x 972
-45_dauer_a pid 4077 app.klar.testspiel/.Main t13}
-45_dauer_b pid 4077 app.klar.testspiel/.Main t13}
-45_dauer_c pid 4077 app.klar.testspiel/.Main t13}
+44_dauer pid 4105 app.klar.klicker/.Main t8}
+OK     Dauer eingestellt
+11_tafel pid 4105 app.klar.testspiel/.Main t13}
+12-26 13:21:12.397 D/klar    ( 4105): Tafel 132,744 936 x 972
+45_dauer_a pid 4105 app.klar.testspiel/.Main t13}
+45_dauer_b pid 4105 app.klar.testspiel/.Main t13}
+45_dauer_c pid 4105 app.klar.testspiel/.Main t13}
   Treffer ['ABHOLEN'] daneben 0
-FEHLER dauertipp TypeError("L() got an unexpected keyword argument 'sep'")
+  Ablauf 
+    13:21:10.099Blase 993,951 
+    13:21:12.397Tafel 132,744 936 x 972 
+    13:21:14.472Leser bereit 
+    13:21:18.262tipp Abholen 543,1709
+FEHLT  Dauer-Tippen drückt das Symbol
+FEHLT  Knöpfe haben Vorrang
+OK     auch hier nichts Verbotenes
+Fehler im Dienst: []
 --- zufall
 ZUFALLSTEST 1 fertig
