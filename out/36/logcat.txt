@@ -1,8 +1,11 @@
-12-26 14:30:42.098  2608  2608 E klar    : Leser neu gestartet
-12-26 14:30:49.157  2608  5452 D klar    : Leser bereit
-12-26 14:30:51.504  2608  5995 D klar    : tipp ABHOLEN 543,1709
-12-26 14:30:54.516  2608  5995 D klar    : tipp Symbol 2 809,1061
-12-26 14:30:57.247  2608  5995 D klar    : tipp WEITER 542,1413
-12-26 14:31:08.695  2608  5995 D klar    : tipp ABHOLEN 543,1709
-12-26 14:31:11.053  2608  5995 D klar    : tipp Symbol 2 541,1444
-12-26 14:31:13.424  2608  5995 D klar    : tipp WEITER 542,1413
+12-26 14:41:04.298  2520  2520 E klar    : Leser neu gestartet
+12-26 14:41:08.860  2520  5249 D klar    : Leser bereit
+12-26 14:41:09.990  2520  6624 E klar    : Leser antwortet nicht, Neustart 2
+12-26 14:41:10.349  2520  2520 E klar    : Leser neu gestartet
+12-26 14:41:16.111  2520  5249 D klar    : Leser bereit
+12-26 14:41:18.168  2520  6624 D klar    : tipp WEITER 543,1413
+12-26 14:41:28.141  2520  6624 D klar    : tipp ABHOLEN 543,1709
+12-26 14:41:30.049  2520  6624 D klar    : tipp Symbol 2 809,1061
+12-26 14:41:32.167  2520  6624 D klar    : tipp WEITER 542,1413
+12-26 14:41:42.496  2520  6624 D klar    : tipp ABHOLEN 543,1709
+12-26 14:41:44.566  2520  6624 D klar    : tipp Symbol 2 541,1444
