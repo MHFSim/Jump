@@ -3,160 +3,71 @@ Success
 install KlarTestspiel.apk Performing Streamed Install
 Success
 --- seiten
-01_start pid 4094 app.klar.klicker/.Main t8}
+01_start pid 3987 app.klar.klicker/.Main t8}
   Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen, einmal vormachen, auf Start tippen. Wörter wie „Abholen“ erkennt er von selbst.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
 OK     Anleitung zum Einschalten
-02_grau pid 4094 app.klar.klicker/.Main t8}
-03_woerter pid 4094 app.klar.klicker/.Main t8}
+02_grau pid 3987 app.klar.klicker/.Main t8}
+03_woerter pid 3987 app.klar.klicker/.Main t8}
   Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Zum Fortfahren tippen', 'Überspringen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-04_mehr pid 4094 app.klar.klicker/.Main t8}
+04_mehr pid 3987 app.klar.klicker/.Main t8}
   Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'Gut zu wissen', 'Kauf-Sperre', 'Preise und den Play Store rührt er nie an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe.', 'Bank-Apps', 'Manche starten nicht, solange eine Bedienungshilfe an ist. Dann hier kurz ausschalten.', 'Aussehen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-05_mehr_unten pid 4094 app.klar.klicker/.Main t8}
-06_auswahl pid 4094 app.klar.klicker/.Main t8}
+05_mehr_unten pid 3987 app.klar.klicker/.Main t8}
+06_auswahl pid 3987 app.klar.klicker/.Main t8}
   Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
 OK     Spiel erkannt
-07_spielseite pid 4094 app.klar.klicker/.Main t8}
+07_spielseite pid 3987 app.klar.klicker/.Main t8}
   Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
 OK     Seite leer
-08_liste pid 4094 app.klar.klicker/.Main t8}
+08_liste pid 3987 app.klar.klicker/.Main t8}
 Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
      Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
-[com.google.android.apps.nexusl
-09_an pid 4094 app.klar.klicker/.Main t8}
-OK     Blase erscheint 12-26 14:09:09.634 D/klar    ( 4094): Blase 993,951
-OK     Leser bereit ['12-26 14:09:19.926 D/klar    ( 4094): Leser bereit']
-10_spiel pid 4094 app.klar.testspiel/.Main t9}
+[com.google.android.apps.wellbe
+09_an pid 3987 app.klar.klicker/.Main t8}
+OK     Blase erscheint 12-26 14:27:26.251 D/klar    ( 3987): Blase 993,951
+OK     Leser bereit ['12-26 14:27:31.311 D/klar    ( 3987): Leser bereit']
+10_spiel pid 3987 app.klar.testspiel/.Main t9}
 ---Blase [993, 951]
 --- <lambda>
-11_tafel pid 4094 app.klar.testspiel/.Main t10}
-12-26 14:09:25.771 D/klar    ( 4094): Tafel 132,744 936 x 972
-12_vormachen pid 4094 app.klar.testspiel/.Main t10}
+11_tafel pid 3987 app.klar.testspiel/.Main t10}
+12-26 14:27:36.930 D/klar    ( 3987): Tafel 132,744 936 x 972
+12_vormachen pid 3987 app.klar.testspiel/.Main t10}
 Leiste [45, 132, 990]
 tippe ABHOLEN [540, 1702]
-OK     gelernt ABHOLEN 12-26 14:09:34.878 D/klar    ( 4094): gelernt ABHOLEN art 0 neu
+OK     gelernt ABHOLEN 12-26 14:27:43.226 D/klar    ( 3987): gelernt ABHOLEN art 0 neu
 OK     Spiel hat den Tipper bekommen ABHOLEN
-13_gelernt0 pid 4094 app.klar.testspiel/.Main t10}
+13_gelernt0 pid 3987 app.klar.testspiel/.Main t10}
 tippe \* [237, 808]
-OK     gelernt \* 12-26 14:09:38.727 D/klar    ( 4094): gelernt Symbol 2 art 1 neu
+OK     gelernt \* 12-26 14:27:46.098 D/klar    ( 3987): gelernt Symbol 2 art 1 neu
 OK     Spiel hat den Tipper bekommen \*
-13_gelernt1 pid 4094 app.klar.testspiel/.Main t10}
+13_gelernt1 pid 3987 app.klar.testspiel/.Main t10}
 tippe WEITER [540, 1404]
-OK     gelernt WEITER 12-26 14:09:42.710 D/klar    ( 4094): gelernt WEITER art 0 neu
+OK     gelernt WEITER 12-26 14:27:49.069 D/klar    ( 3987): gelernt WEITER art 0 neu
 OK     Spiel hat den Tipper bekommen WEITER
-13_gelernt2 pid 4094 app.klar.testspiel/.Main t10}
-14_fertig pid 4094 app.klar.testspiel/.Main t10}
---- <lambda>
-11_tafel pid 4094 app.klar.testspiel/.Main t11}
-12-26 14:10:05.810 D/klar    ( 4094): Tafel 132,744 936 x 972
-30_lauf_a pid 4094 app.klar.testspiel/.Main t11}
-30_lauf_b pid 4094 app.klar.testspiel/.Main t11}
-30_lauf_c pid 4094 app.klar.testspiel/.Main t11}
-  Treffer ['ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER'] daneben 0
+13_gelernt2 pid 3987 app.klar.testspiel/.Main t10}
+14_fertig pid 3987 app.klar.testspiel/.Main t10}
+--- haenger
+11_tafel pid 3987 app.klar.testspiel/.Main t11}
+12-26 14:28:10.968 D/klar    ( 3987): Tafel 132,744 936 x 972
+80_vor_a pid 3987 app.klar.testspiel/.Main t11}
+80_vor_b pid 3987 app.klar.testspiel/.Main t11}
+80_vor_c pid 3987 app.klar.testspiel/.Main t11}
+  Treffer ['ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER'] daneben 0
   Ablauf 
-    14:10:05.810Tafel 132,744 936 x 972 
-    14:10:10.803tipp ABHOLEN 543,1709 
-    14:10:14.097tipp Symbol 2 236,807 
-    14:10:16.448tipp WEITER 542,1413 
-    14:10:26.847tipp ABHOLEN 543,1709 
-    14:10:29.057tipp Symbol 2 809,1061 
-    14:10:31.040tipp WEITER 542,1413 
-    14:10:41.900tipp ABHOLEN 543,1709 
-    14:10:43.690tipp Symbol 2 541,1444 
-    14:10:45.653tipp WEITER 542,1413 
-    14:10:56.334tipp ABHOLEN 543,1709 
-    14:10:58.031tipp Symbol 2 236,807 
-    14:10:59.642tipp WEITER 542,1413 
-    14:11:10.585tipp ABHOLEN 543,1709 
-    14:11:12.621tipp Symbol 2 809,1061 
-    14:11:14.513tipp WEITER 542,1413
-OK     mehrere Runden 15
-OK     Bild erkannt
-OK     KAUFEN nie gedrückt
-OK     Preis nie gedrückt
-OK     OK im Angebot nicht gedrückt
-OK     ruht nicht fälschlich
-OK     trifft genau 0
-OK     tippt nicht auf dem Startbildschirm
-31_start pid 4094 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-OK     macht im Spiel weiter
-  Speicher ['109699']
-  Prozessor 4094 u0_a192      16  -4  30G 215M 137M S 37.0   8.6   0:33.83 app.klar.klicker
- 7216 root         20   0  10G 3.5M 2.8M S  0.0   0.1   0:00.00 grep klicker
- 7213 root         20   0  10G 3.2M 2.6M S  0.0   0.1   0:00.00 sh -c top -b -n1 | grep klicker
-32_quer pid 4094 app.klar.testspiel/.Main t11}
-OK     auch im Querformat ['ffer ABHOLEN', '): treffer *', 'effer WEITER'] []
---- lang
-11_tafel pid 4094 app.klar.testspiel/.Main t12}
-12-26 14:12:37.070 D/klar    ( 4094): Tafel 132,744 936 x 972
-70_lang_a pid 4094 app.klar.testspiel/.Main t12}
-70_lang_b pid 4094 app.klar.testspiel/.Main t12}
-70_lang_c pid 4094 app.klar.testspiel/.Main t12}
-  Treffer ['ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*'] daneben 0
-  Ablauf 
-    14:12:35.296Blase 993,951 
-    14:12:37.070Tafel 132,744 936 x 972 
-    14:12:42.610tipp ABHOLEN 543,1709 
-    14:12:44.681tipp Symbol 2 236,807 
-    14:12:46.594tipp WEITER 542,1413 
-    14:12:57.386tipp ABHOLEN 543,1709 
-    14:12:59.156tipp Symbol 2 809,1061 
-    14:13:03.539tipp WEITER 542,1413 
-    14:13:14.067tipp ABHOLEN 543,1709 
-    14:13:15.927tipp Symbol 2 541,1444 
-    14:13:17.492tipp WEITER 542,1413 
-    14:13:28.298tipp ABHOLEN 543,1709 
-    14:13:30.518tipp Symbol 2 236,807 
-    14:13:32.426tipp WEITER 542,1413 
-    14:13:43.213tipp ABHOLEN 543,1709 
-    14:13:45.111tipp Symbol 2 809,1061 
-    14:13:46.974tipp WEITER 542,1413 
-    14:13:57.355tipp ABHOLEN 543,1709 
-    14:13:59.441tipp Symbol 2 541,1444 
-    14:14:01.472tipp WEITER 542,1413 
-    14:14:12.318tipp ABHOLEN 543,1709 
-    14:14:14.541tipp Symbol 2 236,807 
-    14:14:16.709tipp WEITER 542,1413 
-    14:14:27.464tipp ABHOLEN 543,1709 
-    14:14:29.250tipp Symbol 2 809,1061 
-    14:14:31.019tipp WEITER 542,1413 
-    14:14:41.322tipp ABHOLEN 543,1709 
-    14:14:43.374tipp Symbol 2 541,1444 
-    14:14:45.161tipp WEITER 542,1413 
-    14:14:56.087tipp ABHOLEN 540,1709 
-    14:14:58.079tipp Symbol 2 236,807 
-    14:14:59.742tipp WEITER 542,1413 
-    14:15:10.620tipp ABHOLEN 543,1709 
-    14:15:13.452tipp Symbol 2 809,1061 
-    14:15:15.467tipp WEITER 542,1413 
-    14:15:25.774tipp ABHOLEN 543,1709 
-    14:15:28.297tipp Symbol 2 541,1444 
-    14:15:30.281tipp WEITER 542,1413 
-    14:15:41.155tipp ABHOLEN 543,1709 
-    14:15:43.186tipp Symbol 2 236,807 
-    14:15:45.045tipp WEITER 542,1413 
-    14:15:56.112tipp ABHOLEN 543,1709 
-    14:15:57.930tipp Symbol 2 809,1061 
-    14:15:59.502tipp WEITER 542,1413 
-    14:16:10.453tipp ABHOLEN 543,1709 
-    14:16:12.629tipp Symbol 2 541,1444 
-    14:16:14.569tipp WEITER 542,1413 
-    14:16:25.130tipp ABHOLEN 543,1709 
-    14:16:27.173tipp Symbol 2 236,807 
-    14:16:28.865tipp WEITER 542,1413 
-    14:16:39.490tipp ABHOLEN 543,1709 
-    14:16:41.231tipp Symbol 2 809,1061 
-    14:16:43.129tipp WEITER 542,1413 
-    14:16:53.040tipp ABHOLEN 543,1709 
-    14:16:55.141tipp Symbol 2 541,1444 
-    14:16:56.921tipp WEITER 542,1413 
-    14:17:08.409tipp ABHOLEN 543,1709 
-    14:17:10.261tipp Symbol 2 236,807 
-    14:17:12.470tipp WEITER 542,1413 
-    14:17:22.619tipp ABHOLEN 543,1709
-OK     10 Minuten durchgehalten 41 daneben 0
-OK     10 Minuten nichts Verbotenes
-  veraltet 0 ruht 0
-  Leser []
-  Speicher ['98684']
-  längste Pause 12.0 s
-Fehler im Dienst: []
+    14:28:08.704Blase 993,951 
+    14:28:10.968Tafel 132,744 936 x 972 
+    14:28:15.538tipp ABHOLEN 543,1709 
+    14:28:17.096tipp Symbol 2 236,807 
+    14:28:18.807tipp WEITER 542,1413 
+    14:28:29.553tipp ABHOLEN 543,1709 
+    14:28:31.298tipp Symbol 2 809,1061 
+    14:28:33.317tipp WEITER 542,1413
+  Webansicht ['6706']
+OK     Prozess gefunden
+OK     Einfrieren bemerkt
+   ['14:28:40.0482-26 14:28:40.048 E/klar    ( 3987): Leser antwortet nicht, Neustart 1']
+FEHLT  tippt danach weiter 0
+   ['14:29:15.50212-26 14:29:15.502 E/klar    ( 3987): Leser neu gestartet', '14:29:20.45912-26 14:29:20.459 D/klar    ( 3987): Leser bereit']
+OK     nach Absturz tippt er weiter 9
+OK     App läuft noch
+81_nach pid 3987 app.klar.testspiel/.Main t11}
+Fehler im Dienst: ['--------- beginning of main', '12-26 14:29:15.502  3987  3987 E klar    : Leser neu gestartet']
