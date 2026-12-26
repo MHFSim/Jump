@@ -67,7 +67,7 @@ def foto():
     if 'einkauf' not in sh('dumpsys activity activities | grep -m1 topResumedActivity'): key(4,2); auf(E)
     else: key(4,2)
 def kategorien():
-    auf(E,2); sw(540,1700,540,1200,400,w=1.5); shot('50_kategorien',.5); texts(); tap('Milch, K',False,w=2); shot('51_offen',.5); sw(540,1700,540,1100,400); tap('Parmesan',w=2); ok('aus Kategorie',warte(lambda: d('k:parmesan').get('o'),6)); shot('52_haken',.3)
+    auf(E,2); sw(540,1700,540,1200,400,w=1.5); shot('50_kategorien',.5); texts(); tap('Milch, K',False,w=2); shot('51_offen',.5); sw(540,1700,540,1100,400); tap('Hafermilch',False,w=2); ok('aus Kategorie',warte(lambda: d('k:hafermilch').get('o'),6)); shot('52_haken',.3)
     sh(f'dumpsys gfxinfo {E} reset'); [sw(540,1800,540,600,180,w=.35) for _ in range(5)]; [sw(540,700,540,1900,180,w=.35) for _ in range(6)]; L('  Scrollen',re.findall(r'(Total frames[^\n]*|Janky frames:[^\n]*|50th[^\n]*|90th[^\n]*)',sh(f'dumpsys gfxinfo {E}'))); shot('53_oben',.8)
 def offline():
     S.aus(); such('Honig'); key(66,2); zu(); shot('60_offline',1); ok('offline sofort sichtbar',da('Honig')); ok('Server weiß nichts',not d('k:honig')); sh(f'am force-stop {E}'); auf(E,9); ok('nach Neustart noch da',da('Honig')); time.sleep(4); shot('61_grau',.3); S.an(); ok('nachgereicht',warte(lambda: d('k:honig').get('o'),45)); time.sleep(3); shot('62_wieder',.3)
