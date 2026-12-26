@@ -1,0 +1,28 @@
+name: klick
+on: { push: { branches: [klick-test], paths-ignore: ['out/**'] } }
+permissions: { contents: write }
+concurrency: { group: klick, cancel-in-progress: true }
+jobs:
+  t:
+    strategy: { fail-fast: false, matrix: { api: [34, 36] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: timeout 1700 python3 t.py ${{ matrix.api }} || true
+      - if: always()
+        run: |
+          pip install -q pillow; python3 -c "import glob;from PIL import Image;import os;[(Image.open(f).convert('RGB').resize((540,int(Image.open(f).height*540/Image.open(f).width))).save(f[:-3]+'jpg',quality=85),os.remove(f)) for f in glob.glob('out/*/*.png') if os.path.getsize(f)]"
+          git config user.name klick-test; git config user.email noreply@github.com
+          git add -A out/${{ matrix.api }}; git commit -qm "Testergebnis ${{ matrix.api }}"; for i in 1 2 3 4 5 6; do git pull -q --rebase origin klick-test && git push origin HEAD:klick-test && break; sleep 5; done

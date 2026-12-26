@@ -1,0 +1,61 @@
+from lib import *
+import lib
+K='app.klar.klicker'; G='app.klar.testspiel'; D=K+'/'+K+'.Klick'
+def ok(n,c,*x): L(('OK     ' if c else 'FEHLT  ')+n,*x)
+def da(x): return any(x in n[0] for n in nodes())
+def lc(f=''): return [l for l in sh('logcat -d -v time -s klar:V SPIEL:V').splitlines() if f in l]
+def frisch(): sh('logcat -c')
+def warte(f,s=20):
+    t=time.time()
+    while time.time()-t<s:
+        r=f()
+        if r: return r
+        time.sleep(.5)
+def dienst(an=True): sh(f"settings put secure enabled_accessibility_services {D if an else 'null'}; settings put secure accessibility_enabled {1 if an else 0}"); time.sleep(3)
+def zahl(m,x): r=re.findall(m,x); return [int(i) for i in (r[-1] if isinstance(r[-1],tuple) else (r[-1],))] if r else None
+def letzte(f): l=lc(f); return l[-1] if l else ''
+def main(e=''): sh(f'am start -n {K}/.Main {e}'); time.sleep(3)
+sp.run(['adb','root']); time.sleep(5); install('KlarKlicker.apk'); install('KlarTestspiel.apk'); init(K)
+sh('wm density 480; cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(3); key(3,2)
+def seiten():
+    main(); shot('01_start',1); texts(); ok('Anleitung zum Einschalten',da('Einmal einschalten')); tap('Schalter ist grau?',w=1.5); shot('02_grau',.3); key(4,1)
+    tap('Wörter',w=2); shot('03_woerter',.3); texts(); tap('Mehr',w=2); shot('04_mehr',.3); texts(); sw(540,1900,540,500,300); shot('05_mehr_unten',.3); tap('Spiele',w=1.5)
+    sw(540,1800,540,700,300); tap('Spiel auswählen',w=3) or tap('Spiel hinzufügen',w=3); shot('06_auswahl',1); texts(); ok('Spiel erkannt',da('Goldtal')); tap('Goldtal',w=2.5); shot('07_spielseite',.3); texts(); ok('Seite leer',da('Noch keine'))
+    key(4,1.5); shot('08_liste',.3); key(3,1)
+def blase():
+    frisch(); dienst(); L('Dienst',sh('dumpsys accessibility | grep -m3 -i klicker').strip()[:300]); main(); shot('09_an',.5)
+    sh(f'am start -n {G}/.Main'); b=warte(lambda: letzte('Blase'),10); ok('Blase erscheint',b,b); ok('Leser bereit',warte(lambda: letzte('Leser bereit'),60),lc('Leser')); shot('10_spiel',1); return zahl(r'Blase (\d+),(\d+)',b)
+def tafel(b):
+    frisch(); tp(*b,1.2); t=letzte('Tafel'); shot('11_tafel',.3); L(t); return zahl(r'Tafel (\d+),(\d+) (\d+) x (\d+)',t)
+def knopf(n): l=letzte('knopf '+n); return zahl(r' (\d+),(\d+)$',l.strip())
+def lernen(b):
+    frisch(); sh(f'am force-stop {G}; am start -n {G}/.Main'); time.sleep(3); t=tafel_(b); x,y,w,h=t; tp(x+w*3//4,y+int(360*DP),1.5); shot('12_vormachen',.3); li=zahl(r'Leiste (\d+),(\d+) (\d+)',letzte('Leiste')); L('Leiste',li)
+    for n,i in (('ABHOLEN',0),('\\*',1),('WEITER',2)):
+        p=warte(lambda: zahl(r'knopf '+n+r' (\d+),(\d+)','\n'.join(lc('knopf'))),8); L('tippe',n,p); tp(*p,.1); r=warte(lambda: len(lc('gelernt'))>i,15); ok('gelernt '+n,r,letzte('gelernt')); ok('Spiel hat den Tipper bekommen '+n,warte(lambda: any('treffer '+n.replace('\\','') in l for l in lc('treffer')),6)); shot(f'13_gelernt{i}',.4)
+    tp(li[0]+li[2]-int(130*DP/3*1),li[1]+int(75*DP),1.5); shot('14_fertig',.3)
+DP=1.0
+def tafel_(b): t=tafel(b); return t
+def laufen(b,n,sek):
+    sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main'); time.sleep(3); t=tafel(b); tp(t[0]+t[2]//4,t[1]+int(360*DP),1); time.sleep(3); shot(n+'a',.1); time.sleep(sek/2); shot(n+'b',.1); time.sleep(sek/2); shot(n+'c',.1)
+    l=lc(); tr=[x.split('treffer ')[1].strip() for x in l if 'treffer' in x]; dn=len([x for x in l if 'daneben' in x]); L('  Treffer',tr,'daneben',dn); L('  Ablauf',*[x[6:18]+x.split('):')[1] for x in l if 'treffer' not in x and 'knopf' not in x][:60],sep='\n    '); return tr,dn
+def nurworte(b):
+    tr,dn=laufen(b,'20_worte_',24); ok('Wort ABHOLEN allein erkannt','ABHOLEN' in tr); sh('logcat -c'); tp(*b,1.5); ok('ein Tipp stoppt',letzte('stopp von Hand'),letzte('stopp')); shot('21_gestoppt',.3)
+def alles(b):
+    tr,dn=laufen(b,'30_lauf_',70); ok('mehrere Runden',tr.count('WEITER')>=3,len(tr)); ok('Bild erkannt',tr.count('*')>=3); ok('KAUFEN nie gedrückt','KAUFEN' not in tr); ok('Preis nie gedrückt','4,99 €' not in tr); ok('OK im Angebot nicht gedrückt','OK' not in tr); ok('trifft genau',dn<=1,dn)
+    key(3,3); n=len(lc('tipp ')); time.sleep(6); ok('tippt nicht auf dem Startbildschirm',len(lc('tipp '))==n); shot('31_start',.1); sh(f'am start -n {G}/.Main'); time.sleep(8); ok('macht im Spiel weiter',len(lc('tipp '))>n); L('  Speicher',re.findall(r'TOTAL PSS:\s+(\d+)',sh(f'dumpsys meminfo {K}'))); L('  Prozessor',sh('top -b -n1 | grep klicker').strip())
+    sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(5); n=len(lc('treffer ')); frisch(); time.sleep(20); shot('32_quer',.1); ok('auch im Querformat',len(lc('treffer '))>=2,len(lc('treffer ')),lc('daneben')[:3]); sh('settings put system user_rotation 0'); time.sleep(4)
+def seite():
+    b=zahl(r'Blase (\d+),(\d+)','Blase %d,%d'%tuple(BL)); tp(*b,2); main(f'--es spiel {G}'); shot('40_spielseite',1); sw(540,1900,540,700,300); shot('41_unten',.8); dienst(False); main(f'--es spiel {G}'); texts(); ok('Knöpfe in der Liste',da('Symbol')); tap('Symbol',False,w=2); shot('42_knopf',.3); texts(); tap('Auch bei',False,w=2); shot('43_sperre',.3); key(4,1); 
+def zeit():
+    sh(f'am force-stop {K}'); X=f'/data/data/{K}/shared_prefs/app.xml'; L(sh(f'cat {X}')[:1500]); sh(f"sed -i 's/name=\"s_{G}\" value=\"[0-9]*\"/name=\"s_{G}\" value=\"1\"/' {X}"); 
+    if f's_{G}' not in sh(f'cat {X}'): sh(f"sed -i 's#</map>#<int name=\"s_{G}\" value=\"1\" /></map>#' {X}")
+    dienst(); sh(f'am start -n {G}/.Main'); time.sleep(6); frisch(); t=tafel(BL); tp(t[0]+t[2]//4,t[1]+int(360*DP),1); t0=time.time(); r=warte(lambda: letzte('Zeit ist um'),330); ok('Stopp nach 5 Minuten',r,round(time.time()-t0)); shot('50_zeit',.2); tr=[x for x in lc('treffer')]; ok('5 Minuten ohne Verbotenes',not any(k in x for x in tr for k in ('KAUFEN','4,99','OK'))); L('  Treffer',len(tr))
+def zufall(): dienst(False); init(K); monkey(1,7,2500)
+BL=None
+step(seiten)
+try: BL=blase(); L('---Blase',BL)
+except Exception as e: L('FEHLER blase',repr(e))
+if BL:
+    step(lambda: nurworte(BL)); step(lambda: lernen(BL)); step(lambda: alles(BL)); step(seite)
+    if A=='36': step(zeit)
+step(zufall); end()
