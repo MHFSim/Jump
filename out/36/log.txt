@@ -3,68 +3,121 @@ Success
 install KlarTestspiel.apk Performing Streamed Install
 Success
 --- seiten
-01_start pid 2814 app.klar.klicker/.Main t7}
-  Texte []
-FEHLT  Anleitung zum Einschalten
-02_grau pid 2814 app.klar.klicker/.Main t7}
-03_woerter pid 2814 app.klar.klicker/.Main t7}
+01_start pid 2510 app.klar.klicker/.Main t7}
+  Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen, einmal vormachen, auf Start tippen. Wörter wie „Abholen“ erkennt er von selbst.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+OK     Anleitung zum Einschalten
+02_grau pid 2510 app.klar.klicker/.Main t7}
+03_woerter pid 2510 app.klar.klicker/.Main t7}
   Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Zum Fortfahren tippen', 'Überspringen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-04_mehr pid 2814 app.klar.klicker/.Main t7}
+04_mehr pid 2510 app.klar.klicker/.Main t7}
   Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'Gut zu wissen', 'Kauf-Sperre', 'Preise und den Play Store rührt er nie an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe.', 'Bank-Apps', 'Manche starten nicht, solange eine Bedienungshilfe an ist. Dann hier kurz ausschalten.', 'Aussehen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-05_mehr_unten pid 2814 app.klar.klicker/.Main t7}
-06_auswahl pid 2814 app.klar.klicker/.Main t7}
+05_mehr_unten pid 2510 app.klar.klicker/.Main t7}
+06_auswahl pid 2510 app.klar.klicker/.Main t7}
   Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
 OK     Spiel erkannt
-07_spielseite pid 2814 app.klar.klicker/.Main t7}
+07_spielseite pid 2510 app.klar.klicker/.Main t7}
   Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
 OK     Seite leer
-08_liste pid 2814 app.klar.klicker/.Main t7}
+08_liste pid 2510 app.klar.klicker/.Main t7}
 Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
      Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
-[com.google.android.apps.nexusl
-09_an pid 2814 app.klar.klicker/.Main t7}
-OK     Blase erscheint 12-26 12:55:03.873 D/klar    ( 2814): Blase 993,951
-OK     Leser bereit ['12-26 12:55:11.378 D/klar    ( 2814): Leser bereit']
-10_spiel pid 2814 app.klar.testspiel/.Main t8}
+[com.google.android.as][com.goo
+09_an pid 2510 app.klar.klicker/.Main t7}
+OK     Blase erscheint 12-26 13:16:56.307 D/klar    ( 2510): Blase 993,951
+OK     Leser bereit ['12-26 13:17:09.302 D/klar    ( 2510): Leser bereit']
+10_spiel pid 2510 app.klar.testspiel/.Main t8}
 ---Blase [993, 951]
 --- <lambda>
-11_tafel pid 2814 app.klar.testspiel/.Main t9}
-12-26 12:55:18.800 D/klar    ( 2814): Tafel 132,744 936 x 972
-20_worte_a pid 2814 app.klar.testspiel/.Main t9}
-20_worte_b pid 2814 app.klar.testspiel/.Main t9}
-20_worte_c pid 2814 app.klar.testspiel/.Main t9}
+11_tafel pid 2510 app.klar.testspiel/.Main t9}
+12-26 13:17:17.863 D/klar    ( 2510): Tafel 132,744 936 x 972
+20_worte_a pid 2510 app.klar.testspiel/.Main t9}
+20_worte_b pid 2510 app.klar.testspiel/.Main t9}
+20_worte_c pid 2510 app.klar.testspiel/.Main t9}
   Treffer ['ABHOLEN'] daneben 0
-FEHLER <lambda> IndexError('list index out of range')
+  Ablauf 
+    13:17:16.245Blase 993,951 
+    13:17:17.863Tafel 132,744 936 x 972 
+    13:17:26.712tipp Abholen 543,1709
+OK     Wort ABHOLEN allein erkannt
+OK     ein Tipp stoppt 12-26 13:17:52.537 D/klar    ( 2510): stopp von Hand 1
+21_gestoppt pid 2510 app.klar.testspiel/.Main t9}
 --- <lambda>
-11_tafel pid 2814 app.klar.testspiel/.Main t10}
-
-FEHLER <lambda> TypeError('cannot unpack non-iterable NoneType object')
+11_tafel pid 2510 app.klar.testspiel/.Main t10}
+12-26 13:18:14.076 D/klar    ( 2510): Tafel 132,744 936 x 972
+12_vormachen pid 2510 app.klar.testspiel/.Main t10}
+Leiste [45, 132, 990]
+tippe ABHOLEN [540, 1574]
+OK     gelernt ABHOLEN 12-26 13:18:23.963 D/klar    ( 2510): gelernt Symbol 1 art 1 neu
+FEHLT  Spiel hat den Tipper bekommen ABHOLEN
+13_gelernt0 pid 2510 app.klar.testspiel/.Main t10}
+tippe \* None
+FEHLER <lambda> TypeError('Value after * must be an iterable, not NoneType')
 --- <lambda>
-11_tafel pid 2814 app.klar.testspiel/.Main t11}
-12-26 12:56:02.285 D/klar    ( 2814): Tafel 132,744 936 x 972
-30_lauf_a pid 2814 app.klar.testspiel/.Main t11}
-30_lauf_b pid 2814 app.klar.testspiel/.Main t11}
-30_lauf_c pid 2814 app.klar.testspiel/.Main t11}
-  Treffer ['ABHOLEN'] daneben 0
-FEHLER <lambda> IndexError('list index out of range')
+11_tafel pid 2510 app.klar.testspiel/.Main t11}
+12-26 13:19:00.457 D/klar    ( 2510): Tafel 132,744 936 x 972
+30_lauf_a pid 2510 app.klar.testspiel/.Main t11}
+30_lauf_b pid 2510 app.klar.testspiel/.Main t11}
+30_lauf_c pid 2510 app.klar.testspiel/.Main t11}
+  Treffer ['ABHOLEN'] daneben 3
+  Ablauf 
+    13:18:58.678Blase 993,951 
+    13:19:00.457Tafel 132,744 936 x 972 
+    13:19:05.720daneben 522,1446 
+    13:19:06.023tipp Symbol 1 521,1573 
+    13:19:09.576daneben 522,1446 
+    13:19:09.911tipp Symbol 1 521,1573 
+    13:19:12.597daneben 522,1446 
+    13:19:12.838tipp Symbol 1 521,1573 
+    13:19:15.025ruht k1 
+    13:19:15.264tipp Abholen 543,1709
+FEHLT  mehrere Runden 1
+FEHLT  Bild erkannt
+OK     KAUFEN nie gedrückt
+OK     Preis nie gedrückt
+OK     OK im Angebot nicht gedrückt
+FEHLT  trifft genau 3
+OK     tippt nicht auf dem Startbildschirm
+31_start pid 2510 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+FEHLT  macht im Spiel weiter
+  Speicher ['87158']
+  Prozessor 6747 root         20   0  51M 2.2M 1.8M R  0.0   0.0   0:00.00 grep klicker
+ 6743 root         20   0  10G 3.2M 2.6M S  0.0   0.1   0:00.00 sh -c top -b -n1 | grep klicker
+ 2510 u0_a216      20   0  33G 189M 118M R  0.0   7.6   0:36.29 app.klar.klicker
+32_quer pid 2510 app.klar.testspiel/.Main t11}
+FEHLT  auch im Querformat 0 ['12-26 13:20:45.770 D/SPIEL   ( 6509): daneben 1140,487', '12-26 13:20:47.990 D/SPIEL   ( 6509): daneben 1245,487', '12-26 13:20:50.175 D/SPIEL   ( 6509): daneben 1014,365']
 --- seite
-40_spielseite pid 2814 app.klar.klicker/.Main t7}
-41_unten pid 2814 app.klar.klicker/.Main t7}
-  Texte ['Zurück', 'Goldtal', 'Mehr', '2', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
-FEHLT  Knöpfe in der Liste
-NICHT GEFUNDEN Symbol
-42_knopf pid 2814 app.klar.klicker/.Main t7}
-  Texte ['Zurück', 'Goldtal', 'Mehr', '2', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
-NICHT GEFUNDEN Auch bei
-43_sperre pid 2814 app.klar.klicker/.Main t7}
+40_spielseite pid 2510 app.klar.klicker/.Main t7}
+41_unten pid 2510 app.klar.klicker/.Main t7}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '15', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Symbol 1', 'Symbol 1', 'Erkennt das Bild  ·  13 Mal', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
+OK     Knöpfe in der Liste
+42_knopf pid 2510 app.klar.klicker/.Main t7}
+  Texte ['Symbol 1', 'Erkennt das Bild  ·  13 Mal', 'Umbenennen', 'Dauer-Tippen', 'Tippt ununterbrochen, solange nichts anderes da ist', 'Pause danach', 'Keine', 'Genauigkeit', 'Normal', 'Auch bei „Kaufen“ drücken', 'Nur für Spielgeld. Echte Preise bleiben immer gesperrt', 'Ausschalten', 'Vergessen']
+43_sperre pid 2510 app.klar.klicker/.Main t7}
+--- dauertipp
+44_dauer pid 2510 app.klar.klicker/.Main t7}
+OK     Dauer eingestellt
+11_tafel pid 2510 app.klar.testspiel/.Main t12}
+12-26 13:22:26.754 D/klar    ( 2510): Tafel 132,744 936 x 972
+45_dauer_a pid 2510 app.klar.testspiel/.Main t12}
+45_dauer_b pid 2510 app.klar.testspiel/.Main t12}
+45_dauer_c pid 2510 app.klar.testspiel/.Main t12}
+  Treffer ['ABHOLEN'] daneben 0
+  Ablauf 
+    13:22:24.789Blase 993,951 
+    13:22:26.754Tafel 132,744 936 x 972 
+    13:22:32.030Leser bereit 
+    13:22:36.227tipp Abholen 540,1709
+FEHLT  Dauer-Tippen drückt das Symbol
+FEHLT  Knöpfe haben Vorrang
+OK     auch hier nichts Verbotenes
 --- zeit
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <string name="wallB">1080,2400,0,0,55,0,0|0</string>
     <string name="spiele">app.klar.testspiel</string>
-    <int name="g_app.klar.testspiel" value="2" />
-    <string name="k_app.klar.testspiel">[]</string>
+    <int name="g_app.klar.testspiel" value="15" />
+    <string name="k_app.klar.testspiel">[{&quot;id&quot;:1,&quot;name&quot;:&quot;Symbol 1&quot;,&quot;text&quot;:&quot;&quot;,&quot;art&quot;:1,&quot;x&quot;:0.5,&quot;y&quot;:0.6558333039283752,&quot;an&quot;:true,&quot;dauer&quot;:true,&quot;pause&quot;:0,&quot;genau&quot;:1,&quot;kauf&quot;:false,&quot;next&quot;:0,&quot;zahl&quot;:13,&quot;ox&quot;:51,&quot;oy&quot;:51}]</string>
 </map>
 
-11_tafel pid 6243 app.klar.testspiel/.Main t11}
-12-26 12:57:58.102 D/klar    ( 6243): Tafel 132,744 936 x 972
+11_tafel pid 7408 app.klar.testspiel/.Main t12}
+12-26 13:23:16.479 D/klar    ( 7408): Tafel 132,744 936 x 972
