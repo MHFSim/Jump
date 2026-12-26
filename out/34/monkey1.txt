@@ -1,0 +1,19 @@
+ Touch (ACTION_DOWN): 0:(470.0,1259.0)
+:Sending Touch (ACTION_UP): 0:(521.7217,1249.3809)
+:Sending Touch (ACTION_DOWN): 0:(139.0,1978.0)
+:Sending Touch (ACTION_UP): 0:(124.53516,1979.9092)
+:Sending Touch (ACTION_DOWN): 0:(1003.0,1235.0)
+:Sending Touch (ACTION_UP): 0:(904.0039,1162.124)
+:Sending Touch (ACTION_DOWN): 0:(811.0,1641.0)
+:Sending Touch (ACTION_UP): 0:(814.9795,1640.7041)
+:Sending Touch (ACTION_DOWN): 0:(515.0,764.0)
+:Sending Touch (ACTION_UP): 0:(511.50586,764.084)
+:Sending Touch (ACTION_DOWN): 0:(336.0,774.0)
+:Sending Touch (ACTION_UP): 0:(414.833,772.7871)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,-5.0)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-5.0)
+Events injected: 2000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=1 pointers=0 trackballs=0 flips=2 rotations=0
+## Network stats: elapsed time=77326ms (0ms mobile, 0ms wifi, 77326ms not connected)
+// Monkey finished
