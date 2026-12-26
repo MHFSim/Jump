@@ -1,0 +1,150 @@
+12-26 12:56:11.112  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:11.112  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:11.112  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:11.112  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:11.112  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:11.112  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:11.112  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:11.112  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:11.112  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:12.676  4189  6259 E klar    : runde
+12-26 12:56:12.676  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:12.676  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:12.676  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:12.676  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:12.676  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:12.676  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:12.676  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:12.676  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:12.676  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:12.676  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:14.163  4189  6259 E klar    : runde
+12-26 12:56:14.163  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:14.163  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:14.163  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:14.163  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:14.163  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:14.163  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:14.163  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:14.163  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:14.163  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:14.163  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:15.670  4189  6259 E klar    : runde
+12-26 12:56:15.670  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:15.670  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:15.670  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:15.670  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:15.670  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:15.670  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:15.670  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:15.670  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:15.670  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:15.670  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:17.183  4189  6259 E klar    : runde
+12-26 12:56:17.183  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:17.183  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:17.183  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:17.183  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:17.183  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:17.183  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:17.183  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:17.183  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:17.183  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:17.183  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:18.656  4189  6259 E klar    : runde
+12-26 12:56:18.656  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:18.656  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:18.656  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:18.656  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:18.656  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:18.656  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:18.656  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:18.656  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:18.656  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:18.656  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:20.167  4189  6259 E klar    : runde
+12-26 12:56:20.167  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:20.167  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:20.167  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:20.167  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:20.167  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:20.167  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:20.167  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:20.167  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:20.167  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:20.167  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:21.693  4189  6259 E klar    : runde
+12-26 12:56:21.693  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:21.693  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:21.693  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:21.693  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:21.693  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:21.693  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:21.693  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:21.693  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:21.693  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:21.693  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:23.172  4189  6259 E klar    : runde
+12-26 12:56:23.172  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:23.172  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:23.172  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:23.172  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:23.172  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:23.172  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:23.172  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:23.172  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:23.172  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:23.172  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:24.646  4189  6259 E klar    : runde
+12-26 12:56:24.646  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:24.646  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:24.646  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:24.646  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:24.646  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:24.646  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:24.646  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:24.646  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:24.646  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:24.646  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:26.313  4189  6259 E klar    : runde
+12-26 12:56:26.313  4189  6259 E klar    : java.util.NoSuchElementException
+12-26 12:56:26.313  4189  6259 E klar    : 	at app.klar.klicker.Klick.ziel(Klick.kt:166)
+12-26 12:56:26.313  4189  6259 E klar    : 	at app.klar.klicker.Klick.schritt(Klick.kt:89)
+12-26 12:56:26.313  4189  6259 E klar    : 	at app.klar.klicker.Klick.access$schritt(Klick.kt:16)
+12-26 12:56:26.313  4189  6259 E klar    : 	at app.klar.klicker.Klick$runde$1.run(Klick.kt:73)
+12-26 12:56:26.313  4189  6259 E klar    : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 12:56:26.313  4189  6259 E klar    : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 12:56:26.313  4189  6259 E klar    : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 12:56:26.313  4189  6259 E klar    : 	at android.os.Looper.loop(Looper.java:294)
+12-26 12:56:26.313  4189  6259 E klar    : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 12:56:26.460  4189  4189 D klar    : stopp von Hand 1
+12-26 12:56:41.460  7003  7003 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 12:56:41.468  7003  7003 I AndroidRuntime: Using default boot image
+12-26 12:56:41.468  7003  7003 I AndroidRuntime: Leaving lock profiling enabled
+12-26 12:56:41.571  7003  7003 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 12:56:42.595  7003  7003 D AndroidRuntime: Shutting down VM
+12-26 12:56:43.468  7022  7022 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 12:56:43.471  7022  7022 I AndroidRuntime: Using default boot image
+12-26 12:56:43.471  7022  7022 I AndroidRuntime: Leaving lock profiling enabled
+12-26 12:56:43.526  7022  7022 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 12:56:44.537  7022  7022 D AndroidRuntime: Shutting down VM
+12-26 12:56:45.449  7042  7042 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 12:56:45.451  7042  7042 I AndroidRuntime: Using default boot image
+12-26 12:56:45.451  7042  7042 I AndroidRuntime: Leaving lock profiling enabled
+12-26 12:56:45.508  7042  7042 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 12:56:46.522  7042  7042 D AndroidRuntime: Shutting down VM
+12-26 12:56:48.100  7081  7081 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 12:56:48.103  7081  7081 I AndroidRuntime: Using default boot image
+12-26 12:56:48.103  7081  7081 I AndroidRuntime: Leaving lock profiling enabled
+12-26 12:56:48.158  7081  7081 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 12:56:49.171  7081  7081 D AndroidRuntime: Shutting down VM
+12-26 12:56:50.039  7101  7101 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 12:56:50.041  7101  7101 I AndroidRuntime: Using default boot image
+12-26 12:56:50.041  7101  7101 I AndroidRuntime: Leaving lock profiling enabled
+12-26 12:56:50.091  7101  7101 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 12:56:51.118  7101  7101 D AndroidRuntime: Shutting down VM
+12-26 12:56:56.688  7143  7143 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 12:56:56.690  7143  7143 I AndroidRuntime: Using default boot image
+12-26 12:56:56.690  7143  7143 I AndroidRuntime: Leaving lock profiling enabled
+12-26 12:56:56.745  7143  7143 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-26 12:58:18.762  7143  7143 I AndroidRuntime: VM exiting with result code 0.

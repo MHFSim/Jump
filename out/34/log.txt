@@ -1,0 +1,61 @@
+install KlarKlicker.apk Performing Streamed Install
+Success
+install KlarTestspiel.apk Performing Streamed Install
+Success
+--- seiten
+01_start pid 4189 app.klar.klicker/.Main t8}
+  Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen, einmal vormachen, auf Start tippen. Wörter wie „Abholen“ erkennt er von selbst.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+OK     Anleitung zum Einschalten
+02_grau pid 4189 app.klar.klicker/.Main t8}
+03_woerter pid 4189 app.klar.klicker/.Main t8}
+  Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Zum Fortfahren tippen', 'Überspringen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+04_mehr pid 4189 app.klar.klicker/.Main t8}
+  Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'Gut zu wissen', 'Kauf-Sperre', 'Preise und den Play Store rührt er nie an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe.', 'Bank-Apps', 'Manche starten nicht, solange eine Bedienungshilfe an ist. Dann hier kurz ausschalten.', 'Aussehen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+05_mehr_unten pid 4189 app.klar.klicker/.Main t8}
+06_auswahl pid 4189 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
+OK     Spiel erkannt
+07_spielseite pid 4189 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
+OK     Seite leer
+08_liste pid 4189 app.klar.klicker/.Main t8}
+Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
+     Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
+[com.google.android.contacts][c
+09_an pid 4189 app.klar.klicker/.Main t8}
+OK     Blase erscheint 12-26 12:54:17.458 D/klar    ( 4189): Blase 993,951
+OK     Leser bereit ['12-26 12:54:21.823 D/klar    ( 4189): Leser bereit']
+10_spiel pid 4189 app.klar.testspiel/.Main t9}
+---Blase [993, 951]
+--- <lambda>
+11_tafel pid 4189 app.klar.testspiel/.Main t10}
+12-26 12:54:28.181 D/klar    ( 4189): Tafel 132,744 936 x 972
+20_worte_a pid 4189 app.klar.testspiel/.Main t10}
+20_worte_b pid 4189 app.klar.testspiel/.Main t10}
+20_worte_c pid 4189 app.klar.testspiel/.Main t10}
+  Treffer ['ABHOLEN'] daneben 0
+FEHLER <lambda> IndexError('list index out of range')
+--- <lambda>
+11_tafel pid 4189 app.klar.testspiel/.Main t11}
+
+FEHLER <lambda> TypeError('cannot unpack non-iterable NoneType object')
+--- <lambda>
+11_tafel pid 4189 app.klar.testspiel/.Main t12}
+12-26 12:55:08.984 D/klar    ( 4189): Tafel 132,744 936 x 972
+30_lauf_a pid 4189 app.klar.testspiel/.Main t12}
+30_lauf_b pid 4189 app.klar.testspiel/.Main t12}
+30_lauf_c pid 4189 app.klar.testspiel/.Main t12}
+  Treffer ['ABHOLEN'] daneben 0
+FEHLER <lambda> IndexError('list index out of range')
+--- seite
+40_spielseite pid 4189 app.klar.klicker/.Main t8}
+41_unten pid 4189 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '3', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
+FEHLT  Knöpfe in der Liste
+NICHT GEFUNDEN Symbol
+42_knopf pid 4189 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '3', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
+NICHT GEFUNDEN Auch bei
+43_sperre pid 4189 app.klar.klicker/.Main t8}
+--- zufall
+ZUFALLSTEST 1 fertig
