@@ -1,0 +1,151 @@
+install alt.apk Performing Streamed Install
+Success
+install KlarTestspiel.apk Performing Streamed Install
+Success
+--- seiten
+01_start pid 2667 app.klar.klicker/.Main t7}
+  Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen, einmal vormachen, auf Start tippen. Wörter wie „Abholen“ erkennt er von selbst.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+OK     Anleitung zum Einschalten
+02_grau pid 2667 app.klar.klicker/.Main t7}
+03_woerter pid 2667 app.klar.klicker/.Main t7}
+  Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Zum Fortfahren tippen', 'Überspringen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+04_mehr pid 2667 app.klar.klicker/.Main t7}
+  Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'Gut zu wissen', 'Kauf-Sperre', 'Preise und den Play Store rührt er nie an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe.', 'Bank-Apps', 'Manche starten nicht, solange eine Bedienungshilfe an ist. Dann hier kurz ausschalten.', 'Aussehen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+05_mehr_unten pid 2667 app.klar.klicker/.Main t7}
+06_auswahl pid 2667 app.klar.klicker/.Main t7}
+  Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
+OK     Spiel erkannt
+07_spielseite pid 2667 app.klar.klicker/.Main t7}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen', 'Tempo und Zeit', 'Tempo', 'Ruhig', 'Normal', 'Schnell']
+OK     Seite leer
+08_liste pid 2667 app.klar.klicker/.Main t7}
+Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
+     Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
+[app.klar.klicker][com.google.a
+09_an pid 2667 app.klar.klicker/.Main t7}
+OK     Blase erscheint 12-26 15:20:08.503 D/klar    ( 2667): Blase 993,951
+OK     Leser bereit ['12-26 15:20:16.032 D/klar    ( 2667): Leser bereit']
+10_spiel pid 2667 app.klar.testspiel/.Main t8}
+---Blase [993, 951]
+--- <lambda>
+11_tafel pid 2667 app.klar.testspiel/.Main t9}
+12-26 15:20:22.071 D/klar    ( 2667): Tafel 132,744 936 x 972
+12_vormachen pid 2667 app.klar.testspiel/.Main t9}
+Leiste [45, 132, 990]
+tippe ABHOLEN [540, 1702]
+OK     gelernt ABHOLEN 12-26 15:20:30.758 D/klar    ( 2667): gelernt ABHOLEN art 0 neu
+OK     Spiel hat den Tipper bekommen ABHOLEN
+13_gelernt0 pid 2667 app.klar.testspiel/.Main t9}
+tippe \* [237, 808]
+OK     gelernt \* 12-26 15:20:36.509 D/klar    ( 2667): gelernt Symbol 2 art 1 neu
+OK     Spiel hat den Tipper bekommen \*
+13_gelernt1 pid 2667 app.klar.testspiel/.Main t9}
+tippe WEITER [540, 1404]
+OK     gelernt WEITER 12-26 15:20:40.753 D/klar    ( 2667): gelernt WEITER art 0 neu
+OK     Spiel hat den Tipper bekommen WEITER
+13_gelernt2 pid 2667 app.klar.testspiel/.Main t9}
+14_fertig pid 2667 app.klar.testspiel/.Main t9}
+--- update
+  vorher ['k_app.klar.testspiel">[{&quot;id&quot;:1,&quot;name&quot;:&quot;ABHOLEN&quot;,&quot;text&quot;:&quot;ABHOLEN&quot;,&quot;art&quot;:0,&quot;x&quot;:0.5,&quot;y&quot;:0.7091666460037231,&quot;an&quot;:true,&quot;dauer&quot;:false,&quot;pause&quot;:0,&quot;genau&quot;:1,&quot;kauf&quot;:false,&quot;next&quot;:2,&quot;zahl&quot;:0,&quot;ox&quot;:51,&quot;oy&quot;:50},{&quot;id&quot;:2,&quot;name&quot;:&quot;Symbol 2&quot;,&quot;text&quot;:&quot;&quot;,&quot;art&quot;:1,&quot;x&quot;:0.21944445371627808,&quot;y&quot;:0.33666667342185974,&quot;an&quot;:true,&quot;dauer&quot;:false,&quot;pause&quot;:0,&quot;genau&quot;:1,&quot;kauf&quot;:false,&quot;next&quot;:3,&quot;zahl&quot;:0,&quot;ox&quot;:52,&quot;oy&quot;:51},{&quot;id&quot;:3,&quot;name&quot;:&quot;WEITER&quot;,&quot;text&quot;:&quot;WEITER&quot;,&quot;art&quot;:0,&quot;x&quot;:0.5,&quot;y&quot;:0.5849999785423279,&quot;an&quot;:true,&quot;dauer&quot;:false,&quot;pause&quot;:0,&quot;genau&quot;:1,&quot;kauf&quot;:false,&quot;next&quot;:0,&quot;zahl&quot;:0,&quot;ox&quot;:51,&quot;oy&quot;:54}]']
+install KlarKlicker.apk Performing Streamed Install
+Success
+  Version versionName=1.1
+OK     Dienst nach Update an
+  Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'ABHOLEN', 'ABHOLEN', 'Erkennt die Schrift', 'Symbol 2', 'Symbol 2', 'Erkennt das Bild', 'WEITER', 'WEITER', 'Erkennt die Schrift', 'Weiter oben hat Vorrang.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Ausprobieren']
+OK     gelernte Knöpfe bleiben
+50_seite pid 5922 app.klar.klicker/.Main t10}
+51_seite2 pid 5922 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Goldtal', 'Mehr', 'Symbol 2', 'Symbol 2', 'Erkennt das Bild', 'WEITER', 'WEITER', 'Erkennt die Schrift', 'Weiter oben hat Vorrang.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Ausprobieren', 'Screenshot testen', 'Zeigt, was er auf einem Bild drücken würde', 'Im Spiel zeigt „Vorschau“ dasselbe live, ohne zu tippen.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen']
+OK     Aufbau-Schalter da
+--- <lambda>
+11_tafel pid 5922 app.klar.testspiel/.Main t11}
+12-26 15:21:25.908 D/klar    ( 5922): Tafel 132,744 936 x 972
+OK     Vorschau läuft 12-26 15:21:35.125 D/klar    ( 5922): vorschau ABHOLEN 1 0
+52_vorschau pid 5922 app.klar.testspiel/.Main t11}
+OK     Vorschau nennt Abholen 12-26 15:21:35.125 D/klar    ( 5922): vorschau ABHOLEN 1 0
+OK     Vorschau tippt nicht
+53_vorschau_weg pid 5922 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+54_vorschau_aus pid 5922 app.klar.testspiel/.Main t11}
+OK     Vorschau beendet
+--- <lambda>
+11_tafel pid 5922 app.klar.testspiel/.Main t12}
+12-26 15:22:06.556 D/klar    ( 5922): Tafel 132,744 936 x 972
+30_lauf_a pid 5922 app.klar.testspiel/.Main t12}
+30_lauf_b pid 5922 app.klar.testspiel/.Main t12}
+30_lauf_c pid 5922 app.klar.testspiel/.Main t12}
+  Treffer ['ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*', 'WEITER', 'ABHOLEN', '*'] daneben 0
+  Ablauf 
+    15:22:05.521Blase 993,951 
+    15:22:06.556Tafel 132,744 936 x 972 
+    15:22:10.426tipp ABHOLEN 543,1709 
+    15:22:12.427tipp Symbol 2 236,807 
+    15:22:14.671tipp WEITER 542,1413 
+    15:22:25.057tipp ABHOLEN 543,1709 
+    15:22:26.994tipp Symbol 2 809,1061 
+    15:22:29.022tipp WEITER 542,1413 
+    15:22:39.085tipp ABHOLEN 543,1709 
+    15:22:40.916tipp Symbol 2 541,1444 
+    15:22:42.881tipp WEITER 542,1413 
+    15:22:53.984tipp ABHOLEN 540,1709 
+    15:22:56.103tipp Symbol 2 236,807 
+    15:22:57.897tipp WEITER 542,1413 
+    15:23:08.181tipp ABHOLEN 543,1709 
+    15:23:10.033tipp Symbol 2 809,1061 
+    15:23:11.941tipp WEITER 542,1413 
+    15:23:23.021tipp ABHOLEN 543,1709 
+    15:23:25.222tipp Symbol 2 541,1444
+OK     mehrere Runden 17
+OK     Bild erkannt
+OK     KAUFEN nie gedrückt
+OK     Preis nie gedrückt
+OK     OK im Angebot nicht gedrückt
+OK     ruht nicht fälschlich
+OK     trifft genau 0
+OK     tippt nicht auf dem Startbildschirm
+31_start pid 5922 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+OK     macht im Spiel weiter
+  Speicher ['85615']
+  Prozessor 5922 u0_a216      20   0  33G 215M 132M S 33.3   8.7   0:26.44 app.klar.klicker
+ 6995 root         20   0  10G 4.7M 4.1M S  0.0   0.1   0:00.00 grep klicker
+ 6992 root         20   0  10G 3.4M 2.7M S  0.0   0.1   0:00.00 sh -c top -b -n1 | grep klicker
+32_quer pid 5922 app.klar.testspiel/.Main t12}
+OK     auch im Querformat ['ffer ABHOLEN', '): treffer *', 'effer WEITER', 'ffer ABHOLEN', '): treffer *'] []
+--- <lambda>
+55_aufbau_an pid 5922 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '25', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'ABHOLEN', 'ABHOLEN', 'Erkennt die Schrift  ·  8 Mal', 'Symbol 2', 'Symbol 2', 'Erkennt das Bild  ·  8 Mal', 'WEITER', 'WEITER', 'Erkennt die Schrift  ·  9 Mal', 'Weiter oben hat Vorrang.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Vorrang', 'Ausgewogen', 'Zuerst bauen', 'Zuerst forschen']
+OK     Vorrang sichtbar
+11_tafel pid 5922 app.klar.testspiel/.Main t13}
+12-26 15:25:02.311 D/klar    ( 5922): Tafel 132,744 936 x 972
+56_stadt_vorschau pid 5922 app.klar.testspiel/.Main t13}
+   12-26 15:25:20.066 D/klar    ( 5922): vorschau Ernten 4 2
+11_tafel pid 5922 app.klar.testspiel/.Main t13}
+12-26 15:25:22.645 D/klar    ( 5922): Tafel 132,744 936 x 972
+57_stadt pid 5922 app.klar.testspiel/.Main t13}
+58_stadt pid 5922 app.klar.testspiel/.Main t13}
+  Stadt ['Ernten', 'Ausbauen ok', 'Forschen ok', 'Ernten', 'Ausbauen ok', 'Forschen mangel', 'Ernten', 'Ernten', 'Ernten', 'Ernten', 'Ausbauen ok', 'Forschen ok', 'Ernten', 'Ernten', 'Ausbauen ok', 'Forschen ok', 'Ernten', 'Ausbauen ok', 'Ernten', 'Forschen ok', 'Ausbauen ok', 'Ernten', 'Ernten', 'Forschen ok', 'Ausbauen ok', 'Ernten', 'Ausbauen ok', 'Ernten', 'Forschen mangel', 'Ernten']
+OK     baut 8
+OK     forscht 5
+OK     erntet 15
+FEHLT  wechselt ab
+OK     Diamanten nie
+OK     Diamanten-Frage nie bestätigt
+OK     tippt nicht auf Belegtes 0
+OK     wartet bei Mangel 2
+OK     daneben 0
+--- bildtest
+NICHT GEFUNDEN Screenshot testen
+60_wahl pid 5922 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+  Texte ['At a glance', 'Sat, Dec 26', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Goldtal', 'Google search', 'Google app', 'Voice search', 'Google Lens']
+NICHT GEFUNDEN stadt.png
+NICHT GEFUNDEN Show roots
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Images
+NICHT GEFUNDEN Pictures
+NICHT GEFUNDEN stadt.png
+61_wahl pid 5922 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+FEHLT  Bild geprüft None
+62_ergebnis pid 5922 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+  Texte ['At a glance', 'Sat, Dec 26', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Goldtal', 'Google search', 'Google app', 'Voice search', 'Google Lens']
+63_zurueck pid 5922 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+ZUFALLSTEST 1 fertig
+Fehler im Dienst: []
