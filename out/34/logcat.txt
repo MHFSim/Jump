@@ -1,7 +1,6 @@
-12-26 13:21:51.018  4105  4105 D klar    : stopp von Hand 1
-12-26 13:21:54.234  8071  8071 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-26 13:21:54.243  8071  8071 I AndroidRuntime: Using default boot image
-12-26 13:21:54.243  8071  8071 I AndroidRuntime: Leaving lock profiling enabled
-12-26 13:21:54.453  8071  8071 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
-12-26 13:22:31.363  4105  4105 D klar    : Hintergrund in 104 ms
-12-26 13:23:23.762  8071  8071 I AndroidRuntime: VM exiting with result code 0.
+12-26 13:33:45.361  4279  4279 D klar    : stopp von Hand 32
+12-26 13:33:48.625  8184  8184 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-26 13:33:48.637  8184  8184 I AndroidRuntime: Using default boot image
+12-26 13:33:48.637  8184  8184 I AndroidRuntime: Leaving lock profiling enabled
+12-26 13:33:48.765  8184  8184 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-26 13:35:22.212  8184  8184 I AndroidRuntime: VM exiting with result code 0.
