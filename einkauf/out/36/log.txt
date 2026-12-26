@@ -1,0 +1,140 @@
+--- anmeldung
+install KlarEinkauf.apk Performing Streamed Install
+Success
+01_ohne_kalender pid 2513 app.klar.einkauf/.Main t7}
+  Texte ['Klar Einkauf', 'Umzugscode', 'Anmelden']
+OK     ohne Kalender: Umzugscode
+install ../kalender/KlarKalender.apk Performing Streamed Install
+Success
+02_alter_kalender pid 3724 app.klar.einkauf/.Main t9}
+OK     fremder/alter Kalender
+install KlarKalender.apk Performing Streamed Install
+Success
+03_nicht_angemeldet pid 4052 app.klar.einkauf/.Main t10}
+OK     Kalender nicht angemeldet
+04_kalender pid 4052 app.klar.kalender/.Main t11}
+OK     Kalender angemeldet
+05_leer pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Planen', 'Mitglieder: Max, Anna', 'Einstellungen', 'Was brauchst du?', 'Die Liste ist leer', 'Kategorien', 'Obst &amp; Gemüse', 'Obst &amp; Gemüse', 'Brot &amp; Gebäck', 'Brot &amp; Gebäck', 'Milch, Käse &amp; Eier', 'Milch, Käse &amp; Eier', 'Fleisch, Wurst &amp; Fisch', 'Fleisch, Wurst &amp; Fisch', 'Vorrat &amp; Beilagen', 'Vorrat &amp; Beilagen', 'Backen &amp; Gewürze', 'Backen &amp; Gewürze', 'Tiefkühl &amp; Fertiges', 'Tiefkühl &amp; Fertiges', 'Planen', 'Planen', 'Einkaufen', 'Einkaufen']
+OK     automatisch angemeldet
+OK     Mitglieder
+--- hinzu
+10_suche pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Planen', 'Mitglieder: Max, Anna', 'Einstellungen', '2 l mil', 'Eingabe löschen', 'Milch, 2 l', 'Mil, 2 l', 'Babymilch, 2 l', 'Haltbarmilch, 2 l', 'Hafermilch, 2 l', 'Mandelmilch, 2 l', 'Sojamilch, 2 l', 'Buttermilch, 2 l', 'Kakao, 2 l']
+OK     Milch mit Menge {'n': 'Milch', 'c': 'mi', 'i': 'milch', 'q': '2 l', 'p': '', 'o': True, 'w': False, 'g': False, 'b': 1, 'a': 1798289994117}
+11_milch pid 4052 app.klar.einkauf/.Main t10}
+12_synonym pid 4052 app.klar.einkauf/.Main t10}
+OK     Suchwort findet Semmeln
+OK     Eingabetaste nimmt Semmeln ['k:milch', 'k:semmeln']
+13_eigener pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Planen', 'Mitglieder: Max, Anna', 'Einstellungen', 'grillzange', 'Eingabe löschen', 'Grillzange']
+OK     eigener Artikel {'n': 'Grillzange', 'c': 'ei', 'i': '', 'q': '', 'p': '', 'o': True, 'w': False, 'g': False, 'b': 1, 'a': 1798290008808}
+OK     Zusatz erkannt {'n': 'Kaffee', 'c': 'tr', 'i': 'kaffee', 'q': 'ganze Bohnen', 'p': '', 'o': True, 'w': False, 'g': False, 'b': 1, 'a': 1798290013807}
+14_liste pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Planen', 'Mitglieder: Max, Anna', 'Einstellungen', 'Was brauchst du?', 'Semmeln, auf der Liste', 'Milch, 2 l, auf der Liste', 'Kaffee, ganze Bohnen, auf der Liste', 'Grillzange, auf der Liste', 'Kategorien', 'Obst &amp; Gemüse', 'Obst &amp; Gemüse', 'Brot &amp; Gebäck', 'Brot &amp; Gebäck', '1', 'Milch, Käse &amp; Eier', 'Milch, Käse &amp; Eier', '1', 'Fleisch, Wurst &amp; Fisch', 'Fleisch, Wurst &amp; Fisch', 'Vorrat &amp; Beilagen', 'Vorrat &amp; Beilagen', 'Backen &amp; Gewürze', 'Backen &amp; Gewürze', 'Tiefkühl &amp; Fertiges', 'Tiefkühl &amp; Fertiges', 'Süßes &amp; Knabbern', 'Planen', 'Planen', 'Einkaufen', 'Einkaufen']
+--- live
+OK     erscheint live
+20_voll pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Planen', 'Mitglieder: Max, Anna', 'Einstellungen', 'Was brauchst du?', 'Bananen, 6 Stück, auf der Liste', 'Tomaten, 500 g, auf der Liste', 'Semmeln, auf der Liste', 'Milch, 2 l, auf der Liste', 'Eier, 10er, auf der Liste', 'Butter, auf der Liste', 'Topfen, auf der Liste', 'Faschiertes, 500 g, auf der Liste', 'Kaffee, ganze Bohnen, auf der Liste', 'Klopapier, auf der Liste', 'Geschirrspülsalz, auf der Liste', 'Grillzange, auf der Liste', 'Kategorien', 'Obst &amp; Gemüse', 'Obst &amp; Gemüse', '2', 'Brot &amp; Gebäck', 'Brot &amp; Gebäck', '1', 'Milch, Käse &amp; Eier', 'Milch, Käse &amp; Eier', '4', 'Fleisch, Wurst &amp; Fisch', 'Fleisch, Wurst &amp; Fisch', '1', 'Planen', 'Planen', 'Einkaufen', 'Einkaufen']
+--- abhaken
+21_entfernt pid 4052 app.klar.einkauf/.Main t10}
+OK     in Planen entfernt
+OK     Zuletzt verwendet
+OK     Rückgängig
+--- einkaufen
+24_einkaufen pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Einkaufen', 'Mitglieder: Max, Anna', 'Einstellungen', '0 von 11 im Wagen', 'Liste löschen', 'Noch offen', 'Bananen, 6 Stück, auf der Liste', 'Tomaten, 500 g, auf der Liste', 'Semmeln, auf der Liste', 'Eier, 10er, auf der Liste', 'Butter, auf der Liste', 'Topfen, auf der Liste', 'Faschiertes, 500 g, auf der Liste', 'Kaffee, ganze Bohnen, auf der Liste', 'Klopapier, auf der Liste', 'Geschirrspülsalz, auf der Liste', 'Grillzange, auf der Liste', 'Planen', 'Planen', 'Einkaufen', 'Einkaufen']
+OK     Fortschritt
+OK     noch offen
+25_drei_im_wagen pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Einkaufen', 'Mitglieder: Max, Anna', 'Einstellungen', '3 von 11 im Wagen', 'Liste löschen', 'Im Wagen', 'Tomaten, 500 g, im Wagen', 'Eier, 10er, im Wagen', 'Butter, im Wagen', 'Noch offen', 'Bananen, 6 Stück, auf der Liste', 'Semmeln, auf der Liste', 'Topfen, auf der Liste', 'Faschiertes, 500 g, auf der Liste', 'Kaffee, ganze Bohnen, auf der Liste', 'Klopapier, auf der Liste', 'Geschirrspülsalz, auf der Liste', 'Grillzange, auf der Liste', 'Planen', 'Planen', 'Einkaufen', 'Einkaufen']
+OK     Offenes unten 1830
+OK     im Wagen am Server
+OK     drei im Wagen
+OK     zurücklegen
+OK     Anna legt etwas in den Wagen
+26_planen_mit_wagen pid 4052 app.klar.einkauf/.Main t10}
+OK     Planen zeigt Wagen
+27_unten pid 4052 app.klar.einkauf/.Main t10}
+28_loeschen pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Liste löschen?', '8 noch offen', 'Nur was im Wagen ist', '3 Artikel', 'Ganze Liste', '11 Artikel']
+29_nur_wagen pid 4052 app.klar.einkauf/.Main t10}
+OK     nur Wagen gelöscht
+OK     Rückgängig stellt Wagen wieder her
+--- blatt
+30_blatt pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Kaffee', 'Von Max, heute 13:00', 'ganze Bohnen', '1', '2', '3', '4', '6', '250 g', 'Foto aufnehmen', 'Foto aus der Galerie', 'Entfernen', 'Fertig']
+OK     wer und wann
+31_menge pid 4052 app.klar.einkauf/.Main t10}
+OK     Menge ergänzt 500 g, ganze Bohnen
+32_eigener pid 4052 app.klar.einkauf/.Main t10}
+33_kategorie pid 4052 app.klar.einkauf/.Main t10}
+OK     Kategorie geändert
+--- foto
+40_auswahl pid 4052 com.google.android.photopicker/com.android.photopicker.MainActivity t10}
+  Texte ['Drag handle', 'Photos', 'Albums', 'More', 'Klar Einkauf will only have access to the photos you select', 'Dismiss', 'Photo taken on Dec 26, 2026 12:56']
+41_foto_im_blatt pid 4052 app.klar.einkauf/.Main t10}
+OK     Foto hochgeladen
+41b_aendern pid 4052 app.klar.einkauf/.Main t10}
+OK     Galerie auch beim Ändern
+42_foto_kachel pid 4052 app.klar.einkauf/.Main t10}
+  Größe 15437 ohne Aufnahmedaten
+43_kamera pid 4052 com.android.camera2/com.android.camera.CaptureActivity t10}
+  Texte ['Options', 'Options', 'Shutter']
+NICHT GEFUNDEN NEXT
+NICHT GEFUNDEN Next
+NICHT GEFUNDEN Weiter
+44_kamera pid 4052 com.android.camera2/com.android.camera.CaptureActivity t10}
+45_kamerafoto pid 4052 app.klar.einkauf/.Main t10}
+OK     Kamerafoto
+--- kategorien
+50_kategorien pid 4052 app.klar.einkauf/.Main t10}
+  Texte ['Planen', 'Mitglieder: Max, Anna', 'Einstellungen', 'Was brauchst du?', 'Geschirrspülsalz, auf der Liste', 'Grillzange, auf der Liste', 'Zuletzt verwendet', 'Tomaten, 500 g', 'Milch, 2 l', 'Kategorien', 'Obst &amp; Gemüse', 'Obst &amp; Gemüse', '1', 'Brot &amp; Gebäck', 'Brot &amp; Gebäck', '1', 'Milch, Käse &amp; Eier', 'Milch, Käse &amp; Eier', '3', 'Fleisch, Wurst &amp; Fisch', 'Fleisch, Wurst &amp; Fisch', '1', 'Vorrat &amp; Beilagen', 'Vorrat &amp; Beilagen', 'Backen &amp; Gewürze', 'Backen &amp; Gewürze', 'Planen', 'Planen', 'Einkaufen', 'Einkaufen']
+51_offen pid 4052 app.klar.einkauf/.Main t10}
+OK     aus Kategorie
+52_haken pid 4052 app.klar.einkauf/.Main t10}
+  Scrollen ['Total frames rendered: 66', 'Janky frames: 66 (100.00%)', '50th percentile: 133ms', '90th percentile: 150ms', '50th gpu percentile: 4950ms', '90th gpu percentile: 4950ms']
+53_oben pid 4052 app.klar.einkauf/.Main t10}
+--- offline
+60_offline pid 4052 app.klar.einkauf/.Main t10}
+OK     offline sofort sichtbar
+FEHLT  Server weiß nichts
+OK     nach Neustart noch da
+61_grau pid 7783 app.klar.einkauf/.Main t12}
+OK     nachgereicht
+62_wieder pid 7783 app.klar.einkauf/.Main t12}
+--- einstellungen
+70_einstellungen pid 7783 app.klar.einkauf/.Main t12}
+  Texte ['Zurück', 'Einstellungen', 'Liste', 'Nach Kategorie sortieren', 'Nach Kategorie sortieren', 'Bildschirm anlassen', 'Bildschirm anlassen', 'Kacheln pro Reihe', '3', '4', '5', 'Liste löschen', 'Mitglieder', 'Max', 'Anna', 'Aussehen', 'Hintergrund', 'Morgenlicht', 'Gletscher', 'Minze', 'Blüte']
+71_aussehen pid 7783 app.klar.einkauf/.Main t12}
+72_fuenf pid 7783 app.klar.einkauf/.Main t12}
+73_drei pid 7783 app.klar.einkauf/.Main t12}
+74_dunkel pid 7783 app.klar.einkauf/.Main t12}
+75_grosse_schrift pid 7783 app.klar.einkauf/.Main t12}
+OK     neue Version wird gemeldet
+--- loeschen
+OK     gelöscht
+76_geloescht pid 7783 app.klar.einkauf/.Main t12}
+--- ende
+76a_lang pid 7783 app.klar.einkauf/.Main t12}
+OK     lange Liste unten
+76b_lang_getippt pid 7783 app.klar.einkauf/.Main t12}
+76c_lang pid 7783 app.klar.einkauf/.Main t12}
+OK     bleibt unten
+76d_lang_oben pid 7783 app.klar.einkauf/.Main t12}
+77_alles_im_wagen pid 7783 app.klar.einkauf/.Main t12}
+  Texte ['Einkaufen', 'Mitglieder: Max, Anna', 'Einstellungen', 'Alles im Wagen', 'Liste löschen', 'Äpfel, im Wagen', 'Bananen, 6 Stück, im Wagen', 'Birnen, im Wagen', 'Gurke, im Wagen', 'Salat, im Wagen', 'Brokkoli, im Wagen', 'Brot, im Wagen', 'Semmeln, im Wagen', 'Toastbrot, im Wagen', 'Hafermilch, im Wagen', 'Eier, 10er, im Wagen', 'Butter, im Wagen', 'Käse, im Wagen', 'Topfen, mit Foto, im Wagen', 'Schlagobers, im Wagen', 'Faschiertes, 500 g, im Wagen', 'Speck, im Wagen', 'Nudeln, im Wagen', 'Reis, im Wagen', 'Honig, im Wagen', 'Mehl, im Wagen', 'Salz, im Wagen', 'Tiefkühlpizza, im Wagen', 'Chips, im Wagen', 'Planen', 'Planen', 'Einkaufen', 'Einkaufen']
+OK     alles im Wagen
+78_bestaetigen pid 7783 app.klar.einkauf/.Main t12}
+79_leer pid 7783 app.klar.einkauf/.Main t12}
+OK     Liste wieder da
+OK     ganze Liste gelöscht
+--- raus
+80_entfernt pid 7783 app.klar.einkauf/.Main t12}
+  Texte ['Klar Einkauf', 'Bitte zuerst im Klar Kalender anmelden', 'Klar Kalender öffnen']
+OK     entferntes Mitglied sieht nichts mehr
+OK     wieder dabei, Liste kommt zurück
+81_wieder pid 8842 app.klar.einkauf/.Main t13}
+ZUFALLSTEST 1 fertig
+90_nach_zufall pid 8842 app.klar.einkauf/.Main t13}
+OK     läuft noch
