@@ -70,5 +70,5 @@ def haenger():
     frisch(); [sh(f'kill -STOP {x}') for x in p]; r=warte(lambda: any('antwortet nicht' in x for x in l_()),40); ok('Einfrieren bemerkt',r); time.sleep(35); L('  ',[x[6:18]+x[-70:] for x in l_() if 'Leser' in x]); ok('tippt danach weiter',len(lc('treffer'))>=2,len(lc('treffer')))
     frisch(); p=rend(); [sh(f'kill -9 {x}') for x in p]; time.sleep(40); L('  ',[x[6:18]+x[-70:] for x in l_() if 'Leser' in x]); ok('nach Absturz tippt er weiter',len(lc('treffer'))>=2,len(lc('treffer'))); ok('App läuft noch',sh('pidof '+K).strip()); shot('81_nach',.2)
 if BL:
-    step(lambda: lernen(BL)); ruhig(); step(haenger)
+    step(lambda: lernen(BL)); ruhig(); step(lambda: alles(BL)); ruhig(); step(haenger)
 L('Fehler im Dienst:',[x[-160:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
