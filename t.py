@@ -18,7 +18,7 @@ def main(e=''): sh(f'am start -n {K}/.Main {e}'); time.sleep(3)
 sp.run(['adb','root']); time.sleep(5); install('KlarKlicker.apk'); install('KlarTestspiel.apk'); init(K)
 sh('wm density 480; cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton'); time.sleep(3); key(3,2)
 def seiten():
-    main(); shot('01_start',1); texts(); ok('Anleitung zum Einschalten',da('Einmal einschalten')); tap('Schalter ist grau?',w=1.5); shot('02_grau',.3); key(4,1)
+    main(); time.sleep(6); shot('01_start',1); texts(); ok('Anleitung zum Einschalten',da('Einmal einschalten')); tap('Schalter ist grau?',w=1.5); shot('02_grau',.3); key(4,1)
     tap('Wörter',w=2); shot('03_woerter',.3); texts(); tap('Mehr',w=2); shot('04_mehr',.3); texts(); sw(540,1900,540,500,300); shot('05_mehr_unten',.3); tap('Spiele',w=1.5)
     sw(540,1800,540,700,300); tap('Spiel auswählen',w=3) or tap('Spiel hinzufügen',w=3); shot('06_auswahl',1); texts(); ok('Spiel erkannt',da('Goldtal')); tap('Goldtal',w=2.5); shot('07_spielseite',.3); texts(); ok('Seite leer',da('Noch keine'))
     key(4,1.5); shot('08_liste',.3); key(3,1)
@@ -26,7 +26,7 @@ def blase():
     frisch(); dienst(); L('Dienst',sh('dumpsys accessibility | grep -m3 -i klicker').strip()[:300]); main(); shot('09_an',.5)
     sh(f'am start -n {G}/.Main'); b=warte(lambda: letzte('Blase'),10); ok('Blase erscheint',b,b); ok('Leser bereit',warte(lambda: letzte('Leser bereit'),60),lc('Leser')); shot('10_spiel',1); return zahl(r'Blase (\d+),(\d+)',b)
 def tafel(b):
-    frisch(); tp(*b,1.2); t=letzte('Tafel'); shot('11_tafel',.3); L(t); return zahl(r'Tafel (\d+),(\d+) (\d+) x (\d+)',t)
+    tp(*b,1.2); t=letzte('Tafel'); shot('11_tafel',.3); L(t); return zahl(r'Tafel (\d+),(\d+) (\d+) x (\d+)',t)
 def knopf(n): l=letzte('knopf '+n); return zahl(r' (\d+),(\d+)$',l.strip())
 def lernen(b):
     frisch(); sh(f'am force-stop {G}; am start -n {G}/.Main'); time.sleep(3); t=tafel_(b); x,y,w,h=t; tp(x+w*3//4,y+int(360*DP),1.5); shot('12_vormachen',.3); li=zahl(r'Leiste (\d+),(\d+) (\d+)',letzte('Leiste')); L('Leiste',li)
@@ -40,7 +40,7 @@ def ruhig():
     dienst(False); dienst(); time.sleep(8)
 def laufen(b,n,sek):
     sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main'); time.sleep(3); t=tafel(b); tp(t[0]+t[2]//4,t[1]+int(360*DP),1); time.sleep(3); shot(n+'a',.1); time.sleep(sek/2); shot(n+'b',.1); time.sleep(sek/2); shot(n+'c',.1)
-    l=lc(); tr=[x.split('treffer ')[1].strip() for x in l if 'treffer' in x]; dn=len([x for x in l if 'daneben' in x]); L('  Treffer',tr,'daneben',dn); L('  Ablauf',*[x[6:18]+x.split('): ')[-1] for x in l if 'treffer' not in x and 'knopf' not in x and '): ' in x][:60],sep='\n    '); return tr,dn
+    l=lc(); tr=[x.split('treffer ')[1].strip() for x in l if 'treffer' in x]; dn=len([x for x in l if 'daneben' in x]); L('  Treffer',tr,'daneben',dn); L('  Ablauf',*['\n    '+x[6:18]+x.split('): ')[-1] for x in l if 'treffer' not in x and 'knopf' not in x and '): ' in x][:60]); return tr,dn
 def nurworte(b):
     tr,dn=laufen(b,'20_worte_',24); ok('Wort ABHOLEN allein erkannt','ABHOLEN' in tr); sh('logcat -c'); tp(*b,1.5); ok('ein Tipp stoppt',letzte('stopp von Hand'),letzte('stopp')); shot('21_gestoppt',.3)
 def alles(b):
@@ -64,4 +64,4 @@ if BL:
     step(lambda: nurworte(BL)); ruhig(); step(lambda: lernen(BL)); ruhig(); step(lambda: alles(BL)); ruhig(); step(seite)
     step(dauertipp)
     if A=='36': step(zeit)
-step(zufall); end()
+L('Fehler im Dienst:',[x[-160:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); step(zufall); end()
