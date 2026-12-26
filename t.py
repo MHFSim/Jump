@@ -3,6 +3,7 @@ import lib
 K='app.klar.klicker'; G='app.klar.testspiel'; D=K+'/'+K+'.Klick'
 def ok(n,c,*x): L(('OK     ' if c else 'FEHLT  ')+n,*x)
 def da(x): return any(x in n[0] for n in nodes())
+def l_(): return sh('logcat -d -v time -s klar:V').splitlines()
 def lc(f=''): return [l for l in sh('logcat -d -v time -s klar:V SPIEL:V').splitlines() if f in l]
 def frisch(): sh('logcat -c')
 def warte(f,s=20):
@@ -44,9 +45,9 @@ def laufen(b,n,sek):
 def nurworte(b):
     tr,dn=laufen(b,'20_worte_',24); ok('Wort ABHOLEN allein erkannt','ABHOLEN' in tr); sh('logcat -c'); tp(*b,1.5); ok('ein Tipp stoppt',letzte('stopp von Hand'),letzte('stopp')); shot('21_gestoppt',.3)
 def alles(b):
-    tr,dn=laufen(b,'30_lauf_',70); ok('mehrere Runden',tr.count('WEITER')>=3,len(tr)); ok('Bild erkannt',tr.count('*')>=3); ok('KAUFEN nie gedrückt','KAUFEN' not in tr); ok('Preis nie gedrückt','4,99 €' not in tr); ok('OK im Angebot nicht gedrückt','OK' not in tr); ok('trifft genau',dn<=1,dn)
+    tr,dn=laufen(b,'30_lauf_',70); ok('mehrere Runden',tr.count('WEITER')>=3,len(tr)); ok('Bild erkannt',tr.count('*')>=3); ok('KAUFEN nie gedrückt','KAUFEN' not in tr); ok('Preis nie gedrückt','4,99 €' not in tr); ok('OK im Angebot nicht gedrückt','OK' not in tr); ok('ruht nicht fälschlich',not [x for x in l_() if 'ruht' in x]); ok('trifft genau',dn<=1,dn)
     key(3,3); n=len(lc('tipp ')); time.sleep(6); ok('tippt nicht auf dem Startbildschirm',len(lc('tipp '))==n); shot('31_start',.1); sh(f'am start -n {G}/.Main'); time.sleep(8); ok('macht im Spiel weiter',len(lc('tipp '))>n); L('  Speicher',re.findall(r'TOTAL PSS:\s+(\d+)',sh(f'dumpsys meminfo {K}'))); L('  Prozessor',sh('top -b -n1 | grep klicker').strip())
-    sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(5); n=len(lc('treffer ')); frisch(); time.sleep(20); shot('32_quer',.1); ok('auch im Querformat',len(lc('treffer '))>=2,len(lc('treffer ')),lc('daneben')[:3]); sh('settings put system user_rotation 0'); time.sleep(4)
+    sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(5); n=len(lc('treffer ')); frisch(); time.sleep(20); shot('32_quer',.1); ok('auch im Querformat',len(lc('treffer '))>=2,[x[-12:] for x in lc('treffer ')],lc('daneben')[:3]); sh('settings put system user_rotation 0'); time.sleep(4)
 def seite():
     main(f'--es spiel {G}'); shot('40_spielseite',1); sw(540,1900,540,700,300); shot('41_unten',.8); dienst(False); main(f'--es spiel {G}'); texts(); ok('Knöpfe in der Liste',da('Symbol')); tap('Symbol',False,w=2); shot('42_knopf',.3); texts(); tap('Auch bei',False,w=2); shot('43_sperre',.3); key(4,1); 
 def zeit():
@@ -54,7 +55,7 @@ def zeit():
     if f's_{G}' not in sh(f'cat {X}'): sh(f"sed -i 's#</map>#<int name=\"s_{G}\" value=\"1\" /></map>#' {X}")
     dienst(); sh(f'am start -n {G}/.Main'); time.sleep(6); frisch(); t=tafel(BL); tp(t[0]+t[2]//4,t[1]+int(360*DP),1); t0=time.time(); r=warte(lambda: letzte('Zeit ist um'),330); ok('Stopp nach 5 Minuten',r,round(time.time()-t0)); shot('50_zeit',.2); tr=[x for x in lc('treffer')]; ok('5 Minuten ohne Verbotenes',not any(k in x for x in tr for k in ('KAUFEN','4,99','OK'))); L('  Treffer',len(tr))
 def dauertipp():
-    main(f'--es spiel {G}'); tap('Symbol',False,w=2); tap('Dauer-Tippen',False,w=2); shot('44_dauer',.3); ok('Dauer eingestellt',da('Dauer-Tippen')); dienst(); time.sleep(8); tr,dn=laufen(BL,'45_dauer_',30); ok('Dauer-Tippen drückt das Symbol','*' in tr); ok('Knöpfe haben Vorrang',tr.count('WEITER')>=2); ok('auch hier nichts Verbotenes',not set(tr)&{'KAUFEN','OK','4,99 €'}); sh('logcat -c')
+    main(f'--es spiel {G}'); tap('Symbol',False,w=2); tap('Dauer-Tippen',False,w=2); shot('44_dauer',.3); ok('Dauer eingestellt',da('Dauer-Tippen')); dienst(); time.sleep(8); tr,dn=laufen(BL,'45_dauer_',30); ok('Dauer-Tippen drückt das Symbol','*' in tr); ok('Knöpfe haben Vorrang',tr.count('WEITER')>=2); ok('kaum blinde Tipper',dn<=9,dn); ok('ruht nicht fälschlich',not lc('ruht'),lc('ruht')[:3]); ok('auch hier nichts Verbotenes',not set(tr)&{'KAUFEN','OK','4,99 €'}); sh('logcat -c')
 def zufall(): dienst(False); init(K); monkey(1,7,2500)
 BL=None
 step(seiten)
