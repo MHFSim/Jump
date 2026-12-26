@@ -86,16 +86,15 @@ def stadt(b):
         if tap('Aufbauspiel-Modus',False,w=2): break
         sw(540,1700,540,900,400,w=1)
     shot('55_aufbau_an',.5); texts(); ok('Vorrang sichtbar',da('Ausgewogen')); dienst(); time.sleep(8)
-    sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main --ez aufbau true'); time.sleep(3); t=tafel(b); tp(t[0]+t[2]//2,t[1]+360,1); time.sleep(9); shot('56_stadt_vorschau',.1); sp.run('adb exec-out screencap -p > stadt.png',shell=True); L('  ',letzte('vorschau')); tp(*b,1.5); t=tafel(b); tp(t[0]+t[2]//6+20,t[1]+360,1); time.sleep(40); shot('57_stadt',.1); time.sleep(70); shot('58_stadt',.1); time.sleep(70)
+    sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main --ez aufbau true'); time.sleep(3); sp.run('adb exec-out screencap -p > stadt.png',shell=True); t=tafel(b); tp(t[0]+t[2]//2,t[1]+360,1); time.sleep(9); shot('56_stadt_vorschau',.1); L('  ',letzte('vorschau')); tp(*b,1.5); t=tafel(b); tp(t[0]+t[2]//6+20,t[1]+360,1); time.sleep(40); shot('57_stadt',.1); time.sleep(110); shot('58_stadt',.1); time.sleep(110)
     l=[x.split('stadt ')[1].strip() for x in lc('stadt ')]; L('  Stadt',l); n=lambda k: sum(x.startswith(k) for x in l); ok('baut',n('Ausbauen ok')>=3,n('Ausbauen ok')); ok('forscht',n('Forschen ok')>=3,n('Forschen ok')); ok('erntet',n('Ernten')>=5,n('Ernten')); ok('wechselt ab',abs(n('Ausbauen ok')-n('Forschen ok'))<=2); ok('Diamanten nie',not n('Sofort')); ok('Diamanten-Frage nie bestätigt',not n('OK')); ok('tippt nicht auf Belegtes',sum('belegt' in x for x in l)<=1,sum('belegt' in x for x in l)); ok('wartet bei Mangel',sum('mangel' in x for x in l)<=8,sum('mangel' in x for x in l)); ok('daneben',n('daneben')<=1,n('daneben')); tp(*b,1.5)
 def bildtest():
     dienst(False); sp.run('adb push stadt.png /sdcard/Pictures/stadt.png',shell=True,capture_output=True); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/stadt.png'); time.sleep(3); frisch(); main(f'--es spiel {G}')
-    for _ in range(5):
-        if tap('Screenshot testen',False,w=5): break
-        sw(540,1700,540,900,400,w=1)
-    shot('60_wahl',.5); texts(); p=find('stadt.png',False)
-    if not p: tap('Show roots',False,w=2) or tap('Menü',False,w=2); tap('Images',False,w=2); tap('Pictures',False,w=2); p=find('stadt.png',False); shot('61_wahl',.3)
-    if p: tp(p[0],p[1]-150 if p[1]>900 else p[1],2)
+    for _ in range(6):
+        p=find('Screenshot testen')
+        if p and p[1]<2000: tp(*p,6); break
+        sw(540,1500,540,900,400,w=1)
+    shot('60_wahl',.5); p=find('Photo taken',False); L('  Foto',p); p and tp(p[0],p[1],3)
     r=warte(lambda: letzte('Bildtest'),60); ok('Bild geprüft',r and 'Ausbauen' in r or r and 'Ernten' in r,r); time.sleep(1); shot('62_ergebnis',1); texts(); key(4,2); shot('63_zurueck',.3)
 if BL:
     step(lambda: lernen0(BL)); step(update); step(lambda: vorschau(BL)); step(lambda: alles(BL)); ruhig(); step(lambda: stadt(BL)); step(bildtest); init(K); dienst(False); monkey(1,11,2000)
