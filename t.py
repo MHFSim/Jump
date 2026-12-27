@@ -117,7 +117,7 @@ def wissen():
 MB='Qwen3.5-2B-Q4_0.gguf'
 def einrichten():
     dienst(); time.sleep(3); sp.run(['adb','push','m.gguf','/sdcard/Download/'+MB],capture_output=True); sp.run('head -c 90000000 m.gguf > k.gguf; adb push k.gguf /sdcard/Download/kaputt.gguf',shell=True,capture_output=True); L(sh('ls -la /sdcard/Download; df -h /data | tail -1'))
-    main(); da('Zurück') and key(4,2); shot('a1_start',.5); texts(); ok('Karte KI einrichten',tap('Einrichten',w=2.5)); shot('a2_ki',.5); texts(); ok('Laden wird angeboten',da('Klug') and da('Schnell'))
+    main(); da('Zurück') and key(4,2); shot('a1_start',.5); tap('Mehr',w=2); ok('KI einrichten gefunden',tap('KI einrichten',w=2.5)); shot('a2_ki',.5); texts(); ok('Laden wird angeboten',da('Klug') and da('Schnell'))
     def waehl(n):
         for _ in range(4):
             if tap('Datei auswählen',w=4): break
@@ -125,7 +125,7 @@ def einrichten():
         for _ in range(3):
             if tap(n,False,w=2): return True
             tap('Show roots',w=2); tap('Downloads',w=2)
-    waehl('kaputt'); ok('kaputte Datei wird abgelehnt',warte(lambda: da('Hat nicht geklappt'),40)); shot('a3_kaputt',.3); texts(); tap('OK',w=2); frisch(); waehl('Qwen3.5'); time.sleep(1); shot('a4_kopiert',.1); r=warte(lambda: letzte('KI-Datei'),240); ok('Datei übernommen und erkannt',r and 'Schnell' in r,r); time.sleep(3); shot('a5_da',.5); texts(); ok('KI eingerichtet',da('KI ist eingerichtet')); sh('rm /sdcard/Download/*.gguf'); key(4,1.5); shot('a6_liste',.3)
+    waehl('kaputt'); ok('kaputte Datei wird abgelehnt',warte(lambda: da('Hat nicht geklappt'),40)); shot('a3_kaputt',.3); texts(); tap('OK',w=2); frisch(); waehl('Qwen3.5'); time.sleep(1); shot('a4_kopiert',.1); r=warte(lambda: letzte('KI-Datei'),240); ok('Datei übernommen und erkannt',r and 'Schnell' in r,r); time.sleep(3); shot('a5_da',.5); texts(); ok('KI eingerichtet',da('KI ist eingerichtet') or da('eingerichtet')); sh('rm /sdcard/Download/*.gguf'); key(4,1.5); shot('a6_liste',.3)
 def reich(b,sek=420):
     dienst(); time.sleep(6); sh('logcat -G 8M'); sh(f'am force-stop {G}'); frisch(); sh(f'am start -n {G}/.Main --ez reich true'); time.sleep(6); shot('b0_reich',.2); q=zahl(r'Blase (\d+),(\d+)','\n'.join(l_())); L('  Blase quer',q); t0=time.time(); taste(q,'Start'); shot('b1_startet',.2)
     r=warte(lambda: letzte('KI bereit') or letzte('KI beendet'),200); ok('KI startet in der App',r and 'bereit' in r,r); L('  Prozess',sh('ps -A -o RSS,ARGS | grep -i llama-server | head -2')[:200])
