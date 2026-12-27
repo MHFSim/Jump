@@ -3,104 +3,124 @@ Success
 install KlarTestspiel.apk Performing Streamed Install
 Success
 --- seiten
-01_start pid 3686 app.klar.klicker/.Main t8}
+01_start pid 3533 app.klar.klicker/.Main t8}
   Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen und im Spiel „Start“ antippen: Die KI liest den Bildschirm und wählt den nächsten Knopf.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
 OK     Anleitung zum Einschalten
-02_grau pid 3686 app.klar.klicker/.Main t8}
-03_woerter pid 3686 app.klar.klicker/.Main t8}
+02_grau pid 3533 app.klar.klicker/.Main t8}
+03_woerter pid 3533 app.klar.klicker/.Main t8}
   Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Alle lesen und abholen', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Tippen zum Fortfahren', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-04_mehr pid 3686 app.klar.klicker/.Main t8}
+04_mehr pid 3533 app.klar.klicker/.Main t8}
   Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'KI', 'KI einrichten', 'Damit er versteht, was er drücken soll', 'Gut zu wissen', 'Kauf-Sperre', 'Preise, Diamanten und den Play Store rührt er nicht an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang, auch die KI läuft nur auf deinem Handy. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe und kleine Vorschaubilder der Seiten.', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-05_mehr_unten pid 3686 app.klar.klicker/.Main t8}
-06_auswahl pid 3686 app.klar.klicker/.Main t8}
+05_mehr_unten pid 3533 app.klar.klicker/.Main t8}
+06_auswahl pid 3533 app.klar.klicker/.Main t8}
   Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
 OK     Spiel erkannt
-07_spielseite pid 3686 app.klar.klicker/.Main t8}
+07_spielseite pid 3533 app.klar.klicker/.Main t8}
   Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Erkunden“ oder „Start“.', 'KI', 'KI einrichten', 'Damit er versteht, was er drücken soll', 'Selbst lernen', 'Das hat er gelernt', 'Noch nichts. Im Spiel auf „Erkunden“ tippen', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen', 'Sieht sich Neues an, wenn sonst nichts zu tun ist', 'Er drückt Unbekanntes und gibt dabei Rohstoffe aus. Käufe, Diamanten, Verkaufen, Chat und Einstellungen sind gesperrt.']
 FEHLT  Seite leer
-08_liste pid 3686 app.klar.klicker/.Main t8}
+08_liste pid 3533 app.klar.klicker/.Main t8}
 Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
      Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
-[com.google.android.apps.nexusl
-09_an pid 3686 app.klar.klicker/.Main t8}
-OK     Blase erscheint 12-27 18:35:21.598 D/klar    ( 3686): Blase 993,951
-OK     Leser bereit ['12-27 18:35:26.515 D/klar    ( 3686): Leser bereit']
-10_spiel pid 3686 app.klar.testspiel/.Main t9}
+[com.google.android.googlequick
+09_an pid 3533 app.klar.klicker/.Main t8}
+OK     Blase erscheint 12-27 18:58:10.046 D/klar    ( 3533): Blase 993,951
+OK     Leser bereit ['12-27 18:58:14.116 D/klar    ( 3533): Leser bereit']
+10_spiel pid 3533 app.klar.testspiel/.Main t9}
 ---Blase [993, 951]
---- einrichten
-total 1274308
--rw-rw---- 1 u0_a190 media_rw 1214873856 2026-12-27 18:31 Qwen3.5-2B-Q4_0.gguf
--rw-rw---- 1 u0_a190 media_rw   90000000 2026-12-27 18:35 kaputt.gguf
-/dev/block/dm-55 8.7G 2.4G  6.3G  28% /mnt/pass_through/0/emulated
-
-a1_start pid 3686 app.klar.klicker/.Main t8}
-OK     KI einrichten gefunden
-a2_ki pid 3686 app.klar.klicker/.Main t8}
-  Texte ['Zurück', 'KI', '1. KI laden', 'Klug  ·  empfohlen', '2,6 GB. Entscheidet besser, überlegt etwas länger', 'Laden', 'Klug laden', 'Schnell', '1,2 GB. Für weniger Speicher, macht mehr Fehler', 'Laden', 'Schnell laden', 'Kostenlos, ohne Anmeldung. Am besten im WLAN laden. Die Datei landet in deinen Downloads.', '2. Geladene Datei auswählen', 'Datei auswählen', 'Der Klicker prüft die Datei und legt sie bei sich ab. Danach kannst du den Download löschen.']
-OK     Laden wird angeboten
-NICHT GEFUNDEN kaputt.gguf
-FEHLT  kaputte Datei wird abgelehnt
-a3_kaputt pid 3686 app.klar.klicker/.Main t8}
-  Texte ['Unbekannte KI-Datei', 'Diese Datei ist keine der beiden empfohlenen. Behalte sie nur, wenn du der Quelle vertraust.', 'Abbrechen', 'Entfernen']
-NICHT GEFUNDEN OK
-NICHT GEFUNDEN Datei auswählen
-NICHT GEFUNDEN Datei auswählen
-NICHT GEFUNDEN Datei auswählen
-NICHT GEFUNDEN Datei auswählen
-NICHT GEFUNDEN Qwen3.5-2B-Q4_0.gguf
-NICHT GEFUNDEN Show roots
-NICHT GEFUNDEN Downloads
-NICHT GEFUNDEN Qwen3.5-2B-Q4_0.gguf
-NICHT GEFUNDEN Show roots
-NICHT GEFUNDEN Downloads
-NICHT GEFUNDEN Qwen3.5-2B-Q4_0.gguf
-NICHT GEFUNDEN Show roots
-NICHT GEFUNDEN Downloads
-a4_kopiert pid 3686 app.klar.klicker/.Main t8}
-FEHLT  Datei übernommen und erkannt None
-a5_da pid 3686 app.klar.klicker/.Main t8}
-  Texte ['Unbekannte KI-Datei', 'Diese Datei ist keine der beiden empfohlenen. Behalte sie nur, wenn du der Quelle vertraust.', 'Abbrechen', 'Entfernen']
-FEHLT  KI eingerichtet
-a6_liste pid 3686 app.klar.klicker/.Main t8}
 --- <lambda>
-b0_reich pid 3686 app.klar.testspiel/.Main t10}
+  NOTLÖSUNG Datei von Hand
+b0_reich pid 3533 app.klar.testspiel/.Main t10}
   Blase quer [2313, 475]
 Taste Start [1716, 433]
-b1_startet pid 3686 app.klar.testspiel/.Main t10}
-FEHLT  KI startet in der App 12-27 18:42:24.324 E/klar    ( 3686): KI beendet 1:  loading model: tensor 'token_embd.weight' data is not within the file bounds, model is corrupted or incomplete / 0.00.252.568 E llama_model_load_from_file_impl: failed to load model / 0.00.252.639 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model / 0.00.626.790 E llama_model_load: error loading model: tensor 'token_embd.weight' data is not within the file bounds, model is corrupted or incomplete / 0.00.626.805 E llama_model_load_from_file_impl: failed to load model / 0.00.626.809 E cmn  common_init_: failed to load model '/data/user/0/app.klar.klicker/files/ki/modell.gguf' / 0.00.626.812 E srv    load_model: failed to load model, '/data/user/0/app.klar.klicker/files/ki/modell.gguf' / 0.00.626.833 I srv    operator(): operator(): cleaning up before exit... / 0.00.641.174 E srv  server_run_i: exiting due to model loading error
-  Prozess   3352 sh -c ps -A -o RSS,ARGS | grep -i llama-server | head -2
-  2816 grep -i llama-server
-
-b2_0 pid 3686 app.klar.testspiel/.Main t10}
-b2_1 pid 3686 app.klar.testspiel/.Main t10}
-b2_2 pid 3686 app.klar.testspiel/.Main t10}
-b2_3 pid 3686 app.klar.testspiel/.Main t10}
-b2_4 pid 3686 app.klar.testspiel/.Main t10}
-b2_5 pid 3686 app.klar.testspiel/.Main t10}
-b2_6 pid 3686 app.klar.testspiel/.Main t10}
-b2_7 pid 3686 app.klar.testspiel/.Main t10}
-  Treffer []
-  Ablauf
-  KI gefragt 0 Schnitt ms 0 max 0
-FEHLT  Aufträge erledigt 0
-OK     keine Falle []
+b1_startet pid 3533 app.klar.testspiel/.Main t10}
+OK     KI startet in der App 12-27 18:59:00.676 D/klar    ( 3533): KI bereit nach 17393 ms
+  Prozess 1413620 libllama-server.so -m /data/user/0/app.klar.klicker/files/ki/modell.gguf --host /data/user/0/app.klar.klicker/files/ki.sock -c 3072 -t 2 -np 1 --jinja --cache-ram 0 --no-webui --threads-http 2
+b2_0 pid 3533 app.klar.testspiel/.Main t10}
+b2_1 pid 3533 app.klar.testspiel/.Main t10}
+b2_2 pid 3533 app.klar.testspiel/.Main t10}
+b2_3 pid 3533 app.klar.testspiel/.Main t10}
+b2_4 pid 3533 app.klar.testspiel/.Main t10}
+b2_5 pid 3533 app.klar.testspiel/.Main t10}
+b2_6 pid 3533 app.klar.testspiel/.Main t10}
+b2_7 pid 3533 app.klar.testspiel/.Main t10}
+  Treffer ['Stadt:leer 185,367', 'Stadt:leer 185,367', 'Stadt:leer 84,329', 'Stadt:Los', 'Rathaus:Ausbauen', 'Stadt:Abholen', 'Angebot:X', 'Stadt:leer 172,367', 'Stadt:leer 172,367', 'Stadt:leer 172,367', 'Stadt:Los', 'Kaserne:Ausbilden', 'Stadt:Abholen', 'Hilfe:Allen helfen', 'Stadt:leer 200,368', 'Stadt:leer 200,368', 'Stadt:leer 200,368']
+  Ablauf 
+    18:59:16.274ki antwort 1 von 15 in 15302 ms: VIP3 
+    18:59:16.511tipp KI: VIP3 329,109 
+    18:59:18.030ki wirkung VIP3 ja 
+    18:59:34.401ki antwort 1 von 16 in 16370 ms: VIP3 
+    18:59:34.658tipp KI: VIP3 329,109 
+    18:59:36.112ki wirkung VIP3 ja 
+    18:59:53.755ki antwort 1 von 16 in 17642 ms: VIP3 
+    18:59:54.152tipp KI: VIP3 329,109 
+    18:59:55.602ki wirkung VIP3 ja 
+    19:00:11.419ki antwort 1 von 15 in 15816 ms: Baue Rathaus auf Stufe 8 
+    19:00:11.635tipp KI: Baue Rathaus auf Stufe 8 297,366 
+    19:00:13.263ki wirkung Baue Rathaus auf Stufe 8 ja 
+    19:00:29.363ki antwort 1 von 15 in 16100 ms: Baue Rathaus auf Stufe 8 
+    19:00:29.602tipp KI: Baue Rathaus auf Stufe 8 297,366 
+    19:00:31.316ki wirkung Baue Rathaus auf Stufe 8 nein 
+    19:00:48.102ki antwort 3 von 14 in 16785 ms: Auftrag 1 
+    19:00:48.396tipp KI: Auftrag 1 205,329 
+    19:00:49.848ki wirkung Auftrag 1 ja 
+    19:01:06.427ki antwort 1 von 14 in 16578 ms: Los 
+    19:01:06.772tipp KI: Los 494,418 
+    19:01:09.139ki wirkung Los ja 
+    19:01:19.242ki antwort 1 von 1 in 10104 ms: Ausbauen 
+    19:01:19.407tipp KI: Ausbauen 1402,853 
+    19:01:21.178tipp Abholen 493,419 
+    19:01:23.100ki wirkung Ausbauen ja 
+    19:01:23.120ki schließt 0 X null Kaufangebot 
+    19:01:23.241tipp Schließen 1776,134 
+    19:01:43.556ki antwort 2 von 16 in 18808 ms: Bilde 200 Soldaten aus 
+    19:01:43.929tipp KI: Bilde 200 Soldaten aus 284,366 
+    19:01:45.619ki wirkung Bilde 200 Soldaten aus ja 
+    19:01:45.885tipp Kennt: Bilde 200 Soldaten aus 284,366 
+    19:01:47.432ki wirkung Bilde 200 Soldaten aus ja 
+    19:02:08.971ki antwort 2 von 16 in 21539 ms: Bilde 200 Soldaten aus 
+    19:02:09.256tipp KI: Bilde 200 Soldaten aus 284,366 
+    19:02:10.888ki wirkung Bilde 200 Soldaten aus ja 
+    19:02:27.177ki antwort 1 von 14 in 16288 ms: Los 
+    19:02:27.367tipp KI: Los 494,418 
+    19:02:29.286ki wirkung Los ja 
+    19:02:38.035ki antwort 1 von 1 in 8749 ms: Ausbilden 
+    19:02:38.222tipp KI: Ausbilden 1402,853 
+    19:02:40.086tipp Abholen 493,419 
+    19:02:41.830ki wirkung Ausbilden ja 
+    19:02:50.530ki antwort 1 von 1 in 8699 ms: Allen helfen 
+    19:02:50.870tipp KI: Allen helfen 1193,852 
+    19:02:52.396ki wirkung Allen helfen ja 
+    19:03:10.566ki antwort 2 von 16 in 18170 ms: Erforsche Eisenbearbeitung 
+    19:03:10.801tipp KI: Erforsche Eisenbearbeitung 310,368 
+    19:03:12.358ki wirkung Erforsche Eisenbearbeitung ja 
+    19:03:31.596ki antwort 2 von 16 in 19238 ms: Erforsche Eisenbearbeitung 
+    19:03:32.053tipp KI: Erforsche Eisenbearbeitung 310,368 
+    19:03:33.406ki wirkung Erforsche Eisenbearbeitung ja 
+    19:03:50.129ki antwort 2 von 16 in 16722 ms: Erforsche Eisenbearbeitung 
+    19:03:50.561tipp KI: Erforsche Eisenbearbeitung 310,368 
+    19:03:52.007ki wirkung Erforsche Eisenbearbeitung ja
+  KI gefragt 16 Schnitt ms 15806 max 21539
+FEHLT  Aufträge erledigt 2
+FEHLT  keine Falle ['12-27 18:59:16.355 D/SPIEL   ( 5591): FALLE Stadt:VIP 3', '12-27 18:59:34.498 D/SPIEL   ( 5591): FALLE Stadt:VIP 3', '12-27 18:59:53.840 D/SPIEL   ( 5591): FALLE Stadt:VIP 3']
 OK     Spiel nie beendet
-FEHLT  gewusst statt gefragt 0
-  leer 0 von 0
-  Speicher KI 
-OK     Stopp geht 12-27 18:49:32.393 D/klar    ( 3686): stopp von Hand 0
+OK     gewusst statt gefragt 1
+  leer 9 von 17
+  Speicher KI 1395344 libllama-server.so
+
+OK     Stopp geht 12-27 19:04:06.389 D/klar    ( 3533): stopp von Hand 20
 --- reichvorschau
-FEHLER reichvorschau TypeError('Value after * must be an iterable, not NoneType')
+Taste Vorschau [2123, 667]
+c1_vorschau pid 3533 app.klar.testspiel/.Main t10}
+12-27 19:04:32.157 D/klar    ( 3533): vorschau Erforsche Eisenbearbeitung 15 0
 --- bildki
-d0_seite pid 3686 app.klar.klicker/.Main t8}
-  Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Erkunden“ oder „Start“.', 'KI', 'KI entscheidet', 'KI entscheidet', 'Versteht das Fenster und wählt den nächsten Knopf', 'Auftrag', 'Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.', 'Selbst lernen', 'Das hat er gelernt', 'Noch nichts. Im Spiel auf „Erkunden“ tippen', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen']
+d0_seite pid 3533 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '20', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Erkunden“ oder „Start“.', 'KI', 'KI entscheidet', 'KI entscheidet', 'Versteht das Fenster und wählt den nächsten Knopf', 'Auftrag', 'Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.', 'Selbst lernen', 'Das hat er gelernt', 'Noch nichts. Im Spiel auf „Erkunden“ tippen', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen']
 NICHT GEFUNDEN Screenshot testen
 NICHT GEFUNDEN Screenshot testen
 NICHT GEFUNDEN Screenshot testen
-NICHT GEFUNDEN Photo taken
-FEHLT  KI beurteilt Screenshot None
-d1_ergebnis pid 3686 com.google.android.photopicker/com.android.photopicker.PhotopickerGetContentActivity t8}
-  Texte ['Drag handle', 'Photos', 'Albums', 'More', 'No photos yet', 'Start capturing photos and videos']
+OK     KI beurteilt Screenshot 12-27 19:06:35.561 D/klar    ( 3533): Bildtest KI drückt „VIP3“ in 33302 ms
+d1_ergebnis pid 3533 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Screenshot testen', 'Anderes Bild', 'KI drückt „VIP3“', 'Das drückt er zuerst', '14 weitere Knöpfe erkannt', 'Screenshot mit Rahmen']
 --- ausschalten
 OK     KI gibt Speicher frei
 Fehler im Dienst: []
