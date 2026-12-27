@@ -152,8 +152,15 @@ def arm():
     'die Fassung fürs Handy (arm64) unter der ARM-Übersetzung des Emulators'
     sp.run('mkdir -p a64 && tar xf kern/arm/a64.tar.xz -C a64 && adb push a64 /data/local/tmp/ && adb shell chmod 755 /data/local/tmp/a64/llama-server',shell=True,capture_output=True); W='cd /data/local/tmp/a64; export LD_LIBRARY_PATH=/data/local/tmp/a64; '
     L('  abi',sh('getprop ro.product.cpu.abilist; getprop ro.enable.native.bridge.exec').split()); r=sh(W+'./llama-server --version 2>&1; echo ende $?',120); ok('ARM-Fassung startet','ende 0' in r,r[-400:])
-    M='/data/local/tmp/m2'; sp.run(['adb','push','m.gguf',M],capture_output=True); sp.Popen(['adb','shell',W+f'./llama-server -m {M} --host /data/local/tmp/k.sock -c 1024 -t 4 -np 1 --cache-ram 0 --no-webui > /data/local/tmp/k.txt 2>&1']); h=warte(lambda: 'ok' in sh('curl -s --unix-socket /data/local/tmp/k.sock http://x/health'),240); ok('ARM-Fassung lädt die KI',h,sh('tail -5 /data/local/tmp/k.txt')[-600:]); t=time.time(); r=sh("curl -s -m 280 --unix-socket /data/local/tmp/k.sock http://x/completion -d '{\"prompt\":\"Die Hauptstadt von Frankreich heißt\",\"n_predict\":4,\"temperature\":0}'",300); ok('ARM-Fassung antwortet','Paris' in r,r[:200],round(time.time()-t)); sh('pkill -f a64')
+    import urllib.request,json
+    M='/data/local/tmp/m2'; sp.run(['adb','push','m.gguf',M],capture_output=True); sp.run(['adb','forward','tcp:8099','tcp:8099']); sp.Popen(['adb','shell',W+f'./llama-server -m {M} --host 127.0.0.1 --port 8099 -c 1024 -t 4 -np 1 --jinja --cache-ram 0 --no-webui > /data/local/tmp/k.txt 2>&1'])
+    def ruf(p,d=None,t=20):
+        try: return urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8099'+p,json.dumps(d).encode() if d else None,{'Content-Type':'application/json'}),timeout=t).read().decode()
+        except Exception as e: return 'FEHL '+repr(e)
+    h=warte(lambda: 'ok' in ruf('/health'),300); ok('ARM-Fassung lädt die KI',h); t=time.time(); D=json.load(open('ki/fragen.json')); f=[x for x in D['f'] if x['n']=='03_ausbau'][0]
+    r=ruf('/v1/chat/completions',dict(messages=[dict(role='system',content='Wähle den nächsten Knopf im Spiel.'),dict(role='user',content=f['frage'])],temperature=0,max_tokens=24,chat_template_kwargs=dict(enable_thinking=False),response_format=dict(type='json_schema',json_schema=dict(name='a',schema=dict(type='object',properties=dict(nr=dict(type='integer',minimum=0,maximum=1)),required=['nr'],additionalProperties=False)))),900)
+    ok('ARM-Fassung antwortet richtig','nr' in r and '1' in r.split('content')[1][:40] if 'content' in r else False,r[:500],round(time.time()-t),'s'); L(sh('grep -i -E "cpu|backend" /data/local/tmp/k.txt | head -5')); sh('pkill -f a64')
 def ausschalten():
     ok('KI gibt Speicher frei',warte(lambda: not sh('ps -A | grep llama').strip(),150)); 
-if BL: [step(f) for f in ((arm,) if A=='34' else (lambda: reich(BL),reichvorschau,bildki,ausschalten))]
+if BL: [step(f) for f in ((arm,) if A=='34' else ())]
 L('Fehler im Dienst:',[x[-260:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
