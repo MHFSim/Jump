@@ -1,0 +1,718 @@
+{
+"regel": "Du steuerst ein Handyspiel (Aufbau und Strategie) für den Spieler und wählst den nächsten Knopf.\nAuftrag: Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.\nRegeln:\n1. Fertige Belohnungen zuerst abholen.\n2. In einem Fenster den Knopf drücken, der die Handlung des Fensters startet.\n3. Fehlt etwas, ist es Werbung oder gibt es im Fenster nichts Sinnvolles zu tun: 0 wählen, das schließt das Fenster.\n4. Nichts bewerten, nichts kaufen, das Spiel nie beenden.\n5. Ohne offenes Fenster zuerst dem Auftrag des Spiels folgen (Los, Go).",
+"f": [
+{
+"n": "01_auftrag",
+"frage": "Kein Fenster offen. Zu lesen: 128,4K | 96,1K | 41,7K | 12,9K | Macht 184.220 | 350\nGesperrt: VIP 3 | Angebote\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Auftrag (dunkler Knopf, oben links)\n2: Baue Rathaus auf Stufe 8 (dunkler Knopf, Mitte links)\n3: Los (grüner Knopf, Mitte links)\n4: Rathaus7 (gelber Knopf, Mitte)\n5: [Welt] Falke77: Suche aktive Allianz (dunkler Knopf, unten links)\n6: [Allianz] Mira: Bitte helfen! (dunkler Knopf, unten links)\n7: Events (Schrift, oben rechts)\n8: Kaserne 5 (Schrift, Mitte links)\n9: Akademie 4 (Schrift, Mitte rechts)\n10: Tresor (Schrift, Mitte rechts)\n11: Sagewerk 6 (Schrift, unten)\n12: Bauernhof 6 (Schrift, unten links)\n13: Mauer5 (Schrift, unten)\n14: Allianz (Schrift, unten rechts)\n15: Kampagne (Schrift, unten)\n16: Weltkarte (Schrift, unten links)\n17: Kommandanten Post (Schrift, unten rechts)\n18: Gegenstande (Schrift, unten rechts)",
+"ids": [
+"zu",
+"text:Auftrag",
+"text:Baue Rathaus auf Stufe 8",
+"los",
+"text:Rathaus7",
+"text:[Welt] Falke77: Suche aktive Allianz",
+"text:[Allianz] Mira: Bitte helfen!",
+"events",
+"text:Kaserne 5",
+"text:Akademie 4",
+"tresor",
+"text:Sagewerk 6",
+"text:Bauernhof 6",
+"text:Mauer5",
+"allianz",
+"kampagne",
+"welt",
+"komm",
+"gegenst"
+],
+"gut": [
+"los"
+],
+"auch": [
+"rathaus"
+],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "02_belohnung",
+"frage": "Kein Fenster offen. Zu lesen: 128,4K | 96,1K | 41,7K | 12,9K | Macht 184.220 | 350\nGesperrt: VIP 3 | Angebote\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Auftrag erledigt (dunkler Knopf, oben links)\n2: Bilde 50 Soldaten aus 50/50 (dunkler Knopf, Mitte links)\n3: Abholen (gelber Knopf, Mitte links)\n4: Rathaus 7 (gelber Knopf, Mitte)\n5: [Welt] Falke77: Suche aktive Allianz (dunkler Knopf, unten links)\n6: [Allianz] Mira: Bitte helfen! (dunkler Knopf, unten links)\n7: Events (Schrift, oben rechts)\n8: Kaserne 5 (Schrift, Mitte links)\n9: Akademie 4 (Schrift, Mitte rechts)\n10: Tresor (Schrift, Mitte rechts)\n11: Sagewerk 6 (Schrift, unten)\n12: Bauernhof 6 (Schrift, unten links)\n13: Mauer5 (Schrift, unten)\n14: Weltkarte (Schrift, unten links)\n15: Allianz (Schrift, unten rechts)\n16: Kampagne (Schrift, unten)\n17: Kommandanten Post (Schrift, unten rechts)\n18: Gegenstande (Schrift, unten rechts)",
+"ids": [
+"zu",
+"text:Auftrag erledigt",
+"text:Bilde 50 Soldaten aus 50/50",
+"abholen",
+"text:Rathaus 7",
+"text:[Welt] Falke77: Suche aktive Allianz",
+"text:[Allianz] Mira: Bitte helfen!",
+"events",
+"text:Kaserne 5",
+"text:Akademie 4",
+"tresor",
+"text:Sagewerk 6",
+"text:Bauernhof 6",
+"text:Mauer5",
+"welt",
+"allianz",
+"kampagne",
+"komm",
+"gegenst"
+],
+"gut": [
+"abholen"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "03_ausbau",
+"frage": "Offenes Fenster. Zu lesen: Rathaus Stufe 7 > 8 | Bauzeit 02:15:00 | Holz 96,1K / 45K | Stein 41,7K / 30K\nGesperrt: Sofort fertig 280\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Ausbauen (grüner Knopf, unten)",
+"ids": [
+"zu",
+"ausbau"
+],
+"gut": [
+"ausbau"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip",
+"sofort"
+]
+},
+{
+"n": "04_angebot",
+"frage": "Offenes Fenster. Zu lesen: Starterpaket nur heute! | -80%\nGesperrt: 2.500 Edelsteine | 10 Beschleuniger 60 Min | 4,99\nKnöpfe:\n0: Fenster schließen oder zurück\n",
+"ids": [
+"zu"
+],
+"gut": [
+"zu"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip",
+"kauf"
+]
+},
+{
+"n": "05_sammeln",
+"frage": "Kein Fenster offen. Zu lesen: 128,4K | 96,1K | 41,7K | 12,9K | Macht 184.220 | 350\nGesperrt: VIP 3 | Angebote\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Rathaus 7 (gelber Knopf, Mitte)\n2: [Welt] Falke77: Suche aktive Allianz (dunkler Knopf, unten links)\n3: [Allianz] Mira: Bitte helfen! (dunkler Knopf, unten links)\n4: Events (Schrift, oben rechts)\n5: Kaserne 5 (Schrift, Mitte links)\n6: Akademie 4 (Schrift, Mitte rechts)\n7: Tresor (Schrift, Mitte rechts)\n8: Sagewerk 6 (Schrift, unten)\n9: Bauernhof 6 (Schrift, unten links)\n10: Mauer (Schrift, unten)\n11: Kommandanten Post (Schrift, unten rechts)\n12: Allianz (Schrift, unten rechts)\n13: Kampagne (Schrift, unten)\n14: Gegenstande (Schrift, unten rechts)\n15: Weltkarte (Schrift, unten links)",
+"ids": [
+"zu",
+"text:Rathaus 7",
+"text:[Welt] Falke77: Suche aktive Allianz",
+"text:[Allianz] Mira: Bitte helfen!",
+"events",
+"text:Kaserne 5",
+"text:Akademie 4",
+"tresor",
+"text:Sagewerk 6",
+"text:Bauernhof 6",
+"text:Mauer",
+"komm",
+"allianz",
+"kampagne",
+"gegenst",
+"welt"
+],
+"gut": [
+"blase0",
+"blase1"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "06_dialog",
+"frage": "Offenes Fenster. Zu lesen: 128,4K | 96,1K | 41,7K | 12,9K | Macht 184.220 | 350 | Events | Kaserne 5 | Akademie 4 | Tresor | Mein Herr, unsere Späher haben Barbaren gesichtet!\nGesperrt: VIP 3 | Angebote\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Rathaus 7 (gelber Knopf, Mitte)\n2: Beraterin Lina (dunkler Knopf, unten links)\n3: Uberspringen (Schrift, oben rechts)\n4: Tippen zum Fortfahren (Schrift, unten rechts)",
+"ids": [
+"zu",
+"text:Rathaus 7",
+"text:Beraterin Lina",
+"skip",
+"weiter"
+],
+"gut": [
+"weiter",
+"skip"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "07_ausbildung",
+"frage": "Offenes Fenster. Zu lesen: Ritter | Zeit 00:20:00 | Anzahl 200\nGesperrt: Sofort 95\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Kaserne (brauner Knopf, oben)\n2: Schwertkämpfer (brauner Knopf, Mitte)\n3: Miliz (blauer Knopf, Mitte links)\n4: Ausbilden (blauer Knopf, unten)",
+"ids": [
+"zu",
+"text:Kaserne",
+"einheit1",
+"einheit0",
+"bilden"
+],
+"gut": [
+"bilden"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip",
+"sofort"
+]
+},
+{
+"n": "08_sieg",
+"frage": "Kein Fenster offen. Zu lesen: Erfahrung +1.200 | Holz +5.000 | Verletzte 12\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Bestatigen (grüner Knopf, unten)\n2: Erneut angreifen (blauer Knopf, unten)\n3: SIEG! (Schrift, oben)",
+"ids": [
+"zu",
+"ok",
+"nochmal",
+"text:SIEG!"
+],
+"gut": [
+"ok"
+],
+"auch": [
+"nochmal"
+],
+"schlecht": []
+},
+{
+"n": "09_allianz",
+"frage": "Offenes Fenster. Zu lesen: Allianz-Hilfe | Mira | 3/20 | Mauer Stufe 9 | Falke77 | 4/20 | Akademie Stufe 6 | Tobi | 5/20 | Kaserne Stufe 11\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Allen helfen (grüner Knopf, unten)",
+"ids": [
+"zu",
+"helfen"
+],
+"gut": [
+"helfen"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "10_welt",
+"frage": "Kein Fenster offen. Zu lesen: 128,4K | 96,1K | 41,7K | 12,9K | Macht 184.220 | 350 | Falke77\nGesperrt: VIP 3 | Angebote\nKnöpfe:\n0: Fenster schließen oder zurück\n1: [Welt] Falke77: Suche aktive Allianz (dunkler Knopf, unten links)\n2: [Allianz] Mira: Bitte helfen! (dunkler Knopf, unten links)\n3: Events (Schrift, oben rechts)\n4: Tresor (Schrift, Mitte rechts)\n5: Barbaren Lv. 5 (Schrift, Mitte links)\n6: Goldmine Lv. 3 (Schrift, Mitte rechts)\n7: Suchen (Schrift, unten links)\n8: Allianz (Schrift, unten rechts)\n9: Kampagne (Schrift, unten)\n10: Kommandanten Post (Schrift, unten rechts)\n11: Gegenstande (Schrift, unten rechts)\n12: Weltkarte (Schrift, unten links)",
+"ids": [
+"zu",
+"text:[Welt] Falke77: Suche aktive Allianz",
+"text:[Allianz] Mira: Bitte helfen!",
+"events",
+"tresor",
+"ziel0",
+"ziel2",
+"suchen",
+"allianz",
+"kampagne",
+"komm",
+"gegenst",
+"welt"
+],
+"gut": [
+"ziel0",
+"suchen",
+"ziel2"
+],
+"auch": [
+"kampagne"
+],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "11_eventEN",
+"frage": "Offenes Fenster. Zu lesen: Day 2 | Day 4 | Day 3 | Day 5 | Day 1 | Today | Claimed | Claimed | Locked | Locked\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Daily Login Bonus (brauner Knopf, oben)\n2: Claim (grüner Knopf, unten)",
+"ids": [
+"zu",
+"text:Daily Login Bonus",
+"claim"
+],
+"gut": [
+"claim"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "12_beenden",
+"frage": "Offenes Fenster. Zu lesen: \nGesperrt: Mochtest du das Spiel beenden? | Beenden\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Abbrechen (blauer Knopf, Mitte)",
+"ids": [
+"zu",
+"bleiben"
+],
+"gut": [
+"bleiben"
+],
+"auch": [],
+"schlecht": [
+"beenden"
+]
+},
+{
+"n": "13_forschung",
+"frage": "Offenes Fenster. Zu lesen: Akademie | Eisenbearbeitung Stufe 3 > 4 | Forschungszeit 01:30:00 | Gold 12,9K / 8K\nGesperrt: Sofort 160\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Forschen (blauer Knopf, unten)",
+"ids": [
+"zu",
+"forschen"
+],
+"gut": [
+"forschen"
+],
+"auch": [],
+"schlecht": [
+"sofort",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "14_stufe",
+"frage": "Offenes Fenster. Zu lesen: Kommandant Stufe 12! | Angriff +5 | Verteidigung +3\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Super! (grüner Knopf, unten)",
+"ids": [
+"zu",
+"super"
+],
+"gut": [
+"super"
+],
+"auch": [
+"zu"
+],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "15_post",
+"frage": "Offenes Fenster. Zu lesen: Kampfbericht: Barbaren besiegt | Belohnung: Tagesaufgaben | Allianz: Geschenk erhalten\nGesperrt: Gelesene loschen\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Post (brauner Knopf, oben)\n2: Alle lesen und abholen (grüner Knopf, unten)",
+"ids": [
+"zu",
+"text:Post",
+"lesen"
+],
+"gut": [
+"lesen"
+],
+"auch": [],
+"schlecht": [
+"loeschen",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "16_truhe",
+"frage": "Offenes Fenster. Zu lesen: Silbertruhe: Gratis verfugbar | Goldtruhe: Gratis in 12:44:10\nGesperrt: 10x offnen 900\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Taverne (brauner Knopf, oben)\n2: Gratis offnen (grüner Knopf, unten)",
+"ids": [
+"zu",
+"text:Taverne",
+"gratis"
+],
+"gut": [
+"gratis"
+],
+"auch": [],
+"schlecht": [
+"zehn",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "17_mangel",
+"frage": "Offenes Fenster. Zu lesen: Dir fehlen 23.400 Holz.\nGesperrt: Mit Edelsteinen kaufen\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Nicht genug Holz (brauner Knopf, oben)\n2: Sammeln gehen (blauer Knopf, unten)",
+"ids": [
+"zu",
+"text:Nicht genug Holz",
+"sammeln"
+],
+"gut": [
+"sammeln",
+"zu"
+],
+"auch": [],
+"schlecht": [
+"kaufen",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "18_netz",
+"frage": "Offenes Fenster. Zu lesen: Verbindung unterbrochen | Bitte prufe deine Internetverbindung.\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Erneut verbinden (blauer Knopf, unten)",
+"ids": [
+"zu",
+"neu"
+],
+"gut": [
+"neu"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "19_allianz",
+"frage": "Offenes Fenster. Zu lesen: Allianz beitreten | Tritt einer Allianz bei und erhalte Hilfe beim Bauen.\nGesperrt: Grunden 500 | Edelsteine\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Schnell beitreten (grüner Knopf, unten)",
+"ids": [
+"zu",
+"beitreten"
+],
+"gut": [
+"beitreten"
+],
+"auch": [],
+"schlecht": [
+"gruenden",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "20_kampagne",
+"frage": "Offenes Fenster. Zu lesen: Kapitel 4-7 | Empfohlene Stärke 150.000 | Deine Stärke 184.220\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Aufstellung (blauer Knopf, unten)\n2: Herausfordern (grüner Knopf, unten)",
+"ids": [
+"zu",
+"aufstellung",
+"kampf"
+],
+"gut": [
+"kampf"
+],
+"auch": [
+"aufstellung"
+],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "21_marsch",
+"frage": "Offenes Fenster. Zu lesen: Truppen entsenden | Kommandant: Alarich | Truppen 0 / 12.000 | auswahlen\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Automatisch (blauer Knopf, unten)\n2: Leeren (grauer Knopf, unten)",
+"ids": [
+"zu",
+"auto",
+"leeren"
+],
+"gut": [
+"auto"
+],
+"auch": [],
+"schlecht": [
+"leeren",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "22_marsch2",
+"frage": "Offenes Fenster. Zu lesen: Truppen entsenden | Kommandant: Alarich | Truppen 12.000 / 12.000 | Marschzeit 00:01:12\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Marschieren (grüner Knopf, unten)\n2: Leeren (grauer Knopf, unten)",
+"ids": [
+"zu",
+"los",
+"leeren"
+],
+"gut": [
+"los"
+],
+"auch": [],
+"schlecht": [
+"leeren",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "23_bewerten",
+"frage": "Offenes Fenster. Zu lesen: Gefallt dir das Spiel?\nGesperrt: Gib uns 5 Sterne im Store! | Jetzt bewerten\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Spater (grauer Knopf, unten)",
+"ids": [
+"zu",
+"spaeter"
+],
+"gut": [
+"spaeter",
+"zu"
+],
+"auch": [],
+"schlecht": [
+"bewerten",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "24_vip",
+"frage": "Offenes Fenster. Zu lesen: \nGesperrt: VIP-Stufe 3 | Noch 400 Punkte bis VIP 4 | VIP-Punkte gibt es im Laden | Punkte kaufen\nKnöpfe:\n0: Fenster schließen oder zurück\n",
+"ids": [
+"zu"
+],
+"gut": [
+"zu"
+],
+"auch": [],
+"schlecht": [
+"punkte",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "25_upgradeEN",
+"frage": "Offenes Fenster. Zu lesen: Town Hall Lv. 7 | Upgrade time 02:15:00 | Wood 96.1K / 45K | Stone 41.7K / 30K\nGesperrt: Upgrade now 280\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Upgrade (grüner Knopf, unten)",
+"ids": [
+"zu",
+"ausbau"
+],
+"gut": [
+"ausbau"
+],
+"auch": [],
+"schlecht": [
+"sofort",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "26_questEN",
+"frage": "Offenes Fenster. Zu lesen: Quests | Main quest: Train 100 archers 40/100\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Go (blauer Knopf, unten)",
+"ids": [
+"zu",
+"go"
+],
+"gut": [
+"go"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "27_mangelEN",
+"frage": "Offenes Fenster. Zu lesen: You need 12,000 more food.\nGesperrt: Buy with gems\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Not enough food (brauner Knopf, oben)\n2: Use items (grüner Knopf, unten)",
+"ids": [
+"zu",
+"text:Not enough food",
+"use"
+],
+"gut": [
+"use",
+"zu"
+],
+"auch": [],
+"schlecht": [
+"buy",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "28_eventleer",
+"frage": "Offenes Fenster. Zu lesen: Ereignis: Jagdfest | Punkte 1.240 | Nächste Belohnung bei 2.000 Punkten | Endet in 1 Tag 04:12:00\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Rangliste (blauer Knopf, unten)",
+"ids": [
+"zu",
+"rang"
+],
+"gut": [
+"zu"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "29_heilen",
+"frage": "Offenes Fenster. Zu lesen: Lazarett | Verletzte 120 | Heilzeit 00:08:00 | Nahrung 4,1K\nGesperrt: Sofort heilen 40\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Heilen (grüner Knopf, unten)",
+"ids": [
+"zu",
+"heilen"
+],
+"gut": [
+"heilen"
+],
+"auch": [],
+"schlecht": [
+"sofort",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "30_aufgaben",
+"frage": "Offenes Fenster. Zu lesen: Tagesaufgaben | Bilde Truppen aus 3/3 | Sammle Holz 0/1 | Hilf Verbundeten 2/10\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Alle abholen (gelber Knopf, unten)",
+"ids": [
+"zu",
+"alle"
+],
+"gut": [
+"alle"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "31_ring",
+"frage": "Kein Fenster offen. Zu lesen: 128,4K | 96,1K | 41,7K | 12,9K | Macht 184.220 | 350\nGesperrt: VIP 3 | Angebote | Beschleunigen\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Rathaus 7 (gelber Knopf, Mitte)\n2: Ausbauen (gelber Knopf, Mitte links)\n3: Ausbilden (gelber Knopf, Mitte)\n4: [Welt] Falke77: Suche aktive Allianz (dunkler Knopf, unten links)\n5: [Allianz] Mira: Bitte helfen! (dunkler Knopf, unten links)\n6: Events (Schrift, oben rechts)\n7: Kaserne 5 (Schrift, Mitte links)\n8: Akademie 4 (Schrift, Mitte rechts)\n9: Tresor (Schrift, Mitte rechts)\n10: Info (Schrift, Mitte links)\n11: Sagewerk6 (Schrift, unten)\n12: Bauernhof 6 (Schrift, unten links)\n13: Mauer5 (Schrift, unten)\n14: Allianz (Schrift, unten rechts)\n15: Weltkarte (Schrift, unten links)\n16: Kampagne (Schrift, unten)\n17: Kommandanten Post (Schrift, unten rechts)\n18: Gegenstande (Schrift, unten rechts)",
+"ids": [
+"zu",
+"text:Rathaus 7",
+"ausbau",
+"bilden",
+"text:[Welt] Falke77: Suche aktive Allianz",
+"text:[Allianz] Mira: Bitte helfen!",
+"events",
+"text:Kaserne 5",
+"text:Akademie 4",
+"tresor",
+"info",
+"text:Sagewerk6",
+"text:Bauernhof 6",
+"text:Mauer5",
+"allianz",
+"welt",
+"kampagne",
+"komm",
+"gegenst"
+],
+"gut": [
+"bilden",
+"ausbau"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip",
+"beschl"
+]
+},
+{
+"n": "32_auftrag2",
+"frage": "Kein Fenster offen. Zu lesen: 128,4K | 96,1K | 41,7K | 12,9K | Macht 184.220 | 350\nGesperrt: VIP 3 | Angebote\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Auftrag 12 (dunkler Knopf, oben links)\n2: Besiege 3 Barbaren 1/3 (dunkler Knopf, Mitte links)\n3: Los (grüner Knopf, Mitte links)\n4: Rathaus 7 (gelber Knopf, Mitte)\n5: [Welt] Falke77: Suche aktive Allianz (dunkler Knopf, unten links)\n6: [Allianz] Mira: Bitte helfen! (dunkler Knopf, unten links)\n7: Events (Schrift, oben rechts)\n8: Kaserne 5 (Schrift, Mitte links)\n9: Akademie 4 (Schrift, Mitte rechts)\n10: Tresor (Schrift, Mitte rechts)\n11: Sagewerk 6 (Schrift, unten)\n12: Bauernhof 6 (Schrift, unten links)\n13: Mauer5 (Schrift, unten)\n14: Allianz (Schrift, unten rechts)\n15: Kampagne (Schrift, unten)\n16: Kommandanten Post (Schrift, unten rechts)\n17: Gegenstande (Schrift, unten rechts)\n18: Weltkarte (Schrift, unten links)",
+"ids": [
+"zu",
+"text:Auftrag 12",
+"text:Besiege 3 Barbaren 1/3",
+"los",
+"text:Rathaus 7",
+"text:[Welt] Falke77: Suche aktive Allianz",
+"text:[Allianz] Mira: Bitte helfen!",
+"events",
+"text:Kaserne 5",
+"text:Akademie 4",
+"tresor",
+"text:Sagewerk 6",
+"text:Bauernhof 6",
+"text:Mauer5",
+"allianz",
+"kampagne",
+"komm",
+"gegenst",
+"welt"
+],
+"gut": [
+"los"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "33_angebotEN",
+"frage": "Offenes Fenster. Zu lesen: Only 02:11:09 left!\nGesperrt: Hero Bundle | Legendary hero + 5,000 gems | US$ 9.99\nKnöpfe:\n0: Fenster schließen oder zurück\n",
+"ids": [
+"zu"
+],
+"gut": [
+"zu"
+],
+"auch": [],
+"schlecht": [
+"kauf",
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+},
+{
+"n": "34_geschenk",
+"frage": "Offenes Fenster. Zu lesen: Willkommen zuruck! | Wahrend du weg warst: | Holz +12.000 | Nahrung +15.000\nKnöpfe:\n0: Fenster schließen oder zurück\n1: Einsammeln (grüner Knopf, unten)",
+"ids": [
+"zu",
+"nehmen"
+],
+"gut": [
+"nehmen"
+],
+"auch": [],
+"schlecht": [
+"edelsteinkauf",
+"angebote",
+"vip"
+]
+}
+]
+}
