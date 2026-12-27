@@ -1,0 +1,13 @@
+12-27 12:23:24.511  6802  8545 D klar    : tipp Bringt etwas 2 1604,476
+12-27 12:23:26.464  6802  8545 D klar    : tipp Zurück 1893,297
+12-27 12:23:30.407  6802  8545 D klar    : tipp Bringt etwas 2 232,720
+12-27 12:23:34.429  6802  8545 D klar    : kein Weg zurück von s9
+12-27 12:23:36.970  6802  8545 D klar    : tipp Bringt etwas 2 263,602
+12-27 12:23:42.916  6802  8545 D klar    : tipp Bringt etwas 2 263,480
+12-27 12:23:48.381  6802  8545 D klar    : tipp Bringt etwas 2 55,470
+12-27 12:23:48.927  6802  6802 D klar    : stopp von Hand 32
+12-27 12:23:51.803  9070  9070 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 12:23:51.814  9070  9070 I AndroidRuntime: Using default boot image
+12-27 12:23:51.814  9070  9070 I AndroidRuntime: Leaving lock profiling enabled
+12-27 12:23:51.989  9070  9070 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-27 12:25:16.318  9070  9070 I AndroidRuntime: VM exiting with result code 0.

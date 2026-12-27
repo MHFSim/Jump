@@ -1,0 +1,17 @@
+,383.0)
+:Sending Touch (ACTION_UP): 0:(282.49512,375.64258)
+:Sending Touch (ACTION_DOWN): 0:(796.0,1471.0)
+:Sending Touch (ACTION_UP): 0:(802.9463,1482.7051)
+:Sending Touch (ACTION_DOWN): 0:(220.0,633.0)
+:Sending Touch (ACTION_UP): 0:(221.29395,638.8252)
+    // Rejecting start of Intent { act=android.settings.ACCESSIBILITY_SETTINGS cmp=com.android.settings/.Settings$AccessibilitySettingsActivity } in package com.android.settings
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,1.0)
+:Sending Touch (ACTION_DOWN): 0:(744.0,701.0)
+:Sending Touch (ACTION_UP): 0:(776.2578,789.16016)
+:Sending Trackball (ACTION_MOVE): 0:(2.0,-4.0)
+:Sending Touch (ACTION_DOWN): 0:(799.0,523.0)
+Events injected: 2000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=10 trackballs=0 flips=7 rotations=0
+## Network stats: elapsed time=84211ms (0ms mobile, 0ms wifi, 84211ms not connected)
+// Monkey finished
