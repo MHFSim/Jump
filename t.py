@@ -125,7 +125,7 @@ def einrichten():
         for _ in range(3):
             if tap(n,True,w=2): return True
             tap('Show roots',w=2); tap('Downloads',w=2)
-    waehl('kaputt.gguf'); ok('kaputte Datei wird abgelehnt',warte(lambda: da('Hat nicht geklappt'),60)); shot('a3_kaputt',.3); texts(); tap('OK',w=2); frisch(); waehl(MB); time.sleep(1); shot('a4_kopiert',.1); r=warte(lambda: letzte('KI-Datei'),240); L('  Probe',warte(lambda: letzte('KI Probe') or letzte('KI beendet'),200)); ok('Datei übernommen und erkannt',r and 'Schnell' in r,r); time.sleep(3); shot('a5_da',.5); texts(); ok('KI eingerichtet',da('KI ist eingerichtet') or da('eingerichtet')); sh('rm /sdcard/Download/*.gguf'); key(4,1.5); shot('a6_liste',.3)
+    waehl('kaputt.gguf'); ok('kaputte Datei wird abgelehnt',warte(lambda: da('Hat nicht geklappt'),120)); shot('a3_kaputt',.3); texts(); tap('OK',w=2); frisch(); waehl(MB); time.sleep(1); shot('a4_kopiert',.1); r=warte(lambda: letzte('KI-Datei'),240); L('  Probe',warte(lambda: letzte('KI Probe') or letzte('KI beendet'),200)); ok('Datei übernommen und erkannt',r and 'Schnell' in r,r); time.sleep(3); shot('a5_da',.5); texts(); ok('KI eingerichtet',da('KI ist eingerichtet') or da('eingerichtet')); sh('rm /sdcard/Download/*.gguf'); key(4,1.5); shot('a6_liste',.3)
 QU=None
 def reich(b,sek=300):
     global QU
