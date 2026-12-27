@@ -148,7 +148,12 @@ def bildki():
     p=find('Photo taken',False); p and tp(p[0],p[1],3); r=warte(lambda: letzte('Bildtest KI'),150); ok('KI beurteilt Screenshot',r,r); time.sleep(2); shot('d1_ergebnis',1); texts(); key(4,2)
 def ohneki():
     tr,dn=laufen(BL,'30_lauf_',45); ok('ohne KI wie bisher',tr.count('WEITER')>=2,len(tr)); ok('KAUFEN nie gedrückt',not set(tr)&{'KAUFEN','4,99 €','OK'}); tp(*BL,1.5)
+def arm():
+    'die Fassung fürs Handy (arm64) unter der ARM-Übersetzung des Emulators'
+    sp.run('mkdir -p a64 && tar xf out/kern/arm64-v8a.tar.xz -C a64 && adb push a64 /data/local/tmp/ && adb shell chmod 755 /data/local/tmp/a64/llama-server',shell=True,capture_output=True); W='cd /data/local/tmp/a64; export LD_LIBRARY_PATH=/data/local/tmp/a64; '
+    L('  abi',sh('getprop ro.product.cpu.abilist; getprop ro.enable.native.bridge.exec').split()); r=sh(W+'./llama-server --version 2>&1; echo ende $?',120); ok('ARM-Fassung startet','ende 0' in r,r[-400:])
+    M=f'/data/data/{K}/files/ki/modell.gguf'; sp.Popen(['adb','shell',W+f'./llama-server -m {M} --host /data/local/tmp/k.sock -c 1024 -t 4 -np 1 --cache-ram 0 --no-webui > /data/local/tmp/k.txt 2>&1']); h=warte(lambda: 'ok' in sh('curl -s --unix-socket /data/local/tmp/k.sock http://x/health'),240); ok('ARM-Fassung lädt die KI',h,sh('tail -5 /data/local/tmp/k.txt')[-600:]); t=time.time(); r=sh("curl -s -m 280 --unix-socket /data/local/tmp/k.sock http://x/completion -d '{\"prompt\":\"Die Hauptstadt von Frankreich heißt\",\"n_predict\":4,\"temperature\":0}'",300); ok('ARM-Fassung antwortet','Paris' in r,r[:200],round(time.time()-t)); sh('pkill -f a64')
 def ausschalten():
     ok('KI gibt Speicher frei',warte(lambda: not sh('ps -A | grep llama').strip(),150)); 
-if BL: [step(f) for f in ((einrichten,) if A=='34' else ())+(lambda: reich(BL),reichvorschau,bildki,ausschalten)]
+if BL: [step(f) for f in ((einrichten,) if A=='34' else (ohneki,lambda: stadt(BL)))+(lambda: reich(BL),reichvorschau,bildki,ausschalten,arm)]
 L('Fehler im Dienst:',[x[-260:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
