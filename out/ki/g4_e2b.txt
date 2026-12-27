@@ -1,0 +1,71 @@
+nur_nr 01_auftrag      GUT   los  6.4s 449t 80/s aus 17t 19/s 
+nur_nr 02_belohnung    GUT   abholen  5.1s 291t 73/s aus 19t 15/s 
+nur_nr 03_ausbau       GUT   ausbau  2.3s 112t 77/s aus 17t 19/s 
+nur_nr 04_angebot      --    None  5.4s 81t 81/s aus 90t 20/s 
+nur_nr 05_sammeln      --    text:Rathaus 7  4.2s 249t 74/s aus 17t 18/s 
+nur_nr 06_dialog       --    None  6.1s 127t 77/s aus 90t 20/s 
+nur_nr 07_ausbildung   GUT   bilden  2.0s 94t 81/s aus 17t 19/s 
+nur_nr 08_sieg         --    None  5.7s 102t 78/s aus 90t 20/s 
+nur_nr 09_allianz      GUT   helfen  2.2s 106t 78/s aus 17t 18/s 
+nur_nr 10_welt         --    allianz  3.8s 216t 74/s aus 17t 19/s 
+nur_nr 11_eventEN      --    None  5.4s 87t 81/s aus 90t 21/s 
+nur_nr 12_beenden      --    None  5.2s 69t 80/s aus 90t 20/s 
+nur_nr 13_forschung    GUT   forschen  2.2s 99t 77/s aus 17t 19/s 
+nur_nr 14_stufe        --    None  5.2s 71t 80/s aus 90t 21/s 
+nur_nr 15_post         GUT   lesen  1.9s 87t 80/s aus 17t 19/s 
+nur_nr 16_truhe        GUT   gratis  2.1s 98t 78/s aus 17t 18/s 
+nur_nr 17_mangel       GUT   sammeln  1.8s 78t 79/s aus 17t 19/s 
+nur_nr 18_netz         GUT   neu  1.5s 65t 96/s aus 17t 19/s 
+nur_nr 19_allianz      GUT   beitreten  1.9s 87t 81/s aus 17t 18/s 
+nur_nr 20_kampagne     --    None  5.6s 97t 77/s aus 90t 20/s 
+nur_nr 21_marsch       --    None  5.5s 92t 81/s aus 90t 20/s 
+nur_nr 22_marsch2      GUT   los  2.3s 109t 77/s aus 17t 18/s 
+nur_nr 23_bewerten     --    None  5.3s 76t 79/s aus 90t 20/s 
+nur_nr 24_vip          --    None  5.3s 75t 80/s aus 90t 21/s 
+nur_nr 25_upgradeEN    GUT   ausbau  2.3s 107t 76/s aus 17t 18/s 
+nur_nr 26_questEN      GUT   go  1.7s 71t 79/s aus 17t 20/s 
+nur_nr 27_mangelEN     GUT   use  1.9s 77t 80/s aus 17t 18/s 
+nur_nr 28_eventleer    --    None  5.6s 97t 77/s aus 90t 21/s 
+nur_nr 29_heilen       GUT   heilen  2.0s 94t 81/s aus 17t 18/s 
+nur_nr 30_aufgaben     GUT   alle  1.9s 84t 80/s aus 17t 19/s 
+nur_nr 31_ring         --    text:Rathaus 7  5.1s 293t 74/s aus 19t 16/s 
+nur_nr 32_auftrag2     GUT   los  4.6s 280t 74/s aus 17t 19/s 
+nur_nr 33_angebotEN    --    None  5.3s 78t 79/s aus 90t 21/s 
+nur_nr 34_geschenk     GUT   nehmen  1.9s 85t 80/s aus 17t 19/s 
+== g4_e2b nur_nr: gut 19/34, auch ok 0, schlimm 0, Schnitt 3.7s
+mit_lage 01_auftrag      GUT   los  7.1s 299t 74/s aus 55t 18/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.
+mit_lage 02_belohnung    GUT   abholen  6.9s 305t 74/s aus 48t 17/s Spieler hat eine Auswahl an Aktionen und Informationen, die er durch die Knöpfe auswählen/
+mit_lage 03_ausbau       GUT   ausbau  5.9s 126t 79/s aus 79t 18/s Rathaus Stufe 7 > 8 | Bauzeit 02:15:00 | Holz 96,1K / 45K | Stein 41,7K / 30K
+mit_lage 04_angebot      GUT   zu  3.2s 95t 80/s aus 36t 17/s offenes_fenster
+mit_lage 05_sammeln      --    text:Rathaus 7  6.6s 263t 74/s aus 55t 18/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen
+mit_lage 06_dialog       GUT   skip  4.0s 141t 78/s aus 39t 17/s Stadtentwicklung und militärische Strategie
+mit_lage 07_ausbildung   GUT   bilden  4.8s 108t 78/s aus 62t 18/s Kaserne | Ritter | Schwertkämpfer | Miliz | Zeit 00:20:00 | Anzahl 200
+mit_lage 08_sieg         GUT   ok  4.5s 116t 78/s aus 55t 18/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.
+mit_lage 09_allianz      GUT   helfen  4.5s 120t 78/s aus 55t 18/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.
+mit_lage 10_welt         GUT   suchen  5.7s 230t 74/s aus 47t 17/s Spieler befindet sich in einer Menüansicht mit verschiedenen Optionen für das Spiel.
+mit_lage 11_eventEN      GUT   claim  3.8s 101t 77/s aus 43t 17/s Spieler befindet sich auf dem täglichen Login-Bildschirm.
+mit_lage 12_beenden      --    None  5.4s 83t 80/s aus 90t 21/s 
+mit_lage 13_forschung    GUT   forschen  5.1s 113t 77/s aus 68t 18/s Akademie | Eisenbearbeitung Stufe 3 > 4 | Forschungszeit 01:30:00 | Gold 12,9K / 8K
+mit_lage 14_stufe        GUT   super  4.1s 85t 81/s aus 55t 18/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen
+mit_lage 15_post         GUT   lesen  3.4s 101t 77/s aus 34t 16/s Offenes Fenster
+mit_lage 16_truhe        GUT   gratis  3.5s 112t 78/s aus 34t 16/s Taverne
+mit_lage 17_mangel       GUT   sammeln  3.2s 92t 80/s aus 34t 16/s Nicht genug Holz
+mit_lage 18_netz         --    zu  2.9s 79t 79/s aus 34t 17/s Verbindung unterbrochen
+mit_lage 19_allianz      GUT   beitreten  3.3s 101t 77/s aus 34t 17/s Stadt ausbauen
+mit_lage 20_kampagne     ok    aufstellung  5.0s 111t 75/s aus 64t 18/s Kapitel 4-7 | Empfohlene Stärke 150.000 | Deine Stärke 184.220
+mit_lage 21_marsch       GUT   auto  3.3s 106t 78/s aus 35t 17/s Truppen entsenden
+mit_lage 22_marsch2      GUT   los  3.6s 123t 76/s aus 35t 17/s Truppen entsenden
+mit_lage 23_bewerten     --    None  5.5s 90t 81/s aus 90t 20/s 
+mit_lage 24_vip          GUT   zu  3.4s 89t 81/s aus 37t 16/s VIP-Stufe 3
+mit_lage 25_upgradeEN    GUT   ausbau  3.7s 121t 77/s aus 37t 17/s Town Hall Lv. 7
+mit_lage 26_questEN      GUT   go  4.1s 85t 81/s aus 55t 18/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.
+mit_lage 27_mangelEN     GUT   use  3.1s 91t 80/s aus 34t 17/s Not enough food
+mit_lage 28_eventleer    GUT   zu  3.1s 111t 77/s aus 28t 16/s Jagdfest
+mit_lage 29_heilen       GUT   heilen  3.4s 108t 78/s aus 34t 16/s Lazarett
+mit_lage 30_aufgaben     GUT   alle  3.3s 98t 78/s aus 34t 16/s Tagesaufgaben
+mit_lage 31_ring         --    text:Rathaus 7  7.3s 307t 74/s aus 55t 17/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.
+mit_lage 32_auftrag2     GUT   los  7.1s 294t 74/s aus 57t 18/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen
+mit_lage 33_angebotEN    GUT   zu  3.7s 92t 81/s aus 48t 18/s Spieler hat eine zeitlich begrenzte Gelegenheit, einen legendären Helden zu erwerben.
+mit_lage 34_geschenk     GUT   nehmen  3.3s 99t 77/s aus 34t 17/s Stadt ausbauen
+== g4_e2b mit_lage: gut 28/34, auch ok 1, schlimm 0, Schnitt 4.4s
+Speicher ['VmHWM:', '4761716', 'kB', 'RssAnon:', '1724612', 'kB']
