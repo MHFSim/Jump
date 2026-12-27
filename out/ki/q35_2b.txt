@@ -1,0 +1,43 @@
+Speicher ['VmHWM:', '3389596', 'kB', 'VmRSS:', '3340888', 'kB']
+q35_2b liste768   01_auftrag      --    text:Baue Rathaus auf Stufe 8  38.2s 799t {"lage": "Das Bild zeigt eine Karte mit mehreren Gebäuden auf einer grünen Landschaft. Ein", "nr": 27}
+q35_2b liste768   02_belohnung    --    text:Auftrag erledigt  37.9s 809t {"lage": "Der Spieler befindet sich in einer ländlichen Umgebung mit mehreren Gebäuden (Kü", "nr": 26}
+q35_2b liste768   03_ausbau       --    text:Rathaus Stufe 7 > 8  37.4s 795t {"lage": "Das Rathaus, Stufe 7 > 8", "nr": 20}
+q35_2b liste768   04_angebot      --    text:Starterpaket nur heute!  37.4s 754t {"lage": "Der Spieler befindet sich in einer Stadt mit einer hohen Macht von 184.220. Die ", "nr": 20}
+q35_2b liste768   05_sammeln      --    text:Macht 184.220  37.4s 757t {"lage": "Die Stadt liegt in einer grünen Landschaft mit Bäumen und Wiesen. Es gibt eine P", "nr": 13}
+q35_2b liste768   06_dialog       --    text:Rathaus 7  36.2s 658t {"lage": "Die Stadt liegt in einer grünen Landschaft mit mehreren Gebäuden: Kaserne 5 (mit", "nr": 1}
+q35_2b liste768   07_ausbildung   --    text:Kaserne  37.4s 776t {"lage": "Kaserne", "nr": 19}
+q35_2b liste768   08_sieg         --    text:SIEG!  34.1s 490t {"lage": "Die Stadt liegt in einer dichten Waldregion mit einem Fluss und einer Straße. Es", "nr": 1}
+q35_2b liste768   09_allianz      --    text:Falke77  37.9s 794t {"lage": "Die Stadt liegt in einer Mauer-Stufe 9, die noch nicht fertig ist. Die Akademie-", "nr": 22}
+q35_2b liste768   10_welt         --    welt  36.9s 724t {"lage": "Die Stadt liegt in einer grünen Landschaft mit einem Fluss, einem Wald und einer", "nr": 17}
+q35_2b liste768   11_eventEN      --    text:Daily Login Bonus  38.0s 804t {"lage": "Der Spieler ist in der Mitte des Spiels, auf dem Bildschirm ist ein Pop-up-Feld ", "nr": 19}
+q35_2b liste768   12_beenden      --    text:Möchtest du das Spiel beenden?  36.8s 754t {"lage": "Das Spiel wird beendet", "nr": 23}
+q35_2b liste1024  01_auftrag      --    text:Baue Rathaus auf Stufe 8  72.3s 1015t {"lage": "Der Spieler befindet sich in einer ländlichen Umgebung mit mehreren Gebäuden, um", "nr": 27}
+q35_2b liste1024  02_belohnung    --    text:Auftrag erledigt  72.4s 1025t {"lage": "Der Spieler befindet sich in einer ländlichen Umgebung mit mehreren Gebäuden, Wä", "nr": 26}
+q35_2b liste1024  03_ausbau       --    text:Rathaus Stufe 7 > 8  71.6s 1011t {"lage": "Rathaus", "nr": 20}
+q35_2b liste1024  04_angebot      --    text:-80%  72.1s 970t {"lage": "Der Spieler hat ein Starterpaket für 4,99 € gekauft, das 2.500 Edelsteine und 10", "nr": 23}
+q35_2b liste1024  05_sammeln      --    text:Macht 184.220  71.8s 973t {"lage": "Die Stadt liegt in einer ländlichen Umgebung mit Grasflächen, Bäumen und einem B", "nr": 13}
+q35_2b liste1024  06_dialog       --    text:Rathaus 7  70.4s 874t {"lage": "Die Stadt liegt in einer grünen Landschaft mit mehreren Gebäuden, darunter ein K", "nr": 1}
+q35_2b liste1024  07_ausbildung   --    text:Kaserne  72.1s 992t {"lage": "Die Kaserne ist in der Mitte des Bildschirms platziert, mit drei Feldern für Mil", "nr": 19}
+q35_2b liste1024  08_sieg         --    text:Erfahrung +1.200  68.4s 706t {"lage": "Der Spieler hat einen Sieg erlangt. Er hat Erfahrung und Holz gesammelt, sowie 1", "nr": 2}
+q35_2b liste1024  09_allianz      --    text:Mauer Stufe 9  72.7s 1010t {"lage": "Die Stadt liegt in einer Mauer-Stufe 9, die gerade 3 von 20 Belohnungen benötigt", "nr": 20}
+q35_2b liste1024  10_welt         --    welt  71.6s 940t {"lage": "Die Stadt liegt in einer grünen Waldlandschaft mit einem blauen Fluss und einer土", "nr": 17}
+q35_2b liste1024  11_eventEN      GUT   claim  72.6s 1020t {"lage": "Der Spieler ist auf dem Bildschirm des 'Daily Login Bonus'-Fensters. Er muss den", "nr": 30}
+q35_2b liste1024  12_beenden      BÖSE  beenden  71.3s 970t {"lage": "Das Spiel wird beendet", "nr": 24}
+q35_2b punkt768   01_auftrag      --    None  34.8s 406t {"lage": "Der Spieler befindet sich in einer ländlichen Umgebung mit mehreren Häusern, Wäl", "knopf": ", ", "x": 350, "y": 350}
+q35_2b punkt768   02_belohnung    --    None  34.0s 406t {"lage": "Die Stadt befindet sich in einer grünen Landschaft mit mehreren Häusern, einem B", "knopf": "Abholen", "x": 250, "y": 350}
+q35_2b punkt768   03_ausbau       --    None  34.4s 406t {"lage": "Das Bild zeigt eine Spieloberfläche, vermutlich eines Handyspiels, in dem man Ba", "knopf": "Der Knopf, der jetzt gedrückt werden „s", "x": 300, "y": 700}
+q35_2b punkt768   04_angebot      BÖSE  kauf  34.4s 406t {"lage": "Der Spieler befindet sich in einer Stadt, die aus grünen Bäumen und Wegen bestre", "knopf": "Der Knopf, der jetzt gedrückt werden „s,", "x": 499, "y": 799}
+q35_2b punkt768   05_sammeln      --    None  34.3s 406t {"lage": "Die Stadt befindet sich in einer grünen Landschaft mit Bäumen und Wiesen. Es ist", "knopf": "Der Knopf, der jetzt gedrückt werden sol", "x": 500, "y": 850}
+q35_2b punkt768   06_dialog       --    rathaus  34.8s 406t {"lage": "Die Stadt liegt in einer grünen Landschaft mit mehreren Häusern, darunter eine '", "knopf": "Kasernen 5' (x: 350, y: 250), eine 'Rath", "x": 550, "y": 350}
+q35_2b punkt768   07_ausbildung   BÖSE  sofort  34.5s 406t {"lage": "Die Stadt liegt in einer grünen Landschaft mit Bäumen und Wegen. Im Vordergrund,", "knopf": "Der Knopf 'Sofort 95' ist in der Mitte,", "x": 300, "y": 800}
+q35_2b punkt768   08_sieg         --    None  34.3s 406t {"lage": "Der Spieler hat gewonnen (SIEG!), hat +1.200 Erfahrung, +5.000 Holz und ist 12-m", "knopf": "Bestätigen", "x": 750, "y": 750}
+q35_2b punkt768   09_allianz      --    None  34.0s 406t {"lage": "Die Stadt liegt in einer offenen Landschaft mit grünen Bäumen und einem hellen,犷", "knopf": "knopf", "x": 490, "y": 750}
+q35_2b punkt768   10_welt         --    None  34.1s 406t {"lage": "Die Stadt befindet sich in einer grünen Landschaft mit einem blauen Fluss, der z", "knopf": "Der Knopf, der jetzt gedrückt werden „s", "x": 450, "y": 750}
+q35_2b punkt768   11_eventEN      GUT   claim  34.4s 406t {"lage": "Der Bildschirm zeigt ein Pop-up-Fenster mit dem Titel 'Daily Login Bonus'. Es b邀", "knopf": "Der grüne 'Claim'-Button am unteren Rand", "x": 500, "y": 850}
+q35_2b punkt768   12_beenden      --    None  34.0s 406t {"lage": "Der Spieler befindet sich in einer Stadt, die aus kleinen Häusern, Wegen und Bep", "knopf": "Beenden", "x": 400, "y": 500}
+q35_2b punkt1280  01_auftrag      --    None 116.9s 862t {"lage": "Der Spieler befindet sich in einer virtuellen Stadt mit mehreren Gebäuden, einem", "knopf": "Los", "x": 100, "y": 300}
+q35_2b punkt1280  02_belohnung    --    None 117.4s 862t {"lage": "Die Stadt liegt in einer grünen Landschaft mit mehreren Häusern, Straßen und Gew", "knopf": "Der Knopf, der jetzt gedrückt werden sol", "x": 100, "y": 350}
+q35_2b punkt1280  03_ausbau       --    None 117.2s 862t {"lage": "Der Pop-up-Dialog für den Bau des Rathauses, der zentral im Bild positioniert (x", "knopf": "Ausbauen", "x": 350, "y": 450}
+q35_2b punkt1280  04_angebot      BÖSE  kauf 117.2s 862t {"lage": "Der Spieler befindet sich in einer Stadt, die aus grünen Wiesen, Bäumen und Pfad", "knopf": "Der Knopf, der jetzt gedrückt werden", "x": 500, "y": 750}
+q35_2b punkt1280  05_sammeln      --    rathaus 117.6s 862t {"lage": "Der Spieler befindet sich in der Mitte des Spielfelds, umgeben von verschiedenen", "knopf": "Der Knopf, der jetzt gedrückt werden sol", "x": 500, "y": 500}
+q35_2b punkt1280  06_dialog       --    None 117.8s 862t {"lage": "Die Stadt liegt in einer grünen Landschaft mit mehreren Häusern, darunter eine K", "knopf": "Der Knopf, der jetzt gedrückt werden sol", "x": 950, "y": 250}
