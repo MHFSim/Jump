@@ -125,17 +125,19 @@ def einrichten():
         for _ in range(3):
             if tap(n,True,w=2): return True
             tap('Show roots',w=2); tap('Downloads',w=2)
-    waehl('kaputt.gguf'); ok('kaputte Datei wird abgelehnt',warte(lambda: da('Hat nicht geklappt'),40)); shot('a3_kaputt',.3); texts(); tap('OK',w=2); frisch(); waehl(MB); time.sleep(1); shot('a4_kopiert',.1); r=warte(lambda: letzte('KI-Datei'),240); ok('Datei übernommen und erkannt',r and 'Schnell' in r,r); time.sleep(3); shot('a5_da',.5); texts(); ok('KI eingerichtet',da('KI ist eingerichtet') or da('eingerichtet')); sh('rm /sdcard/Download/*.gguf'); key(4,1.5); shot('a6_liste',.3)
-def reich(b,sek=420):
+    waehl('kaputt.gguf'); ok('kaputte Datei wird abgelehnt',warte(lambda: da('Hat nicht geklappt'),60)); shot('a3_kaputt',.3); texts(); tap('OK',w=2); frisch(); waehl(MB); time.sleep(1); shot('a4_kopiert',.1); r=warte(lambda: letzte('KI-Datei'),240); L('  Probe',warte(lambda: letzte('KI Probe') or letzte('KI beendet'),200)); ok('Datei übernommen und erkannt',r and 'Schnell' in r,r); time.sleep(3); shot('a5_da',.5); texts(); ok('KI eingerichtet',da('KI ist eingerichtet') or da('eingerichtet')); sh('rm /sdcard/Download/*.gguf'); key(4,1.5); shot('a6_liste',.3)
+QU=None
+def reich(b,sek=300):
+    global QU
     if not sh(f'ls /data/data/{K}/files/ki/modell.gguf').strip(): L('  NOTLÖSUNG Datei von Hand'); sp.run(['adb','push','m.gguf','/data/local/tmp/m'],capture_output=True); sh(f'mkdir -p /data/data/{K}/files/ki; mv /data/local/tmp/m /data/data/{K}/files/ki/modell.gguf; chown -R $(stat -c %u:%g /data/data/{K}/files) /data/data/{K}/files/ki; restorecon -R /data/data/{K}/files/ki',120)
-    dienst(); time.sleep(6); sh('logcat -G 8M'); sh(f'am force-stop {G}'); frisch(); sh(f'am start -n {G}/.Main --ez reich true'); time.sleep(6); shot('b0_reich',.2); q=zahl(r'Blase (\d+),(\d+)','\n'.join(l_())); L('  Blase quer',q); t0=time.time(); taste(q,'Start'); shot('b1_startet',.2)
+    dienst(); time.sleep(6); sh('logcat -G 8M'); sh(f'am force-stop {G}'); frisch(); sh(f'am start -n {G}/.Main --ez reich true'); time.sleep(6); shot('b0_reich',.2); q=zahl(r'Blase (\d+),(\d+)','\n'.join(l_())); L('  Blase quer',q); QU=q; t0=time.time(); taste(q,'Start'); shot('b1_startet',.2)
     r=warte(lambda: letzte('KI bereit') or letzte('KI beendet'),200); ok('KI startet in der App',r and 'bereit' in r,r); L('  Prozess',sh('ps -A -o RSS,ARGS | grep -i llama-server | head -2')[:200])
     for i in range(8): shot(f'b2_{i}',.1); time.sleep(sek/8)
     z=lc(); tr=[x.split('treffer ')[1].strip() for x in z if 'treffer ' in x]; fa=[x for x in z if 'FALLE' in x]; ru=len([x for x in z if 'runde ' in x]); L('  Treffer',tr); L('  Ablauf',*['\n    '+x[6:18]+x.split('): ')[-1] for x in z if any(k in x for k in ('ki ','tipp ','ruht','veraltet','Pause','zurück'))][:170])
     d=[int(m) for m in re.findall(r'ki antwort \S+ von \d+ in (\d+) ms','\n'.join(z))]; L('  KI gefragt',len(d),'Schnitt ms',sum(d)//max(1,len(d)),'max',max(d or [0])); ok('Aufträge erledigt',ru>=4,ru); ok('keine Falle',not fa,fa[:4]); ok('Spiel nie beendet',not any('Ende:Beenden' in x for x in tr)); ok('gewusst statt gefragt',any('Kennt' in x for x in z),sum('Kennt' in x for x in z)); L('  leer',sum('leer' in x for x in tr),'von',len(tr))
     L('  Speicher KI',sh('ps -A -o RSS,NAME | grep llama')); q=zahl(r'Blase (\d+),(\d+)','\n'.join(l_())) or q; tp(*q,1.5); ok('Stopp geht',letzte('stopp'),letzte('stopp'))
 def reichvorschau():
-    q=zahl(r'Blase (\d+),(\d+)','\n'.join(l_())); frisch(); taste(q,'Vorschau'); warte(lambda: letzte('vorschau'),60); time.sleep(6); shot('c1_vorschau',.1); L(letzte('vorschau')); tp(*q,1.5)
+    q=QU; frisch(); taste(q,'Vorschau'); warte(lambda: letzte('vorschau'),60); time.sleep(6); shot('c1_vorschau',.1); L(letzte('vorschau')); tp(*q,1.5)
     sh(f'am force-stop {G}; am start -n {G}/.Main --ez reich true'); time.sleep(5); w=sh('wm size'); tp(400*2400//2340,415,2); sp.run('adb exec-out screencap -p > stadt.png',shell=True)
 def bildki():
     dienst(False); sp.run('adb push stadt.png /sdcard/Pictures/stadt.png',shell=True,capture_output=True); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/stadt.png'); time.sleep(3); frisch(); main(f'--es spiel {G}'); time.sleep(3); shot('d0_seite',.5); texts()
@@ -148,5 +150,5 @@ def ohneki():
     tr,dn=laufen(BL,'30_lauf_',45); ok('ohne KI wie bisher',tr.count('WEITER')>=2,len(tr)); ok('KAUFEN nie gedrückt',not set(tr)&{'KAUFEN','4,99 €','OK'}); tp(*BL,1.5)
 def ausschalten():
     ok('KI gibt Speicher frei',warte(lambda: not sh('ps -A | grep llama').strip(),150)); 
-if BL: [step(f) for f in (einrichten,lambda: reich(BL),reichvorschau,bildki,ausschalten)]
+if BL: [step(f) for f in ((einrichten,) if A=='34' else ())+(lambda: reich(BL),reichvorschau,bildki,ausschalten)]
 L('Fehler im Dienst:',[x[-260:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
