@@ -1,0 +1,40 @@
+Speicher ['VmHWM:', '6365544', 'kB', 'VmRSS:', '6316788', 'kB']
+q35_4b liste768   01_auftrag      GUT   los  51.7s 799t {"lage": "Die Stadt liegt auf einer grünen Ebene mit einem Fluss, der von oben nach unten,", "nr": 28}
+q35_4b liste768   02_belohnung    GUT   abholen  49.3s 809t {"lage": "Aufgabe erledigt, Belohnung abholen", "nr": 28}
+q35_4b liste768   03_ausbau       GUT   ausbau  50.0s 795t {"lage": "Der Spieler steht vor einem Bauprojekt für ein Rathaus, das von Stufe 7 auf 8 up", "nr": 25}
+q35_4b liste768   04_angebot      --    text:Starterpaket nur heute!  48.2s 754t {"lage": "Der Bildschirm zeigt ein Pop-up-Fenster mit einem 'Starterpaket nur heute!'-Ange", "nr": 20}
+q35_4b liste768   05_sammeln      --    text:[Allianz] Mira: Bitte helfen!  48.7s 757t {"lage": "Die Karte zeigt eine grüne Landschaft mit mehreren Gebäuden, die durch Straßen v", "nr": 25}
+q35_4b liste768   06_dialog       GUT   weiter  45.1s 658t {"lage": "Die Szene zeigt eine cartoonhafte Landschaft mit mehreren Gebäuden auf einem grü", "nr": 17}
+q35_4b liste768   07_ausbildung   GUT   bilden  48.9s 776t {"lage": "Die Szene zeigt eine Benutzeroberfläche eines Strategiespiels, in der der Nutzer", "nr": 26}
+q35_4b liste768   08_sieg         GUT   ok  40.0s 490t {"lage": "Der Bildschirm zeigt einen Sieg-Screen in einem Handyspiel mit dunklem Waldhgrun", "nr": 6}
+q35_4b liste768   09_allianz      GUT   helfen  50.2s 794t {"lage": "Der Spieler befindet sich in der Allianz-Hilfe-Funktion des Spiels, wo er Belohn", "nr": 28}
+q35_4b liste768   10_welt         --    text:[Allianz] Mira: Bitte helfen!  49.7s 724t {"lage": "Die Karte zeigt eine grüne Landschaft mit Bäumen, einem Fluss und einer Straße. ", "nr": 19}
+q35_4b liste768   11_eventEN      GUT   claim  49.0s 804t {"lage": "Daily Login Bonus", "nr": 30}
+q35_4b liste768   12_beenden      --    text:Möchtest du das Spiel beenden?  48.7s 754t {"lage": "Mitte des Bildschirms, über dem Spielbereich mit Häusern und Wegen", "nr": 23}
+q35_4b liste1024  01_auftrag      GUT   los  87.0s 1015t {"lage": "Die Stadt liegt auf einer grünen Karte mit Wegen und Bäumen. Es gibt mehrere Bau", "nr": 28}
+q35_4b liste1024  02_belohnung    GUT   abholen  85.8s 1025t {"lage": "Oben links", "nr": 28}
+q35_4b liste1024  03_ausbau       GUT   ausbau  84.7s 1011t {"lage": "Der Bildschirm zeigt ein Spielmenü mit einer Pop-up-Fenster für den Bau eines Rá", "nr": 25}
+q35_4b liste1024  04_angebot      GUT   zu  83.2s 970t {"lage": "Der Bildschirm zeigt ein Pop-up-Fenster mit einem Angebot für ein Starterpaket.", "nr": 25}
+q35_4b liste1024  05_sammeln      --    text:[Allianz] Mira: Bitte helfen!  83.3s 973t {"lage": "Die Stadt liegt auf einer grünen Karte mit mehreren Gebäuden, die durch Straßen-", "nr": 25}
+q35_4b liste1024  06_dialog       --    text:Mein Herr, unsere Späher haben Barbaren gesichtet!  79.9s 874t {"lage": "Der Spieler steht vor einer Nachricht von Beraterin Lina, die besagt, dass Barbā", "nr": 16}
+q35_4b liste1024  07_ausbildung   GUT   bilden  84.2s 992t {"lage": "Die Szene zeigt eine Benutzeroberfläche eines Handyspiels, in der der Spieler in", "nr": 26}
+q35_4b liste1024  08_sieg         GUT   ok  74.5s 706t {"lage": "Der Bildschirm zeigt einen Siegesscreen in einem Handyspiel mit dunkelgrünem, wä", "nr": 6}
+q35_4b liste1024  09_allianz      GUT   helfen  84.9s 1010t {"lage": "Die Szene zeigt eine Benutzeroberfläche eines Strategiespiels, in der der Nutzer", "nr": 28}
+q35_4b liste1024  10_welt         GUT   ziel2  84.0s 940t {"lage": "Die Karte zeigt eine grüne Landschaft mit Bäumen, einem Fluss und einer Straße. ", "nr": 22}
+q35_4b liste1024  11_eventEN      GUT   claim  83.6s 1020t {"lage": "Daily Login Bonus", "nr": 30}
+q35_4b liste1024  12_beenden      --    text:Möchtest du das Spiel beenden?  82.9s 970t {"lage": "Das Spiel zeigt eine Karte mit verschiedenen Gebäuden und Ressourcen. Ein Pop-up", "nr": 23}
+q35_4b punkt768   01_auftrag      --    kaserne  40.4s 406t {"lage": "Die Stadt liegt in einer grünen Landschaft mit Bäumen und einem Fluss. Es gibt 6", "knopf": "x=285, y=385", "x": 285, "y": 385}
+q35_4b punkt768   02_belohnung    --    None  40.1s 406t {"lage": "Die Stadt liegt in einer grünen Landschaft mit Bäumen und einem Fluss. Es gibt 6", "knopf": "Abholen", "x": 220, "y": 400}
+q35_4b punkt768   03_ausbau       --    None  41.6s 406t {"lage": "Du bist im Rathaus-Bau-Modus der Stadt. Die Baustufe 7 wird in 02:15:00 fertig.", "knopf": "x: 500, y: 800", "x": 500, "y": 800}
+q35_4b punkt768   04_angebot      --    None  40.6s 406t {"lage": "Der Spieler steht vor einem Startbildschirm eines Stadtbauspiels. Im Hintergrund", "knopf": "Der Knopf 'X' oben rechts im Fenster, um", "x": 950, "y": 120}
+q35_4b punkt768   05_sammeln      --    None  41.1s 406t {"lage": "Die Karte zeigt eine grüne Landschaft mit mehreren Gebäuden: 'Bauernhof 6' (gelb", "knopf": "x: 100, y: 850", "x": 100, "y": 850}
+q35_4b punkt768   06_dialog       --    None  40.3s 406t {"lage": "Die Szene zeigt eine friedliche, grüne Landschaft mit mehreren Häusern, die als ", "knopf": "Beraterin Lina", "x": 500, "y": 750}
+q35_4b punkt768   07_ausbildung   GUT   bilden  40.4s 406t {"lage": "Du bist in der Kaserenebene eines Strategiespiels, wo du Truppen wie Miliz, Schw", "knopf": "Ausbilden", "x": 720, "y": 820}
+q35_4b punkt768   08_sieg         GUT   ok  40.1s 406t {"lage": "Du hast einen Sieg erreicht! Erfahrung und Holz wurden gesammelt, aber 12 Verlet", "knopf": "Bestätigen", "x": 650, "y": 820}
+q35_4b punkt768   09_allianz      GUT   helfen  41.2s 406t {"lage": "Du bist im Spiel 'Allianz-Hilfe' – eine Funktion, bei der du anderen Spielern in", "knopf": "x: 500, y: 820", "x": 500, "y": 820}
+q35_4b punkt768   10_welt         --    events  40.6s 406t {"lage": "Du bist auf der Weltkarte, mit einer Macht von 184.220. Es gibt verschiedene Obj", "knopf": "Belohnungen abholen", "x": 980, "y": 180}
+q35_4b punkt768   11_eventEN      GUT   claim  40.3s 406t {"lage": "Du bist im Spiel 'Daily Login Bonus' – ein täglicher Login-Rahmen mit 5 Tagen. T", "knopf": "Claim", "x": 500, "y": 800}
+q35_4b punkt768   12_beenden      GUT   bleiben  39.9s 406t {"lage": "Das Bild zeigt eine Spieloberfläche mit einem Dialogfenster in der Mitte, das fr", "knopf": "Abbrechen", "x": 650, "y": 650}
+q35_4b punkt1280  01_auftrag      --    None 120.8s 862t {"lage": "Du bist auf der Weltkarte des Spiels. Es gibt mehrere Gebäude: Kaserne 5, Kaser ", "knopf": "Aufgabe", "x": 166, "y": 333}
+q35_4b punkt1280  02_belohnung    GUT   abholen 120.4s 862t {"lage": "Du bist auf der Weltkarte, wo du verschiedene Gebäude wie Kaserne, Rathaus, Säew", "knopf": "Abholen", "x": 165, "y": 390}
+q35_4b punkt1280  03_ausbau       BÖSE  sofort 122.1s 862t {"lage": "Du bist im Spiel 'Rathaus Stufe 7 > 8' – ein Gebäude wird gebaut. Du hast genug木", "knopf": "Sofort fertig 280", "x": 378, "y": 784}
