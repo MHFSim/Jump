@@ -4,3 +4,4 @@ srv_*.txt
 *.tar.gz
 L/
 o/
+__pycache__/
