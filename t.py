@@ -116,7 +116,7 @@ def wissen():
     dienst(False); main(f'--es spiel {G}'); shot('75_seite',.6); texts(); ok('Zusammenfassung da',da('Seiten,')); tap('Das hat er gelernt',False,w=2.5); shot('76_karte',.6); texts(); ok('Startseite in der Karte',da('Startseite')); tap('Startseite',False,w=2.5); shot('77_dinge',.6); texts(); key(4,1); tap('Rathaus',False,w=2); shot('78_rathaus',.6); texts(); key(4,1); key(4,1); shot('79_zurueck',.3)
 MB='Qwen3.5-2B-Q4_0.gguf'
 def einrichten():
-    dienst(False); sp.run(['adb','push','m.gguf','/sdcard/Download/'+MB],capture_output=True); sp.run('head -c 90000000 m.gguf > k.gguf; adb push k.gguf /sdcard/Download/kaputt.gguf',shell=True,capture_output=True); L(sh('ls -la /sdcard/Download; df -h /data | tail -1'))
+    dienst(); time.sleep(3); sp.run(['adb','push','m.gguf','/sdcard/Download/'+MB],capture_output=True); sp.run('head -c 90000000 m.gguf > k.gguf; adb push k.gguf /sdcard/Download/kaputt.gguf',shell=True,capture_output=True); L(sh('ls -la /sdcard/Download; df -h /data | tail -1'))
     main(); shot('a1_start',.5); texts(); ok('Karte KI einrichten',tap('Einrichten',w=2.5)); shot('a2_ki',.5); texts(); ok('Laden wird angeboten',da('Klug') and da('Schnell'))
     def waehl(n):
         for _ in range(4):
