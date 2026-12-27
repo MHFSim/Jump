@@ -282,7 +282,7 @@ body.g2 #start{--ac:#d4001a}body.g3 #start{--ac:#ff7a00}body.g4 #start{--ac:#00b
 <script>
 'use strict';
 // ───────────────────────── Grundwerte ─────────────────────────
-const VER=36, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
+const VER=37, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
 const W=420, ROW=84, G=1700, JUMP=700, MAXV=330, SEED=7741;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'), ctx=cv.getContext('2d');
@@ -628,7 +628,7 @@ function act(a){
   if(a==='punch'){me.cd.punch=has(me,'wut')?.3:CD.punch;if(has(me,'klone'))for(let i=0;i<3;i++){const c=cloneOff(i,T);P({k:'arc',x:me.x+c[0],y:me.y+c[1]+18,life:.2,size:50,rot:me.face})}me.punchT=now;const t=nearest(120);if(t)me.face=Math.sign(wdx(t.rx,me.x))||me.face;
     P({k:'arc',x:me.x,y:me.y+18,life:.2,size:64,rot:me.face});SFX.punch();if(!RUN){const mb=mobAt(me.x+me.face*20,me.y+18,72);if(mb)mobKill(mb[0],mb[1],1)}Net.send({t:'punch',x:me.x|0,y:me.y|0,fc:me.face,w:has(me,'wut')?1:0,kl:has(me,'klone')?1:0,hm:has(me,'hammer')?1:0});me.e.hammer=0}
   else if(a==='shoot'||a==='spit'){me.cd[a]=CD[a];const sp=a==='shoot'?760:520,t=nearest(a==='shoot'?700:420);let vx=0,vy=sp;
-    if(t){const dx=wdx(t.rx,me.x),dy=t.ry-me.y+(a==='spit'?60:0),d=Math.hypot(dx,dy)||1;vx=dx/d*sp;vy=dy/d*sp;me.face=Math.sign(dx)||me.face}else if(a==='spit'){vx=me.face*sp*.7;vy=sp*.6}
+    if(t){const dx=wdx(t.rx,me.x),dy=t.ry-me.y+(a==='spit'?60:0),d=Math.hypot(dx,dy)||1;vx=dx/d*sp;vy=dy/d*sp;me.face=Math.sign(dx)||me.face;me.fcT=now+.3}else if(a==='spit'){vx=me.face*sp*.7;vy=sp*.6}
     const s={id:Net.id.slice(-6)+(Math.random()*1e6|0),own:Net.id,k:a==='spit'?'spit':'shot',x:me.x,y:me.y+22,vx,vy,t:0};shots.push(s);me.sq=-.25;
     a==='spit'?SFX.spit():SFX.shoot();Net.send({t:'shot',i:s.id,k:s.k,x:s.x|0,y:s.y|0,vx:vx|0,vy:vy|0})}
   else if(a==='taunt'){const el=$('#taunts');el.style.display=el.style.display==='grid'?'none':'grid'}
@@ -739,6 +739,10 @@ function lavaDeath(){me.out=true;me.e={};burst(me.x,me.y+18,30,460);cloud(me.x,m
 setInterval(()=>{if(!playing||mode!==1||roundOver||now<roundStart+2)return;const ot=[...others.values()].filter(o=>o.in||o.out),alive=ot.filter(o=>o.in&&!o.out);
   if(!me.out){if(ot.length&&!alive.length)declareWin()}
   else if(!alive.length&&ot.every(o=>o.id>Net.id)){me.outT=(me.outT||0)+1;if(me.outT>=2)declareWin('')}else me.outT=0},1000);
+// Sicherheitsnetz: eine ungültige Position darf die eigene Figur nie verschwinden lassen
+const okN=Number.isFinite;let okX=0,okY=0;
+function fixPos(){const p=me;if(!okN(p.vx))p.vx=0;if(!okN(p.vy))p.vy=0;if(okN(p.x)&&okN(p.y)){okX=p.x;okY=p.y}else{p.x=okN(p.x)?p.x:okX;p.y=okN(p.y)?p.y:okY;p.stuck=null}if(!okN(p.sq))p.sq=0;if(!okN(camX))camX=Math.max(0,p.x-RW*.24);if(!okN(camY))camY=Math.max(-90,p.y-H*.42);if(!okN(rcy))rcy=RUN?rH(p.x):0;if(!okN(p.peak))p.peak=p.y;
+  for(const o of others.values()){if(!okN(o.x))o.x=0;if(!okN(o.y))o.y=0;if(!okN(o.vx))o.vx=0;if(!okN(o.vy))o.vy=0;if(!okN(o.rx))o.rx=o.x;if(!okN(o.ry))o.ry=o.y;if(!okN(o.sq))o.sq=0}}
 function respawnFx(){me.mxF=1;burst(me.x,me.y+18,20,340,'ring');ftext(W/2,me.y+140,pick(OOPS),30);SFX.respawn();shake=10;Net.send({t:'re'})}
 function step(dt){
   const p=me;for(const k in p.e)if(p.e[k]>0)p.e[k]-=dt;for(const k in p.cd)if(p.cd[k]>0)p.cd[k]-=dt;
@@ -755,7 +759,7 @@ function step(dt){
   // anderen auf den Kopf springen
   for(const o of others.values()){if(!o.in||o.vy>-120||(o.stT||0)>now)continue;const d=o.ry-(p.y+38);if(d<10&&d>-22&&Math.abs(wdx(o.rx,p.x))<24){o.stT=now+1;gotHit('stomp',o.id,1)}}
   if(Math.abs(ax)>.08)p.face=ax>0?1:-1;
-  if(has(p,'pups')){p.pz=(p.pz||0)-dt;if(p.pz<=0){p.pz=.35;p.pd=-(p.pd||1);p.vy=Math.max(p.vy,0)+380;p.e.ghost=0;SFX.fart();cloud(p.x,p.y+6,5)}p.vx=p.pd*640}
+  if(has(p,'pups')){p.pz=(p.pz||0)-dt;if(p.pz<=0){p.pz=.35;p.pd=-(p.pd||1);p.vy=Math.max(p.vy,0)+380;p.e.ghost=0;SFX.fart();cloud(p.x,p.y+6,5)}p.vx=(p.pd||1)*640}
   if(has(p,'kick')){p.vx=-950;if(Math.random()<.5)P({k:'line',x:p.x+14,y:p.y+22,vx:420,vy:0,life:.25,size:10,rot:0})}
   else p.vx+=(ax*MAXV*(has(p,'riese')?.6:1)*(has(p,'boots')?1.5:1)*(isAn(p,8)?.5:1)-p.vx)*Math.min(1,dt*(has(p,'stun')?1.5:(has(p,'ice')||isAn(p,7))?1.3:11));p.x=wrap(p.x+p.vx*dt);
   const py=p.y;
@@ -1440,7 +1444,7 @@ function runStep(dt){const p=me,sd=rSeed();if(sd!==RL.seed||RL.len!==rLen()){RL.
   if(has(p,'pull')){const tg=others.get(p.pullId);if(!tg||!tg.in||tg.rx<=p.x+14)p.e.pull=0;else{const d=tg.rx-p.x;sp=p.pullSp||Math.min(2200,700+d*.8);p.y=lerp(p.y,Math.max(rH(p.x)+70,tg.ry+10),Math.min(1,dt*5));p.vy=0;p.jumps=1;if(Math.random()<.4)P({k:'ring',x:p.x,y:p.y,life:.3,size:5})}}
   const fly=has(p,'rocket')||has(p,'pull'),cc=rChunk(Math.floor(p.x/600)),slide=cc.k==='r'&&p.y-rH(p.x)<30&&!fly;if(slide&&sp>0)sp*=2;
   let nx=Math.max(30,p.x+sp*dt);if(!fly){const ed=nx+(sp>=0?13:-13);if(!rGap(ed)&&rH(ed)>p.y+8)nx=p.x}
-  p.vx=(nx-p.x)/dt;p.x=nx;const py=p.y,gh=rH(p.x);
+  p.vx=(nx-p.x)/dt;p.x=nx;const py=p.y,gh=rH(p.x);if(now-p.punchT>.3&&!((p.fcT||0)>now))p.face=has(p,'rev')?-1:1;
   if(slide&&p.gnd){if(Math.random()<.6)P({k:'conf',x:p.x-12,y:p.y+2,vx:-150-Math.random()*200,vy:80+Math.random()*200,g:1400,life:.45,size:4,col:Math.random()<.5?'#ffd400':'#ff4a00'});if((p.scT||0)<now){p.scT=now+1.1;ftext(p.x,p.y+90,pick(['AAAAAAH!','WUIIIII!','MAMAAA!','JUHUUU!','BREMSE?!']),20)}}
   if(has(p,'rocket')){p.y=lerp(p.y,gh+150,Math.min(1,dt*5));p.vy=0;p.jumps=1;if(Math.random()<.6)P({k:'ring',x:p.x-14,y:p.y+16+(Math.random()-.5)*12,vx:-260,life:.4,size:5+Math.random()*6})}
   else if(has(p,'balloon')){p.vy=lerp(p.vy,p.y-gh<170?170:0,Math.min(1,dt*4));p.y+=p.vy*dt;p.jumps=1}
@@ -3082,9 +3086,9 @@ function mxPre(){try{mxCv=mxCv||document.createElement('canvas');if(mxCv.width!=
 function mxSnap(d){mxPan=now-mxPreT<.1||mxPre()?{t:0,d}:null;mxPreT=-9}
 function mxEnter(i,how){const p=me;if(how)mxSnap(how);p.sg=i;p.mxl=null;const S=mxCur=mxS(i);RUN=S.run;mxSd=(i*50021+round*7919+(parseInt(Net.code)||0)*13)|0;
   rowCache.clear();picked.clear();broken.clear();cannonFire.clear();mobT.clear();bananas.clear();for(const[k,b]of mxB.get(i)||[])if(b.end>now)bananas.set(k,b);
-  decoys.length=shots.length=parts.length=stains.length=gibs.length=rBalls.length=rFass.length=0;rsq.clear();p.stuck=null;for(const k of['glue','kick','ghost','frozen','quake','stun'])p.e[k]=0;Object.assign(p,{kb:0,dash:0,rsT:0,vx:0,sq:0,jbuf:0,peak:0,fin:0});
+  decoys.length=shots.length=parts.length=stains.length=gibs.length=rBalls.length=rFass.length=0;rsq.clear();p.stuck=null;for(const k of['glue','kick','ghost','frozen','quake','stun'])p.e[k]=0;Object.assign(p,{kb:0,dash:0,rsT:0,vx:0,sq:0,jbuf:0,peak:0,fin:0,pz:0,hk:0,punchT:-9,fcT:0,face:1});
   if(S.run){RL.len=S.len;RL.seed=rSeed();RL.ch.clear();RL.pfL=-1;rProf();rZone=-1;rWall=-900;p.x=40;p.y=rH(40)+(how?330:0);p.vy=how?-60:0;p.jumps=how?1:0;p.safeX=80;p.spT=now+1.5;p.face=1;PC=null;camX=Math.max(0,p.x-RW*.24);rcy=rH(40);night=S.h0<-1?1:0;rDark=0}
-  else{p.x=W/2;p.y=0;p.vy=1480;HC2=null;hK=S.hw;hKT=now;hLast=now;camY=-90;night=HNT[S.hw];rowOf(1);burst(p.x,10,18,420);cloud(p.x,6,12)}
+  else{p.x=W/2;p.y=0;p.vy=1480;HC2=null;hK=S.hw;hKT=now;hLast=now;camY=-90;night=HNT[S.hw];rowOf(1);burst(p.x,10,18,420);cloud(p.x,6,12)}okX=p.x;okY=p.y;
   holes.length=0;mxH=mxH.filter(h=>h.end>now);for(const h of mxH)if(h.hs===i)mxPut(h);
   for(let k=missiles.length-1;k>=0;k--){const m=missiles[k];if(m.to!==Net.id){missiles.splice(k,1);continue}m.x=RUN?p.x-560:p.x;m.y=RUN?p.y+60:p.y-560;m.vx=RUN?700:0;m.vy=RUN?0:700;m.t=Math.min(m.t,6)}
   for(const o of others.values())if(o.sg!=null){if(o.sg===i){o.x=o.px;o.y=o.py}else mxFar(o);o.rx=o.x;o.ry=o.y;o.fr=i+'_'+o.sg}
@@ -3209,6 +3213,7 @@ function frame(t){requestAnimationFrame(frame);if(!playing&&t-last<27)return;
   {const sb=playing&&waitGo&&adminId()===Net.id;if(sb!==!!startBtn.on){startBtn.on=sb;startBtn.style.display=sb?'block':'none'}}
   if(KART){if(playing)kTick(dt)}else if(FLZ){if(playing)fTick(dt)}else if(playing&&!me.out&&!(waitGo||(mode&&roundOver)||now<roundStart)){acc+=dt;while(acc>=1/120){ipx=me.x;ipy=me.y;if(MIX&&me.mxl)mxLeap(1/120);else{RUN?runStep(1/120):step(1/120);if(MIX)mxCheck()}acc-=1/120}if(MIX)mxTick(dt)}else{acc=0;ipx=me.x;ipy=me.y}
   let ox=0,oy=0;if(playing&&!KART&&!FLZ&&!me.out){const q=1-acc*120,dx=(ipx-me.x)*q,dy=(ipy-me.y)*q;if(Math.abs(dx)<30&&Math.abs(dy)<30){ox=dx;oy=dy}}
+  if(playing&&!KART&&!FLZ)fixPos();
   if(winInfo&&now>=winInfo.end)newRound(round+1);
   if(!KART&&!FLZ){stepShots(dt);stepMissiles(dt)}kSound();
   if(playing&&me.item==='tausch'){if(!me.tEnd)me.tEnd=now+10;else if(now>=me.tEnd){me.item=me.queue.length?me.queue.shift():null;me.tEnd=0;itemBtn();beep(400,150,.25,'square',.06);ftext(me.x,me.y+80,'TAUSCH VERFALLEN',16)}}else me.tEnd=0;
