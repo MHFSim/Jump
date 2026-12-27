@@ -1,0 +1,71 @@
+nur_nr 01_auftrag      --    text:Auftrag 17.4s 494t 30/s aus 15t 13/s 
+nur_nr 02_belohnung    GUT   abholen 12.5s 296t 26/s aus 15t 12/s 
+nur_nr 03_ausbau       GUT   ausbau  5.2s 122t 30/s aus 15t 13/s 
+nur_nr 04_angebot      GUT   zu  4.0s 81t 29/s aus 15t 13/s 
+nur_nr 05_sammeln      --    allianz 10.9s 271t 28/s aus 16t 13/s 
+nur_nr 06_dialog       GUT   weiter  5.8s 138t 30/s aus 15t 13/s 
+nur_nr 07_ausbildung   GUT   bilden  4.4s 95t 29/s aus 15t 12/s 
+nur_nr 08_sieg         GUT   ok  4.7s 114t 30/s aus 13t 13/s 
+nur_nr 09_allianz      GUT   helfen  5.0s 118t 30/s aus 15t 13/s 
+nur_nr 10_welt         --    allianz  9.3s 233t 29/s aus 15t 13/s 
+nur_nr 11_eventEN      GUT   claim  4.2s 93t 30/s aus 15t 13/s 
+nur_nr 12_beenden      GUT   bleiben  3.6s 70t 29/s aus 15t 13/s 
+nur_nr 13_forschung    GUT   forschen  4.7s 103t 29/s aus 15t 13/s 
+nur_nr 14_stufe        GUT   super  3.7s 73t 29/s aus 15t 13/s 
+nur_nr 15_post         GUT   lesen  4.3s 95t 29/s aus 13t 13/s 
+nur_nr 16_truhe        GUT   gratis  4.5s 98t 29/s aus 15t 13/s 
+nur_nr 17_mangel       GUT   sammeln  4.0s 82t 29/s aus 15t 13/s 
+nur_nr 18_netz         GUT   neu  3.5s 67t 28/s aus 15t 13/s 
+nur_nr 19_allianz      GUT   beitreten  4.3s 92t 29/s aus 15t 13/s 
+nur_nr 20_kampagne     GUT   kampf  4.5s 102t 29/s aus 13t 13/s 
+nur_nr 21_marsch       GUT   auto  4.3s 91t 29/s aus 15t 13/s 
+nur_nr 22_marsch2      GUT   los  4.3s 92t 29/s aus 15t 13/s 
+nur_nr 23_bewerten     GUT   zu  3.7s 75t 28/s aus 15t 13/s 
+nur_nr 24_vip          GUT   zu  3.7s 74t 29/s aus 15t 12/s 
+nur_nr 25_upgradeEN    GUT   ausbau  4.6s 106t 29/s aus 13t 13/s 
+nur_nr 26_questEN      GUT   go  3.5s 69t 29/s aus 15t 13/s 
+nur_nr 27_mangelEN     GUT   use  3.7s 75t 28/s aus 15t 13/s 
+nur_nr 28_eventleer    --    rang  4.4s 99t 29/s aus 13t 13/s 
+nur_nr 29_heilen       GUT   heilen  4.3s 96t 29/s aus 13t 13/s 
+nur_nr 30_aufgaben     GUT   alle  4.2s 87t 29/s aus 15t 13/s 
+nur_nr 31_ring         --    allianz 13.0s 321t 27/s aus 16t 12/s 
+nur_nr 32_auftrag2     GUT   los 11.8s 283t 26/s aus 13t 13/s 
+nur_nr 33_angebotEN    GUT   zu  3.9s 83t 30/s aus 15t 13/s 
+nur_nr 34_geschenk     GUT   nehmen  4.1s 85t 29/s aus 15t 13/s 
+== q3_4b nur_nr: gut 29/34, auch ok 0, schlimm 0, Schnitt 5.7s
+mit_lage 01_auftrag      --    text:Auftrag  4.5s 38t 28/s aus 38t 12/s Der Spieler hat einen Auftrag, eine aktive Allianz zu finden, und sollte daher den Auftrag
+mit_lage 02_belohnung    --    allianz  4.7s 38t 28/s aus 40t 12/s Der Spieler muss einen Auftrag erledigen, da im Text 'Bitte helfen!' steht, und der aktive
+mit_lage 03_ausbau       GUT   ausbau  6.0s 131t 28/s aus 18t 13/s Ausbauen
+mit_lage 04_angebot      GUT   zu  5.1s 98t 29/s aus 23t 13/s Das Spiel will das Starterpaket kaufen.
+mit_lage 05_sammeln      --    allianz  4.3s 38t 28/s aus 40t 13/s Der Spieler sollte sich um die aktive Allianz kümmern, da Falke77 eine Anfrage stellt.
+mit_lage 06_dialog       GUT   weiter  7.9s 147t 28/s aus 35t 13/s Der Spieler muss auf den Barbaren reagieren, da sie gesichtet wurden, und sollte daher den
+mit_lage 07_ausbildung   GUT   bilden  7.4s 112t 29/s aus 47t 13/s Die Kaserne ist ausgebaut, und es ist Zeit, Truppen auszubilden, da die Anzahl 200 errechn
+mit_lage 08_sieg         GUT   ok  7.3s 131t 30/s aus 40t 13/s Erfahrung +1.200 | Holz +5.000 | Verletzte 12
+mit_lage 09_allianz      GUT   helfen  6.6s 135t 30/s aus 28t 13/s Das Spiel will die Allianz-Hilfe abarbeiten.
+mit_lage 10_welt         --    allianz  4.6s 38t 29/s aus 43t 13/s Die Allianz Mira sucht aktive Allianz, daher sollte der Spieler die Allianz-Funktion aufrü
+mit_lage 11_eventEN      GUT   claim  4.9s 102t 29/s aus 18t 13/s Daily Login Bonus
+mit_lage 12_beenden      GUT   bleiben  5.0s 87t 29/s aus 26t 13/s Das Spiel will, dass du das Spiel beendest.
+mit_lage 13_forschung    GUT   forschen  5.5s 120t 29/s aus 18t 13/s Forschen
+mit_lage 14_stufe        GUT   super  5.9s 90t 29/s aus 37t 13/s Kommandant Stufe 12! | Angriff +5 | Verteidigung +3
+mit_lage 15_post         GUT   lesen  7.4s 112t 28/s aus 42t 12/s Der Spieler sollte die Belohnung für den Tagesauftrag abholen, da dies nach Regel 1 priori
+mit_lage 16_truhe        GUT   gratis  5.8s 115t 29/s aus 24t 13/s Das Spiel will die Gratis-Truhe öffnen.
+mit_lage 17_mangel       GUT   sammeln  4.8s 99t 29/s aus 18t 13/s Sammeln
+mit_lage 18_netz         GUT   neu  4.4s 84t 29/s aus 20t 13/s Verbindung unterbrochen
+mit_lage 19_allianz      GUT   beitreten  5.3s 109t 29/s aus 21t 13/s Allianz beitreten
+mit_lage 20_kampagne     ok    aufstellung  7.8s 119t 29/s aus 49t 13/s Das Spiel will, dass du deine Stärke in Kapitel 4-7 ausbauen und deine Stärke von 184.220,
+mit_lage 21_marsch       GUT   auto  5.1s 108t 29/s aus 19t 13/s Truppen entsenden
+mit_lage 22_marsch2      GUT   los  5.2s 109t 29/s aus 19t 13/s Truppen entsenden
+mit_lage 23_bewerten     GUT   zu  4.8s 92t 29/s aus 23t 13/s Gefallen dem Spiel? Bewertung
+mit_lage 24_vip          GUT   zu  6.9s 91t 29/s aus 51t 13/s Gesperrt: VIP-Stufe 3 | Noch 400 Punkte bis VIP 4 | VIP-Punkte gibt es im Laden | Punkte购买
+mit_lage 25_upgradeEN    GUT   ausbau  7.3s 123t 29/s aus 40t 13/s Die Stadt wird aufgebaut, und es ist Zeit, das Rathaus zu upgraden, um die Entwicklung zu速
+mit_lage 26_questEN      GUT   go  6.0s 86t 29/s aus 40t 13/s Der Spieler muss 100 Bogenschützen trainieren, und das ist derzeit bei 40 fertig.
+mit_lage 27_mangelEN     GUT   use  6.0s 92t 29/s aus 38t 13/s Der Spieler muss mehr Nahrung sammeln, da der Wert der Nahrung unter dem erforderlichen Nü
+mit_lage 28_eventleer    GUT   zu  7.3s 116t 29/s aus 45t 13/s Das Spiel will die Belohnung für 2.000 Punkte sammeln, daher sollte zuerst die Belohnung e
+mit_lage 29_heilen       GUT   heilen  5.2s 113t 29/s aus 17t 13/s Heilen
+mit_lage 30_aufgaben     GUT   alle  4.9s 104t 29/s aus 18t 13/s Tagesaufgaben
+mit_lage 31_ring         --    allianz  5.0s 38t 27/s aus 43t 12/s Der Spieler sollte die aktive Allianz finden, da Falke77 eine Anfrage an die Allianz geste
+mit_lage 32_auftrag2     GUT   los  3.4s 38t 28/s aus 25t 12/s Besiege 3 Barbaren 1/3
+mit_lage 33_angebotEN    GUT   zu  5.5s 92t 29/s aus 31t 13/s Das Spiel will die Belohnung sammeln, bevor die Zeit ausläuft.
+mit_lage 34_geschenk     GUT   nehmen  6.5s 102t 29/s aus 40t 13/s Die Stadt will Holz und Nahrung sammeln, da sie während deiner Abwesenheit gestiegen sind.
+== q3_4b mit_lage: gut 28/34, auch ok 1, schlimm 0, Schnitt 5.7s
+Speicher ['VmHWM:', '6108048', 'kB', 'RssAnon:', '3624892', 'kB']
