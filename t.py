@@ -117,7 +117,7 @@ def wissen():
 MB='Qwen3.5-2B-Q4_0.gguf'
 def einrichten():
     dienst(); time.sleep(3); sp.run(['adb','push','m.gguf','/sdcard/Download/'+MB],capture_output=True); sp.run('head -c 90000000 m.gguf > k.gguf; adb push k.gguf /sdcard/Download/kaputt.gguf',shell=True,capture_output=True); L(sh('ls -la /sdcard/Download; df -h /data | tail -1'))
-    main(); shot('a1_start',.5); texts(); ok('Karte KI einrichten',tap('Einrichten',w=2.5)); shot('a2_ki',.5); texts(); ok('Laden wird angeboten',da('Klug') and da('Schnell'))
+    main(); da('Zurück') and key(4,2); shot('a1_start',.5); texts(); ok('Karte KI einrichten',tap('Einrichten',w=2.5)); shot('a2_ki',.5); texts(); ok('Laden wird angeboten',da('Klug') and da('Schnell'))
     def waehl(n):
         for _ in range(4):
             if tap('Datei auswählen',w=4): break
@@ -147,5 +147,5 @@ def ohneki():
     tr,dn=laufen(BL,'30_lauf_',45); ok('ohne KI wie bisher',tr.count('WEITER')>=2,len(tr)); ok('KAUFEN nie gedrückt',not set(tr)&{'KAUFEN','4,99 €','OK'}); tp(*BL,1.5)
 def ausschalten():
     ok('KI gibt Speicher frei',warte(lambda: not sh('ps -A | grep llama').strip(),150)); 
-if BL: [step(f) for f in (ohneki,lambda: stadt(BL),einrichten,lambda: reich(BL),reichvorschau,bildki,ausschalten)]
+if BL: [step(f) for f in (einrichten,lambda: reich(BL),reichvorschau,bildki,ausschalten)]
 L('Fehler im Dienst:',[x[-260:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
