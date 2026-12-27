@@ -1,3 +1,0 @@
---------- beginning of crash
-12-27 20:01:12.119 11338 11338 F linker  : CANNOT LINK EXECUTABLE "./llama-server": library "libllama-server-impl.so" not found: needed by main executable
-12-27 20:01:12.198 11343 11343 F linker  : CANNOT LINK EXECUTABLE "./llama-server": library "libllama-server-impl.so" not found: needed by main executable
