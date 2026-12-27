@@ -3,39 +3,39 @@ Success
 install KlarTestspiel.apk Performing Streamed Install
 Success
 --- seiten
-01_start pid 2927 app.klar.klicker/.Main t8}
+01_start pid 2484 app.klar.klicker/.Main t7}
   Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen, einmal vormachen, auf Start tippen. Wörter wie „Abholen“ erkennt er von selbst.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-OK     Anleitung zum Einschalten
-02_grau pid 2927 app.klar.klicker/.Main t8}
-03_woerter pid 2927 app.klar.klicker/.Main t8}
+FEHLT  Anleitung zum Einschalten
+02_grau pid 2484 app.klar.klicker/.Main t7}
+03_woerter pid 2484 app.klar.klicker/.Main t7}
   Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Zum Fortfahren tippen', 'Überspringen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-04_mehr pid 2927 app.klar.klicker/.Main t8}
+04_mehr pid 2484 app.klar.klicker/.Main t7}
   Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'Gut zu wissen', 'Kauf-Sperre', 'Preise, Diamanten und den Play Store rührt er nicht an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe.', 'Bank-Apps', 'Manche starten nicht, solange eine Bedienungshilfe an ist. Dann hier kurz ausschalten.', 'Aussehen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-05_mehr_unten pid 2927 app.klar.klicker/.Main t8}
-06_auswahl pid 2927 app.klar.klicker/.Main t8}
+05_mehr_unten pid 2484 app.klar.klicker/.Main t7}
+06_auswahl pid 2484 app.klar.klicker/.Main t7}
   Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
 OK     Spiel erkannt
-07_spielseite pid 2927 app.klar.klicker/.Main t8}
+07_spielseite pid 2484 app.klar.klicker/.Main t7}
   Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Ausprobieren', 'Screenshot testen', 'Zeigt, was er auf einem Bild drücken würde', 'Im Spiel zeigt „Vorschau“ dasselbe live, ohne zu tippen.', 'Was er drückt']
 OK     Seite leer
-08_liste pid 2927 app.klar.klicker/.Main t8}
+08_liste pid 2484 app.klar.klicker/.Main t7}
 Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
      Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
-[com.google.android.apps.nexusl
-09_an pid 2927 app.klar.klicker/.Main t8}
-OK     Blase erscheint 12-27 16:30:57.492 D/klar    ( 2927): Blase 993,951
-OK     Leser bereit ['12-27 16:31:02.272 D/klar    ( 2927): Leser bereit']
-10_spiel pid 2927 app.klar.testspiel/.Main t9}
+[com.google.android.as][com.goo
+09_an pid 2484 app.klar.klicker/.Main t7}
+OK     Blase erscheint 12-27 16:40:06.122 D/klar    ( 2484): Blase 993,951
+OK     Leser bereit ['12-27 16:40:18.374 D/klar    ( 2484): Leser bereit']
+10_spiel pid 2484 app.klar.testspiel/.Main t9}
 ---Blase [993, 951]
 --- kurz
-11_tafel pid 2927 app.klar.testspiel/.Main t10}
-12-27 16:31:08.446 D/klar    ( 2927): Tafel 132,744 936 x 972
+11_tafel pid 2484 app.klar.testspiel/.Main t10}
+12-27 16:40:26.043 D/klar    ( 2484): Tafel 132,744 936 x 972
 Leiste [45, 132, 990]
 install KlarKlicker.apk Performing Streamed Install
 Success
-  Texte ['Zurück', 'Goldtal', 'Mehr', 'ABHOLEN', 'ABHOLEN', 'Erkennt die Schrift', 'Symbol 2', 'Symbol 2', 'Erkennt das Bild', 'Weiter oben hat Vorrang.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Ausprobieren', 'Screenshot testen', 'Zeigt, was er auf einem Bild drücken würde', 'Im Spiel zeigt „Vorschau“ dasselbe live, ohne zu tippen.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter', 'Abholen, Sammeln, Weiter, OK …', 'Reihenfolge merken', 'Reihenfolge merken', 'Nach einem Knopf zuerst den nächsten aus dem Vormachen']
+  Texte ['Zurück', 'Goldtal', 'Mehr', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen', 'Sieht sich Neues an, wenn sonst nichts zu tun ist', 'Er drückt Unbekanntes und gibt dabei Rohstoffe aus. Käufe, Diamanten, Verkaufen, Chat und Einstellungen sind gesperrt.', 'Gelernte Knöpfe', 'ABHOLEN', 'ABHOLEN', 'Erkennt die Schrift', 'Symbol 2', 'Symbol 2', 'Erkennt das Bild', 'Weiter oben hat Vorrang.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Ausprobieren', 'Screenshot testen', 'Zeigt, was er auf einem Bild drücken würde', 'Im Spiel zeigt „Vorschau“ dasselbe live, ohne zu tippen.', 'Was er drückt']
 OK     Knöpfe aus 1.1 bleiben
-91_alt pid 5720 app.klar.klicker/.Main t11}
-90_tafel pid 5720 app.klar.testspiel/.Main t12}
-12-27 16:31:56.791 D/klar    ( 5720): Tafel 132,744 936 x 1206 12-27 16:31:57.123 D/klar    ( 5720): Taste Vorschau 803,1321
+91_alt pid 5707 app.klar.klicker/.Main t11}
+90_tafel pid 5707 app.klar.testspiel/.Main t12}
+12-27 16:41:23.624 D/klar    ( 5707): Tafel 132,744 936 x 1206 12-27 16:41:24.145 D/klar    ( 5707): Taste Vorschau 803,1321
 Fehler im Dienst: []

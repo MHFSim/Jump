@@ -1,6 +1,5 @@
-12-27 16:31:56.791  5720  5720 D klar    : Tafel 132,744 936 x 1206
-12-27 16:31:57.122  5720  5720 D klar    : Taste Start 396,1087
-12-27 16:31:57.123  5720  5720 D klar    : Taste Erkunden 803,1087
-12-27 16:31:57.123  5720  5720 D klar    : Taste Vormachen 396,1321
-12-27 16:31:57.123  5720  5720 D klar    : Taste Vorschau 803,1321
-12-27 16:31:57.419  5720  5831 D klar    : Leser bereit
+12-27 16:41:23.624  5707  5707 D klar    : Tafel 132,744 936 x 1206
+12-27 16:41:24.145  5707  5707 D klar    : Taste Start 396,1087
+12-27 16:41:24.145  5707  5707 D klar    : Taste Erkunden 803,1087
+12-27 16:41:24.145  5707  5707 D klar    : Taste Vormachen 396,1321
+12-27 16:41:24.145  5707  5707 D klar    : Taste Vorschau 803,1321
