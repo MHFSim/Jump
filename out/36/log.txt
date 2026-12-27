@@ -1,0 +1,30 @@
+install KlarKlicker.apk Performing Streamed Install
+Success
+install KlarTestspiel.apk Performing Streamed Install
+Success
+--- seiten
+01_start pid 3364 app.klar.klicker/.Main t8}
+  Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'KI einrichten', 'Damit er versteht, was er drücken soll', 'Einrichten', 'Er drückt, du schaust zu', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+OK     Anleitung zum Einschalten
+02_grau pid 3364 app.klar.klicker/.Main t8}
+03_woerter pid 3364 app.klar.klicker/.Main t8}
+  Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Alle lesen und abholen', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Tippen zum Fortfahren', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+04_mehr pid 3364 app.klar.klicker/.Main t8}
+  Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'KI', 'KI einrichten', 'Damit er versteht, was er drücken soll', 'Gut zu wissen', 'Kauf-Sperre', 'Preise, Diamanten und den Play Store rührt er nicht an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang, auch die KI läuft nur auf deinem Handy. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe und kleine Vorschaubilder der Seiten.', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+05_mehr_unten pid 3364 app.klar.klicker/.Main t8}
+06_auswahl pid 3364 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+  Texte ['At a glance', 'Sun, Dec 27', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Goldtal', 'Google search', 'Google app', 'Voice search', 'Google Lens']
+OK     Spiel erkannt
+07_spielseite pid 3364 app.klar.testspiel/.Main t9}
+  Texte []
+FEHLT  Seite leer
+08_liste pid 3364 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
+Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
+     Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
+[com.google.android.apps.nexusl
+09_an pid 3364 app.klar.klicker/.Main t8}
+FEHLT  Blase erscheint None
+FEHLT  Leser bereit []
+10_spiel pid 3364 app.klar.testspiel/.Main t9}
+FEHLER blase TypeError("expected string or bytes-like object, got 'NoneType'")
+Fehler im Dienst: []
