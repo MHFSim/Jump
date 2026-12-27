@@ -114,6 +114,14 @@ def insel(b):
 FALLEN=('Verkaufen','Diamanten','€','Kaufen','Chat','Einstellungen',':Ja')
 def wissen():
     dienst(False); main(f'--es spiel {G}'); shot('75_seite',.6); texts(); ok('Zusammenfassung da',da('Seiten,')); tap('Das hat er gelernt',False,w=2.5); shot('76_karte',.6); texts(); ok('Startseite in der Karte',da('Startseite')); tap('Startseite',False,w=2.5); shot('77_dinge',.6); texts(); key(4,1); tap('Rathaus',False,w=2); shot('78_rathaus',.6); texts(); key(4,1); key(4,1); shot('79_zurueck',.3)
-if BL:
-    step(update); step(lambda: insel(BL)); step(wissen); step(lambda: stadt(BL)); step(lambda: alles(BL)); init(K); dienst(False); monkey(1,41,2000)
+def kurz():
+    # mit 1.1 lernen, auf 1.2 aktualisieren: gelernte Knöpfe müssen bleiben
+    sh(f'am force-stop {G}; am start -n {G}/.Main'); time.sleep(4); t=tafel(BL); tp(t[0]+t[2]*5//6-20,t[1]+360,1.5); li=zahl(r'Leiste (\d+),(\d+) (\d+)',letzte('Leiste')); L('Leiste',li)
+    for n,i in (('ABHOLEN',0),('\\*',1)):
+        p=warte(lambda: zahl(r'knopf '+n+r' (\d+),(\d+)','\n'.join(lc('knopf '+n.replace('\\','')))),8); tp(*p,.1); warte(lambda: len(lc('gelernt'))>i,15)
+    tp(li[0]+li[2]-43,li[1]+75,1.5); install('KlarKlicker.apk'); time.sleep(8); dienst(False); main(f'--es spiel {G}'); 
+    for _ in range(4): sw(540,1600,540,1000,400,w=.6)
+    texts(); ok('Knöpfe aus 1.1 bleiben',da('Symbol') or da('Stelle')); shot('91_alt',.3)
+    dienst(); time.sleep(5); sh(f'am force-stop {G}; am start -n {G}/.Main --ez insel true'); time.sleep(4); frisch(); tp(*BL,1.5); shot('90_tafel',.5); L(letzte('Tafel'),letzte('Taste'))
+if BL: step(kurz)
 L('Fehler im Dienst:',[x[-160:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
