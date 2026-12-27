@@ -1,0 +1,150 @@
+12-27 11:08:21.187  5283  5939 D klar    : tipp Lernt: Forschen 542,1325
+12-27 11:08:22.395  5283  5939 D klar    : foto Fehler 3
+12-27 11:08:23.555  5283  5939 D klar    : lernt s5 Forschen -> verändert etwas 
+12-27 11:08:25.491  5283  5939 D klar    : tipp Lernt: Symbol 950,978
+12-27 11:08:27.271  5283  5939 D klar    : lernt s5 Symbol -> verändert etwas 
+12-27 11:08:28.212  5283  5939 D klar    : tipp Lernt: Symbol 415,1781
+12-27 11:08:29.992  5283  5939 D klar    : lernt s5 Symbol -> tut nichts 
+12-27 11:08:31.047  5283  5939 D klar    : tipp Lernt: Symbol 793,553
+12-27 11:08:32.750  5283  5939 D klar    : lernt s5 Symbol -> verändert etwas 
+12-27 11:08:33.765  5283  5939 D klar    : tipp Lernt: Symbol 826,581
+12-27 11:08:35.410  5283  5939 D klar    : lernt s5 Symbol -> verändert etwas 
+12-27 11:08:36.284  5283  5939 D klar    : tipp Lernt: Symbol 549,1827
+12-27 11:08:38.051  5283  5939 D klar    : lernt s5 Symbol -> verändert etwas 
+12-27 11:08:38.986  5283  5939 D klar    : tipp Lernt: Symbol 987,941
+12-27 11:08:40.702  5283  5939 D klar    : lernt s5 Symbol -> verändert etwas 
+12-27 11:08:41.773  5283  5939 D klar    : tipp Lernt: Symbol 1006,1024
+12-27 11:08:43.586  5283  5939 D klar    : lernt s5 Symbol -> tut nichts 
+12-27 11:08:44.614  5283  5939 D klar    : tipp Lernt: Symbol 424,1827
+12-27 11:08:46.420  5283  5939 D klar    : lernt s5 Symbol -> tut nichts 
+12-27 11:08:47.482  5283  5939 D klar    : tipp Lernt: Labor frei 540,965
+12-27 11:08:49.253  5283  5939 D klar    : lernt s5 Labor frei -> tut nichts 
+12-27 11:08:50.039  5283  5939 D klar    : tipp Lernt: Forschung läuft 541,966
+12-27 11:08:52.015  5283  5939 D klar    : lernt s5 Forschung läuft -> tut nichts 
+12-27 11:08:52.735  5283  5939 D klar    : tipp Zurück 972,432
+12-27 11:08:54.566  5283  5939 D klar    : zurück s5 -> s1 art 2
+12-27 11:08:55.530  5283  5939 D klar    : tipp Lernt: Symbol 886,1190
+12-27 11:08:57.523  5283  5939 D klar    : seite 6 Handler shop
+12-27 11:08:57.523  5283  5939 D klar    : lernt s1 Handler -> öffnet s6
+12-27 11:08:58.215  5283  5939 D klar    : tipp Zurück 974,433
+12-27 11:08:59.784  5283  5939 D klar    : zurück s6 -> s1 art 2
+12-27 11:09:00.851  5283  5939 D klar    : tipp Lernt: Symbol 535,1301
+12-27 11:09:02.649  5283  5939 D klar    : lernt s1 Symbol -> tut nichts 
+12-27 11:09:03.643  5283  5939 D klar    : tipp Lernt: Insel 498,443
+12-27 11:09:05.394  5283  5939 D klar    : lernt s1 Insel -> tut nichts 
+12-27 11:09:06.531  5283  5939 D klar    : tipp Rathaus 272,1112
+12-27 11:09:08.453  5283  5939 D klar    : geht s1 -> s2
+12-27 11:09:09.848  5283  5939 D klar    : tipp Lernt: Bauplatz frei 326,924
+12-27 11:09:12.097  5283  5939 D klar    : lernt s2 Bauplatz frei -> tut nichts 
+12-27 11:09:13.470  5283  5939 D klar    : tipp Lernt: Bauplatz belegt 328,925
+12-27 11:09:15.167  5283  5939 D klar    : lernt s2 Bauplatz belegt -> tut nichts 
+12-27 11:09:16.121  5283  5939 D klar    : tipp Lager 541,1709
+12-27 11:09:17.912  5283  5939 D klar    : geht s2 -> s3
+12-27 11:09:18.717  5283  5939 D klar    : tipp Lernt: Symbol 133,1781
+12-27 11:09:20.435  5283  5939 D klar    : lernt s3 Symbol -> tut nichts 
+12-27 11:09:21.411  5283  5939 D klar    : tipp Lernt: Symbol 281,1873
+12-27 11:09:23.296  5283  5939 D klar    : lernt s3 Symbol -> tut nichts 
+12-27 11:09:24.260  5283  5939 D klar    : tipp Lernt: Symbol 193,1781
+12-27 11:09:25.946  5283  5939 D klar    : lernt s3 Symbol -> tut nichts 
+12-27 11:09:27.020  5283  5939 D klar    : tipp Lernt: Lager 499,445
+12-27 11:09:28.813  5283  5939 D klar    : lernt s3 Lager -> tut nichts 
+12-27 11:09:29.916  5283  5939 D klar    : zurück-taste
+12-27 11:09:31.502  5283  5939 D klar    : zurück s3 -> s2 art 1
+12-27 11:09:32.628  5283  5939 D klar    : zurück-taste
+12-27 11:09:34.261  5283  5939 D klar    : zurück s2 -> s1 art 1
+12-27 11:09:34.947  5283  5939 D klar    : ausgelernt 6 Seiten 34 Knöpfe
+12-27 11:09:35.706  5283  5939 D klar    : tipp Rathaus 272,1112
+12-27 11:09:36.619  5283  5939 D klar    : zurück-taste
+12-27 11:09:38.020  5283  5939 D klar    : zurück s2 -> s1 art 1
+12-27 11:10:08.730  5283  5939 D klar    : tipp Akademie 886,895
+12-27 11:10:10.247  5283  5939 D klar    : geht s1 -> s5
+12-27 11:10:11.021  5283  5939 D klar    : tipp Forschen 542,1325
+12-27 11:10:12.194  5283  5939 D klar    : tipp Zurück 972,432
+12-27 11:10:13.640  5283  5939 D klar    : zurück s5 -> s1 art 2
+12-27 11:10:16.322  5283  5939 D klar    : tipp Rathaus 272,1112
+12-27 11:10:17.344  5283  5939 D klar    : zurück-taste
+12-27 11:10:18.784  5283  5939 D klar    : zurück s2 -> s1 art 1
+12-27 11:10:46.998  5283  5939 D klar    : tipp Rathaus 272,1112
+12-27 11:10:48.495  5283  5939 D klar    : geht s1 -> s2
+12-27 11:10:49.266  5283  5939 D klar    : tipp Lager 541,1709
+12-27 11:10:50.712  5283  5939 D klar    : geht s2 -> s3
+12-27 11:10:51.482  5283  5939 D klar    : tipp Abholen 544,1302
+12-27 11:10:52.743  5283  5939 D klar    : zurück-taste
+12-27 11:10:54.310  5283  5939 D klar    : zurück s3 -> s2 art 1
+12-27 11:10:54.820  5283  5939 D klar    : zurück-taste
+12-27 11:10:56.216  5283  5939 D klar    : zurück s2 -> s1 art 1
+12-27 11:10:57.000  5283  5939 D klar    : tipp Rathaus 272,1112
+12-27 11:10:57.933  5283  5939 D klar    : zurück-taste
+12-27 11:10:59.400  5283  5939 D klar    : zurück s2 -> s1 art 1
+12-27 11:11:27.632  5283  5939 D klar    : tipp Akademie 886,895
+12-27 11:11:29.153  5283  5939 D klar    : geht s1 -> s5
+12-27 11:11:29.923  5283  5939 D klar    : tipp Forschen 542,1325
+12-27 11:11:31.079  5283  5939 D klar    : tipp Zurück 972,432
+12-27 11:11:32.553  5283  5939 D klar    : zurück s5 -> s1 art 2
+12-27 11:11:38.265  5283  5939 D klar    : tipp Rathaus 272,1112
+12-27 11:11:39.342  5283  5939 D klar    : zurück-taste
+12-27 11:11:40.847  5283  5939 D klar    : zurück s2 -> s1 art 1
+12-27 11:12:09.175  5283  5939 D klar    : tipp Rathaus 272,1112
+12-27 11:12:10.679  5283  5939 D klar    : geht s1 -> s2
+12-27 11:12:11.613  5283  5939 D klar    : tipp Lager 541,1709
+12-27 11:12:13.210  5283  5939 D klar    : geht s2 -> s3
+12-27 11:12:13.987  5283  5939 D klar    : tipp Abholen 544,1302
+12-27 11:12:14.986  5283  5939 D klar    : zurück-taste
+12-27 11:12:16.577  5283  5939 D klar    : zurück s3 -> s2 art 1
+12-27 11:12:17.166  5283  5939 D klar    : zurück-taste
+12-27 11:12:18.701  5283  5939 D klar    : zurück s2 -> s1 art 1
+12-27 11:12:19.514  5283  5939 D klar    : tipp Rathaus 272,1112
+12-27 11:12:20.394  5283  5939 D klar    : zurück-taste
+12-27 11:12:21.909  5283  5939 D klar    : zurück s2 -> s1 art 1
+12-27 11:12:38.950  5283  5283 D klar    : stopp von Hand 55
+12-27 11:12:46.081  7059  7059 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:12:46.089  7059  7059 I AndroidRuntime: Using default boot image
+12-27 11:12:46.089  7059  7059 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:12:46.204  7059  7059 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:12:47.239  7059  7059 D AndroidRuntime: Shutting down VM
+12-27 11:12:48.123  7078  7078 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:12:48.125  7078  7078 I AndroidRuntime: Using default boot image
+12-27 11:12:48.125  7078  7078 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:12:48.191  7078  7078 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:12:49.217  7078  7078 D AndroidRuntime: Shutting down VM
+12-27 11:12:50.104  7096  7096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:12:50.107  7096  7096 I AndroidRuntime: Using default boot image
+12-27 11:12:50.107  7096  7096 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:12:50.171  7096  7096 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:12:51.199  7096  7096 D AndroidRuntime: Shutting down VM
+12-27 11:12:55.692  7133  7133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:12:55.694  7133  7133 I AndroidRuntime: Using default boot image
+12-27 11:12:55.694  7133  7133 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:12:55.759  7133  7133 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:12:56.783  7133  7133 D AndroidRuntime: Shutting down VM
+12-27 11:12:57.691  7150  7150 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:12:57.693  7150  7150 I AndroidRuntime: Using default boot image
+12-27 11:12:57.693  7150  7150 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:12:57.762  7150  7150 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:12:58.787  7150  7150 D AndroidRuntime: Shutting down VM
+12-27 11:12:59.673  7167  7167 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:12:59.675  7167  7167 I AndroidRuntime: Using default boot image
+12-27 11:12:59.675  7167  7167 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:12:59.741  7167  7167 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:13:00.774  7167  7167 D AndroidRuntime: Shutting down VM
+12-27 11:13:05.189  7202  7202 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:13:05.192  7202  7202 I AndroidRuntime: Using default boot image
+12-27 11:13:05.192  7202  7202 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:13:05.259  7202  7202 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:13:06.284  7202  7202 D AndroidRuntime: Shutting down VM
+12-27 11:13:08.222  7232  7232 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:13:08.225  7232  7232 I AndroidRuntime: Using default boot image
+12-27 11:13:08.225  7232  7232 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:13:08.292  7232  7232 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:13:09.316  7232  7232 D AndroidRuntime: Shutting down VM
+12-27 11:13:13.200  7266  7266 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:13:13.202  7266  7266 I AndroidRuntime: Using default boot image
+12-27 11:13:13.203  7266  7266 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:13:13.271  7266  7266 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 11:13:14.288  7266  7266 D AndroidRuntime: Shutting down VM
+12-27 11:13:20.936  7312  7312 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-27 11:13:20.939  7312  7312 I AndroidRuntime: Using default boot image
+12-27 11:13:20.939  7312  7312 I AndroidRuntime: Leaving lock profiling enabled
+12-27 11:13:21.005  7312  7312 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-27 11:13:25.470  5283  5283 D klar    : Hintergrund in 159 ms
+12-27 11:14:35.617  7312  7312 I AndroidRuntime: VM exiting with result code 0.
