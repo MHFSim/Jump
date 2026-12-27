@@ -1,0 +1,137 @@
+install alt.apk Performing Streamed Install
+Success
+install KlarTestspiel.apk Performing Streamed Install
+Success
+--- seiten
+01_start pid 2587 app.klar.klicker/.Main t8}
+  Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen, einmal vormachen, auf Start tippen. Wörter wie „Abholen“ erkennt er von selbst.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+OK     Anleitung zum Einschalten
+02_grau pid 2587 app.klar.klicker/.Main t8}
+03_woerter pid 2587 app.klar.klicker/.Main t8}
+  Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Zum Fortfahren tippen', 'Überspringen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+04_mehr pid 2587 app.klar.klicker/.Main t8}
+  Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'Gut zu wissen', 'Kauf-Sperre', 'Preise, Diamanten und den Play Store rührt er nicht an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe.', 'Bank-Apps', 'Manche starten nicht, solange eine Bedienungshilfe an ist. Dann hier kurz ausschalten.', 'Aussehen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
+05_mehr_unten pid 2587 app.klar.klicker/.Main t8}
+06_auswahl pid 2587 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
+OK     Spiel erkannt
+07_spielseite pid 2587 app.klar.klicker/.Main t8}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“ oder „Vormachen“.', 'Gelernte Knöpfe', 'Noch keine. Tippe im Spiel auf „Vormachen“ und drücke die Knöpfe einmal selbst.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Ausprobieren', 'Screenshot testen', 'Zeigt, was er auf einem Bild drücken würde', 'Im Spiel zeigt „Vorschau“ dasselbe live, ohne zu tippen.', 'Was er drückt']
+OK     Seite leer
+08_liste pid 2587 app.klar.klicker/.Main t8}
+Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
+     Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
+[com.google.android.as][com.goo
+09_an pid 2587 app.klar.klicker/.Main t8}
+OK     Blase erscheint 12-27 11:49:10.335 D/klar    ( 2587): Blase 993,951
+OK     Leser bereit ['12-27 11:49:21.595 D/klar    ( 2587): Leser bereit']
+10_spiel pid 2587 app.klar.testspiel/.Main t9}
+---Blase [993, 951]
+--- update
+  vorher []
+install KlarKlicker.apk Performing Streamed Install
+Success
+  Version versionName=1.2
+OK     Dienst nach Update an
+  Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Erkunden“ oder „Start“.', 'Selbst lernen', 'Das hat er gelernt', 'Noch nichts. Im Spiel auf „Erkunden“ tippen', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen', 'Sieht sich Neues an, wenn sonst nichts zu tun ist', 'Er drückt Unbekanntes und gibt dabei Rohstoffe aus. Käufe, Diamanten, Verkaufen, Chat und Einstellungen sind gesperrt.', 'Gelernte Knöpfe', 'Noch keine. „Erkunden“ findet sie selbst, mit „Vormachen“ zeigst du sie ihm.']
+OK     Seite da
+50_seite pid 5521 app.klar.klicker/.Main t10}
+51_seite2 pid 5521 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen', 'Sieht sich Neues an, wenn sonst nichts zu tun ist', 'Er drückt Unbekanntes und gibt dabei Rohstoffe aus. Käufe, Diamanten, Verkaufen, Chat und Einstellungen sind gesperrt.', 'Gelernte Knöpfe', 'Noch keine. „Erkunden“ findet sie selbst, mit „Vormachen“ zeigst du sie ihm.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Ausprobieren', 'Screenshot testen', 'Zeigt, was er auf einem Bild drücken würde', 'Im Spiel zeigt „Vorschau“ dasselbe live, ohne zu tippen.', 'Was er drückt', 'Bekannte Wörter', 'Bekannte Wörter']
+OK     Selbst lernen da
+--- <lambda>
+NICHT GEFUNDEN Aufbauspiel-Modus
+NICHT GEFUNDEN Aufbauspiel-Modus
+55_aufbau_an pid 5521 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Goldtal', 'Mehr', 'Noch nichts. Im Spiel auf „Erkunden“ tippen', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen', 'Sieht sich Neues an, wenn sonst nichts zu tun ist', 'Er drückt Unbekanntes und gibt dabei Rohstoffe aus. Käufe, Diamanten, Verkaufen, Chat und Einstellungen sind gesperrt.', 'Gelernte Knöpfe', 'Noch keine. „Erkunden“ findet sie selbst, mit „Vormachen“ zeigst du sie ihm.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Vorrang', 'Ausgewogen', 'Zuerst bauen', 'Zuerst forschen', 'Setzt erspielte Rohstoffe ein. Diamanten, „Sofort“ und „Beschleunigen“ drückt er nie von selbst.', 'Ausprobieren']
+OK     Vorrang sichtbar
+Taste Vorschau [803, 1321]
+56_stadt_vorschau pid 5521 app.klar.testspiel/.Main t11}
+   
+Taste Start [396, 1087]
+57_stadt pid 5521 app.klar.testspiel/.Main t11}
+58_stadt pid 5521 app.klar.testspiel/.Main t11}
+  Stadt ['Ernten', 'Ausbauen ok', 'Forschen ok', 'Ernten', 'Ernten', 'Ausbauen ok', 'Forschen ok', 'Ernten', 'Ausbauen ok', 'Ernten', 'Forschen ok', 'Ernten', 'Ausbauen ok', 'Ernten', 'Forschen ok', 'Ausbauen mangel', 'Ernten', 'Ausbauen mangel', 'Ernten', 'Ausbauen ok', 'Forschen mangel', 'Ernten', 'Forschen ok', 'Ernten', 'Ausbauen ok', 'Forschen mangel', 'Ernten', 'Ernten', 'Forschen ok', 'Ausbauen ok', 'Ernten']
+  Weg []
+OK     baut 7
+OK     forscht 6
+OK     erntet 14
+OK     wechselt ab
+OK     Diamanten nie
+OK     Diamanten-Frage nie bestätigt
+OK     tippt nicht auf Belegtes 0
+OK     wartet bei Mangel 4
+OK     daneben 0
+--- <lambda>
+70_insel pid 5521 app.klar.testspiel/.Main t12}
+Taste Erkunden [803, 1087]
+71_erkundet pid 5521 app.klar.testspiel/.Main t12}
+72_erkundet pid 5521 app.klar.testspiel/.Main t12}
+  fertig 12-27 11:56:14.348 D/klar    ( 5521): ausgelernt 5 Seiten 7 Knöpfe
+73_fertig pid 5521 app.klar.testspiel/.Main t12}
+  Erkunden ['Insel:Rathaus', 'Rathaus:Ausbauen', 'Rathaus:Lager', 'Lager:Abholen', 'Lager:Zurück', 'Rathaus:X', 'Insel:Name ändern']
+  Gelernt 
+    11:54:21.327seite 1 Startseite 
+    11:54:28.357seite 2 Rathaus 
+    11:54:28.357lernt s1 Rathaus -> öffnet s2 
+    11:54:35.611lernt s2 Ausbauen -> kostet etwas  
+    11:54:43.888seite 3 Lager 
+    11:54:43.889lernt s2 Lager -> öffnet s3 
+    11:54:50.058lernt s3 Abholen -> bringt etwas  
+    11:54:58.160lernt s3 Zurick -> öffnet s2 
+    11:55:05.270lernt s2 Zurück -> öffnet s1 
+    11:55:59.549seite 4 FERTIG 
+    11:56:07.035seite 5 Dein Name 
+    11:56:09.937zurück-taste 
+    11:56:10.574lernt s5 FERTIG -> Texteingabe 
+OK     Erkunden wird fertig 11:56:14.348 D/klar    ( 5521): ausgelernt 5 Seiten 7 Knöpfe
+FEHLT  Seiten gefunden
+OK     Truhe bringt etwas ['klar    ( 5521): lernt s3 Abholen -> bringt etwas ']
+OK     geht nicht aus dem Spiel verloren
+74_spielt pid 5521 app.klar.testspiel/.Main t12}
+  Spielen danach []
+FEHLT  holt Truhe mehrmals 0
+FEHLT  geht ins Lager abholen
+FEHLT  baut 1
+FEHLT  forscht 0
+  verboten []
+OK     keine Falle gedrückt
+OK     Spiel nie beendet
+  leer getippt 0 von 7
+OK     Stopp geht [87, 951]
+--- wissen
+75_seite pid 5521 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Goldtal', 'Mehr', '39', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Erkunden“ oder „Start“.', 'Selbst lernen', 'Das hat er gelernt', '5 Seiten, 29 Knöpfe', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen', 'Sieht sich Neues an, wenn sonst nichts zu tun ist', 'Er drückt Unbekanntes und gibt dabei Rohstoffe aus. Käufe, Diamanten, Verkaufen, Chat und Einstellungen sind gesperrt.', 'Gelernte Knöpfe', 'Noch keine. „Erkunden“ findet sie selbst, mit „Vormachen“ zeigst du sie ihm.']
+OK     Zusammenfassung da
+76_karte pid 5521 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Das hat er gelernt', 'Alles vergessen', 'Startseite', 'Startseite', '7 Knöpfe  ·  noch nicht fertig', 'Rathaus', 'Rathaus', '3 Knöpfe  ·  1 nützlich', 'Lager', 'Lager', '2 Knöpfe  ·  1 nützlich', 'FERTIG', 'FERTIG', '16 Knöpfe  ·  noch nicht fertig', 'Dein Name', 'Dein Name', '1 Knopf']
+OK     Startseite in der Karte
+77_dinge pid 5521 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Startseite', 'Rathaus', 'Rathaus', 'Öffnet „Rathaus“', 'Webseite', 'Webseite', 'Noch offen', 'Symbol', 'Symbol', 'Noch offen', 'Symbol', 'Symbol', 'Noch offen', 'Symbol', 'Symbol', 'Noch offen', 'Symbol', 'Symbol', 'Noch offen', 'Name ändern', 'Name ändern', 'Tut nichts', 'Antippen schaltet einen Knopf aus. Er drückt ihn dann beim Erkunden und auf seinen Rundgängen nicht mehr.']
+78_rathaus pid 5521 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Rathaus', 'Ausbauen', 'Ausbauen', 'Kostet etwas', 'Lager', 'Lager', 'Öffnet „Lager“', 'Zurück', 'Zurück', 'Öffnet „Startseite“', 'Antippen schaltet einen Knopf aus. Er drückt ihn dann beim Erkunden und auf seinen Rundgängen nicht mehr.']
+79_zurueck pid 5521 app.klar.klicker/.Main t10}
+--- <lambda>
+NICHT GEFUNDEN Aufbauspiel-Modus
+55_aufbau_an pid 5521 app.klar.klicker/.Main t10}
+  Texte ['Zurück', 'Goldtal', 'Mehr', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen', 'Sieht sich Neues an, wenn sonst nichts zu tun ist', 'Er drückt Unbekanntes und gibt dabei Rohstoffe aus. Käufe, Diamanten, Verkaufen, Chat und Einstellungen sind gesperrt.', 'Gelernte Knöpfe', 'Noch keine. „Erkunden“ findet sie selbst, mit „Vormachen“ zeigst du sie ihm.', 'Aufbauspiel', 'Aufbauspiel-Modus', 'Aufbauspiel-Modus', 'Baut, forscht, erntet und wechselt ab', 'Vorrang', 'Ausgewogen', 'Zuerst bauen', 'Zuerst forschen', 'Setzt erspielte Rohstoffe ein. Diamanten, „Sofort“ und „Beschleunigen“ drückt er nie von selbst.', 'Ausprobieren']
+OK     Vorrang sichtbar
+Taste Vorschau [803, 1353]
+56_stadt_vorschau pid 5521 app.klar.testspiel/.Main t13}
+   12-27 12:00:55.222 D/klar    ( 5521): vorschau Ernten 4 2
+Taste Start [396, 1119]
+57_stadt pid 5521 app.klar.testspiel/.Main t14}
+58_stadt pid 5521 app.klar.testspiel/.Main t14}
+  Stadt ['Ernten', 'Ausbauen ok', 'Forschen ok', 'Ausbauen belegt', 'Ernten', 'Forschen belegt']
+  Weg ['12:01:10.666seite 6 Holz 60', '12:01:13.840lernt s6 Ausbauen -> verändert etwas ', '12:01:20.625seite 7 Seite 7 shop', '12:01:20.625lernt s6 Forschen -> öffnet s7', '12:01:23.221zurück-taste', '12:01:24.001zurück führte hinaus von s7', '12:01:31.722seite 8 Level 1', '12:01:34.663lernt s8 Symbol -> verändert etwas ', '12:01:39.192lernt s8 Bringt etwas 1 -> bringt etwas ', '12:01:43.290seite 9 Super Angebot! shop']
+FEHLT  baut 1
+FEHLT  forscht 1
+FEHLT  erntet 2
+OK     wechselt ab
+OK     Diamanten nie
+OK     Diamanten-Frage nie bestätigt
+FEHLT  tippt nicht auf Belegtes 2
+OK     wartet bei Mangel 0
+OK     daneben 0
+ZUFALLSTEST 1 fertig
+Fehler im Dienst: []
