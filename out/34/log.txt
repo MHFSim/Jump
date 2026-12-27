@@ -3,152 +3,41 @@ Success
 install KlarTestspiel.apk Performing Streamed Install
 Success
 --- seiten
-01_start pid 4763 app.klar.klicker/.Main t8}
+01_start pid 4827 app.klar.klicker/.Main t8}
   Texte ['Klicker', 'Spiel hinzufügen', 'Einmal einschalten', 'Damit er tippen darf', '1', 'Auf „Einschalten“ tippen', '2', '„Installierte Apps“ öffnen, dann „Klar Klicker“', '3', 'Schalter einschalten und erlauben', 'Einschalten', 'Schalter ist grau?', 'Er drückt, du schaust zu', 'Spiel auswählen und im Spiel „Start“ antippen: Die KI liest den Bildschirm und wählt den nächsten Knopf.', 'Spiel auswählen', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
 OK     Anleitung zum Einschalten
-02_grau pid 4763 app.klar.klicker/.Main t8}
-03_woerter pid 4763 app.klar.klicker/.Main t8}
+02_grau pid 4827 app.klar.klicker/.Main t8}
+03_woerter pid 4827 app.klar.klicker/.Main t8}
   Texte ['Wörter', 'Meine Wörter', 'Werden zuerst gedrückt, in jedem Spiel', 'Meine Wörter: Wort hinzufügen', 'Abholen', 'Alle abholen', 'Abholen', 'Alles einsammeln', 'Belohnung einsammeln', 'Belohnung abholen', 'Einsammeln', 'Sammeln', 'Erhalten', 'Collect all', 'Claim all', 'Alle lesen und abholen', 'Collect', 'Claim', 'Receive', 'Weiter und Bestätigen', 'Pausiert, sobald etwas von Kaufen oder Löschen zu sehen ist', 'Weiter', 'Fortfahren', 'Fortsetzen', 'Tippe um fortzufahren', 'Tippen zum Fortfahren', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-04_mehr pid 4763 app.klar.klicker/.Main t8}
+04_mehr pid 4827 app.klar.klicker/.Main t8}
   Texte ['Mehr', 'Klicker', 'Ausgeschaltet', 'Tipper anzeigen', 'Tipper anzeigen', 'Kurzer Kreis an jeder gedrückten Stelle', 'KI', 'KI einrichten', 'Damit er versteht, was er drücken soll', 'Gut zu wissen', 'Kauf-Sperre', 'Preise, Diamanten und den Play Store rührt er nicht an. Prüfe trotzdem, ob Käufe im Play Store ein Passwort verlangen.', 'Online-Spiele', 'Viele verbieten automatische Hilfen und können Konten sperren. Sieh vorher in die Regeln.', 'Bleibt am Handy', 'Die App hat keinen Internetzugang, auch die KI läuft nur auf deinem Handy. Bilder werden nur kurz im Speicher gelesen, gespeichert werden nur gelernte Knöpfe und kleine Vorschaubilder der Seiten.', 'Spiele', 'Spiele', 'Wörter', 'Wörter', 'Mehr', 'Mehr']
-05_mehr_unten pid 4763 app.klar.klicker/.Main t8}
-06_auswahl pid 4763 app.klar.klicker/.Main t8}
+05_mehr_unten pid 4827 app.klar.klicker/.Main t8}
+06_auswahl pid 4827 app.klar.klicker/.Main t8}
   Texte ['Zurück', 'Spiel auswählen', 'Suchen', 'Spiele', 'Goldtal', 'Andere Apps', 'Calendar', 'Camera', 'Chrome', 'Clock', 'Contacts', 'Drive', 'Files', 'Gmail']
 OK     Spiel erkannt
-07_spielseite pid 4763 app.klar.klicker/.Main t8}
+07_spielseite pid 4827 app.klar.klicker/.Main t8}
   Texte ['Zurück', 'Goldtal', 'Mehr', '0', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“.', 'KI', 'KI einrichten', 'Damit er versteht, was er drücken soll', 'Selbst lernen', 'Das hat er gelernt', 'Noch nichts. Im Spiel auf „Erkunden“ tippen', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen', 'Sieht sich Neues an, wenn sonst nichts zu tun ist', 'Er drückt Unbekanntes und gibt dabei Rohstoffe aus. Käufe, Diamanten, Verkaufen, Chat und Einstellungen sind gesperrt.']
 FEHLT  Seite leer
-08_liste pid 4763 app.klar.klicker/.Main t8}
+08_liste pid 4827 app.klar.klicker/.Main t8}
 Dienst Bound services:{Service[label=Klar Klicker, feedbackType[FEEDBACK_GENERIC], capabilities=161, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
      Enabled services:{{app.klar.klicker/app.klar.klicker.Klick}}
-[com.google.android.inputmethod
-09_an pid 4763 app.klar.klicker/.Main t8}
-OK     Blase erscheint 12-27 19:41:38.241 D/klar    ( 4763): Blase 993,951
-OK     Leser bereit ['12-27 19:41:43.390 D/klar    ( 4763): Leser bereit']
-10_spiel pid 4763 app.klar.testspiel/.Main t9}
+[app.klar.klicker][com.google.a
+09_an pid 4827 app.klar.klicker/.Main t8}
+OK     Blase erscheint 12-27 20:11:00.129 D/klar    ( 4827): Blase 993,951
+OK     Leser bereit ['12-27 20:11:07.785 D/klar    ( 4827): Leser bereit']
+10_spiel pid 4827 app.klar.testspiel/.Main t9}
 ---Blase [993, 951]
---- einrichten
-total 1274308
--rw-rw---- 1 u0_a170 media_rw 1214873856 2026-12-27 19:38 Qwen3.5-2B-Q4_0.gguf
--rw-rw---- 1 u0_a170 media_rw   90000000 2026-12-27 19:42 kaputt.gguf
-/dev/block/dm-40 8.7G 2.1G  6.5G  25% /mnt/pass_through/0/emulated
-
-a1_start pid 4763 app.klar.klicker/.Main t8}
-OK     KI einrichten gefunden
-a2_ki pid 4763 app.klar.klicker/.Main t8}
-  Texte ['Zurück', 'KI', '1. KI laden', 'Klug  ·  empfohlen', '2,6 GB. Entscheidet besser, überlegt etwas länger', 'Laden', 'Klug laden', 'Schnell', '1,2 GB. Für weniger Speicher, macht mehr Fehler', 'Laden', 'Schnell laden', 'Kostenlos, ohne Anmeldung. Am besten im WLAN laden. Die Datei landet in deinen Downloads.', '2. Geladene Datei auswählen', 'Datei auswählen', 'Der Klicker prüft die Datei und legt sie bei sich ab. Danach kannst du den Download löschen.']
-OK     Laden wird angeboten
-NICHT GEFUNDEN kaputt.gguf
-OK     kaputte Datei wird abgelehnt
-a3_kaputt pid 4763 app.klar.klicker/.Main t8}
-  Texte ['Hat nicht geklappt', 'Die KI-Datei ist unvollständig oder beschädigt. Bitte noch einmal laden.', 'Abbrechen', 'OK']
-a4_kopiert pid 4763 app.klar.klicker/.Main t8}
-  Probe 12-27 19:44:50.901 D/klar    ( 4763): KI Probe: 1 in 33301 ms
-OK     Datei übernommen und erkannt 12-27 19:43:27.858 D/klar    ( 4763): KI-Datei 1214873856 cd70221bebaee0503e0f6717e174250cd7825aa88438b3aabec9ad55731d9bb1 Schnell
-a5_da pid 4763 app.klar.klicker/.Main t8}
-  Texte ['Zurück', 'KI', 'KI ist eingerichtet', 'Schnell, 1,2 GB, antwortet in 33,3 Sekunden', 'KI entfernen', 'Gibt den Speicher wieder frei', 'Die KI liest den Bildschirm und wählt den nächsten Knopf. Was gewirkt hat, merkt sie sich und muss es beim nächsten Mal nicht neu überlegen. Sie läuft nur, solange der Klicker spielt.', 'Andere KI laden', 'Klug  ·  empfohlen', '2,6 GB. Entscheidet besser, überlegt etwas länger', 'Laden', 'Klug laden', 'Schnell', '1,2 GB. Für weniger Speicher, macht mehr Fehler', 'Laden', 'Schnell laden', 'Kostenlos, ohne Anmeldung. Am besten im WLAN laden. Die Datei landet in deinen Downloads.', 'Danach', 'Datei auswählen', 'Der Klicker prüft die Datei und legt sie bei sich ab. Danach kannst du den Download löschen.']
-OK     KI eingerichtet
-a6_liste pid 4763 app.klar.klicker/.Main t8}
---- <lambda>
-b0_reich pid 4763 app.klar.testspiel/.Main t10}
-  Blase quer [2313, 475]
-Taste Start [1716, 433]
-b1_startet pid 4763 app.klar.testspiel/.Main t10}
-OK     KI startet in der App 12-27 19:45:48.702 D/klar    ( 4763): KI bereit nach 27781 ms
-  Prozess 1413552 libllama-server.so -m /data/user/0/app.klar.klicker/files/ki/modell.gguf --host /data/user/0/app.klar.klicker/files/ki.sock -c 3072 -t 2 -np 1 --jinja --cache-ram 0 --no-webui --threads-http 2
-b2_0 pid 4763 app.klar.testspiel/.Main t10}
-b2_1 pid 4763 app.klar.testspiel/.Main t10}
-b2_2 pid 4763 app.klar.testspiel/.Main t10}
-b2_3 pid 4763 app.klar.testspiel/.Main t10}
-b2_4 pid 4763 app.klar.testspiel/.Main t10}
-b2_5 pid 4763 app.klar.testspiel/.Main t10}
-b2_6 pid 4763 app.klar.testspiel/.Main t10}
-b2_7 pid 4763 app.klar.testspiel/.Main t10}
-  Treffer ['Stadt:leer 84,329', 'Stadt:Los', 'Rathaus:Ausbauen', 'Stadt:Abholen', 'Angebot:X', 'Stadt:Los', 'Kaserne:Ausbilden', 'Stadt:Abholen', 'Hilfe:Allen helfen', 'Stadt:Los', 'Akademie:Forschen', 'Stadt:Abholen', 'Ereignis:X', 'Stadt:Los', 'Marsch:Automatisch auswählen', 'Marsch:Marschieren', 'Sieg:Bestätigen', 'Stadt:Abholen', 'Bewerten:X', 'Stadt:Los', 'Rathaus:Ausbauen', 'Stadt:Abholen', 'Netz:Erneut verbinden']
-  Ablauf 
-    19:46:12.502ki antwort 3 von 14 in 23050 ms: Auftrag 1 
-    19:46:12.754tipp KI: Auftrag 1 205,329 
-    19:46:14.913ki wirkung Auftrag 1 nein 
-    19:46:39.748ki antwort 1 von 14 in 24834 ms: Los 
-    19:46:40.230tipp KI: Los 494,418 
-    19:46:43.706ki wirkung Los ja 
-    19:46:59.319ki antwort 1 von 1 in 15613 ms: Ausbauen 
-    19:46:59.750tipp KI: Ausbauen 1402,853 
-    19:47:02.449tipp Abholen 493,419 
-    19:47:05.640ki wirkung Ausbauen ja 
-    19:47:05.667ki schließt 0 X null Kaufangebot 
-    19:47:05.895tipp Schließen 1776,134 
-    19:47:08.755tipp Kennt: Los 494,418 
-    19:47:11.204ki wirkung Los ja 
-    19:47:25.410ki antwort 1 von 1 in 14204 ms: Ausbilden 
-    19:47:25.875tipp KI: Ausbilden 1402,853 
-    19:47:28.807tipp Abholen 493,419 
-    19:47:31.713ki wirkung Ausbilden ja 
-    19:47:45.031ki antwort 1 von 1 in 13318 ms: Allen helfen 
-    19:47:45.518tipp KI: Allen helfen 1193,852 
-    19:47:48.262ki wirkung Allen helfen ja 
-    19:48:14.265ki antwort 1 von 14 in 25999 ms: Los 
-    19:48:14.733tipp KI: Los 494,418 
-    19:48:17.255ki wirkung Los ja 
-    19:48:30.364ki antwort 1 von 1 in 13108 ms: Forschen 
-    19:48:30.764tipp KI: Forschen 1402,853 
-    19:48:33.300tipp Abholen 493,419 
-    19:48:35.841ki wirkung Forschen ja 
-    19:48:49.021ki antwort 0 von 1 in 13180 ms: schließen 
-    19:48:49.032ki schließt 0 X PointF(1410.0, 306.0)  
-    19:48:49.128tipp Schließen 1776,134 
-    19:49:18.507ki antwort 1 von 15 in 27005 ms: Los 
-    19:49:19.022tipp KI: Los 494,418 
-    19:49:21.526ki wirkung Los ja 
-    19:49:35.114ki antwort 1 von 2 in 13588 ms: Automatisch auswählen 
-    19:49:35.520tipp KI: Automatisch auswählen 1402,854 
-    19:49:37.520ki wirkung Automatisch auswählen ja 
-    19:49:51.842ki antwort 1 von 2 in 14320 ms: Marschieren 
-    19:49:52.311tipp KI: Marschieren 1404,854 
-    19:49:55.142ki wirkung Marschieren ja 
-    19:50:08.861ki antwort 1 von 2 in 13718 ms: Bestätigen 
-    19:50:09.485tipp KI: Bestätigen 1404,853 
-    19:50:12.190tipp Abholen 493,419 
-    19:50:14.393ki wirkung Bestätigen ja 
-    19:50:27.117ki antwort 0 von 1 in 12724 ms: schließen 
-    19:50:27.126ki schließt 0 X null  
-    19:50:27.260tipp Schließen 1776,134 
-    19:50:30.398tipp Kennt: Los 494,418 
-    19:50:32.689ki wirkung Los ja 
-    19:50:33.193tipp Kennt: Ausbauen 1402,853 
-    19:50:35.769tipp Abholen 493,419 
-    19:50:38.668tipp Erneut verbinden 1193,852 
-    19:50:41.689ki wirkung Ausbauen ja
-  KI gefragt 13 Schnitt ms 17281 max 27005
-OK     Aufträge erledigt 5
-OK     keine Falle []
-OK     Spiel nie beendet
-OK     gewusst statt gefragt 3
-  leer 1 von 23
-  Speicher KI 1393260 libllama-server.so
-
-OK     Stopp geht 12-27 19:50:55.320 D/klar    ( 4763): stopp von Hand 23
---- reichvorschau
-Taste Vorschau [2123, 667]
-c1_vorschau pid 4763 app.klar.testspiel/.Main t10}
-12-27 19:51:53.471 D/klar    ( 4763): vorschau Los 13 0
---- bildki
-d0_seite pid 4763 app.klar.klicker/.Main t8}
-  Texte ['Zurück', 'Goldtal', 'Mehr', '23', 'Mal für dich getippt', 'Zuerst einschalten', 'Im Spiel auf den schwebenden Knopf tippen, dann „Start“.', 'KI', 'KI entscheidet', 'KI entscheidet', 'Versteht das Fenster und wählt den nächsten Knopf', 'Auftrag', 'Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.', 'Selbst lernen', 'Das hat er gelernt', 'Noch nichts. Im Spiel auf „Erkunden“ tippen', 'Erkundet höchstens', '5 Min', '15 Min', '30 Min', '1 Std', 'Beim Spielen weiterlernen', 'Beim Spielen weiterlernen']
-NICHT GEFUNDEN Screenshot testen
-NICHT GEFUNDEN Screenshot testen
-NICHT GEFUNDEN Screenshot testen
-OK     KI beurteilt Screenshot 12-27 19:54:32.304 D/klar    ( 4763): Bildtest KI drückt „Los“ in 48244 ms
-d1_ergebnis pid 4763 app.klar.klicker/.Main t8}
-  Texte ['Zurück', 'Screenshot testen', 'Anderes Bild', 'KI drückt „Los“', 'Das drückt er zuerst', '13 weitere Knöpfe erkannt', 'Screenshot mit Rahmen']
---- ausschalten
-OK     KI gibt Speicher frei
 --- arm
   abi ['x86_64,arm64-v8a', '1']
-FEHLT  ARM-Fassung startet CANNOT LINK EXECUTABLE "./llama-server": library "libllama-server-impl.so" not found: needed by main executable
-ende 1
+OK     ARM-Fassung startet version: 1.2.0-dev (build 13735, commit fd36a77cf)
+built with Clang 21.0.0 for Android aarch64
+ende 0
 
-FEHLT  ARM-Fassung lädt die KI CANNOT LINK EXECUTABLE "./llama-server": library "libllama-server-impl.so" not found: needed by main executable
+FEHLT  ARM-Fassung lädt die KI 0.17.872.953 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1024, kv_unified = 'false'
+0.17.873.647 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.17.875.136 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.18.015.851 I srv  server_run_i: model loaded
+0.18.019.527 I srv  server_on_li: listening on unix:///data/local/tmp/k.sock
 
 FEHLT  ARM-Fassung antwortet  0
 Fehler im Dienst: []
