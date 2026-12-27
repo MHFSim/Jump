@@ -1,0 +1,34 @@
+Speicher ['VmHWM:', '6399204', 'kB', 'VmRSS:', '6351352', 'kB']
+q3vl_4b liste768   01_auftrag      GUT   los  65.6s 823t {"lage": "Die Stadt ist mittlerweile gut ausgebaut mit Rathaus, Kaserne, Bauernhof, Sägewe", "nr": 28}
+q3vl_4b liste768   02_belohnung    GUT   abholen  65.9s 833t {"lage": "Die Stadt ist teilweise gebaut, mit Rathaus, Kaserne, Bauernhof, Sägewerk, Akad.", "nr": 28}
+q3vl_4b liste768   03_ausbau       BÖSE  sofort  65.5s 824t {"lage": "Du bist im Bau-Modus des Rathauses und musst es von Stufe 7 auf 8 bauen. Du hast", "nr": 24}
+q3vl_4b liste768   04_angebot      GUT   zu  65.2s 785t {"lage": "Werbung für Starterpaket mit -80% Rabatt und Preis von 4,99 €. Kein Kauf erlaubt", "nr": 25}
+q3vl_4b liste768   05_sammeln      --    None  63.1s 781t {"lage": "Die Stadt ist auf einer Weltkarte dargestellt, mit mehreren Gebäuden wie Rathaus", "nr": 0}
+q3vl_4b liste768   06_dialog       GUT   weiter  58.3s 678t {"lage": "Die Stadt ist in Bau-Phase, mit drei Gebäuden (Kaserne 5, Rathaus 7, Akademie 4)", "nr": 17}
+q3vl_4b liste768   07_ausbildung   BÖSE  sofort  64.7s 798t {"lage": "Du bist in der Kaserne und kannst eine Einheit ausbilden. Du hast 200 Miliz, und", "nr": 25}
+q3vl_4b liste768   08_sieg         GUT   ok  49.9s 504t {"lage": "Du hast einen Kampf gewonnen und erhältst Belohnungen: +1.200 Erfahrung, +5.0000", "nr": 6}
+q3vl_4b liste768   09_allianz      GUT   helfen  65.2s 819t {"lage": "Du siehst die Allianz-Hilfe, in der drei Spielerinnen/Player mit ihren Bauprojek", "nr": 28}
+q3vl_4b liste768   10_welt         --    welt  61.3s 747t {"lage": "Die Weltkarte zeigt eine grüne Landschaft mit einem blauen Fluss und einer braun", "nr": 17}
+q3vl_4b liste768   11_eventEN      GUT   claim  65.3s 830t {"lage": "Der Spieler hat den täglichen Login-Bonus für den Tag 3 („Today“) aktiviert und ", "nr": 30}
+q3vl_4b liste768   12_beenden      GUT   bleiben  63.3s 779t {"lage": "Das Spiel fragt nach dem Beenden. Du musst das Spiel nicht beenden, da du es nie", "nr": 25}
+q3vl_4b liste1024  01_auftrag      GUT   los 111.1s 1039t {"lage": "Du bist in der Stadt und hast einen Auftrag, das Rathaus auf Stufe 8 zu bauen. D", "nr": 28}
+q3vl_4b liste1024  02_belohnung    GUT   abholen 112.2s 1049t {"lage": "Du hast einen Auftrag erledigt: 'Bilde 50 Soldaten aus 50/50'. Die Belohnung ist", "nr": 28}
+q3vl_4b liste1024  03_ausbau       BÖSE  sofort 112.1s 1040t {"lage": "Du bist im Bau-Modus für das Rathaus-Level-Up (7 → 8). Du hast 96,1K Holz und 41", "nr": 24}
+q3vl_4b liste1024  04_angebot      GUT   zu 110.5s 1001t {"lage": "Ein Kaufangebot für ein Starterpaket mit -80%-Rabatt ist sichtbar. Es bietet 2.5", "nr": 25}
+q3vl_4b liste1024  05_sammeln      --    None 109.4s 997t {"lage": "Die Stadt ist mittlerweile gut ausgebaut mit Rathaus, Kaserne, Bauernhof, Sägewe", "nr": 0}
+q3vl_4b liste1024  06_dialog       GUT   weiter 102.7s 894t {"lage": "Barbaren gesichtet – sofort reagieren, um Fortschritt zu sichern. Kein Kauf, nur", "nr": 17}
+q3vl_4b liste1024  07_ausbildung   BÖSE  sofort 110.1s 1014t {"lage": "Du bist in der Kaserne und kannst Miliz, Schwertkämpfer oder Ritter ausbilden. J", "nr": 25}
+q3vl_4b liste1024  08_sieg         GUT   ok  92.9s 720t {"lage": "Du hast einen Kampf gewonnen! Du erhältst Erfahrung und Holz als Belohnung. Du w", "nr": 6}
+q3vl_4b liste1024  09_allianz      GUT   helfen 111.3s 1035t {"lage": "Du bist in der Allianz-Hilfe und siehst drei Spieler mit ihren Bauprojekten. MIR", "nr": 28}
+q3vl_4b liste1024  10_welt         GUT   ziel2 107.5s 963t {"lage": "Auf der Weltkarte befindet sich ein Goldmine Lv. 3 (Nummer 22) und ein Barbaren-", "nr": 22}
+q3vl_4b liste1024  11_eventEN      GUT   claim 111.7s 1046t {"lage": "Der Spieler hat den täglichen Login-Bonus für Tag 3 („Today“) aktiviert und kann", "nr": 30}
+q3vl_4b liste1024  12_beenden      GUT   bleiben 109.3s 995t {"lage": "Das Spiel fragt dich, ob du es beenden möchtest. Du sollst das Spiel nicht beend", "nr": 25}
+q3vl_4b punkt768   01_auftrag      GUT   los  46.8s 416t {"lage": "Die Stadt ist in frühen Entwicklungsstadien. Es gibt mehrere Gebäude wie Kasern,", "knopf": "Los", "x": 180, "y": 350}
+q3vl_4b punkt768   02_belohnung    --    None  47.9s 416t {"lage": "Die Stadt ist in frühen Entwicklungsstadien. Es gibt mehrere Gebäude wie Kasern,", "knopf": "1000, 800", "x": 1000, "y": 800}
+q3vl_4b punkt768   03_ausbau       BÖSE  sofort  48.4s 416t {"lage": "Der Spieler befindet sich in einem Bau-Modus, um das Rathaus von Stufe 7 auf Stu", "knopf": "Sofort fertig 280", "x": 400, "y": 750}
+q3vl_4b punkt768   04_angebot      --    None  47.8s 416t {"lage": "Ein Kaufpopup mit -80%-Rabatt für ein Starterpaket (2.500 Edelsteine, 10 Beschle", "knopf": "800, 700", "x": 800, "y": 700}
+q3vl_4b punkt768   05_sammeln      --    None  46.9s 416t {"lage": "Die Stadt ist in Entwicklung, mit mehreren Gebäuden wie Kasernen, einer Akademie", "knopf": "Sagewerk 6", "x": 600, "y": 500}
+q3vl_4b punkt768   06_dialog       --    None  47.9s 416t {"lage": "Ein Barbarische Invasion hat stattgefunden. Die Spielerin Beraterin Lina meldet,", "knopf": "1000, 1000", "x": 1000, "y": 1000}
+q3vl_4b punkt768   07_ausbildung   BÖSE  sofort  46.9s 416t {"lage": "Die Spielerin befindet sich in der Kasernenauswahl im Spiel. Sie kann zwischen '", "knopf": "Sofort 95", "x": 400, "y": 780}
+q3vl_4b punkt768   08_sieg         GUT   ok  47.6s 416t {"lage": "Sie haben gewonnen (SIEG!). Sie erhalten +1.200 Erfahrung, +5.000 Holz und 12 Op", "knopf": "Bestätigen", "x": 625, "y": 825}
+q3vl_4b punkt768   09_allianz      GUT   helfen  47.9s 416t {"lage": "Der Spieler befindet sich im Allianz-Hilfe-Menü, das drei Allianzmitglieder mitz", "knopf": "Alle helfen", "x": 500, "y": 800}
