@@ -1,6 +1,1 @@
-12-27 12:51:50.019  5533  5533 D klar    : Tafel 132,744 936 x 1206
-12-27 12:51:50.621  5533  5533 D klar    : Taste Start 396,1087
-12-27 12:51:50.621  5533  5533 D klar    : Taste Erkunden 803,1087
-12-27 12:51:50.621  5533  5533 D klar    : Taste Vormachen 396,1321
-12-27 12:51:50.621  5533  5533 D klar    : Taste Vorschau 803,1321
-12-27 12:51:51.850  5533  5606 D klar    : Leser bereit
+12-27 16:21:28.196  2547  2547 D klar    : Dienst an
