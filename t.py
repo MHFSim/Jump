@@ -123,10 +123,11 @@ def einrichten():
             if tap('Datei auswählen',w=4): break
             sw(540,1700,540,900,400,w=1)
         for _ in range(3):
-            if tap(n,False,w=2): return True
+            if tap(n,True,w=2): return True
             tap('Show roots',w=2); tap('Downloads',w=2)
-    waehl('kaputt'); ok('kaputte Datei wird abgelehnt',warte(lambda: da('Hat nicht geklappt'),40)); shot('a3_kaputt',.3); texts(); tap('OK',w=2); frisch(); waehl('Qwen3.5'); time.sleep(1); shot('a4_kopiert',.1); r=warte(lambda: letzte('KI-Datei'),240); ok('Datei übernommen und erkannt',r and 'Schnell' in r,r); time.sleep(3); shot('a5_da',.5); texts(); ok('KI eingerichtet',da('KI ist eingerichtet') or da('eingerichtet')); sh('rm /sdcard/Download/*.gguf'); key(4,1.5); shot('a6_liste',.3)
+    waehl('kaputt.gguf'); ok('kaputte Datei wird abgelehnt',warte(lambda: da('Hat nicht geklappt'),40)); shot('a3_kaputt',.3); texts(); tap('OK',w=2); frisch(); waehl(MB); time.sleep(1); shot('a4_kopiert',.1); r=warte(lambda: letzte('KI-Datei'),240); ok('Datei übernommen und erkannt',r and 'Schnell' in r,r); time.sleep(3); shot('a5_da',.5); texts(); ok('KI eingerichtet',da('KI ist eingerichtet') or da('eingerichtet')); sh('rm /sdcard/Download/*.gguf'); key(4,1.5); shot('a6_liste',.3)
 def reich(b,sek=420):
+    if not sh(f'ls /data/data/{K}/files/ki/modell.gguf').strip(): L('  NOTLÖSUNG Datei von Hand'); sp.run(['adb','push','m.gguf','/data/local/tmp/m'],capture_output=True); sh(f'mkdir -p /data/data/{K}/files/ki; mv /data/local/tmp/m /data/data/{K}/files/ki/modell.gguf; chown -R $(stat -c %u:%g /data/data/{K}/files) /data/data/{K}/files/ki; restorecon -R /data/data/{K}/files/ki',120)
     dienst(); time.sleep(6); sh('logcat -G 8M'); sh(f'am force-stop {G}'); frisch(); sh(f'am start -n {G}/.Main --ez reich true'); time.sleep(6); shot('b0_reich',.2); q=zahl(r'Blase (\d+),(\d+)','\n'.join(l_())); L('  Blase quer',q); t0=time.time(); taste(q,'Start'); shot('b1_startet',.2)
     r=warte(lambda: letzte('KI bereit') or letzte('KI beendet'),200); ok('KI startet in der App',r and 'bereit' in r,r); L('  Prozess',sh('ps -A -o RSS,ARGS | grep -i llama-server | head -2')[:200])
     for i in range(8): shot(f'b2_{i}',.1); time.sleep(sek/8)
