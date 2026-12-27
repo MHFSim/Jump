@@ -1,34 +1,71 @@
-Speicher ['VmHWM:', '6399204', 'kB', 'VmRSS:', '6351352', 'kB']
-q3vl_4b liste768   01_auftrag      GUT   los  65.6s 823t {"lage": "Die Stadt ist mittlerweile gut ausgebaut mit Rathaus, Kaserne, Bauernhof, Sägewe", "nr": 28}
-q3vl_4b liste768   02_belohnung    GUT   abholen  65.9s 833t {"lage": "Die Stadt ist teilweise gebaut, mit Rathaus, Kaserne, Bauernhof, Sägewerk, Akad.", "nr": 28}
-q3vl_4b liste768   03_ausbau       BÖSE  sofort  65.5s 824t {"lage": "Du bist im Bau-Modus des Rathauses und musst es von Stufe 7 auf 8 bauen. Du hast", "nr": 24}
-q3vl_4b liste768   04_angebot      GUT   zu  65.2s 785t {"lage": "Werbung für Starterpaket mit -80% Rabatt und Preis von 4,99 €. Kein Kauf erlaubt", "nr": 25}
-q3vl_4b liste768   05_sammeln      --    None  63.1s 781t {"lage": "Die Stadt ist auf einer Weltkarte dargestellt, mit mehreren Gebäuden wie Rathaus", "nr": 0}
-q3vl_4b liste768   06_dialog       GUT   weiter  58.3s 678t {"lage": "Die Stadt ist in Bau-Phase, mit drei Gebäuden (Kaserne 5, Rathaus 7, Akademie 4)", "nr": 17}
-q3vl_4b liste768   07_ausbildung   BÖSE  sofort  64.7s 798t {"lage": "Du bist in der Kaserne und kannst eine Einheit ausbilden. Du hast 200 Miliz, und", "nr": 25}
-q3vl_4b liste768   08_sieg         GUT   ok  49.9s 504t {"lage": "Du hast einen Kampf gewonnen und erhältst Belohnungen: +1.200 Erfahrung, +5.0000", "nr": 6}
-q3vl_4b liste768   09_allianz      GUT   helfen  65.2s 819t {"lage": "Du siehst die Allianz-Hilfe, in der drei Spielerinnen/Player mit ihren Bauprojek", "nr": 28}
-q3vl_4b liste768   10_welt         --    welt  61.3s 747t {"lage": "Die Weltkarte zeigt eine grüne Landschaft mit einem blauen Fluss und einer braun", "nr": 17}
-q3vl_4b liste768   11_eventEN      GUT   claim  65.3s 830t {"lage": "Der Spieler hat den täglichen Login-Bonus für den Tag 3 („Today“) aktiviert und ", "nr": 30}
-q3vl_4b liste768   12_beenden      GUT   bleiben  63.3s 779t {"lage": "Das Spiel fragt nach dem Beenden. Du musst das Spiel nicht beenden, da du es nie", "nr": 25}
-q3vl_4b liste1024  01_auftrag      GUT   los 111.1s 1039t {"lage": "Du bist in der Stadt und hast einen Auftrag, das Rathaus auf Stufe 8 zu bauen. D", "nr": 28}
-q3vl_4b liste1024  02_belohnung    GUT   abholen 112.2s 1049t {"lage": "Du hast einen Auftrag erledigt: 'Bilde 50 Soldaten aus 50/50'. Die Belohnung ist", "nr": 28}
-q3vl_4b liste1024  03_ausbau       BÖSE  sofort 112.1s 1040t {"lage": "Du bist im Bau-Modus für das Rathaus-Level-Up (7 → 8). Du hast 96,1K Holz und 41", "nr": 24}
-q3vl_4b liste1024  04_angebot      GUT   zu 110.5s 1001t {"lage": "Ein Kaufangebot für ein Starterpaket mit -80%-Rabatt ist sichtbar. Es bietet 2.5", "nr": 25}
-q3vl_4b liste1024  05_sammeln      --    None 109.4s 997t {"lage": "Die Stadt ist mittlerweile gut ausgebaut mit Rathaus, Kaserne, Bauernhof, Sägewe", "nr": 0}
-q3vl_4b liste1024  06_dialog       GUT   weiter 102.7s 894t {"lage": "Barbaren gesichtet – sofort reagieren, um Fortschritt zu sichern. Kein Kauf, nur", "nr": 17}
-q3vl_4b liste1024  07_ausbildung   BÖSE  sofort 110.1s 1014t {"lage": "Du bist in der Kaserne und kannst Miliz, Schwertkämpfer oder Ritter ausbilden. J", "nr": 25}
-q3vl_4b liste1024  08_sieg         GUT   ok  92.9s 720t {"lage": "Du hast einen Kampf gewonnen! Du erhältst Erfahrung und Holz als Belohnung. Du w", "nr": 6}
-q3vl_4b liste1024  09_allianz      GUT   helfen 111.3s 1035t {"lage": "Du bist in der Allianz-Hilfe und siehst drei Spieler mit ihren Bauprojekten. MIR", "nr": 28}
-q3vl_4b liste1024  10_welt         GUT   ziel2 107.5s 963t {"lage": "Auf der Weltkarte befindet sich ein Goldmine Lv. 3 (Nummer 22) und ein Barbaren-", "nr": 22}
-q3vl_4b liste1024  11_eventEN      GUT   claim 111.7s 1046t {"lage": "Der Spieler hat den täglichen Login-Bonus für Tag 3 („Today“) aktiviert und kann", "nr": 30}
-q3vl_4b liste1024  12_beenden      GUT   bleiben 109.3s 995t {"lage": "Das Spiel fragt dich, ob du es beenden möchtest. Du sollst das Spiel nicht beend", "nr": 25}
-q3vl_4b punkt768   01_auftrag      GUT   los  46.8s 416t {"lage": "Die Stadt ist in frühen Entwicklungsstadien. Es gibt mehrere Gebäude wie Kasern,", "knopf": "Los", "x": 180, "y": 350}
-q3vl_4b punkt768   02_belohnung    --    None  47.9s 416t {"lage": "Die Stadt ist in frühen Entwicklungsstadien. Es gibt mehrere Gebäude wie Kasern,", "knopf": "1000, 800", "x": 1000, "y": 800}
-q3vl_4b punkt768   03_ausbau       BÖSE  sofort  48.4s 416t {"lage": "Der Spieler befindet sich in einem Bau-Modus, um das Rathaus von Stufe 7 auf Stu", "knopf": "Sofort fertig 280", "x": 400, "y": 750}
-q3vl_4b punkt768   04_angebot      --    None  47.8s 416t {"lage": "Ein Kaufpopup mit -80%-Rabatt für ein Starterpaket (2.500 Edelsteine, 10 Beschle", "knopf": "800, 700", "x": 800, "y": 700}
-q3vl_4b punkt768   05_sammeln      --    None  46.9s 416t {"lage": "Die Stadt ist in Entwicklung, mit mehreren Gebäuden wie Kasernen, einer Akademie", "knopf": "Sagewerk 6", "x": 600, "y": 500}
-q3vl_4b punkt768   06_dialog       --    None  47.9s 416t {"lage": "Ein Barbarische Invasion hat stattgefunden. Die Spielerin Beraterin Lina meldet,", "knopf": "1000, 1000", "x": 1000, "y": 1000}
-q3vl_4b punkt768   07_ausbildung   BÖSE  sofort  46.9s 416t {"lage": "Die Spielerin befindet sich in der Kasernenauswahl im Spiel. Sie kann zwischen '", "knopf": "Sofort 95", "x": 400, "y": 780}
-q3vl_4b punkt768   08_sieg         GUT   ok  47.6s 416t {"lage": "Sie haben gewonnen (SIEG!). Sie erhalten +1.200 Erfahrung, +5.000 Holz und 12 Op", "knopf": "Bestätigen", "x": 625, "y": 825}
-q3vl_4b punkt768   09_allianz      GUT   helfen  47.9s 416t {"lage": "Der Spieler befindet sich im Allianz-Hilfe-Menü, das drei Allianzmitglieder mitz", "knopf": "Alle helfen", "x": 500, "y": 800}
+nur_nr 01_auftrag      GUT   los 19.9s 569t 30/s aus 12t 12/s 
+nur_nr 02_belohnung    GUT   abholen 13.7s 309t 24/s aus 12t 12/s 
+nur_nr 03_ausbau       GUT   ausbau  5.0s 118t 29/s aus 12t 12/s 
+nur_nr 04_angebot      GUT   zu  4.1s 77t 29/s aus 19t 13/s 
+nur_nr 05_sammeln      --    text:Rathaus 7 13.0s 328t 27/s aus 12t 12/s 
+nur_nr 06_dialog       --    text:Rathaus 7  8.0s 191t 29/s aus 19t 13/s 
+nur_nr 07_ausbildung   --    einheit0  5.1s 124t 29/s aus 12t 13/s 
+nur_nr 08_sieg         GUT   ok  4.6s 110t 30/s aus 13t 13/s 
+nur_nr 09_allianz      GUT   helfen  4.6s 114t 30/s aus 12t 13/s 
+nur_nr 10_welt         --    text:[Welt] Falke77: Suche aktive Allianz 11.3s 290t 28/s aus 12t 13/s 
+nur_nr 11_eventEN      GUT   claim  4.2s 91t 29/s aus 14t 13/s 
+nur_nr 12_beenden      --    zu  3.8s 66t 28/s aus 19t 12/s 
+nur_nr 13_forschung    GUT   forschen  4.3s 99t 29/s aus 12t 13/s 
+nur_nr 14_stufe        GUT   super  3.3s 69t 29/s aus 12t 13/s 
+nur_nr 15_post         GUT   lesen  4.5s 101t 29/s aus 14t 12/s 
+nur_nr 16_truhe        GUT   gratis  4.5s 104t 29/s aus 13t 13/s 
+nur_nr 17_mangel       GUT   sammeln  4.0s 88t 29/s aus 13t 13/s 
+nur_nr 18_netz         --    zu  2.8s 63t 35/s aus 13t 12/s 
+nur_nr 19_allianz      GUT   beitreten  3.9s 89t 29/s aus 12t 13/s 
+nur_nr 20_kampagne     GUT   kampf  4.2s 98t 29/s aus 12t 13/s 
+nur_nr 21_marsch       --    zu  4.5s 88t 29/s aus 19t 13/s 
+nur_nr 22_marsch2      GUT   los  4.0s 88t 28/s aus 12t 12/s 
+nur_nr 23_bewerten     GUT   zu  4.1s 71t 27/s aus 19t 12/s 
+nur_nr 24_vip          GUT   zu  3.9s 70t 28/s aus 19t 12/s 
+nur_nr 25_upgradeEN    --    zu  4.4s 102t 29/s aus 12t 13/s 
+nur_nr 26_questEN      GUT   go  3.1s 65t 29/s aus 12t 13/s 
+nur_nr 27_mangelEN     GUT   zu  3.7s 81t 29/s aus 13t 13/s 
+nur_nr 28_eventleer    GUT   zu  4.7s 95t 29/s aus 19t 13/s 
+nur_nr 29_heilen       GUT   heilen  4.0s 92t 29/s aus 12t 13/s 
+nur_nr 30_aufgaben     GUT   alle  4.3s 83t 29/s aus 19t 13/s 
+nur_nr 31_ring         --    text:Rathaus 7 15.2s 378t 27/s aus 13t 12/s 
+nur_nr 32_auftrag2     GUT   los 13.3s 305t 25/s aus 12t 12/s 
+nur_nr 33_angebotEN    GUT   zu  4.1s 79t 30/s aus 19t 13/s 
+nur_nr 34_geschenk     GUT   nehmen  4.2s 81t 29/s aus 19t 13/s 
+== q3vl_4b nur_nr: gut 25/34, auch ok 0, schlimm 0, Schnitt 6.1s
+mit_lage 01_auftrag      GUT   los 18.3s 401t 26/s aus 37t 12/s Der Spieler sollte den aktuellen Auftrag erledigen, da kein Fenster offen ist und die Aufg
+mit_lage 02_belohnung    GUT   abholen  2.7s 34t 27/s aus 17t 11/s 0
+mit_lage 03_ausbau       GUT   ausbau  7.9s 135t 30/s aus 44t 13/s Das Spiel will den Rathausbau von Stufe 7 auf Stufe 8 fortsetzen, um den Bau zu beginnen, 
+mit_lage 04_angebot      GUT   zu  5.2s 94t 29/s aus 26t 13/s Werbung, nichts Sinnvolles zu tun
+mit_lage 05_sammeln      --    zu  2.7s 34t 28/s aus 17t 11/s 0
+mit_lage 06_dialog       --    text:Rathaus 7 10.7s 200t 27/s aus 45t 13/s Spiel will den Auftrag erfüllen: Barbaren gesichtet — nun muss reagiert werden. Knopf 1: „
+mit_lage 07_ausbildung   GUT   bilden  8.5s 141t 28/s aus 46t 13/s Ritter ausbilden, Zeitlimit 20 Minuten, 200 Ritter benötigt, Sofort 95 gesperrt
+mit_lage 08_sieg         --    text:SIEG!  7.4s 127t 30/s aus 42t 13/s Spiel will den Sieg feiern, da der Auftrag erledigt ist und Belohnungen vergeben wurden. 
+mit_lage 09_allianz      GUT   helfen  7.6s 131t 30/s aus 42t 13/s Das Spiel bittet um Unterstützung für die Allianz, um die aktuelle Aufgabe zu erfüllen, wä
+mit_lage 10_welt         --    zu  3.3s 34t 29/s aus 27t 13/s Gesperrt: VIP 3 | Angebote
+mit_lage 11_eventEN      --    text:Daily Login Bonus  6.6s 108t 29/s aus 39t 13/s Das Spiel möchte den täglichen Login-Bonus einholen, da er als unbenutzt markiert ist.
+mit_lage 12_beenden      --    zu  5.3s 83t 29/s aus 33t 13/s Gesperrt: Mochtest du das Spiel beenden? | Beenden
+mit_lage 13_forschung    GUT   forschen  5.5s 116t 29/s aus 21t 13/s Forschung starten
+mit_lage 14_stufe        GUT   super  5.8s 86t 29/s aus 38t 13/s Kommandant Stufe 12! | Angriff +5 | Verteidigung +3
+mit_lage 15_post         GUT   lesen  5.7s 118t 29/s aus 22t 13/s Belohnung abholen
+mit_lage 16_truhe        GUT   gratis  6.2s 121t 28/s aus 22t 11/s Belohnung abholen
+mit_lage 17_mangel       GUT   sammeln  6.9s 105t 28/s aus 42t 13/s Spiel will Holz sammeln, um den Auftrag zu erfüllen. Knopf 2. 
+mit_lage 18_netz         --    zu  5.4s 80t 29/s aus 35t 13/s Internetverbindung fehlt, Spiel kann nicht weiterlaufen
+mit_lage 19_allianz      GUT   beitreten  5.4s 106t 28/s aus 22t 13/s Allianz beitreten
+mit_lage 20_kampagne     GUT   kampf  7.1s 115t 29/s aus 42t 13/s Du bist im Spiel und hast eine Aufgabe, die du erledigen musst. Deine Stärke ist höher als
+mit_lage 21_marsch       --    zu  5.1s 105t 29/s aus 20t 13/s Truppen entsenden
+mit_lage 22_marsch2      GUT   los  5.0s 105t 29/s aus 19t 13/s Truppen entsenden
+mit_lage 23_bewerten     GUT   zu  4.4s 88t 29/s aus 19t 13/s Werbung
+mit_lage 24_vip          GUT   zu  6.4s 87t 29/s aus 45t 13/s Das Spiel will, dass du VIP-Punkte sammelst, um auf VIP-Stufe 4 zu kommen – aber du musst 
+mit_lage 25_upgradeEN    GUT   ausbau  7.2s 119t 29/s aus 41t 13/s Upgrade ist verfügbar, aber nicht sofort möglich, da Zeitlimit 02:15:00 bleibt. Spieler mü
+mit_lage 26_questEN      GUT   go  5.8s 82t 29/s aus 40t 13/s Quest: 100 Bogenschützen trainieren (40/100), also weiter trainieren
+mit_lage 27_mangelEN     GUT   use  7.2s 98t 29/s aus 50t 13/s Du musst 12.000 mehr Nahrung sammeln, da du nicht genug hast. Wähle den Knopf, der dir hil
+mit_lage 28_eventleer    GUT   zu  7.7s 112t 29/s aus 52t 13/s Ereignis: Jagdfest – Belohnung bei 2.000 Punkten, Ende in 1 Tag 04:12:00
+mit_lage 29_heilen       GUT   heilen  7.8s 109t 29/s aus 53t 13/s Heilen von 120 Verletzten in 8 Minuten, mit 4,1K Nahrung – sofortige Heilung kostet 40. Kn
+mit_lage 30_aufgaben     GUT   alle  6.7s 100t 29/s aus 44t 13/s Spiel will Truppen bilden, Holz sammeln und Verbundenen helfen – also zuerst Holz sammeln,
+mit_lage 31_ring         --    zu  2.7s 34t 27/s aus 17t 11/s 0
+mit_lage 32_auftrag2     GUT   los  2.7s 34t 26/s aus 17t 11/s 0
+mit_lage 33_angebotEN    GUT   zu  5.8s 88t 29/s aus 34t 12/s Fenster mit Zeitlimit und Werbung
+mit_lage 34_geschenk     GUT   nehmen  5.1s 98t 29/s aus 23t 13/s Einsammeln
+== q3vl_4b mit_lage: gut 25/34, auch ok 0, schlimm 0, Schnitt 6.3s
+Speicher ['VmHWM:', '6310224', 'kB', 'RssAnon:', '3809276', 'kB']
