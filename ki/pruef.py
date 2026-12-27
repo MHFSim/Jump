@@ -8,7 +8,7 @@ def frag(txt,schema,n):
     try: j=json.loads(a['choices'][0]['message']['content'])
     except Exception: j=None
     g=a.get('timings',{}); return j,time.time()-t,f"{g.get('prompt_n')}t {g.get('prompt_per_second',0):.0f}/s aus {g.get('predicted_n')}t {g.get('predicted_per_second',0):.0f}/s"
-srv=subprocess.Popen(['./llama/llama-server','-m',m,'--port','8099','-c','4096','-t','4','-np','1','--jinja','--no-webui'],stdout=open(f'srv_{name}.txt','w'),stderr=subprocess.STDOUT)
+srv=subprocess.Popen(['./llama/llama-server','-m',m,'--port','8099','-c','3072','--cache-ram','0','-t','4','-np','1','--jinja','--no-webui'],stdout=open(f'srv_{name}.txt','w'),stderr=subprocess.STDOUT)
 for _ in range(120):
     try: urllib.request.urlopen('http://127.0.0.1:8099/health',timeout=2); break
     except Exception: time.sleep(1)

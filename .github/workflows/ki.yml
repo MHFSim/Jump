@@ -3,7 +3,7 @@ on: { push: { branches: [klick-test], paths: ['ki/**','.github/workflows/ki.yml'
 permissions: { contents: write }
 jobs:
   modell:
-    strategy: { fail-fast: false, matrix: { m: [ {n: q35_2b, r: unsloth/Qwen3.5-2B-GGUF, f: Qwen3.5-2B-Q4_0.gguf}, {n: q35_4b, r: unsloth/Qwen3.5-4B-GGUF, f: Qwen3.5-4B-Q4_0.gguf}, {n: q3_4b, r: unsloth/Qwen3-4B-GGUF, f: Qwen3-4B-Q4_K_M.gguf}, {n: g4_e2b, r: unsloth/gemma-4-E2B-it-GGUF, f: gemma-4-E2B-it-Q4_K_M.gguf} ] } }
+    strategy: { fail-fast: false, matrix: { m: [ {n: q35_4b, r: unsloth/Qwen3.5-4B-GGUF, f: Qwen3.5-4B-Q4_0.gguf}, {n: q35_2b, r: unsloth/Qwen3.5-2B-GGUF, f: Qwen3.5-2B-Q4_0.gguf} ] } }
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     steps:
