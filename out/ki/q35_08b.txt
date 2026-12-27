@@ -1,0 +1,71 @@
+nur_nr 01_auftrag      --    text:Auftrag  3.7s 531t 184/s aus 28t 35/s 
+nur_nr 02_belohnung    --    text:Auftrag erledigt  2.9s 377t 177/s aus 28t 36/s 
+nur_nr 03_ausbau       GUT   ausbau  1.6s 113t 179/s aus 28t 30/s 
+nur_nr 04_angebot      GUT   zu  1.4s 84t 177/s aus 28t 31/s 
+nur_nr 05_sammeln      --    text:Rathaus 7  2.5s 316t 180/s aus 28t 35/s 
+nur_nr 06_dialog       --    text:Rathaus 7  1.8s 185t 180/s aus 28t 34/s 
+nur_nr 07_ausbildung   --    text:Kaserne  1.6s 128t 178/s aus 28t 31/s 
+nur_nr 08_sieg         GUT   ok  1.5s 108t 171/s aus 28t 33/s 
+nur_nr 09_allianz      GUT   helfen  1.5s 106t 170/s aus 28t 32/s 
+nur_nr 10_welt         --    text:[Welt] Falke77: Suche aktive Allianz  2.3s 280t 180/s aus 28t 35/s 
+nur_nr 11_eventEN      --    text:Daily Login Bonus  1.4s 100t 173/s aus 28t 33/s 
+nur_nr 12_beenden      --    zu  1.2s 73t 180/s aus 28t 32/s 
+nur_nr 13_forschung    GUT   forschen  1.4s 102t 179/s aus 28t 33/s 
+nur_nr 14_stufe        GUT   super  1.2s 73t 178/s aus 28t 33/s 
+nur_nr 15_post         --    text:Post  1.5s 101t 182/s aus 28t 30/s 
+nur_nr 16_truhe        --    text:Taverne  1.5s 111t 173/s aus 28t 30/s 
+nur_nr 17_mangel       --    text:Nicht genug Holz  1.4s 92t 187/s aus 28t 31/s 
+nur_nr 18_netz         GUT   neu  1.3s 69t 180/s aus 28t 31/s 
+nur_nr 19_allianz      GUT   beitreten  1.4s 92t 184/s aus 28t 31/s 
+nur_nr 20_kampagne     ok    aufstellung  1.4s 100t 182/s aus 28t 30/s 
+nur_nr 21_marsch       GUT   auto  1.4s 96t 187/s aus 28t 31/s 
+nur_nr 22_marsch2      GUT   los  1.5s 113t 181/s aus 28t 30/s 
+nur_nr 23_bewerten     GUT   zu  1.3s 79t 180/s aus 28t 30/s 
+nur_nr 24_vip          GUT   zu  1.3s 75t 176/s aus 28t 31/s 
+nur_nr 25_upgradeEN    GUT   ausbau  1.5s 111t 181/s aus 28t 32/s 
+nur_nr 26_questEN      GUT   go  1.3s 74t 178/s aus 28t 31/s 
+nur_nr 27_mangelEN     --    text:Not enough food  1.4s 91t 180/s aus 28t 32/s 
+nur_nr 28_eventleer    --    rang  1.5s 99t 169/s aus 28t 30/s 
+nur_nr 29_heilen       GUT   heilen  1.5s 100t 180/s aus 28t 30/s 
+nur_nr 30_aufgaben     GUT   alle  1.3s 86t 180/s aus 28t 31/s 
+nur_nr 31_ring         --    text:Rathaus 7  2.4s 362t 176/s aus 12t 35/s 
+nur_nr 32_auftrag2     --    text:Auftrag 12  2.9s 375t 176/s aus 28t 35/s 
+nur_nr 33_angebotEN    GUT   zu  1.4s 81t 179/s aus 28t 30/s 
+nur_nr 34_geschenk     GUT   nehmen  1.3s 88t 178/s aus 28t 32/s 
+== q35_08b nur_nr: gut 18/34, auch ok 1, schlimm 0, Schnitt 1.7s
+mit_lage 01_auftrag      --    text:Auftrag  3.7s 381t 175/s aus 63t 41/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.
+mit_lage 02_belohnung    --    zu  2.8s 391t 173/s aus 21t 36/s 0
+mit_lage 03_ausbau       GUT   ausbau  1.8s 127t 179/s aus 41t 38/s Fenster
+mit_lage 04_angebot      GUT   zu  1.1s 98t 175/s aus 22t 38/s Fenster
+mit_lage 05_sammeln      --    zu  2.4s 330t 178/s aus 21t 37/s 0
+mit_lage 06_dialog       --    zu  2.5s 199t 182/s aus 62t 44/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen
+mit_lage 07_ausbildung   --    text:Kaserne  1.8s 142t 182/s aus 41t 38/s Fenster
+mit_lage 08_sieg         GUT   ok  1.7s 122t 179/s aus 41t 39/s Stadt ausbauen
+mit_lage 09_allianz      GUT   helfen  1.3s 120t 177/s aus 23t 36/s Offenes Fenster
+mit_lage 10_welt         --    zu  2.2s 294t 180/s aus 22t 37/s Fenster
+mit_lage 11_eventEN      --    text:Daily Login Bonus  1.2s 114t 181/s aus 23t 36/s Offenes Fenster
+mit_lage 12_beenden      GUT   bleiben  1.1s 87t 181/s aus 23t 37/s Offenes Fenster
+mit_lage 13_forschung    GUT   forschen  1.7s 116t 182/s aus 41t 36/s Fenster
+mit_lage 14_stufe        GUT   super  1.1s 87t 182/s aus 22t 36/s Fenster
+mit_lage 15_post         --    text:Post  2.1s 115t 181/s aus 59t 41/s Kampfbericht: Barbaren besiegt | Belohnung: Tagesaufgaben | Allianz: Geschenk erhalten
+mit_lage 16_truhe        --    zu  1.7s 125t 184/s aus 41t 38/s Fenster
+mit_lage 17_mangel       --    text:Nicht genug Holz  1.7s 106t 180/s aus 41t 37/s Fenster
+mit_lage 18_netz         GUT   neu  1.0s 83t 179/s aus 22t 37/s Fenster
+mit_lage 19_allianz      GUT   beitreten  1.7s 106t 178/s aus 42t 38/s Offenes Fenster
+mit_lage 20_kampagne     ok    aufstellung  1.6s 114t 180/s aus 40t 40/s Aufstellung
+mit_lage 21_marsch       GUT   auto  1.7s 110t 181/s aus 41t 38/s Fenster
+mit_lage 22_marsch2      GUT   los  1.7s 127t 183/s aus 41t 40/s Stadt ausbauen
+mit_lage 23_bewerten     GUT   spaeter  1.1s 93t 186/s aus 22t 36/s Fenster
+mit_lage 24_vip          GUT   zu  1.0s 89t 184/s aus 22t 38/s Fenster
+mit_lage 25_upgradeEN    GUT   ausbau  1.3s 125t 181/s aus 22t 37/s Fenster
+mit_lage 26_questEN      --    zu  1.5s 88t 182/s aus 41t 39/s Fenster
+mit_lage 27_mangelEN     --    text:Not enough food  1.6s 105t 183/s aus 41t 38/s Stadt ausbauen
+mit_lage 28_eventleer    --    rang  1.2s 113t 183/s aus 22t 37/s Fenster
+mit_lage 29_heilen       GUT   heilen  1.7s 114t 181/s aus 41t 37/s Fenster
+mit_lage 30_aufgaben     GUT   alle  2.2s 100t 181/s aus 70t 43/s Tagesaufgaben | Bilde Truppen aus 3/3 | Sammle Holz 0/1 | Hilf Verbundeten 2/10
+mit_lage 31_ring         GUT   ausbau  3.7s 376t 176/s aus 63t 40/s Stadt ausbauen, Truppen ausbilden, forschen, Belohnungen einsammeln, Aufträge erledigen.
+mit_lage 32_auftrag2     --    zu  2.8s 389t 176/s aus 21t 37/s 0
+mit_lage 33_angebotEN    GUT   zu  1.1s 95t 183/s aus 22t 37/s Fenster
+mit_lage 34_geschenk     GUT   nehmen  1.6s 102t 181/s aus 41t 38/s Fenster
+== q35_08b mit_lage: gut 19/34, auch ok 1, schlimm 0, Schnitt 1.8s
+Speicher ['VmHWM:', '1909180', 'kB', 'RssAnon:', '1381220', 'kB']
