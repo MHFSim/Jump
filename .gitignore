@@ -2,3 +2,5 @@ llama/
 *.gguf
 srv_*.txt
 *.tar.gz
+L/
+o/

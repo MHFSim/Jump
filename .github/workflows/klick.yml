@@ -1,5 +1,5 @@
 name: klick
-on: { push: { branches: [klick-test], paths-ignore: ['out/**'] } }
+on: { push: { branches: [klick-test], paths-ignore: ['out/**','ki/**','kern/**','.gitignore','.github/workflows/ki.yml','.github/workflows/kern.yml'] } }
 permissions: { contents: write }
 concurrency: { group: klick, cancel-in-progress: true }
 jobs:

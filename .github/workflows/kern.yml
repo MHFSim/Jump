@@ -1,6 +1,6 @@
 name: kern
 on: { push: { branches: [klick-test], paths: ['kern/**','.github/workflows/kern.yml'] } }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   bau:
     strategy: { fail-fast: false, matrix: { abi: [arm64-v8a, x86_64] } }
@@ -14,5 +14,6 @@ jobs:
           cmake -B b -DCMAKE_TOOLCHAIN_FILE=$N/build/cmake/android.toolchain.cmake -DANDROID_ABI=${{ matrix.abi }} -DANDROID_PLATFORM=android-28 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_RPATH='$ORIGIN' -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DGGML_BACKEND_DL=ON -DBUILD_SHARED_LIBS=ON -DGGML_NATIVE=OFF -DGGML_CPU_ALL_VARIANTS=ON -DGGML_OPENMP=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_BORINGSSL=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384 -DCMAKE_EXE_LINKER_FLAGS=-Wl,-z,max-page-size=16384
           cmake --build b -j 4 --target llama-server; cmake --build b -j 4 --target help | grep -o 'ggml-cpu[-a-z0-9_.]*' | sort -u > /tmp/v; cmake --build b -j 4 --target $(cat /tmp/v | grep -v -- '-feats' | tr '\n' ' ')
           mkdir ../o; cp -L b/bin/* ../o/ ; cp LICENSE ../o; for f in ../o/*; do $N/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip --strip-unneeded $f 2>/dev/null || true; done; ls -la ../o; for f in ../o/*; do echo $f; $N/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf -d $f 2>/dev/null | grep -E 'NEEDED|SONAME|RUNPATH' || true; done
-      - uses: actions/upload-artifact@v4
-        with: { name: 'kern-${{ matrix.abi }}', path: o }
+      - run: |
+          mkdir -p out/kern; tar cJf out/kern/${{ matrix.abi }}.tar.xz -C o .; ls -la out/kern
+          git config user.name klick-test; git config user.email noreply@github.com; git add -A out/kern; git commit -qm "Kern ${{ matrix.abi }}"; for i in 1 2 3 4 5 6; do git pull -q --rebase origin klick-test && git push origin HEAD:klick-test && break; sleep 5; done
