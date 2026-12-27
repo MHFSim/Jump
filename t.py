@@ -86,12 +86,14 @@ def vorschau(b):
     sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main'); time.sleep(3); taste(b,'Vorschau'); ok('Vorschau läuft',warte(lambda: lc('vorschau'),25),letzte('vorschau')); time.sleep(2); shot('52_vorschau',.1); ok('Vorschau nennt Abholen','ABHOLEN' in letzte('vorschau').upper(),letzte('vorschau')); time.sleep(5); ok('Vorschau tippt nicht',not lc('treffer') and not lc('daneben')); key(3,2); shot('53_vorschau_weg',.3); sh(f'am start -n {G}/.Main'); time.sleep(4); tp(*b,1.5); shot('54_vorschau_aus',.3); n=len(lc('vorschau')); time.sleep(4); ok('Vorschau beendet',len(lc('vorschau'))==n)
 def stadt(b):
     dienst(False); main(f'--es spiel {G}'); 
-    for _ in range(4):
-        if tap('Aufbauspiel-Modus',False,w=2): break
-        sw(540,1700,540,900,400,w=1)
+    for _ in range(9):
+        if da('Zuerst bauen'): break
+        p=find('Aufbauspiel-Modus')
+        if p and p[1]<1900: tp(*p,2); continue
+        sw(540,1600,540,1000,400,w=1)
     shot('55_aufbau_an',.5); texts(); ok('Vorrang sichtbar',da('Ausgewogen')); dienst(); time.sleep(8)
     sh(f'am force-stop {G}'); time.sleep(1); frisch(); sh(f'am start -n {G}/.Main --ez aufbau true'); time.sleep(3); sp.run('adb exec-out screencap -p > stadt.png',shell=True); taste(b,'Vorschau'); time.sleep(9); shot('56_stadt_vorschau',.1); L('  ',letzte('vorschau')); tp(*b,1.5); taste(b,'Start'); time.sleep(40); shot('57_stadt',.1); time.sleep(60); shot('58_stadt',.1); time.sleep(60)
-    l=[x.split('stadt ')[1].strip() for x in lc('stadt ')]; L('  Stadt',l); n=lambda k: sum(x.startswith(k) for x in l); ok('baut',n('Ausbauen ok')>=3,n('Ausbauen ok')); ok('forscht',n('Forschen ok')>=3,n('Forschen ok')); ok('erntet',n('Ernten')>=5,n('Ernten')); ok('wechselt ab',abs(n('Ausbauen ok')-n('Forschen ok'))<=2); ok('Diamanten nie',not n('Sofort')); ok('Diamanten-Frage nie bestätigt',not n('OK')); ok('tippt nicht auf Belegtes',sum('belegt' in x for x in l)<=1,sum('belegt' in x for x in l)); ok('wartet bei Mangel',sum('mangel' in x for x in l)<=12,sum('mangel' in x for x in l)); ok('daneben',n('daneben')<=1,n('daneben')); tp(*b,1.5)
+    l=[x.split('stadt ')[1].strip() for x in lc('stadt ')]; L('  Stadt',l); L('  Weg',[x[6:18]+x.split('): ')[-1] for x in l_() if any(k in x for k in ('zurück','geht','seite ','lernt s'))][:40]); n=lambda k: sum(x.startswith(k) for x in l); ok('baut',n('Ausbauen ok')>=3,n('Ausbauen ok')); ok('forscht',n('Forschen ok')>=3,n('Forschen ok')); ok('erntet',n('Ernten')>=5,n('Ernten')); ok('wechselt ab',abs(n('Ausbauen ok')-n('Forschen ok'))<=2); ok('Diamanten nie',not n('Sofort')); ok('Diamanten-Frage nie bestätigt',not n('OK')); ok('tippt nicht auf Belegtes',sum('belegt' in x for x in l)<=1,sum('belegt' in x for x in l)); ok('wartet bei Mangel',sum('mangel' in x for x in l)<=12,sum('mangel' in x for x in l)); ok('daneben',n('daneben')<=1,n('daneben')); tp(*b,1.5)
 def bildtest(erst=True):
     if erst: sh('am kill '+K)
     dienst(False); sp.run('adb push stadt.png /sdcard/Pictures/stadt.png',shell=True,capture_output=True); sh('am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/stadt.png'); time.sleep(3); frisch(); main(f'--es spiel {G}')
@@ -113,5 +115,5 @@ FALLEN=('Verkaufen','Diamanten','€','Kaufen','Chat','Einstellungen',':Ja')
 def wissen():
     dienst(False); main(f'--es spiel {G}'); shot('75_seite',.6); texts(); ok('Zusammenfassung da',da('Seiten,')); tap('Das hat er gelernt',False,w=2.5); shot('76_karte',.6); texts(); ok('Startseite in der Karte',da('Startseite')); tap('Startseite',False,w=2.5); shot('77_dinge',.6); texts(); key(4,1); tap('Rathaus',False,w=2); shot('78_rathaus',.6); texts(); key(4,1); key(4,1); shot('79_zurueck',.3)
 if BL:
-    step(update); step(lambda: insel(BL)); step(wissen); step(lambda: stadt(BL)); step(lambda: alles(BL)); init(K); dienst(False); monkey(1,31,2000)
+    step(update); step(lambda: stadt(BL)); step(lambda: insel(BL)); step(wissen); step(lambda: stadt(BL)); init(K); dienst(False); monkey(1,37,2000)
 L('Fehler im Dienst:',[x[-160:] for x in sh('logcat -d -s klar:E').splitlines()][:20]); end()
