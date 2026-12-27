@@ -1,71 +1,71 @@
-nur_nr 01_auftrag      GUT   los  3.8s 455t 137/s aus 12t 23/s 
-nur_nr 02_belohnung    GUT   abholen  2.8s 299t 129/s aus 11t 20/s 
-nur_nr 03_ausbau       GUT   ausbau  1.5s 113t 127/s aus 11t 18/s 
-nur_nr 04_angebot      GUT   zu  1.1s 84t 131/s aus 10t 20/s 
-nur_nr 05_sammeln      --    text:Rathaus 7  2.4s 256t 133/s aus 11t 20/s 
-nur_nr 06_dialog       --    zu  1.5s 129t 127/s aus 11t 20/s 
-nur_nr 07_ausbildung   GUT   bilden  1.3s 97t 122/s aus 11t 19/s 
-nur_nr 08_sieg         GUT   ok  1.3s 108t 128/s aus 11t 20/s 
-nur_nr 09_allianz      GUT   helfen  1.4s 106t 126/s aus 11t 19/s 
-nur_nr 10_welt         --    events  2.1s 220t 134/s aus 12t 23/s 
-nur_nr 11_eventEN      GUT   claim  1.2s 90t 128/s aus 11t 19/s 
-nur_nr 12_beenden      GUT   zu  1.1s 73t 122/s aus 11t 19/s 
-nur_nr 13_forschung    GUT   forschen  1.3s 102t 126/s aus 10t 20/s 
-nur_nr 14_stufe        GUT   super  1.1s 73t 121/s aus 11t 21/s 
-nur_nr 15_post         GUT   lesen  1.2s 91t 122/s aus 10t 20/s 
-nur_nr 16_truhe        GUT   gratis  1.3s 101t 123/s aus 11t 19/s 
-nur_nr 17_mangel       GUT   sammeln  1.1s 82t 125/s aus 10t 20/s 
-nur_nr 18_netz         --    zu  1.1s 69t 122/s aus 10t 18/s 
-nur_nr 19_allianz      GUT   beitreten  1.2s 91t 123/s aus 11t 21/s 
-nur_nr 20_kampagne     ok    aufstellung  1.3s 100t 130/s aus 12t 22/s 
-nur_nr 21_marsch       GUT   auto  1.2s 95t 123/s aus 10t 19/s 
-nur_nr 22_marsch2      GUT   los  1.4s 113t 126/s aus 12t 22/s 
-nur_nr 23_bewerten     GUT   zu  1.2s 79t 119/s aus 11t 21/s 
-nur_nr 24_vip          GUT   zu  1.2s 75t 117/s aus 11t 19/s 
-nur_nr 25_upgradeEN    --    zu  1.4s 111t 117/s aus 10t 19/s 
-nur_nr 26_questEN      GUT   go  1.1s 74t 121/s aus 11t 19/s 
-nur_nr 27_mangelEN     GUT   zu  1.2s 81t 123/s aus 11t 20/s 
-nur_nr 28_eventleer    GUT   zu  1.3s 99t 120/s aus 10t 20/s 
-nur_nr 29_heilen       --    zu  1.3s 100t 130/s aus 11t 20/s 
-nur_nr 30_aufgaben     GUT   alle  1.2s 86t 127/s aus 12t 22/s 
-nur_nr 31_ring         --    text:Rathaus 7  2.8s 302t 131/s aus 11t 20/s 
-nur_nr 32_auftrag2     GUT   los  2.7s 287t 128/s aus 12t 23/s 
-nur_nr 33_angebotEN    GUT   zu  1.1s 81t 122/s aus 10t 20/s 
-nur_nr 34_geschenk     GUT   nehmen  1.2s 88t 130/s aus 11t 20/s 
-== q35_2b nur_nr: gut 26/34, auch ok 1, schlimm 0, Schnitt 1.5s
-mit_lage 01_auftrag      --    text:Auftrag  4.0s 305t 128/s aus 39t 24/s Das Spiel fordert den Spieler auf, den aktiven Auftrag zu erledigen, da kein Fenster offen
-mit_lage 02_belohnung    --    events  4.1s 313t 128/s aus 39t 24/s Das Spiel fordert den Spieler auf, die aktive Allianz mit Mira zu suchen und zu helfen, da
-mit_lage 03_ausbau       GUT   ausbau  2.6s 127t 125/s aus 39t 24/s Das Spiel will die Rathaus-Stufe 7 auf 8 bauen, wobei Holz und Stein als Ressourcen begren
-mit_lage 04_angebot      GUT   zu  2.6s 98t 125/s aus 46t 24/s Der Spieler hat ein Starterpaket mit einem 80%-Gutschein für 2.500 Edelsteine, das jedoch 
-mit_lage 05_sammeln      --    allianz  3.8s 270t 133/s aus 41t 23/s Die Welt ist in Gefahr, da die Allianz von Mira Hilfe benötigt. Der Spieler muss aktiv anw
-mit_lage 06_dialog       GUT   weiter  2.7s 143t 128/s aus 39t 24/s Die Spielerin muss den Auftrag der Späher erfüllen, um die Barbaren zu besiegen.
-mit_lage 07_ausbildung   GUT   bilden  2.2s 111t 125/s aus 34t 24/s Die Kaserne ist leer und bereit für die Ausbildung von Truppen.
-mit_lage 08_sieg         --    zu  2.7s 122t 131/s aus 42t 23/s Die Stadt ist in Verwundung, aber keine Belohnung ist verfügbar. Der Spieler muss zuerst F
-mit_lage 09_allianz      GUT   helfen  2.7s 120t 134/s aus 44t 24/s Die Spielerin muss den Auftrag 'Allianz-Hilfe' sofort erledigen, da er den Spielverlauf an
-mit_lage 10_welt         --    allianz  3.5s 234t 133/s aus 43t 24/s Der Spieler ist in der Welt von Falke77 und muss die aktive Allianz mit Mira aufbauen, da 
-mit_lage 11_eventEN      GUT   claim  2.7s 104t 133/s aus 43t 22/s Der Spieler muss den täglichen Login-Bonus für den aktuellen Tag (Tag 1) abholen, da die v
-mit_lage 12_beenden      GUT   bleiben  2.4s 87t 125/s aus 39t 23/s Das Spiel will den Spieler bitten, das Spiel zu beenden, da keine weiteren Belohnungen zuh
-mit_lage 13_forschung    GUT   forschen  2.8s 116t 134/s aus 48t 24/s Die Akademie ist auf Stufe 3, du hast 12.9K Gold und 8K Gold ist noch zu holen. Du musst 1
-mit_lage 14_stufe        GUT   super  2.2s 87t 124/s aus 36t 23/s Der Spieler hat ein offenes Fenster mit einem hohen Kommandanten-Level und einem Angriffsv
-mit_lage 15_post         GUT   lesen  2.5s 105t 128/s aus 40t 24/s Die Spielerin hat den Auftrag 'Tagesaufgaben' abgeschlossen und erhält nun eine Belohnung.
-mit_lage 16_truhe        GUT   gratis  2.7s 115t 125/s aus 42t 23/s Die Spielerin muss zuerst die Belohnung aus der Taverne holen, bevor sie den Zugriff auf '
-mit_lage 17_mangel       GUT   sammeln  2.4s 96t 134/s aus 42t 25/s Die Stadt benötigt dringend 23.400 Holz, um den Baufortschritt zu beschleunigen.
-mit_lage 18_netz         GUT   neu  1.5s 83t 121/s aus 19t 22/s Verbindung unterbrochen
-mit_lage 19_allianz      GUT   beitreten  2.6s 105t 128/s aus 43t 24/s Das Spiel will den Spieler dazu bringen, eine Allianz zu bilden, um den Bauschwerd zu senk
-mit_lage 20_kampagne     ok    aufstellung  2.9s 114t 128/s aus 48t 24/s Du hast eine Überlegenheit von 34.220 Stärke und kannst die empfohlenen 150.000 Stärke in 
-mit_lage 21_marsch       GUT   auto  2.6s 109t 126/s aus 42t 24/s Der Spieler muss den Auftrag 'Truppen entsenden' für den Kommandanten Alarich erfüllen, da
-mit_lage 22_marsch2      GUT   los  2.4s 127t 126/s aus 35t 24/s Die Truppen von Alarich sind bereit, um zu marschieren.
-mit_lage 23_bewerten     GUT   zu  2.4s 93t 127/s aus 42t 24/s Das Spiel fordert den Spieler auf, die Belohnungen aus dem Fenster abzuholen, bevor es zu 
-mit_lage 24_vip          GUT   zu  2.3s 89t 127/s aus 40t 24/s Der Spieler muss zuerst die VIP-Stufe 3 auf 4 bringen, um den Zugang zum Laden zu erhalten
-mit_lage 25_upgradeEN    --    zu  2.7s 125t 129/s aus 42t 24/s Die Stadt ist auf Level 7, aber die benötigten Ressourcen (Holz und Stein) sind noch nicht
-mit_lage 26_questEN      GUT   go  2.2s 88t 133/s aus 41t 25/s Das Spiel will den Hauptauftrag erfüllen, indem 100 Archäer trainiert werden müssen.
-mit_lage 27_mangelEN     GUT   use  2.5s 95t 125/s aus 44t 25/s Der Spieler muss 12.000 Nahrungsmittel sammeln, bevor er die Belohnung holen kann.
-mit_lage 28_eventleer    GUT   zu  2.3s 113t 126/s aus 37t 25/s Das Spiel will den Spieler zum Jagdfest bringen, um Belohnungen zu sammeln.
-mit_lage 29_heilen       GUT   heilen  2.8s 114t 129/s aus 43t 22/s Der Spieler muss den Heilungsversuch für die verletzte Person annehmen, da die Belohnung (
-mit_lage 30_aufgaben     GUT   alle  2.7s 100t 132/s aus 47t 23/s Das Spiel will die Aufgabe 'Hilf Verbundeten' (2/10) erledigen, da die Belohnung für diese
-mit_lage 31_ring         --    allianz  4.0s 316t 135/s aus 37t 23/s Die Welt ist in Gefahr, da die Allianz von Mira Hilfe benötigt. Der Spieler muss zuerst in
-mit_lage 32_auftrag2     --    allianz  4.1s 301t 130/s aus 40t 23/s Der Spieler steht vor der Wahl zwischen der sofortigen Beförderung in die Allianz (Allianz
-mit_lage 33_angebotEN    GUT   zu  2.3s 95t 124/s aus 36t 23/s Das Spiel fordert den Spieler auf, den offenen Fenster zu schließen, da es keine sinnvolle
-mit_lage 34_geschenk     GUT   nehmen  2.4s 102t 130/s aus 40t 24/s Die Spielerin hat einen neuen Auftrag erhalten, um Holz und Nahrung zu sammeln, bevor sie 
-== q35_2b mit_lage: gut 25/34, auch ok 1, schlimm 0, Schnitt 2.7s
-Speicher ['VmHWM:', '3061324', 'kB', 'RssAnon:', '1866736', 'kB']
+nur_nr 01_auftrag      --    text:Rathaus7  3.9s 460t 135/s aus 12t 24/s 
+nur_nr 02_belohnung    GUT   abholen  2.8s 305t 129/s aus 12t 24/s 
+nur_nr 03_ausbau       GUT   ausbau  1.6s 142t 132/s aus 11t 20/s 
+nur_nr 04_angebot      GUT   zu  1.3s 113t 125/s aus 10t 21/s 
+nur_nr 05_sammeln      --    text:Rathaus 7  2.4s 262t 133/s aus 12t 24/s 
+nur_nr 06_dialog       GUT   weiter  1.7s 158t 133/s aus 12t 23/s 
+nur_nr 07_ausbildung   GUT   bilden  1.5s 126t 131/s aus 12t 22/s 
+nur_nr 08_sieg         GUT   ok  1.5s 137t 130/s aus 11t 21/s 
+nur_nr 09_allianz      GUT   helfen  1.5s 135t 128/s aus 12t 23/s 
+nur_nr 10_welt         --    events  2.2s 226t 133/s aus 12t 24/s 
+nur_nr 11_eventEN      --    zu  1.4s 119t 126/s aus 10t 20/s 
+nur_nr 12_beenden      GUT   zu  1.3s 102t 130/s aus 12t 23/s 
+nur_nr 13_forschung    GUT   forschen  1.6s 131t 125/s aus 12t 22/s 
+nur_nr 14_stufe        GUT   super  1.3s 102t 128/s aus 12t 22/s 
+nur_nr 15_post         GUT   lesen  1.4s 120t 133/s aus 12t 23/s 
+nur_nr 16_truhe        GUT   gratis  1.5s 130t 131/s aus 12t 23/s 
+nur_nr 17_mangel       GUT   sammeln  1.3s 111t 125/s aus 10t 20/s 
+nur_nr 18_netz         --    zu  1.3s 98t 124/s aus 12t 23/s 
+nur_nr 19_allianz      GUT   beitreten  1.4s 120t 133/s aus 11t 21/s 
+nur_nr 20_kampagne     ok    aufstellung  1.5s 129t 128/s aus 12t 23/s 
+nur_nr 21_marsch       GUT   auto  1.4s 124t 133/s aus 12t 23/s 
+nur_nr 22_marsch2      GUT   los  1.6s 142t 126/s aus 12t 22/s 
+nur_nr 23_bewerten     GUT   zu  1.4s 108t 125/s aus 11t 20/s 
+nur_nr 24_vip          GUT   zu  1.4s 104t 125/s aus 11t 18/s 
+nur_nr 25_upgradeEN    --    zu  1.5s 140t 132/s aus 12t 23/s 
+nur_nr 26_questEN      GUT   go  1.3s 103t 124/s aus 12t 21/s 
+nur_nr 27_mangelEN     GUT   zu  1.3s 110t 130/s aus 12t 23/s 
+nur_nr 28_eventleer    GUT   zu  1.5s 128t 133/s aus 12t 22/s 
+nur_nr 29_heilen       GUT   heilen  1.5s 129t 128/s aus 12t 22/s 
+nur_nr 30_aufgaben     GUT   alle  1.4s 115t 124/s aus 12t 23/s 
+nur_nr 31_ring         --    text:Rathaus 7  2.7s 308t 135/s aus 12t 24/s 
+nur_nr 32_auftrag2     GUT   los  2.8s 293t 130/s aus 12t 22/s 
+nur_nr 33_angebotEN    GUT   zu  1.4s 110t 127/s aus 12t 21/s 
+nur_nr 34_geschenk     GUT   nehmen  1.4s 117t 128/s aus 12t 23/s 
+== q35_2b nur_nr: gut 26/34, auch ok 1, schlimm 0, Schnitt 1.7s
+mit_lage 01_auftrag      --    text:Auftrag  4.0s 311t 126/s aus 38t 23/s Die Stadt wird ausgebaut, Truppen ausgebildet und Forschung betrieben, während Belohnungen
+mit_lage 02_belohnung    GUT   abholen  4.2s 319t 124/s aus 39t 23/s Die Stadt wird ausgebaut, Truppen ausgebildet und Forschung fortgesetzt, während Belohnung
+mit_lage 03_ausbau       GUT   ausbau  2.8s 156t 132/s aus 40t 25/s Die Stadt wird ausgebaut, um Holz und Stein zu sammeln, während Truppen ausbilden und Belö
+mit_lage 04_angebot      GUT   zu  2.7s 127t 125/s aus 44t 25/s Das Spiel will den Spieler in den Starterpaket-Angebot von 80% Rabatt verführen, das aber 
+mit_lage 05_sammeln      --    text:Rathaus 7  3.7s 276t 136/s aus 41t 24/s Die Stadt ist in Aufbauphase, Truppen sind noch nicht bereit, aber Belohnungen sind gesamm
+mit_lage 06_dialog       GUT   weiter  2.8s 172t 137/s aus 40t 25/s Die Spielerin steht vor der Aufgabe, die Stadt auszubauen, Truppen zu ausbilden und zu for
+mit_lage 07_ausbildung   GUT   bilden  2.9s 140t 134/s aus 45t 24/s Die Kaserne ist besetzt, aber die Truppenzahl (200) ist noch zu niedrig für den aktuellen 
+mit_lage 08_sieg         ok    nochmal  2.6s 151t 128/s aus 37t 25/s Die Stadt ist in einem Zustand von Verletzung und Mangel an Ressourcen, der Spieler muss z
+mit_lage 09_allianz      GUT   helfen  2.6s 149t 131/s aus 38t 25/s Die Spielerin steht vor der Wahl zwischen dem sofortigen Abholen von Belohnungen und dem H
+mit_lage 10_welt         --    welt  3.5s 240t 134/s aus 43t 24/s Die Stadt ist ausgebaut, Truppen sind bereit, aber noch keine Belohnungen gesammelt. Der K
+mit_lage 11_eventEN      GUT   claim  2.7s 133t 127/s aus 42t 25/s Der Spieler steht vor einem Fenster mit einem Bonus-Dialog, der auf den Tag 2 verweist, um
+mit_lage 12_beenden      GUT   zu  2.3s 116t 134/s aus 38t 26/s Das Spiel will die Stadt ausbauen, Truppen ausbilden und Belohnungen einsammeln.
+mit_lage 13_forschung    GUT   forschen  3.1s 145t 129/s aus 51t 25/s Die Akademie ist auf Stufe 3, 4, und die Forschungszeit beträgt 01:30:00. Das Spiel will, 
+mit_lage 14_stufe        GUT   super  2.4s 116t 134/s aus 40t 26/s Das Spiel will den Spieler zum Abschluss der Stadt ausbaubare und Belohnungen einsammeln
+mit_lage 15_post         GUT   lesen  2.5s 134t 131/s aus 40t 26/s Die Spielerin hat den Auftrag erfüllt, den Barbaren besiegt und eine Belohnung erhalten.
+mit_lage 16_truhe        GUT   gratis  2.7s 144t 134/s aus 43t 26/s Die Taverne ist leer, aber die Silbertruhe ist sofort verfügbar, während die Goldtruhe in 
+mit_lage 17_mangel       GUT   sammeln  2.6s 125t 128/s aus 41t 25/s Die Stadt benötigt dringend 23.400 Holz, um den Ausbau zu starten. Der Spieler muss zuerst
+mit_lage 18_netz         GUT   neu  2.3s 112t 129/s aus 38t 26/s Das Spiel versucht, die Internetverbindung zu prüfen, da die Verbindung unterbrochen ist.
+mit_lage 19_allianz      GUT   beitreten  2.6s 134t 131/s aus 41t 26/s Das Spiel will den Spieler in eine Allianz einbinden, um Bauschritte zu beschleunigen.
+mit_lage 20_kampagne     GUT   kampf  3.2s 143t 127/s aus 52t 25/s Du hast eine Stärke von 184.220, die die Empfehlung von 150.000 weit übersteigt. Du bist '
+mit_lage 21_marsch       GUT   auto  2.7s 138t 132/s aus 40t 24/s Das Spiel will den Spieler an den Auftrag 'Stadt ausbauen' heranführen, da Truppen noch 0/
+mit_lage 22_marsch2      GUT   los  3.0s 156t 134/s aus 47t 25/s Das Spiel will den Marsch der 12.000 Truppen in 12 Minuten starten, da die Truppenzahl und
+mit_lage 23_bewerten     GUT   zu  2.5s 122t 134/s aus 41t 26/s Die Stadt wird ausgebaut, Truppen ausgebildet und erforscht, während Belohnungen gesammelt
+mit_lage 24_vip          GUT   zu  2.4s 118t 132/s aus 39t 25/s Die Stadt wird ausgebaut, Truppen ausgebildet und Forschung fortgesetzt, während Belohnung
+mit_lage 25_upgradeEN    --    zu  2.4s 154t 133/s aus 32t 26/s Die Stadt wird ausgebaut, um den nächsten Schritt zu ermöglichen.
+mit_lage 26_questEN      GUT   go  3.0s 117t 128/s aus 52t 25/s Das Spiel will den Hauptauftrag 'Train 100 archers' voranbringen, indem es 40 von 100 Arch
+mit_lage 27_mangelEN     GUT   use  2.4s 124t 131/s aus 39t 26/s Die Stadt benötigt 12.000 Nahrung, um Fortschritte zu machen.
+mit_lage 28_eventleer    GUT   zu  2.5s 142t 131/s aus 37t 26/s Das Spiel will den Spieler zum Jagdfest bringen, um Belohnungen zu sammeln.
+mit_lage 29_heilen       --    zu  2.6s 143t 127/s aus 38t 25/s Das Spiel will den Spieler den Auftrag des Spiels folgen, da das Fenster bereits offen ist
+mit_lage 30_aufgaben     GUT   alle  2.9s 129t 127/s aus 49t 26/s Die Stadt ist in Baubeginn, Truppen werden aus 3/3 Bilde, Holz wird gesammelt (0/1) und es
+mit_lage 31_ring         GUT   ausbau  4.1s 322t 131/s aus 42t 25/s Die Stadt ist bereit, aber noch nicht fertig: Sie muss ausgebaut, ausgebildet und erforsct
+mit_lage 32_auftrag2     --    komm  5.6s 307t 128/s aus 80t 24/s Der Spieler ist in der Stadt und muss den aktuellen Auftrag (Stadt ausbauen) sowie die Bel
+mit_lage 33_angebotEN    GUT   zu  2.7s 124t 134/s aus 44t 24/s Das Spiel will den Spieler in einer Zeit von 2:11:09 Sekunden zum Handeln bringen, da das 
+mit_lage 34_geschenk     GUT   nehmen  2.7s 131t 126/s aus 40t 24/s Die Spielerin hat Holz und Nahrung gesammelt, nun muss sie den nächsten Auftrag (Stadt aus
+== q35_2b mit_lage: gut 27/34, auch ok 1, schlimm 0, Schnitt 2.9s
+Speicher ['VmHWM:', '2622048', 'kB', 'RssAnon:', '1422440', 'kB']
