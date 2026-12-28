@@ -1,0 +1,16 @@
+(ACTION_MOVE): 0:(-1.0,-1.0)
+    //[calendar_time:2026-12-28 18:31:12.868  system_uptime:1044395]
+    // Sending event #3900
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,1.0)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,2.0)
+:Sending Trackball (ACTION_MOVE): 0:(-3.0,2.0)
+:Sending Flip keyboardOpen=true
+Got IOException performing flipjava.io.IOException: write failed: EINVAL (Invalid argument)
+    // Injection Failed
+    // Rejecting start of Intent { act=com.google.android.gms.googlehelp.HELP pkg=com.google.android.gms cmp=com.google.android.gms/.googlehelp.helpactivities.HelpActivity } in package com.google.android.gms
+:Sending Trackball (ACTION_MOVE): 0:(-2.0,3.0)
+Events injected: 4000
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=8 rotations=0
+## Network stats: elapsed time=127013ms (0ms mobile, 0ms wifi, 127013ms not connected)
+// Monkey finished
