@@ -66,38 +66,42 @@ def imgespraech():
     tap('Notiz'); 
     if not da('Speichern'): tap('Notiz',w=2)
     text('Test im Gespraech',1); shot('24_notiz'); tap('Speichern',w=2); ok('Gesprächsnotiz',da('Test im Gespraech'))
+def frisch(): sh('am force-stop '+P); start()
+REC=(213,1835)
 def mikro():
-    sh(f'settings put secure enabled_accessibility_services {P}/{P}.Hilfe; settings put secure accessibility_enabled 1'); time.sleep(2); tap('Aufnahme',w=3); shot('25_aufnahme_mikro'); texts(); time.sleep(5); shot('26_aufnahme2'); tap('Aufnahme',w=4); shot('27_nach_aufnahme'); L('  Aufnahmen',sql('select nr,ms,datei,intern from aufnahme')); L('  Dateien',sh(f'ls -la /data/data/{P}/files/aufnahmen'))
+    sh(f'settings put secure enabled_accessibility_services {P}/{P}.Hilfe; settings put secure accessibility_enabled 1'); time.sleep(2); tp(*REC,3); shot('25_aufnahme_mikro'); texts(); time.sleep(5); shot('26_aufnahme2'); tp(*REC,4); shot('27_nach_aufnahme'); r=sql('select nr,ms,datei,intern from aufnahme'); ok('Aufnahme über Mikrofon','|0' in r,r); sp.run(['adb','pull',f'/data/data/{P}/files/aufnahmen',O+'/ton'],capture_output=True)
 def shizuku():
     if not os.path.exists('/tmp/shizuku.apk'): return L('keine Shizuku-APK')
     install('/tmp/shizuku.apk'); d=os.path.dirname(sh("pm path moe.shizuku.privileged.api").strip().split('package:')[-1])+'/lib'; L('  dir',d); x=sh(f'su shell {d}/x86_64/libshizuku.so || {d}/x86_64/libshizuku.so',40); L('  start',x[-500:]); time.sleep(4); key(3)
-    start(); tap('Einstellungen',w=2); shot('28_einstellungen'); ok('Shizuku gefunden',da('Erlauben') or da('Bereit')); tap('Erlauben',w=4); shot('29_shizuku_frage'); texts(); tap('Allow all the time',w=3) or tap('Immer erlauben',False,3); shot('30_shizuku_bereit'); ok('Shizuku erlaubt',da('Bereit')); time.sleep(3); L('  Helfer',sh('ps -A | grep -i klar'))
+    start(); tap('Einstellungen',w=2); shot('28_einstellungen'); ok('Shizuku gefunden',da('Erlauben') or da('Bereit')); tap('Erlauben',w=4); shot('29_shizuku_frage'); texts(); tp(540,1306,3); shot('30_shizuku_bereit'); ok('Shizuku erlaubt',da('Bereit')); time.sleep(3); L('  Helfer',sh('ps -A | grep -i klar'))
 def innen():
     if Pid('Auflegen') is None: anruf('+4315550178'); 
-    sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(2); tap('Annehmen',w=2); sh('logcat -c'); tap('Aufnahme',w=7); shot('31_innen'); texts(); tap('Aufnahme',w=4); L('  Aufnahmen',sql('select nr,ms,datei,intern from aufnahme')); L('  Protokoll',sh('logcat -d | grep -E " klar |AudioRecord|AudioFlinger|APM" | tail -30')); L('  Dateien',sh(f'ls -la /data/data/{P}/files/aufnahmen'))
+    sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(2); tap('Annehmen',w=2) if 'mCallState=1' in hoerer() else None; sh('logcat -c'); tp(*REC,9); shot('31_innen'); tp(*REC,4); L('  Aufnahmen',sql('select nr,ms,datei,intern from aufnahme')); L('  Protokoll',sh('logcat -d | grep -E " klar |AudioRecord|AudioFlinger|APM" | tail -30')); L('  Dateien',sh(f'ls -la /data/data/{P}/files/aufnahmen'))
 def Pid(x): return 1 if da(x) else None
+def einzeln():
+    alles_aus(); key(3); anruf('+436605550166'); sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(2); tap('Annehmen',w=4); schluss('+436605550166'); shot('43b_karte',0); texts(); ok('Karte für Unbekannte',da('Benennen') and da('Blockieren')); time.sleep(10); ok('Karte schließt',  'Gespraech' not in oben())
 def ende():
-    sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(1); tap('Auflegen',w=.4); shot('32_ende',.2); time.sleep(4); L('  ',oben()); ok('schließt sich','Gespraech' not in oben())
+    sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(1); tap('Auflegen',w=.4); shot('32_ende',.2); time.sleep(4); L('  ',oben()); time.sleep(3); ok('schließt sich','Gespraech' not in oben())
 def blockiert():
     alles_aus(); n=sql('select count(*) from abwehr'); anruf('+43720555142',4); shot('33_werbung'); ok('Werbung blockiert',sql('select grund from abwehr order by id desc limit 1')=='Werbung gemeldet',n); ok('kein Klingeln','mCallState=0' in hoerer(),hoerer()); schluss('+43720555142')
 def verpasst():
     alles_aus()
     sh('input keyevent 26'); time.sleep(2); anruf('+436605550199',5); shot('34_sperre'); L('  ',oben()); ok('voller Bildschirm bei gesperrtem Handy','Gespraech' in oben()); texts(); tap('Erinnern',w=2); shot('35_erinnern'); tap('In 1 Stunde',w=3); ok('Erinnerung gespeichert',sql('select nr from erinner')=='+436605550199'); sh('input keyevent 224; wm dismiss-keyguard'); time.sleep(1); key(3)
-    anruf('+436605550188',4); schluss('+436605550188'); time.sleep(2); sh('cmd statusbar expand-notifications'); shot('36_verpasst'); sh('cmd statusbar collapse'); r=sh('dumpsys notification --noredact | grep "android.title=" '); ok('Meldung verpasst','Verpasst' in r,r.strip()[:300]); start(); tap('Anrufe'); shot('37_anrufe_rueckruf'); ok('Rückruf offen',da('Rückruf offen'))
+    anruf('+436605550188',4); schluss('+436605550188'); time.sleep(2); sh('cmd statusbar expand-notifications'); shot('36_verpasst'); sh('cmd statusbar collapse'); r=sh('dumpsys notification --noredact | grep "android.title=" '); ok('Meldung verpasst','Verpasst' in r,r.strip()[:300]); frisch(); tap('Anrufe'); shot('37_anrufe_rueckruf'); ok('Rückruf offen',da('Rückruf offen'))
 def unbekannt():
     alles_aus()
     key(3); anruf('+436605550177'); sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(2); shot('38_unbekannt'); tap('Annehmen',w=3)
-    anruf('+4315550123',3); shot('39_zweiter'); texts(); tap('Annehmen',w=3); shot('40_zwei'); texts(); ok('erstes Gespräch gehalten',da('Gehalten')); tap('Tauschen',w=3); shot('41_getauscht'); tap('Auflegen',w=3); tap('Halten',w=1) if False else None; shot('42_einer'); schluss('+4315550123'); schluss('+436605550177'); shot('43_karte',.2); texts(); time.sleep(8)
+    anruf('+4315550123',3); shot('39_zweiter'); L('  Liste',emu('gsm','list'),sh('dumpsys telecom | grep -E "^ *\\[?(TC@|Call)" | head -8')); texts(); tap('Annehmen',w=3); shot('40_zwei'); texts(); ok('erstes Gespräch gehalten',da('Gehalten')); tap('Tauschen',w=3); shot('41_getauscht'); tap('Auflegen',w=3); tap('Halten',w=1) if False else None; shot('42_einer'); schluss('+4315550123'); schluss('+436605550177'); shot('43_karte',.2); texts(); time.sleep(8)
 def ausgehend():
     alles_aus(); emu('gsm','cancel','+4315550123'); emu('gsm','cancel','+436605550177')
-    start(); tap('Wählen'); [tap(x,w=.2) for x in '06605550102']; tap('Anrufen',w=4); shot('44_ausgehend'); L('  ',oben()); ok('Ausgehend mit Kontakt',da('Bernd Muster')); emu('gsm','accept','06605550102'); time.sleep(3); shot('45_verbunden'); tap('Auflegen',w=4)
+    frisch(); tap('Wählen'); [tap(x,w=.2) for x in '06605550102']; tap('Anrufen',w=4); shot('44_ausgehend'); L('  ',oben()); ok('Ausgehend mit Kontakt',da('Bernd Muster')); emu('gsm','accept','06605550102'); time.sleep(3); shot('45_verbunden'); tap('Auflegen',w=4)
 def regeln():
     alles_aus()
-    start(); tap('Schutz'); shot('46_zaehler'); tap('Unterdrückte Nummern',w=1.5); shot('47_wahl'); tap('Blockieren'); tap('Neue Regel') or (sw(500,1700,500,600),tap('Neue Regel')); tap('Ganzer Nummernbereich'); text('0720',1); tap('Speichern',w=2); tap('Lautlos',w=2); shot('48_regel'); ok('Regel',sql('select muster,art,tat from regel')=='+43720|1|1',sql('select muster,art,tat from regel')); sql("delete from regel"); 
+    frisch(); tap('Schutz'); shot('46_zaehler'); tap('Unterdrückte Nummern',w=1.5); shot('47_wahl'); tap('Blockieren'); tap('Neue Regel') or (sw(500,1700,500,600),tap('Neue Regel')); tap('Ganzer Nummernbereich'); text('0720',1); tap('Speichern',w=2); tap('Lautlos',w=2); shot('48_regel'); ok('Regel',sql('select muster,art,tat from regel')=='+43720|1|1',sql('select muster,art,tat from regel')); sql("delete from regel"); 
     for n in ('Alle','Aufnahmen'): tap('Anrufe'); tap(n); shot('49_'+n)
 def rest():
-    start(); tap('Anrufe'); tap('Alle'); tap('Einstellungen',w=2); sw(500,1900,500,500); shot('50_einst'); tap('Statistik',w=2); shot('51_statistik'); key(4); sw(500,1900,500,300); sw(500,1900,500,300); shot('52_einst2'); key(4)
+    frisch(); tap('Anrufe'); tap('Alle'); tap('Einstellungen',w=2); sw(500,1900,500,500); shot('50_einst'); tap('Statistik',w=2); shot('51_statistik'); key(4); sw(500,1900,500,300); sw(500,1900,500,300); shot('52_einst2'); key(4)
 def zufall(): monkey(1,7,4000); start(); shot('60_nach_zufall')
 kontakte()
-for f in (erststart,firmen,spam,waehlen,kontaktseite,eingehend,imgespraech,mikro,shizuku,innen,ende,blockiert,verpasst,unbekannt,ausgehend,regeln,rest,zufall): step(f)
+for f in (erststart,firmen,spam,waehlen,kontaktseite,eingehend,imgespraech,mikro,shizuku,innen,ende,blockiert,verpasst,unbekannt,einzeln,ausgehend,regeln,rest,zufall): step(f)
 end()
