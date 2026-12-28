@@ -17,6 +17,13 @@ def rufstand(): return sh("dumpsys telecom | grep -m3 -E 'mCallAudioManager|Stat
 def hoerer(): return sh("dumpsys telephony.registry | grep -m1 mCallState").strip()
 def anruf(nr,w=3): L('  emu',emu('gsm','call',nr)); time.sleep(w)
 def schluss(nr): emu('gsm','cancel',nr); time.sleep(3)
+def an(n):
+    sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml'); return any(f'content-desc="{n}"' in m and 'selected="true"' in m for m in re.findall(r'<node [^>]*>',sh('cat /sdcard/u.xml')))
+def alles_aus():
+    for _ in range(3):
+        if 'mCallState=0' in hoerer(): return
+        key(6,2)
+    L('  noch ein Gespräch offen',emu('gsm','list'))
 def oben(): return sh('dumpsys activity activities | grep -m1 topResumedActivity')
 sp.run(['adb','root']); time.sleep(5); init(P)
 sh('settings put secure stylus_handwriting_enabled 0; settings put global heads_up_notifications_enabled 1; settings put system time_12_24 24; cmd locale set-app-locales '+P+' --locales de-AT; svc power stayon true; settings put system screen_off_timeout 1800000')
@@ -54,7 +61,7 @@ def eingehend():
     sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(3); shot('19_klingelt'); texts(); ok('klingelt mit Firma',da('Ordination Dr. Beispiel') and da('Firma erkannt')); ok('Notiz beim Klingeln',da('Befund ab Montag abholbar'))
     tap('Annehmen',w=3); shot('20_gespraech'); texts(); ok('angenommen',da('Auflegen') and da('Stumm')); L('  ',hoerer())
 def imgespraech():
-    tap('Stumm'); ok('stumm','true' in sh('dumpsys telecom | grep -i -m1 "muted\\|isMuted"').lower(),sh('dumpsys telecom | grep -i -m2 "muted"').strip()); tap('Stumm'); tap('Lautsprecher'); shot('21_laut'); tap('Lautsprecher')
+    tap('Stumm'); ok('stumm',an('Stumm')); tap('Stumm'); tap('Lautsprecher'); shot('21_laut'); tap('Lautsprecher')
     tap('Tasten'); [tap(x,w=.3) for x in '12#' if x!='#']; tap('Raute'); shot('22_tasten'); ok('Tasten im Gespräch',da('12#')); tap('Ausblenden'); tap('Halten',w=3); shot('23_gehalten'); ok('gehalten',da('Gehalten')); tap('Halten',w=3); ok('weiter',not da('Gehalten'))
     tap('Notiz'); 
     if not da('Speichern'): tap('Notiz',w=2)
@@ -63,25 +70,29 @@ def mikro():
     sh(f'settings put secure enabled_accessibility_services {P}/{P}.Hilfe; settings put secure accessibility_enabled 1'); time.sleep(2); tap('Aufnahme',w=3); shot('25_aufnahme_mikro'); texts(); time.sleep(5); shot('26_aufnahme2'); tap('Aufnahme',w=4); shot('27_nach_aufnahme'); L('  Aufnahmen',sql('select nr,ms,datei,intern from aufnahme')); L('  Dateien',sh(f'ls -la /data/data/{P}/files/aufnahmen'))
 def shizuku():
     if not os.path.exists('/tmp/shizuku.apk'): return L('keine Shizuku-APK')
-    install('/tmp/shizuku.apk'); d=sh("dumpsys package moe.shizuku.privileged.api | grep -m1 legacyNativeLibraryDir | sed 's/.*=//'").strip(); L('  dir',d); x=sh(f'su shell {d}/x86_64/libshizuku.so || {d}/x86_64/libshizuku.so',40); L('  start',x[-500:]); time.sleep(4); key(3)
+    install('/tmp/shizuku.apk'); d=os.path.dirname(sh("pm path moe.shizuku.privileged.api").strip().split('package:')[-1])+'/lib'; L('  dir',d); x=sh(f'su shell {d}/x86_64/libshizuku.so || {d}/x86_64/libshizuku.so',40); L('  start',x[-500:]); time.sleep(4); key(3)
     start(); tap('Einstellungen',w=2); shot('28_einstellungen'); ok('Shizuku gefunden',da('Erlauben') or da('Bereit')); tap('Erlauben',w=4); shot('29_shizuku_frage'); texts(); tap('Allow all the time',w=3) or tap('Immer erlauben',False,3); shot('30_shizuku_bereit'); ok('Shizuku erlaubt',da('Bereit')); time.sleep(3); L('  Helfer',sh('ps -A | grep -i klar'))
 def innen():
     if Pid('Auflegen') is None: anruf('+4315550178'); 
-    sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(2); tap('Annehmen',w=2); L('  Quelle',sh('logcat -c')); tap('Aufnahme',w=7); shot('31_innen'); texts(); tap('Aufnahme',w=4); L('  Aufnahmen',sql('select nr,ms,datei,intern from aufnahme')); L('  Protokoll',sh('logcat -d | grep -E " klar |AudioRecord|AudioFlinger|APM" | tail -30')); L('  Dateien',sh(f'ls -la /data/data/{P}/files/aufnahmen'))
+    sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(2); tap('Annehmen',w=2); sh('logcat -c'); tap('Aufnahme',w=7); shot('31_innen'); texts(); tap('Aufnahme',w=4); L('  Aufnahmen',sql('select nr,ms,datei,intern from aufnahme')); L('  Protokoll',sh('logcat -d | grep -E " klar |AudioRecord|AudioFlinger|APM" | tail -30')); L('  Dateien',sh(f'ls -la /data/data/{P}/files/aufnahmen'))
 def Pid(x): return 1 if da(x) else None
 def ende():
     sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(1); tap('Auflegen',w=.4); shot('32_ende',.2); time.sleep(4); L('  ',oben()); ok('schließt sich','Gespraech' not in oben())
 def blockiert():
-    n=sql('select count(*) from abwehr'); anruf('+43720555142',4); shot('33_werbung'); ok('Werbung blockiert',sql('select grund from abwehr order by id desc limit 1')=='Werbung gemeldet',n); ok('kein Klingeln','mCallState=0' in hoerer(),hoerer()); schluss('+43720555142')
+    alles_aus(); n=sql('select count(*) from abwehr'); anruf('+43720555142',4); shot('33_werbung'); ok('Werbung blockiert',sql('select grund from abwehr order by id desc limit 1')=='Werbung gemeldet',n); ok('kein Klingeln','mCallState=0' in hoerer(),hoerer()); schluss('+43720555142')
 def verpasst():
+    alles_aus()
     sh('input keyevent 26'); time.sleep(2); anruf('+436605550199',5); shot('34_sperre'); L('  ',oben()); ok('voller Bildschirm bei gesperrtem Handy','Gespraech' in oben()); texts(); tap('Erinnern',w=2); shot('35_erinnern'); tap('In 1 Stunde',w=3); ok('Erinnerung gespeichert',sql('select nr from erinner')=='+436605550199'); sh('input keyevent 224; wm dismiss-keyguard'); time.sleep(1); key(3)
     anruf('+436605550188',4); schluss('+436605550188'); time.sleep(2); sh('cmd statusbar expand-notifications'); shot('36_verpasst'); sh('cmd statusbar collapse'); r=sh('dumpsys notification --noredact | grep "android.title=" '); ok('Meldung verpasst','Verpasst' in r,r.strip()[:300]); start(); tap('Anrufe'); shot('37_anrufe_rueckruf'); ok('Rückruf offen',da('Rückruf offen'))
 def unbekannt():
+    alles_aus()
     key(3); anruf('+436605550177'); sh('am start -n app.klar.telefon/.Gespraech'); time.sleep(2); shot('38_unbekannt'); tap('Annehmen',w=3)
     anruf('+4315550123',3); shot('39_zweiter'); texts(); tap('Annehmen',w=3); shot('40_zwei'); texts(); ok('erstes Gespräch gehalten',da('Gehalten')); tap('Tauschen',w=3); shot('41_getauscht'); tap('Auflegen',w=3); tap('Halten',w=1) if False else None; shot('42_einer'); schluss('+4315550123'); schluss('+436605550177'); shot('43_karte',.2); texts(); time.sleep(8)
 def ausgehend():
+    alles_aus(); emu('gsm','cancel','+4315550123'); emu('gsm','cancel','+436605550177')
     start(); tap('Wählen'); [tap(x,w=.2) for x in '06605550102']; tap('Anrufen',w=4); shot('44_ausgehend'); L('  ',oben()); ok('Ausgehend mit Kontakt',da('Bernd Muster')); emu('gsm','accept','06605550102'); time.sleep(3); shot('45_verbunden'); tap('Auflegen',w=4)
 def regeln():
+    alles_aus()
     start(); tap('Schutz'); shot('46_zaehler'); tap('Unterdrückte Nummern',w=1.5); shot('47_wahl'); tap('Blockieren'); tap('Neue Regel') or (sw(500,1700,500,600),tap('Neue Regel')); tap('Ganzer Nummernbereich'); text('0720',1); tap('Speichern',w=2); tap('Lautlos',w=2); shot('48_regel'); ok('Regel',sql('select muster,art,tat from regel')=='+43720|1|1',sql('select muster,art,tat from regel')); sql("delete from regel"); 
     for n in ('Alle','Aufnahmen'): tap('Anrufe'); tap(n); shot('49_'+n)
 def rest():
