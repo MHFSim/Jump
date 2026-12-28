@@ -1,0 +1,239 @@
+install KlarTelefon.apk Performing Streamed Install
+Success
+--- erststart
+01_start pid 5384 app.klar.telefon/.Main t8}
+NICHT GEFUNDEN Festlegen
+02_rolle pid 5384 app.klar.telefon/.Main t8}
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Klar Telefon
+NICHT GEFUNDEN Set as default
+NICHT GEFUNDEN Als Standard festlegen
+  Rolle per Befehl
+OK     ist Telefon-App
+  Rechte permission.MODIFY_AUDIO_SETTINGS permission.FOREGROUND_SERVICE permission.RECEIVE_BOOT_COMPLETED permission.INTERNET permission.USE_EXACT_ALARM permission.USE_FULL_SCREEN_INTENT permission.ACCESS_NETWORK_STATE permission.FOREGROUND_SERVICE_MICROPHONE permission.VIBRATE permission.WAKE_LOCK permission.POST_NOTIFICATIONS permission.READ_CALL_LOG permission.READ_PHONE_STATE permission.CALL_PHONE permission.WRITE_CONTACTS permission.WRITE_CALL_LOG permission.RECORD_AUDIO permission.READ_CONTACTS 
+03_anrufe pid 6584 app.klar.telefon/.Main t9}
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLT  Kontakt in der Liste
+FEHLT  zwei verpasste zusammengefasst
+--- firmen
+NICHT GEFUNDEN Schutz
+04_schutz pid 6584 app.klar.telefon/.Main t9}
+NICHT GEFUNDEN Firmen in Österreich
+FEHLT  Firmenliste geladen 0
+  Anfrage 
+05_firmen pid 6584 app.klar.telefon/.Main t9}
+FEHLT  zweiter Server nach Ausfall des ersten
+NICHT GEFUNDEN Anrufe
+06_anrufe_firmen pid 6584 app.klar.telefon/.Main t9}
+FEHLT  Firma erkannt
+FEHLT  Vorwahl 01 statt +43 1
+FEHLT  Durchwahl erkannt
+NICHT GEFUNDEN Firmen
+07_filter pid 6584 app.klar.telefon/.Main t9}
+OK     Filter Firmen
+NICHT GEFUNDEN Alle
+--- spam
+NICHT GEFUNDEN Schutz
+NICHT GEFUNDEN PhoneBlock
+08_phoneblock pid 6584 app.klar.telefon/.Main t9}
+FEHLT  Code sichtbar
+OK     geheimer Code nicht sichtbar
+FEHLT  verbunden
+09_schutz2 pid 6584 app.klar.telefon/.Main t9}
+FEHLT  mit Schlüssel abgefragt
+--- waehlen
+NICHT GEFUNDEN Wählen
+10_waehlen pid 6584 app.klar.telefon/.Main t9}
+NICHT GEFUNDEN 2
+NICHT GEFUNDEN 6
+NICHT GEFUNDEN 6
+11_t9 pid 6584 app.klar.telefon/.Main t9}
+FEHLT  T9 findet Anna
+NICHT GEFUNDEN Löschen
+FEHLER waehlen TypeError('lib.hold() argument after * must be an iterable, not NoneType')
+--- kontaktseite
+NICHT GEFUNDEN Kontakte
+13_kontakte pid 6584 app.klar.telefon/.Main t9}
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLT  Umlaut richtig einsortiert
+NICHT GEFUNDEN Name, Firma oder Nummer
+14_suche pid 6584 app.klar.telefon/.Main t9}
+FEHLT  Firmensuche
+NICHT GEFUNDEN Bäckerei Musterkorn
+15_seite pid 6584 app.klar.telefon/.Main t9}
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Neue Notiz
+NICHT GEFUNDEN Speichern
+FEHLT  Notiz gespeichert
+16_notiz pid 6584 app.klar.telefon/.Main t9}
+--- eingehend
+  emu OK
+17_einblendung pid 6584 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+         topResumedActivity=ActivityRecord{b1a838e u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+
+18_leiste pid 6584 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+       NotificationRecord(0x02df80be: pkg=app.klar.telefon user=UserHandle{0} id=1 tag=null importance=4 key=0|app.klar.telefon|1|null|10192: Notification(channel=klingelt shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2082 color=0xff2f6bff category=call actions=2 vis=PUBLIC))
+                android.title=String (+43 1 5550178)
+
+FEHLT  Firma in der Meldung
+19_klingelt pid 6584 app.klar.telefon/.Gespraech t10}
+  Texte ['+43 1 5550178', 'Wien', 'Zuletzt heute', 'Letzte Notiz', 'Befund ab Montag abholbar', 'Erinnern', 'Erinnern', 'Nachricht', 'Nachricht', 'Lautlos', 'Lautlos', 'Ablehnen', 'Annehmen']
+FEHLT  klingelt mit Firma
+OK     Notiz beim Klingeln
+20_gespraech pid 6584 app.klar.telefon/.Gespraech t10}
+  Texte ['Weiterer Anruf', '+43 1 5550178', '00:06', 'Wien', 'Notiz', 'Befund ab Montag abholbar', 'Stumm', 'Stumm', 'Lautsprecher', 'Lautsprecher', 'Tasten', 'Tasten', 'Aufnahme', 'Aufnahme', 'Notiz', 'Notiz', 'Halten', 'Halten', 'Auflegen']
+OK     angenommen
+   mCallState=2
+--- imgespraech
+OK     stumm
+21_laut pid 6584 app.klar.telefon/.Gespraech t10}
+22_tasten pid 6584 app.klar.telefon/.Gespraech t10}
+OK     Tasten im Gespräch
+23_gehalten pid 6584 app.klar.telefon/.Gespraech t10}
+OK     gehalten
+OK     weiter
+24_notiz pid 6584 app.klar.telefon/.Gespraech t10}
+OK     Gesprächsnotiz
+--- mikro
+25_aufnahme_mikro pid 6584 app.klar.telefon/.Gespraech t10}
+  Texte []
+26_aufnahme2 pid 6584 app.klar.telefon/.Gespraech t10}
+27_nach_aufnahme pid 6584 app.klar.telefon/.Gespraech t10}
+OK     Aufnahme über Mikrofon +4315550178|24000|/data/user/0/app.klar.telefon/files/aufnahmen/2026-12-28_18-21-16_m.m4a|0
+--- shizuku
+install /tmp/shizuku.apk Performing Streamed Install
+Success
+  dir /data/app/~~BpQWnzy1gkEa0rmCOwAg9g==/moe.shizuku.privileged.api-a-ZRiFORsH9N_t2004DE2w==/lib
+  start info: starter begin
+info: killing old process...
+info: apk path is /data/app/~~BpQWnzy1gkEa0rmCOwAg9g==/moe.shizuku.privileged.api-a-ZRiFORsH9N_t2004DE2w==/base.apk
+info: starting server...
+info: shizuku_server pid is 9638
+info: shizuku_starter exit with 0
+
+28_einstellungen pid 6584 app.klar.telefon/.Main t11}
+OK     Shizuku gefunden
+29_shizuku_frage pid 6584 moe.shizuku.privileged.api/moe.shizuku.manager.authorization.RequestPermissionActivity t12}
+  Texte ['Zurück', 'Einstellungen', 'Aufnahme', 'Ton von innen', 'Erlauben', 'Ersatz über Mikrofon', 'Bereit', 'Anrufe', 'Umdrehen macht lautlos', 'Umdrehen macht lautlos', 'Name ansagen', 'Name ansagen', 'Kurz vibrieren beim Verbinden', 'Kurz vibrieren beim Verbinden', 'Unbekannte nach dem Gespräch einordnen', 'Unbekannte nach dem Gespräch einordnen', 'Tastentöne', 'Tastentöne', 'Schnellantworten', 'Kurzwahl', 'Klingelton', 'Rufumleitung und SIM']
+30_shizuku_bereit pid 6584 app.klar.telefon/.Main t11}
+OK     Shizuku erlaubt
+  Helfer u0_a192       6584   336   13763520 151556 do_epoll_wait       0 S app.klar.telefon
+shell         9858     1   13337020 135952 do_epoll_wait       0 S app.klar.telefon:ton
+
+--- innen
+  emu OK
+31_innen pid 6584 app.klar.telefon/.Gespraech t13}
+  Aufnahmen +4315550178|24000|/data/user/0/app.klar.telefon/files/aufnahmen/2026-12-28_18-21-16_m.m4a|0
++4315550178|10920|/data/user/0/app.klar.telefon/files/aufnahmen/2026-12-28_18-22-29.m4a|1
+  Protokoll 12-28 18:22:29.737   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(35)
+12-28 18:22:29.746   395   408 W AudioFlinger: createRecord uid 2000 tried to pass itself off as 10192
+12-28 18:22:29.746   395   408 W AudioFlinger: createRecord uid 2000 pid 9858 tried to pass itself off as pid 6584
+12-28 18:22:29.774   395  9964 I AudioFlinger: AudioFlinger's thread 0x735aaf8e7bb0 tid=9964 ready to run
+12-28 18:22:29.808   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(7)
+12-28 18:22:29.919   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(14)
+12-28 18:22:30.078   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(17)
+12-28 18:22:30.191   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(30)
+12-28 18:22:39.779   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(5)
+12-28 18:22:40.915   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(2)
+12-28 18:22:41.142   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(8)
+12-28 18:22:41.207   395   498 D AudioFlinger: mixer(0x735aafd09930) throttle end: throttle time(38)
+
+  Dateien total 320
+drwx------ 2 u0_a192 u0_a192   4096 2026-12-28 18:22 .
+drwxrwx--x 3 u0_a192 u0_a192   4096 2026-12-28 18:21 ..
+-rw------- 1 u0_a192 u0_a192 200136 2026-12-28 18:21 2026-12-28_18-21-16_m.m4a
+-rw------- 1 u0_a192 u0_a192  90443 2026-12-28 18:22 2026-12-28_18-22-29.m4a
+
+--- ende
+32_ende pid 6584 app.klar.telefon/.Gespraech t13}
+       topResumedActivity=ActivityRecord{4977bcd u0 app.klar.telefon/.Gespraech t13}
+
+FEHLT  schließt sich
+--- blockiert
+  emu OK
+33_werbung pid 6584 app.klar.telefon/.Gespraech t13}
+FEHLT  Werbung blockiert 0
+FEHLT  kein Klingeln mCallState=1
+--- verpasst
+  emu OK
+34_sperre pid 6584 app.klar.telefon/.Gespraech t13}
+       topResumedActivity=ActivityRecord{4977bcd u0 app.klar.telefon/.Gespraech t13}
+
+OK     voller Bildschirm bei gesperrtem Handy
+  Texte ['+43 660 5550199', 'Handy, Österreich', 'Zuletzt heute', 'Erinnern', 'Erinnern', 'Nachricht', 'Nachricht', 'Lautlos', 'Lautlos', 'Ablehnen', 'Annehmen']
+35_erinnern pid 6584 app.klar.telefon/.Gespraech t13}
+OK     Erinnerung gespeichert
+  emu OK
+36_verpasst pid 6584 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+OK     Meldung verpasst android.title=String (Verpasst: +43 660 5550188)
+                android.title=String (Verpasst: +43 720 555142)
+                android.title=String (Serial console enabled)
+                android.title=String (Configure AT Translated Set 2 keyboard)
+37_anrufe_rueckruf pid 10421 app.klar.telefon/.Main t14}
+OK     Rückruf offen
+--- unbekannt
+  emu OK
+38_unbekannt pid 10421 app.klar.telefon/.Gespraech t15}
+  emu OK
+39_zweiter pid 10421 app.klar.telefon/.Gespraech t15}
+  Liste OK CallsManager: 
+    [Call id=TC@5, state=ACTIVE, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0}, handle=tel:***********77, vidst=A, childs(0), has_parent(false), cap=[ hld sup_hld mut !v2a spd_aud], prop=[]], voip=false
+      TC@5
+      TC@5
+    [Call id=TC@5, state=ACTIVE, tpac=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0}, cmgr=ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0}, handle=tel:***********77, vidst=A, childs(0), has_parent(false), cap=[ hld sup_hld mut !v2a spd_aud], prop=[]], voip=false
+    CallAudioModeStateMachine:
+    CallAudioRouteStateMachine:
+      Call Focus History:
+
+  Texte ['Weiterer Anruf', '+43 660 5550177', '00:10', 'Handy, Österreich', 'Stumm', 'Stumm', 'Lautsprecher', 'Lautsprecher', 'Tasten', 'Tasten', 'Aufnahme', 'Aufnahme', 'Notiz', 'Notiz', 'Halten', 'Halten', 'Auflegen']
+NICHT GEFUNDEN Annehmen
+40_zwei pid 10421 app.klar.telefon/.Gespraech t15}
+  Texte ['Weiterer Anruf', '+43 660 5550177', '00:17', 'Handy, Österreich', 'Stumm', 'Stumm', 'Lautsprecher', 'Lautsprecher', 'Tasten', 'Tasten', 'Aufnahme', 'Aufnahme', 'Notiz', 'Notiz', 'Halten', 'Halten', 'Auflegen']
+FEHLT  erstes Gespräch gehalten
+NICHT GEFUNDEN Tauschen
+41_getauscht pid 10421 app.klar.telefon/.Gespraech t15}
+42_einer pid 10421 app.klar.telefon/.Gespraech t15}
+43_karte pid 10421 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  Texte ['Mon, Dec 28', 'Gmail', 'Photos', 'YouTube', 'Home', 'Phone', 'Messages', 'Chrome', 'Gmail', 'Predicted app: Gmail', 'Search', 'Google app', 'Voice search', 'Google Lens']
+--- einzeln
+  emu OK
+43b_karte pid 10421 app.klar.telefon/.Gespraech t16}
+  Texte ['+43 660 5550166', 'Beendet, 3 Sek', 'Speichern', 'Speichern', 'Benennen', 'Benennen', 'Notiz', 'Notiz', 'Blockieren', 'Blockieren', 'Fertig']
+OK     Karte für Unbekannte
+OK     Karte schließt
+--- ausgehend
+44a pid 11131 app.klar.telefon/.Gespraech t18}
+44_ausgehend pid 11131 app.klar.telefon/.Gespraech t18}
+       topResumedActivity=ActivityRecord{eba34ef u0 app.klar.telefon/.Gespraech t18}
+
+  Telecom       18:19:12.383 - CREATED (null;null):TSI.aNIC(cap)@AX0
+      18:19:12.389 - BIND_CS (ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}):TSI.aNIC(cap)@AX0
+      18:19:12.454 - FILTERING_INITIATED:(...->CS.crCo->H.CS.crCo->H.CS.crCo.pICR)->CSW.hCCC(cap/cast)@E-E-AX4
+      18:19:12.469 - SET_RINGING (successful incoming call):NCSSF.aC->ICFG.sF->ICFG.sF->ICFG.sF@AYA
+      18:19:12.489 - FILTERING_COMPLETED ([Allow, logged, notified, mCallScreeningAppName = Klar Telefon, mCallScreeningComponentName = app.klar.telefon/app.klar.telefon.Filter]):NCSSF.aC->ICFG.sF->ICFG.sF->ICFG.sF@AYA
+      18:19:39.167 - SET_ANSWERED (answered):ICA.aC->CSFM.rF(akt)@AZc
+      18:19:39.295 - SET_ACTIVE (active set explicitly):CSW.sA(cap)@AZk
+
+OK     Ausgehend mit Kontakt
+45_verbunden pid 11131 app.klar.telefon/.Gespraech t18}
+45b_zwei pid 11131 app.klar.telefon/.Gespraech t18}
+  Texte ['+43 1 5550178', '00:08', 'Wien', 'Bernd Muster', 'Gehalten', 'Tauschen', 'Zusammenlegen', 'Notiz', 'Test im Gespraech', 'Stumm', 'Stumm', 'Lautsprecher', 'Lautsprecher', 'Tasten', 'Tasten', 'Aufnahme', 'Aufnahme', 'Notiz', 'Notiz', 'Halten', 'Halten', 'Auflegen']
+OK     zwei Gespräche
+45c_getauscht pid 11131 app.klar.telefon/.Gespraech t18}
+45d_konferenz pid 11131 app.klar.telefon/.Gespraech t18}
+  Texte ['Weiterer Anruf', 'Bernd Muster, +43 1 5550178', '01:16', 'Stumm', 'Stumm', 'Lautsprecher', 'Lautsprecher', 'Tasten', 'Tasten', 'Aufnahme', 'Aufnahme', 'Notiz', 'Notiz', 'Halten', 'Halten', 'Auflegen']
+--- regeln
+46_zaehler pid 12170 app.klar.telefon/.Main t19}
+47_wahl pid 12170 app.klar.telefon/.Main t19}
+NICHT GEFUNDEN Neue Regel
+48_regel pid 12170 app.klar.telefon/.Main t19}
+OK     Regel +43720|1|1
+49_Alle pid 12170 app.klar.telefon/.Main t19}
+49_Aufnahmen pid 12170 app.klar.telefon/.Main t19}
+--- rest
+50_einst pid 12681 app.klar.telefon/.Main t20}
+51_statistik pid 12681 app.klar.telefon/.Main t20}
+52_einst2 pid 12681 app.klar.telefon/.Main t20}
+--- zufall
+ZUFALLSTEST 1 fertig
+60_nach_zufall pid 12681 app.klar.telefon/.Main t20}

@@ -1,0 +1,29 @@
+--------- beginning of crash
+12-28 18:26:23.526 11624 11624 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x74a6c6b4e02e in tid 11624 (grep), pid 11624 (grep)
+12-28 18:26:23.554 11629 11629 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-28 18:26:23.555 11629 11629 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-28 18:26:23.555 11629 11629 F DEBUG   : Revision: '0'
+12-28 18:26:23.555 11629 11629 F DEBUG   : ABI: 'x86_64'
+12-28 18:26:23.555 11629 11629 F DEBUG   : Timestamp: 2026-12-28 18:26:23.542961563+0000
+12-28 18:26:23.555 11629 11629 F DEBUG   : Process uptime: 1s
+12-28 18:26:23.555 11629 11629 F DEBUG   : Cmdline: grep -iE telecom|klar |CallsManager|InCallController
+12-28 18:26:23.555 11629 11629 F DEBUG   : pid: 11624, tid: 11624, name: grep  >>> grep <<<
+12-28 18:26:23.555 11629 11629 F DEBUG   : uid: 0
+12-28 18:26:23.555 11629 11629 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x000074a6c6b4e02e
+12-28 18:26:23.555 11629 11629 F DEBUG   :     rax 000000001ffffffe  rbx 000074a726b49310  rcx 000074a6a6b4e030  rdx 000074a88f13387d
+12-28 18:26:23.555 11629 11629 F DEBUG   :     r8  00000000fffffff0  r9  000074a686b4f130  r10 00000000fffffff0  r11 000000000000fff0
+12-28 18:26:23.555 11629 11629 F DEBUG   :     r12 0000000000000002  r13 000074a6e6b513c0  r14 000074a88f0b708c  r15 0000000000000031
+12-28 18:26:23.555 11629 11629 F DEBUG   :     rdi 000000000000fff0  rsi 00000000fffffff0
+12-28 18:26:23.555 11629 11629 F DEBUG   :     rbp 0000000000000002  rsp 00007ffe53ef39d0  rip 000074a88f1338e2
+12-28 18:26:23.555 11629 11629 F DEBUG   : 10 total frames
+12-28 18:26:23.555 11629 11629 F DEBUG   : backtrace:
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #00 pc 00000000000a38e2  /apex/com.android.runtime/lib64/bionic/libc.so (mstep+754) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #01 pc 00000000000a2a40  /apex/com.android.runtime/lib64/bionic/libc.so (mwalk+1344) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #02 pc 00000000000a1d76  /apex/com.android.runtime/lib64/bionic/libc.so (regexec+2806) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #03 pc 0000000000036068  /system/bin/toybox (regexec0+61) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #04 pc 0000000000049be8  /system/bin/toybox (do_grep+930) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #05 pc 000000000004977e  /system/bin/toybox (grep_main+1432) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #06 pc 000000000003a3e6  /system/bin/toybox (toy_exec_which+60) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #07 pc 0000000000039ce9  /system/bin/toybox (toybox_main+122) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #08 pc 000000000003a44a  /system/bin/toybox (main+94) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-28 18:26:23.555 11629 11629 F DEBUG   :       #09 pc 00000000000529ef  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+95) (BuildId: fa337969c798946280caa45e2d71a2e7)
