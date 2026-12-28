@@ -66,7 +66,7 @@ def imgespraech():
     tap('Notiz'); 
     if not da('Speichern'): tap('Notiz',w=2)
     text('Test im Gespraech',1); shot('24_notiz'); tap('Speichern',w=2); ok('Gesprächsnotiz',da('Test im Gespraech'))
-def frisch(): sh('am force-stop '+P); start()
+def frisch(): sh('am force-stop '+P); start(w=6); warte(lambda:da('Anrufe'))
 REC=(213,1835)
 def mikro():
     sh(f'settings put secure enabled_accessibility_services {P}/{P}.Hilfe; settings put secure accessibility_enabled 1'); time.sleep(2); tp(*REC,3); shot('25_aufnahme_mikro'); texts(); time.sleep(5); shot('26_aufnahme2'); tp(*REC,4); shot('27_nach_aufnahme'); r=sql('select nr,ms,datei,intern from aufnahme'); ok('Aufnahme über Mikrofon','|0' in r,r); sp.run(['adb','pull',f'/data/data/{P}/files/aufnahmen',O+'/ton'],capture_output=True)
@@ -94,7 +94,7 @@ def unbekannt():
     anruf('+4315550123',3); shot('39_zweiter'); L('  Liste',emu('gsm','list'),sh('dumpsys telecom | grep -E "^ *\\[?(TC@|Call)" | head -8')); texts(); tap('Annehmen',w=3); shot('40_zwei'); texts(); ok('erstes Gespräch gehalten',da('Gehalten')); tap('Tauschen',w=3); shot('41_getauscht'); tap('Auflegen',w=3); tap('Halten',w=1) if False else None; shot('42_einer'); schluss('+4315550123'); schluss('+436605550177'); shot('43_karte',.2); texts(); time.sleep(8)
 def ausgehend():
     alles_aus(); emu('gsm','cancel','+4315550123'); emu('gsm','cancel','+436605550177')
-    frisch(); tap('Wählen'); [tap(x,w=.2) for x in '06605550102']; tap('Anrufen',w=4); shot('44_ausgehend'); L('  ',oben()); ok('Ausgehend mit Kontakt',da('Bernd Muster')); emu('gsm','accept','06605550102'); time.sleep(3); shot('45_verbunden'); tap('Auflegen',w=4)
+    frisch(); tap('Wählen'); [tap(x,w=.2) for x in '06605550102']; time.sleep(1); tp(540,2015,1.2); shot('44a',0); time.sleep(3); shot('44_ausgehend'); L('  ',oben()); L('  Telecom',sh('dumpsys telecom | grep -A40 "Historical Events" | grep -E "Call TC|SET_|DISCONNECT|CREATED|BIND|FILTER|ERROR|FAIL" | tail -40')); ok('Ausgehend mit Kontakt',da('Bernd Muster') and 'Gespraech' in oben()); sh('logcat -d | grep -iE "telecom|klar |CallsManager|InCallController" | tail -120 > /sdcard/tl.txt'); sp.run(['adb','pull','/sdcard/tl.txt',O+'/telecom.txt'],capture_output=True); emu('gsm','accept','06605550102'); time.sleep(3); shot('45_verbunden'); tap('Weiterer Anruf',w=2); warte(lambda:da('Wählen')); [tap(x,w=.2) for x in '015550178']; tp(540,2015,5); emu('gsm','accept','015550178'); time.sleep(3); shot('45b_zwei'); texts(); ok('zwei Gespräche',da('Gehalten')); tap('Tauschen',w=4); shot('45c_getauscht'); tap('Zusammenlegen',w=4); shot('45d_konferenz'); texts(); tap('Auflegen',w=4)
 def regeln():
     alles_aus()
     frisch(); tap('Schutz'); shot('46_zaehler'); tap('Unterdrückte Nummern',w=1.5); shot('47_wahl'); tap('Blockieren'); tap('Neue Regel') or (sw(500,1700,500,600),tap('Neue Regel')); tap('Ganzer Nummernbereich'); text('0720',1); tap('Speichern',w=2); tap('Lautlos',w=2); shot('48_regel'); ok('Regel',sql('select muster,art,tat from regel')=='+43720|1|1',sql('select muster,art,tat from regel')); sql("delete from regel"); 
