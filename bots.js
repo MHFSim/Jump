@@ -11,7 +11,7 @@ const Bots={list:[],acc:0,
     const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.style.cssText='position:fixed;left:-2000px;top:0;width:390px;height:844px;border:0;visibility:hidden;pointer-events:none';
     f.name='boinkiesbot';b.f=f;f.addEventListener('load',()=>{if(!this.list.includes(b))return;try{b.api=f.contentWindow.BOTAPI;b.api.start(mode,round,Net.sd,clkOff)}catch(e){this.kill(b)}});
     window.botCfg=window.botCfg||{};window.botCfg[b.id]={id:b.id,name:b.name,skin:b.skin,col:b.col,s:b.s,lang:LANG,hub:(from,m)=>Net.hub(from,m),isBot:id=>this.is(id)};
-    f.dataset.id=b.id;this.list.push(b);if(location.protocol==='file:')f.srcdoc=SRC0;else f.src=location.pathname+'?bot=1';document.body.appendChild(f)},
+    f.dataset.id=b.id;this.list.push(b);if(SRC0)f.srcdoc=SRC0;else f.src=location.pathname+'?bot=1';document.body.appendChild(f)},
   kill(b){const i=this.list.indexOf(b);if(i<0)return;this.list.splice(i,1);b.f.remove();delete window.botCfg[b.id];if(Net.kind)Net.hub(b.id,{t:'bye',f:b.id})},
   drop(){this.kill(this.list[this.list.length-1])},
   clear(){while(this.list.length){const b=this.list.pop();b.f.remove();delete window.botCfg[b.id]}},

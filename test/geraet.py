@@ -14,8 +14,8 @@ def bis(x,sek=25):
         time.sleep(.4)
     return 0
 def bild(n):subprocess.run(f'adb exec-out screencap -p > bilder/{n}.png',shell=True,timeout=60)
-P='at.boinkies.game'
-sh('adb install -r android/app/build/outputs/apk/debug/app-debug.apk',240);sh('adb shell settings put secure immersive_mode_confirmations confirmed');sh('adb logcat -c');log(sh(f'adb shell am start -W -n {P}/.MainActivity'));time.sleep(1.2);bild('1-start');time.sleep(7)
+P='at.boinkies.game.brutal';ACT=P+'/at.boinkies.game.MainActivity'
+sh('adb install -r android/app/build/outputs/apk/debug/app-debug.apk',240);sh('adb shell settings put secure immersive_mode_confirmations confirmed');sh('adb logcat -c');log(sh(f'adb shell am start -W -n {ACT}'));time.sleep(1.2);bild('1-start');time.sleep(7)
 pid=sh(f'adb shell pidof {P}');sh(f'adb forward tcp:9333 localabstract:webview_devtools_remote_{pid}');sh('adb forward tcp:48800 tcp:47800')
 class Seite:
     def __init__(s):
@@ -36,6 +36,12 @@ try:
     A.e("setGame(1);$('#go').click()");bis('!waitGo&&now>roundStart+4',60);r=A.e("JSON.stringify({p:playing,n:others.size,m:[...others.values()].map(o=>o.name+' '+Math.round(o.rx/10)),e:''+(window.botErr||'')})");soll('Computergegner laufen',json.loads(r)['n']==3 and max(int(x.split()[-1]) for x in json.loads(r)['m'])>16,r);bild('3-renn')
     fps=A.e("window.fc=0;(function z(){fc++;requestAnimationFrame(z)})();0");time.sleep(5);log('Bilder je Sekunde (Simulation, ohne Grafikkarte):',(A.e('fc') or 0)/5)
     sh('adb shell input keyevent BACK');soll('Zurück-Taste öffnet Pause',bis("$('#pause').classList.contains('open')&&playing",12));bild('4-pause');A.e('leaveGame()')
+    # CHAOS PUR brutal: Bausteine, Mauer, Horde, Endgegner
+    soll('Wucht-Modul läuft',bis("window.WUCHT&&WUCHT.ok&&WUCHT.gl&&WUCHT.phys",30),A.e("JSON.stringify([!!window.WUCHT,WUCHT.ok,WUCHT.gl,WUCHT.phys,WUCHT.fehler])"))
+    A.e("setGame(2);setMode(71);botN=2;$('#go').click()");bis('!waitGo&&now>roundStart+1',60)
+    A.e("window.zu=setInterval(()=>{if(playing&&RUN&&(me.hoN||me.boIn||rChunk(Math.floor((me.x+60)/600)).wall.some(q=>!q.q&&q.x-me.x<110&&q.x>me.x)))act('punch')},180);me.x=me.safeX=560;me.spT=now+99;0");time.sleep(3);bild('8-mauer')
+    A.e("me.x=me.safeX=1190;me.y=rH(1190);0");time.sleep(3);bild('9-horde');A.e("me.x=me.safeX=RL.len-640;me.y=0;0");time.sleep(2);bild('10-boss');log('Wucht',A.e("JSON.stringify([WUCHT.zahl(),WUCHT.ms,!!WUCHT.direkt,boOn()&&boOn().hp])"))
+    A.e("boSchlag(boOn(),99);0");time.sleep(.5);bild('11-zerfetzt');time.sleep(5);soll('nach dem Endgegner geht es weiter',A.e("me.sg>=1"),A.e("me.sg"));bild('12-huepf');A.e("clearInterval(zu);leaveGame()");time.sleep(1)
     # Gastgeber
     log('Adresse',A.e('LANB.ip()'));A.e("setGame(2);setMode(71);botF=false;$('#hostGo').click()");time.sleep(2);soll('Spiel geöffnet',A.e("Net.kind==='host'"),A.e("Net.ip+':'+Net.port+' '+$('#toast').textContent"));bild('5-einladen');A.e('invite(false)')
     f0=A.e('F');time.sleep(5);soll('Suche im WLAN findet das Spiel',A.e('F')>f0,A.e('F'))
@@ -52,11 +58,11 @@ try:
             l=q.get()
             if l[0]=='T':
                 m=json.loads(l.split(' ',2)[2]);n+=1
-                if m['t']=='hi':h.stdin.write('S '+json.dumps({'t':'ok','to':m['f'],'v':1,'sd':7,'md':31})+'\n')
+                if m['t']=='hi':h.stdin.write('S '+json.dumps({'t':'ok','to':m['f'],'v':2,'sd':7,'md':31})+'\n')
         h.stdin.write('S '+json.dumps({'t':'s','f':'hh','x':200,'y':0,'vx':0,'vy':0,'fc':1,'e':0,'n':'Testhost','k':3,'c':2,'md':31,'rd':1,'rt':0,'wg':1,'ad':1,'p':1,'tm':int(time.time()*1000)})+'\n');h.stdin.flush();time.sleep(.075)
     soll('App tritt einem Spiel bei',A.e("playing&&Net.kind==='guest'&&[...others.values()].some(o=>o.name==='Testhost')"),f'{n} Nachrichten');bild('7-mitspieler');h.kill();time.sleep(16);soll('Gastgeber weg: zurück im Menü',A.e("!playing&&!Net.kind"),A.e("$('#toast').textContent"));bild('8-ende')
     # App in den Hintergrund und zurück
-    A.e("setGame(0);$('#go').click()");time.sleep(7);sh('adb shell input keyevent HOME');time.sleep(3);sh(f'adb shell am start -n {P}/.MainActivity');time.sleep(3);soll('nach Pause im Hintergrund noch da',A.e("playing&&$('#pause').classList.contains('open')"));A.e("pauseOn(false)");time.sleep(6);bild('9-huepf')
+    A.e("setGame(0);$('#go').click()");time.sleep(7);sh('adb shell input keyevent HOME');time.sleep(3);sh(f'adb shell am start -n {ACT}');time.sleep(3);soll('nach Pause im Hintergrund noch da',A.e("playing&&$('#pause').classList.contains('open')"));A.e("pauseOn(false)");time.sleep(6);bild('9-huepf')
     soll('keine Skriptfehler',not A.err,A.err);A.e('leaveGame()');time.sleep(2);log('lanBack im Menü:',A.e('lanBack()'));sh('adb shell input keyevent BACK');z=''
     for _ in range(20):
         time.sleep(.6);z=sh('adb shell dumpsys activity activities | grep -iE "topResumed|mResumedActivity"')

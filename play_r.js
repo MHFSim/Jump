@@ -19,7 +19,7 @@ Object.assign(SIGNS,[...SIGNS,'HIER GIBT ES NIX','SCHNELLER, DU LAUCH','GEHT GLE
 const pnA=q=>Math.sin(T*q.sp+q.ph)*1.12,pnP=q=>{const a=pnA(q);return[q.x+Math.sin(a)*q.l,q.b+q.h-Math.cos(a)*q.l,a]};
 const flP=q=>{const u=((T+q.ph)%2.7)/2.7;return u<.42?0:u<.55?-1:u<.6?(u-.55)/.05:u<.94?1:1-(u-.94)/.06};
 // Neue Hindernisse in einen Abschnitt setzen; gibt die Breite zurück (0 = passt nicht)
-function rExtra(f,c,x,u,v,d,box,lim,lava){const b=c.hb;
+function rExtra(f,c,x,u,v,d,box,lim,lava){const b=c.hb;if(WKN[f])return bruWall(f,c,x,u,v,box,lim);
   if(f==='axt'){if(x+190>lim)return 0;c.pend.push({x:x+95,b,h:262,l:214,sp:2.05+v*.5,ph:u*6});box(x+95,42);return 190}
   if(f==='flam'){c.flam.push({x:x+22,b,ph:u*2.7});if(d>.5&&v<.5&&x+150<lim){c.flam.push({x:x+126,b,ph:u*2.7+1.35});return 150}box(x+22,110);return 46}
   if(f==='steg'){const n=v<.5?4:5,w=n*58+20;if(x+w>lim)return 0;c.gaps.push([x,x+w,lava]);for(let i=0;i<n;i++)c.plats.push({x:x+39+i*58,y:b,w:46,br:1,t:0});box(x+w/2,92);return w}

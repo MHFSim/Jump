@@ -486,3 +486,39 @@ Das Spiel konnte nicht geöffnet werden.¦¦The game could not be opened.
 Kein WLAN gefunden. Verbinde dich mit demselben WLAN wie der Gastgeber.¦¦No Wi-Fi found. Connect to the same Wi-Fi as the host.
 Verbinde …¦¦Connecting …
 Die Erklärung kommt beim nächsten Start.¦¦The guide will show at the next start.
+ZERMALMT¦¦PULVERIZED
+wird vom Endgegner zermalmt¦¦gets pulverized by the boss
+ZERFLEISCHT¦¦TORN APART
+wird von der Horde zerfleischt¦¦gets torn apart by the horde
+ABRISS!¦¦DEMOLISHED!
+HAUS WEG!¦¦HOUSE GONE!
+KEINER DAHEIM!¦¦NOBODY HOME!
+KRACH!¦¦CRASH!
+DURCHBRUCH!¦¦BREAKTHROUGH!
+ZERSCHMETTERT!¦¦SMASHED!
+BLUTBAD!¦¦BLOODBATH!
+GEMETZEL!¦¦CARNAGE!
+APOKALYPSE!!!¦¦APOCALYPSE!!!
+BLUTRAUSCH!¦¦BLOODLUST!
+ IST IM BLUTRAUSCH!¦¦ IS IN A BLOODLUST!
+FLATTER-HORDE!¦¦FLYING HORDE!
+HORDE!¦¦HORDE!
+Eine Flatter-Horde greift an!¦¦A flying horde attacks!
+Eine HORDE stürmt auf dich zu!¦¦A HORDE is charging at you!
+SCHLAG SIE WEG!¦¦PUNCH THEM AWAY!
+SCHLAGEN!¦¦PUNCH!
+ZERFLEISCHT!¦¦TORN APART!
+FLEISCHKLOPS¦¦MEATHEAD
+KNOCHENKÖNIG¦¦BONE KING
+SCHLINGMAUL¦¦GULPER
+HÖLLENHACKER¦¦HELL CHOPPER
+DER ZERMALMER¦¦THE CRUSHER
+ENDGEGNER: ¦¦BOSS: 
+ENDGEGNER¦¦BOSS
+VOLLTREFFER! −¦¦CRITICAL! −
+DAS TUT WEH!¦¦THAT HURTS!
+ER BLUTET!¦¦HE'S BLEEDING!
+WEITER SO!¦¦KEEP GOING!
+ZERFETZT!¦¦SHREDDED!
+JETZT DRAUF!¦¦HIT HIM NOW!
+ zerfetzt ¦¦ shreds 

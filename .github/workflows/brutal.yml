@@ -1,6 +1,6 @@
-name: Boinkies JUMP bauen und testen
+name: Boinkies BRUTAL bauen und testen
 on:
-  push: { branches: [lets-jump] }
+  push: { branches: [brutal] }
 permissions: { contents: write }
 jobs:
   app:
@@ -14,10 +14,8 @@ jobs:
         with: { gradle-version: '8.13' }
       - name: Bauen
         run: |
-          gradle -p android --no-daemon assembleDebug bundleRelease assembleRelease lintRelease
-          mkdir -p raus && cp android/app/build/outputs/bundle/release/*.aab android/app/build/outputs/apk/release/*.apk android/app/build/reports/lint-results-release.txt raus/ || true
-          cp "$(ls -d $ANDROID_HOME/build-tools/*/lib/apksigner.jar | tail -1)" raus/
-          "$(ls -d $ANDROID_HOME/build-tools/*/aapt2 | tail -1)" dump badging android/app/build/outputs/apk/release/*.apk > raus/angaben.txt
+          gradle -p android --no-daemon assembleDebug
+          mkdir -p raus && cp android/app/build/outputs/apk/debug/app-debug.apk raus/Boinkies-BRUTAL-Test.apk
       - uses: actions/upload-artifact@v4
         with: { name: app, path: raus }
       - name: Testwerkzeuge
@@ -38,10 +36,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: test, path: bilder }
-      - name: Ergebnisse bereitstellen (nur Vorabversion, nicht die neueste)
+      - name: Test-App und Bilder in den Zweig legen
         if: always()
-        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          (cd bilder && zip -q ../test.zip *) || true; (cd raus && zip -q ../app.zip *) || true
-          gh release view lets-jump-bau >/dev/null 2>&1 || gh release create lets-jump-bau --prerelease --latest=false --target lets-jump --title "Boinkies JUMP – Baustelle" --notes "Zwischenstand, noch nicht zum Installieren"
-          gh release upload lets-jump-bau app.zip test.zip --clobber
+          git config user.name MHFSim && git config user.email noreply@github.com
+          rm -rf download/* && mkdir -p download test/geraet && cp raus/*.apk download/ && cp bilder/* test/geraet/ 2>/dev/null || true
+          git add -f download test/geraet && git commit -qm "Test-App und Bilder vom simulierten Handy [skip ci]" && git push origin HEAD:brutal || true

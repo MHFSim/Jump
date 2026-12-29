@@ -9,3 +9,6 @@ __pycache__/
 raus/
 store/x.png
 store/roh_*.png
+wucht/node_modules/
+wucht/dist/
+test/out/

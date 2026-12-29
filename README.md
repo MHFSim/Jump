@@ -1,18 +1,10 @@
-![Boinkies JUMP](store/titelbild-1024x500.png)
+# Boinkies JUMP: Umbau „BRUTAL“ (Test, ab 18)
 
-# Boinkies JUMP
+CHAOS PUR mit Zerstörung, Horden und Endgegnern. Comic-Gewalt mit viel Blut, nicht für Kinder.
 
-Hüpfen, rennen, schubsen: drei schnelle Spiele fürs Handy, allein gegen Computergegner oder mit bis zu 10 Leuten im selben WLAN. Ein Handy ist der Server, Internet ist nicht nötig. Keine Werbung, kein Konto, keine Datensammlung. Englisch und Deutsch.
+## [⬇ Test-App für Android herunterladen](https://github.com/MHFSim/Jump/raw/brutal/download/Boinkies-BRUTAL-Test.apk)
 
-## [⬇ Boinkies JUMP für Android herunterladen](https://github.com/MHFSim/Jump/raw/lets-jump/download/Boinkies-JUMP.apk)
-
-Ab Android 7. Datei öffnen, Installation erlauben, fertig. Beim ersten Start ist das Spiel auf Englisch, Deutsch gibt es in den Einstellungen.
-
-**Zusammen spielen:** Alle ins selbe WLAN. Ein Handy tippt auf „With friends“, bei den anderen erscheint das Spiel von selbst. Wer die App nicht hat, scannt den QR-Code und spielt im Browser mit.
-
-| HÜPF! | RENN! | CHAOS PUR | Mit Freunden |
-|---|---|---|---|
-| ![HÜPF!](store/de/screenshot-1.png) | ![RENN!](store/de/screenshot-2.png) | ![CHAOS PUR](store/de/screenshot-3.png) | ![Einladen](store/de/screenshot-4.png) |
+Ab Android 7. Die Test-App heißt „Boinkies BRUTAL“ und installiert sich neben Boinkies JUMP. Die normale Version liegt im Zweig [lets-jump](https://github.com/MHFSim/Jump/tree/lets-jump).
 
 ## Aufbau
 
@@ -21,3 +13,7 @@ Ab Android 7. Datei öffnen, Installation erlauben, fertig. Beim ersten Start is
 - `download/`: die fertige App
 - `store/`: Bilder für den Play Store
 - `test/`: Prüfprogramme
+- `brutal.js`, `boss.js`: Zerstörung, Horden, Endgegner
+- `wucht/`: Physik und Effekte, gebündelt mit Vite (`npm ci && npx vite build`)
+
+Verwendet: Rapier, three.js, three.quarks, Yuka, ZzFX, FastNoiseLite. Lizenzen in `LIZENZEN.txt`.

@@ -1,5 +1,5 @@
 // ───────────────────────── Netz: alles lokal. Ein Handy ist der Server (WLAN oder Hotspot), ohne Internet ─────────────────────────
-const NETV=1, LANB=!BOT&&window.LANB||null, WEBG=!BOT&&!LANB&&location.protocol==='http:'&&!window.NOLAN;
+const NETV=2, LANB=!BOT&&window.LANB||null, WEBG=!BOT&&!LANB&&location.protocol==='http:'&&!window.NOLAN;
 const rid=p=>p+Math.random().toString(36).slice(2,9);
 const Net={id:BOT?BOT.id:rid('p'),kind:'',code:null,sd:0,ok:true,opener:false,ip:'',port:0,conns:new Map(),try:0,ws:null,want:null,
   time(){return dnow()},

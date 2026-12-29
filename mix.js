@@ -11,7 +11,7 @@ function mxFar(o){if(o.sg===me.sg)return;const v=o.mp-mxCur.p0;o.vx=o.vy=0;if(RU
 function mxState(m,o){o.sg=clamp(num(m.sg)|0,0,9999);o.px=num(m.x);o.py=num(m.y);o.mp=mxOP(o);if(o.sg===me.sg){o.x=wrap(o.px);o.y=o.py}else mxFar(o);const k=me.sg+'_'+o.sg;if(o.fr!==k){o.fr=k;o.rx=o.x;o.ry=o.y}}
 function mxPre(){try{mxCv=mxCv||document.createElement('canvas');if(mxCv.width!==cv.width||mxCv.height!==cv.height){mxCv.width=cv.width;mxCv.height=cv.height}const c=mxCv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.drawImage(cv,0,0);mxPreT=now;return true}catch(e){return false}}
 function mxSnap(d){mxPan=now-mxPreT<.1||mxPre()?{t:0,d}:null;mxPreT=-9}
-function mxEnter(i,how){const p=me;if(how)mxSnap(how);p.sg=i;p.mxl=null;const S=mxCur=mxS(i);RUN=S.run;mxSd=(i*50021+round*7919+(Net.sd)*13)|0;
+function mxEnter(i,how){const p=me;if(how)mxSnap(how);p.sg=i;p.mxl=null;bruWeg();const S=mxCur=mxS(i);RUN=S.run;mxSd=(i*50021+round*7919+(Net.sd)*13)|0;
   rowCache.clear();picked.clear();broken.clear();cannonFire.clear();mobT.clear();bananas.clear();for(const[k,b]of mxB.get(i)||[])if(b.end>now)bananas.set(k,b);
   decoys.length=shots.length=parts.length=stains.length=gibs.length=rBalls.length=rFass.length=0;rsq.clear();p.stuck=null;for(const k of['glue','kick','ghost','frozen','quake','stun'])p.e[k]=0;Object.assign(p,{kb:0,dash:0,rsT:0,vx:0,sq:0,jbuf:0,peak:0,fin:0,pz:0,hk:0,punchT:-9,fcT:0,face:1});
   if(S.run){RL.len=S.len;RL.seed=rSeed();RL.ch.clear();RL.pfL=-1;rProf();rZone=-1;rWall=-900;p.x=40;p.y=rH(40)+(how?330:0);p.vy=how?-60:0;p.jumps=how?1:0;p.safeX=80;p.spT=now+1.5;p.face=1;PC=null;camX=Math.max(0,p.x-RW*.24);rcy=rH(40);night=S.h0<-1?1:0;rDark=0}
@@ -20,9 +20,9 @@ function mxEnter(i,how){const p=me;if(how)mxSnap(how);p.sg=i;p.mxl=null;const S=
   for(let k=missiles.length-1;k>=0;k--){const m=missiles[k];if(m.to!==Net.id){missiles.splice(k,1);continue}m.x=RUN?p.x-560:p.x;m.y=RUN?p.y+60:p.y-560;m.vx=RUN?700:0;m.vy=RUN?0:700;m.t=Math.min(m.t,6)}
   for(const o of others.values())if(o.sg!=null){if(o.sg===i){o.x=o.px;o.y=o.py}else mxFar(o);o.rx=o.x;o.ry=o.y;o.fr=i+'_'+o.sg}
   mxT0=now;if(how&&how!=='cut')sendState()}
-function mxReset(){me.sg=0;mxB.clear();mxH=[];mxPan=null;for(const o of others.values())if(o.sg!=null){o.sg=0;o.px=80;o.py=0;o.mp=80}mxEnter(0);Object.assign(me,{x:70+Math.random()*90,y:0,vy:0,jumps:0,combo:0,deaths:0,rage:0,mxF:0});rFB=0;camX=0;rcy=0;mxMark=0;mxDie=0;me.mxLate=1}
+function mxReset(){bruNeu();me.sg=0;mxB.clear();mxH=[];mxPan=null;for(const o of others.values())if(o.sg!=null){o.sg=0;o.px=80;o.py=0;o.mp=80}mxEnter(0);Object.assign(me,{x:70+Math.random()*90,y:0,vy:0,jumps:0,combo:0,deaths:0,rage:0,mxF:0});rFB=0;camX=0;rcy=0;mxMark=0;mxDie=0;me.mxLate=1}
 // Ende einer Strecke: Trampolin nach oben oder Sprung auf die Kante
-function mxCheck(){const p=me;if(roundOver||p.mxl)return;if(RUN){if(p.rsT>0||p.x<RL.len||mxLast())return;p.mxl={k:'up',t:0};p.x=RL.len;p.vy=1450;p.vx=0;p.jumps=2;p.sq=.6;SFX.spring();SFX.launch();buzz(60);shake=Math.max(shake,8);burst(p.x,p.y+6,18,420);cloud(p.x,p.y+4,10);ftext(p.x,p.y+70,'BOOOING!',30)}
+function mxCheck(){const p=me;if(roundOver||p.mxl)return;if(RUN){if(p.rsT>0||p.x<RL.len||mxLast()||boLive())return;p.mxl={k:'up',t:0};p.x=RL.len;p.vy=1450;p.vx=0;p.jumps=2;p.sq=.6;SFX.spring();SFX.launch();buzz(60);shake=Math.max(shake,8);burst(p.x,p.y+6,18,420);cloud(p.x,p.y+4,10);ftext(p.x,p.y+70,'BOOOING!',30)}
   else if(p.y>=mxCur.len+4){p.mxl={k:'right',t:0};p.y=Math.min(p.y,mxCur.len+120);p.vy=430;p.face=1;p.sq=-.3;SFX.jump();SFX.launch();buzz(40);ftext(W/2,p.y+90,'OBEN!',32)}}
 function mxLeap(dt){const p=me,l=p.mxl;l.t+=dt;if(l.k==='up'){p.vy-=500*dt;p.y+=p.vy*dt;p.x+=40*dt;if(Math.random()<.3)P({k:'ring',x:p.x+(Math.random()-.5)*16,y:p.y-6,vy:-240,life:.4,size:5+Math.random()*6});if(l.t>.46)mxEnter(p.sg+1,'up')}
   else{p.vx=900;p.x+=p.vx*dt;p.vy-=G*.7*dt;p.y+=p.vy*dt;if(p.x>W+46)mxEnter(p.sg+1,'right')}}
@@ -40,7 +40,7 @@ function mxUse(k){const p=me;if(k==='rakete'&&!RUN){p.e.rocket=1.15;p.e.ghost=0;
   return false}
 function mxTo(sg,x,y){const p=me;if(sg!==p.sg)mxEnter(sg,'cut');if(RUN){p.x=p.safeX=clamp(x,60,RL.len-80);p.y=Math.max(rH(p.x),y)+20;p.vy=0;p.jumps=1;camX=Math.max(0,p.x-RW*.24);rcy=rH(p.x)}else{p.x=wrap(x);p.y=clamp(y,0,mxCur.len-60);p.vy=JUMP*.8;p.peak=p.y;camY=Math.max(-90,p.y-H*.42)}p.spT=now+1.2;p.vx=0;p.e.ghost=0;burst(p.x,p.y+18,16,300,'ring');SFX.morph()}
 // true = Nachricht ist erledigt
-function mxMsg(m,id,o){const sg=num(m.sg)|0,far=sg!==me.sg,k=str(m.k,12);
+function mxMsg(m,id,o){if(m.t==='bh'){boHit(clamp(num(m.sg)|0,0,9999),clamp(num(m.d),0,5),o.name);return true}const sg=num(m.sg)|0,far=sg!==me.sg,k=str(m.k,12);
   if(m.t==='item'&&k==='loch'){const h={id:str(m.h,16),x:num(m.x),y:m.y==null?null:num(m.y),at:now+5,end:now+30,own:id,hs:num(m.hs)|0};mxH.push(h);if(h.hs===me.sg)mxPut(h);addFeed(o.name+' öffnet ein SCHWARZES LOCH!');if(h.hs===me.sg)alerts.push({txt:'SCHWARZES LOCH',end:now+5});return true}
   if(m.t==='gulp'){const h=mxH.find(h=>h.id===m.h);if(h)h.end=now;return false}
   if(m.t==='item'&&k==='banane'){if(!mxB.has(sg))mxB.set(sg,new Map());mxB.get(sg).set(num(m.pid)|0,{own:id,end:now+40})}
