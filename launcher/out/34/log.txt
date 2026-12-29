@@ -1,0 +1,164 @@
+install neu.apk Performing Streamed Install
+Success
+install neu.apk Performing Streamed Install
+Success
+01_willkommen pid 4654 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+  Texte ['Widget Uhr', 'Suchleiste', 'Settings', 'YouTube', 'Maps', 'Ordner Google', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera']
+--- fuellen
+01b_uhr_menue pid 4654 app.klar.launcher/.Home t8}
+02_widgets pid 4654 app.klar.launcher/.Home t8}
+  Texte ['Widgets', 'Widget-Seite hinzufügen', 'Wetter', 'Wetter', 'Einkauf', 'Einkauf', 'Dienstplan', 'Dienstplan', 'Schalter', 'Schalter', 'Musik', 'Musik', 'Akku', 'Akku', 'Countdown', 'Countdown', 'System', 'System']
+03_gefuellt pid 4654 app.klar.launcher/.Home t8}
+LAGE vorher u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 0 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 0 8 x 8   
+PRUEFUNG frisch OK
+--- daten
+install KlarKalender.apk Performing Streamed Install
+Success
+install KlarEinkauf.apk Performing Streamed Install
+Success
+  XML 1
+
+  Dienst Result: null
+
+  Liste Result: null
+
+--- dienst
+110_dienst pid 4654 app.klar.launcher/.Home t8}
+111_dienst_breit pid 4654 app.klar.launcher/.Home t8}
+112_einkauf pid 4654 app.klar.launcher/.Home t8}
+LAGE Dienst und Einkauf u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 20 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 0 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 0 8 x 8   
+    w_duty S 0 x 0 y 16 20 x 4   
+    w_shop S 2 x 0 y 0 8 x 8   
+PRUEFUNG Dienst und Einkauf OK
+113_einkauf_offen pid 4654 app.klar.einkauf/.Main t11}
+--- xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="wallB">1080,2400,0,0,55,0,0|0</string>
+    <int name="gBlur" value="55" />
+    <boolean name="gEdge" value="true" />
+    <int name="dim" value="0" />
+    <int name="gTone" value="3" />
+    <int name="gLens" value="65" />
+    <int name="preset" value="0" />
+    <string name="lookSig">{&quot;gAlpha&quot;:34,&quot;gBlur&quot;:55,&quot;gRadius&quot;:28,&quot;gTone&quot;:3,&quot;gLens&quot;:65,&quot;accent&quot;:-13669377,&quot;dim&quot;:0,&quot;textMode&quot;:0,&quot;speed&quot;:100,&quot;gEdge&quot;:true,&quot;haptic&quot;:true,&quot;wall&quot;:0,&quot;preset&quot;:0}</string>
+    <int name="gRadius" value="28" />
+    <int name="accent" value="-13669377" />
+    <int name="speed" value="100" />
+    <boolean name="haptic" value="true" />
+    <int name="textMode" value="0" />
+    <int name="wall" value="0" />
+    <int name="gAlpha" value="34" />
+<string name="dienst">{&quot;g&quot;:0,&quot;p&quot;:&quot;TTNNFFFF&quot;,&quot;a&quot;:20000,&quot;s&quot;:2,&quot;n&quot;:[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;],&quot;t&quot;:[420,1140,1140,420],&quot;x&quot;:{}}</string></map>
+
+xDuty"><
+
+12-29 23:38:13.823  4654  4677 I klar    : log: Prozess gestartet
+12-29 23:38:13.823  4654  4654 I klar    : log: Startbildschirm erstellt
+12-29 23:38:14.121  4654  4654 D klar    : Hintergrund in 235 ms
+12-29 23:40:03.922  6513  6513 D klar    : Hintergrund in 446 ms
+12-29 23:40:09.799  6620  6620 D klar    : Hintergrund in 419 ms
+12-29 23:40:29.631  4654  4677 W klar    : TEST dienst= liste=229
+12-29 23:40:37.733  4654  4686 W klar    : TEST dienst= liste=229
+12-29 23:41:03.656  4654  4677 W klar    : TEST dienst= liste=229
+12-29 23:41:11.844  4654  4689 W klar    : TEST dienst= liste=229
+12-29 23:41:19.231  4654  4677 W klar    : TEST dienst= liste=229
+12-29 23:41:23.359  4654  4686 W klar    : TEST dienst= liste=229
+
+80_vor_zufall pid 4654 app.klar.launcher/.Home t8}
+ZUFALLSTEST 1 fertig
+NICHT GEFUNDEN Nicht jetzt
+LAGE Zufall 1 u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 20 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 0 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 0 8 x 8   
+    w_duty S 0 x 0 y 16 20 x 4   
+    w_shop S 2 x 0 y 0 8 x 8   
+PRUEFUNG Zufall 1 OK
+81_nach_zufall pid 4654 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Nicht jetzt
+90_neustart pid 7570 app.klar.launcher/.Home t15}
+LAGE Neustart u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 20 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 0 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 0 8 x 8   
+    w_duty S 0 x 0 y 16 20 x 4   
+    w_shop S 2 x 0 y 0 8 x 8   
+PRUEFUNG Neustart OK
