@@ -21,7 +21,7 @@ jobs:
           disable-animations: false
           working-directory: launcher
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: PYTHONPATH=.. timeout 1620 python3 t.py ${{ matrix.api }} || true
+          script: pip install -q pillow >/dev/null 2>&1; PYTHONPATH=.. timeout 1620 python3 t.py ${{ matrix.api }} || true
       - if: always()
         run: |
           git config user.name klar-test; git config user.email noreply@github.com

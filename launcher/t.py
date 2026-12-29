@@ -47,8 +47,27 @@ def dismiss():
         if not p: return
         tp(*p,2)
 def heim(): key(4,.6); key(3,1.2)
+def roh():
+    try: return json.loads(sh(f'cat {D}/files/layout.json'))
+    except Exception as e: return None
+def frei():
+    """Mitte eines freien Feldes auf der Seite des zuletzt angelegten Elements"""
+    o=roh()
+    if not o: return (980,1850)
+    U=o.get('u',1); pg=[i for i in o['items'] if i['p']>=0][-1]['p'] if SEITE is None else SEITE; occ=set()
+    for i in o['items']:
+        if i['p']==pg:
+            for x in range(i['x']//U,-(-(i['x']+i['w'])//U)):
+                for y in range(i['y']//U,-(-(i['y']+i['h'])//U)): occ.add((x,y))
+    for y in (5,4,3,2,1,0):
+        for x in (4,3,2,1,0):
+            if (x,y) not in occ: return (117+216*x,1559+(y-4)*289)
+    L('  kein freies Feld auf Seite',pg); return None
+SEITE=0
 def leer(t,w=2):
-    hold(980,1500); time.sleep(.8); return tap(t,w=w)
+    f=frei()
+    if not f: return None
+    hold(*f); time.sleep(.8); return tap(t,w=w)
 def menue(name,punkt,nr=0,w=2):
     b=box(name,nr)
     if not b: return None
@@ -68,7 +87,7 @@ def fuellen():
     leer('Widgets',2.5); sw(540,1900,540,1100,400); tap('Notiz',w=2.5); heim(); shot('03_gefuellt',.5)
 step(fuellen); alt=lay('vorher')
 if ALT:
-    install('neu.apk'); time.sleep(3); key(3,8); dismiss(); shot('04_nach_update',1); neu=lay('nach Update'); pruef(neu,'nach Update')
+    install('neu.apk'); time.sleep(3); key(3,8); dismiss(); shot('04_nach_update',1); menue('Widget Akku','Aussehen'); tap('Fertig',w=2); neu=lay('nach Update'); pruef(neu,'nach Update')
     try:
         bad=[(a['t'],a['p'],a['x'],a['y'],b['x'],b['y'],b['w'],b['h']) for a,b in zip(alt['items'],neu['items']) if a['p']>=0 and (b['x'],b['y'],b['w'],b['h'])!=(a['x']*4,a['y']*4,a['w']*4,a['h']*4) or a['p']<0 and (b['x'],b['y'])!=(a['x'],a['y'])]
         L('UMZUG','OK' if not bad and len(alt['items'])==len(neu['items']) else 'FEHLER '+str(bad), len(alt['items']),len(neu['items']))
@@ -106,7 +125,7 @@ def stapel():
     menue('Widget-Stapel','Größe ändern'); tap('Höhe größer',w=.8); shot('56_stapel_groesse',.5); tap('Fertig',w=1.5)
     menue('Widget-Stapel','Aus Stapel lösen'); shot('57_geloest',.8); pruef(lay('gelöst'),'gelöst')
 def raster():
-    sh(f'am start -n {P}/.Settings'); time.sleep(2.5); texts()
+    sh(f'am start -n {P}/.Settings --es page home'); time.sleep(2.5); texts()
     for k in range(6):
         if find('Widget-Raster'): break
         sw(540,1900,540,900,400)
@@ -119,10 +138,54 @@ def fremd():
         if tap(t,w=3): break
     heim(); shot('73_fremd',.8); pruef(lay('fremdes Widget'),'fremdes Widget')
     menue('Widget','Größe ändern'); tap('Breite größer',w=.8); tap('Höhe größer',w=.8); shot('74_fremd_groesse',.6); tap('Fertig',w=1.5); pruef(lay('fremd Größe'),'fremd Größe')
-for f in [schieben,groesse,aussehen,doppelt,stapel,raster,fremd]:
+def gtap(name,w=2.5):
+    """in einem Blatt nach unten suchen und antippen"""
+    for k in range(7):
+        l=[(x,y) for n,x,y in nodes() if n==name and 260<y<2180]
+        if l: tp(l[0][0],l[0][1],w); return True
+        sw(540,1800,540,1000,500)
+    L('NICHT GEFUNDEN',name); return False
+def neue_seite():
+    """eine leere Seite, damit neue Widgets Platz haben"""
+    for k in range(6): sw(950,1300,150,1300,200,w=1.2)
+def daten():
+    for f,p,a in [('KlarKalender.apk','app.klar.kalender','.Main'),('KlarEinkauf.apk','app.klar.einkauf','.Main')]:
+        install(f); sh(f'am start -n {p}/{a}'); time.sleep(5); sh('am force-stop '+p)
+    d='{&quot;g&quot;:0,&quot;p&quot;:&quot;TTNNFFFF&quot;,&quot;a&quot;:20000,&quot;s&quot;:2,&quot;n&quot;:[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;],&quot;t&quot;:[420,1140,1140,420],&quot;x&quot;:{}}'
+    f='/data/data/app.klar.kalender/shared_prefs/app.xml'; open('p.sh','w').write(f"""if [ -f {f} ]; then sed -i 's#</map>#<string name="dienst">{d}</string></map>#' {f}; else echo '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map><string name="dienst">{d}</string></map>' > {f}; fi\n""")
+    li=json.dumps({'since':0,'pending':[],'uploads':[],'items':[{'k':'e:%d'%n,'n':x,'c':'ei','i':'','q':q,'p':'','o':True,'g':False,'b':0,'a':0,'w':w} for n,(x,q,w) in enumerate([('Milch','2 l',False),('Brot','',False),('Äpfel','1 kg',False),('Butter','',True),('Kaffee','',False),('Nudeln','2',False),('Tomaten','',False)])]})
+    open('liste.json','w').write(li); sp.run(['adb','push','p.sh','/data/local/tmp/p.sh'],capture_output=True); sp.run(['adb','push','liste.json','/data/local/tmp/liste.json'],capture_output=True)
+    sh('sh /data/local/tmp/p.sh; cp /data/local/tmp/liste.json /data/data/app.klar.einkauf/files/liste.json')
+    for p in ['app.klar.kalender','app.klar.einkauf']: sh(f'chown -R $(stat -c %u:%g /data/data/{p}) /data/data/{p}/shared_prefs /data/data/{p}/files; restorecon -R /data/data/{p}')
+    L('  Dienst',sh('content call --uri content://app.klar.kalender.link --method dienst')[:160]); L('  Liste',sh('content call --uri content://app.klar.einkauf.link --method liste')[:160])
+def wetter():
+    global SEITE; SEITE=None; leer('Widgets',2.5); gtap('Wetter'); shot('100_wetter_leer',.8); b=box('Widget Wetter'); L('  Wetter',b)
+    if not b: return
+    tp(*mid(b),2); shot('101_ort',.5); text('Wien'); tap('Suchen',w=6); shot('102_treffer',.5); texts(); tap('Wien',w=5); shot('103_wetter',1); L('  prefs',sh(f'grep -c wx_ {D}/shared_prefs/*.xml'))
+    b=box('Widget Wetter'); tp(*mid(b),2); shot('104_vorhersage',.5); texts(); tap('Fertig'); menue('Widget Wetter','Größe ändern'); tap('Höhe größer',w=.6); tap('Höhe größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Fertig',w=1.5); shot('105_wetter_gross',.8); pruef(lay('Wetter'),'Wetter')
+def dienst():
+    leer('Widgets',2.5); gtap('Dienstplan'); shot('110_dienst',1.5); menue('Widget Dienstplan','Größe ändern'); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Fertig',w=1.5); shot('111_dienst_breit',.8)
+    leer('Widgets',2.5); gtap('Einkauf'); shot('112_einkauf',1.5); pruef(lay('Dienst und Einkauf'),'Dienst und Einkauf')
+    b=box('Widget Einkauf')
+    if b: tp(*mid(b),3); shot('113_einkauf_offen',.5); heim(); heim()
+def punkte():
+    sh('cmd notification allow_listener app.klar.launcher/app.klar.launcher.Notes'); sh(f'am start -n {P}/.Settings --es page home'); time.sleep(2.5)
+    for k in range(6):
+        if find('Benachrichtigungspunkte'): break
+        sw(540,1900,540,1100,400)
+    tap('Anzahl',w=1); shot('120_punkte_einstellung',.5); heim(); heim()
+    leer('Apps hinzufügen',2.5); gtap('Messages',1); tap('Fertig',w=2.5)
+    sp.run(['adb','emu','sms','send','06641234567','Hallo'],capture_output=True); time.sleep(1); sp.run(['adb','emu','sms','send','06641234567','Zweite'],capture_output=True); time.sleep(6); key(3,2); shot('121_punkte',1)
+    L('  Meldungen',sh('dumpsys notification --noredact | grep -c "NotificationRecord"').strip(), sh('dumpsys notification | grep -A3 "Live notification listeners" | head -5'))
+def wischen():
+    b=box('Camera') or box('Calendar')
+    if not b: return
+    hold(*mid(b)); time.sleep(.6); shot('130_appmenue',.3); texts(); tap('Bearbeiten',w=2); shot('131_bearbeiten',.5); texts(); tap('Wischen nach unten',w=2); shot('132_wischen',.5); texts(); tap('Aktion',w=2); shot('133_aktionen',.5); tap('Einstellungen',w=2); heim(); heim(); shot('134_zeichen',.5)
+    b=box('Camera') or box('Calendar'); m=mid(b); sw(m[0],m[1],m[0],m[1]+320,180,w=2.5); shot('135_gewischt',.5); L('  oben',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()[-70:]); heim(); heim()
+for f in [schieben,groesse,aussehen,doppelt,stapel,raster,fremd,daten,wetter,dienst,punkte,wischen]:
     step(f); heim(); heim()
 shot('80_vor_zufall',.5)
 for n,seed in enumerate([41,42]):
-    monkey(n+1,seed,1500); key(3,3); pruef(lay('Zufall '+str(n+1)),'Zufall '+str(n+1)); shot('8'+str(n+1)+'_nach_zufall',1)
-sh('am force-stop '+P); key(3,6); shot('90_neustart',1); pruef(lay('Neustart'),'Neustart')
+    monkey(n+1,seed,1500); key(3,3); dismiss(); pruef(lay('Zufall '+str(n+1)),'Zufall '+str(n+1)); shot('8'+str(n+1)+'_nach_zufall',1)
+sh('am force-stop '+P); key(3,6); dismiss(); shot('90_neustart',1); pruef(lay('Neustart'),'Neustart')
 end()
