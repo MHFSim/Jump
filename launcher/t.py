@@ -61,10 +61,12 @@ def frei():
                 for y in range(i['y']//U,-(-(i['y']+i['h'])//U)): occ.add((x,y))
     for y in (5,4,3,2,1,0):
         for x in (4,3,2,1,0):
-            if (x,y) not in occ: return (117+216*x,1559+(y-4)*289)
+            if (x,y) not in occ: return (117+216*x,1515+(y-4)*307)
     L('  kein freies Feld auf Seite',pg); return None
 SEITE=0
 def leer(t,w=2):
+    if SEITE is None:
+        for k in range(5): sw(950,1960,150,1960,200,w=1)
     f=frei()
     if not f: return None
     hold(*f); time.sleep(.8); return tap(t,w=w)
@@ -111,7 +113,7 @@ def groesse():
 def aussehen():
     menue('Widget Notiz','Aussehen'); shot('30_aussehen',.5); texts(); tap('Ohne Glas',w=1)
     for t,x in [('Eckenradius',.2),('Abstand',.9),('Deckkraft',.5)]:
-        b=box(t)
+        b=box(t,1)
         if b: tp(int(b[0]+(b[2]-b[0])*x),(b[1]+b[3])//2,.8)
     shot('31_geaendert',.5); tap('Fertig',w=1.5); shot('32_aussehen_fertig',.5); lay('Aussehen')
     menue('Widget Notiz','Aussehen'); tap('Zurücksetzen',w=1.5); shot('33_zurueckgesetzt',.5); lay('zurückgesetzt')
