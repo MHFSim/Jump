@@ -7,6 +7,12 @@ def log(*a):
     s=' '.join(str(x) for x in a);print(s,flush=True);open('bilder/log.txt','a').write(s+'\n')
 def soll(n,b,extra=''):
     global ok;ok=ok and bool(b);log('OK  ' if b else 'FEHLER',n,extra)
+def bis(x,sek=25):
+    t=time.time()
+    while time.time()-t<sek:
+        if A.e(x):return round(time.time()-t+.1,1)
+        time.sleep(.4)
+    return 0
 def bild(n):subprocess.run(f'adb exec-out screencap -p > bilder/{n}.png',shell=True,timeout=60)
 P='at.letsjump.game'
 sh('adb install -r android/app/build/outputs/apk/debug/app-debug.apk',240);sh('adb logcat -c');log(sh(f'adb shell am start -W -n {P}/.MainActivity'));time.sleep(1.2);bild('1-start');time.sleep(7)
@@ -26,9 +32,9 @@ try:
     A=Seite();log('WebView',A.e('navigator.userAgent'));A.e("window.F=0;const _l=lanEv;window.lanEv=a=>{for(const e of a)if(e[0]==='f')window.F++;_l(a)};store.set('hh0',1);store.set('hh1',1);store.set('hh2',1);0")
     soll('Brücke zur App',A.e('!!LANB'));bild('2-menue')
     # allein gegen Computergegner, mit echten Fingertipps
-    A.e("setGame(1);$('#go').click()");time.sleep(12);r=A.e("JSON.stringify({p:playing,n:others.size,m:[...others.values()].map(o=>o.name+' '+Math.round(o.rx/10)),e:''+(window.botErr||'')})");soll('Computergegner laufen',json.loads(r)['n']==3 and max(int(x.split()[-1]) for x in json.loads(r)['m'])>40,r);bild('3-renn')
+    A.e("setGame(1);$('#go').click()");bis('!waitGo&&now>roundStart+4',60);r=A.e("JSON.stringify({p:playing,n:others.size,m:[...others.values()].map(o=>o.name+' '+Math.round(o.rx/10)),e:''+(window.botErr||'')})");soll('Computergegner laufen',json.loads(r)['n']==3 and max(int(x.split()[-1]) for x in json.loads(r)['m'])>40,r);bild('3-renn')
     fps=A.e("window.fc=0;(function z(){fc++;requestAnimationFrame(z)})();0");time.sleep(5);log('Bilder je Sekunde (Simulation, ohne Grafikkarte):',(A.e('fc') or 0)/5)
-    sh('adb shell input keyevent BACK');time.sleep(1);soll('Zurück-Taste öffnet Pause',A.e("$('#pause').classList.contains('open')&&playing"));bild('4-pause');A.e('leaveGame()')
+    sh('adb shell input keyevent BACK');soll('Zurück-Taste öffnet Pause',bis("$('#pause').classList.contains('open')&&playing",12));bild('4-pause');A.e('leaveGame()')
     # Gastgeber
     log('Adresse',A.e('LANB.ip()'));A.e("setGame(2);setMode(71);botF=false;$('#hostGo').click()");time.sleep(2);soll('Spiel geöffnet',A.e("Net.kind==='host'"),A.e("Net.ip+':'+Net.port+' '+$('#toast').textContent"));bild('5-einladen');A.e('invite(false)')
     f0=A.e('F');time.sleep(5);soll('Suche im WLAN findet das Spiel',A.e('F')>f0,A.e('F'))
@@ -50,7 +56,11 @@ try:
     soll('App tritt einem Spiel bei',A.e("playing&&Net.kind==='guest'&&[...others.values()].some(o=>o.name==='Testhost')"),f'{n} Nachrichten');bild('7-mitspieler');h.kill();time.sleep(16);soll('Gastgeber weg: zurück im Menü',A.e("!playing&&!Net.kind"),A.e("$('#toast').textContent"));bild('8-ende')
     # App in den Hintergrund und zurück
     A.e("setGame(0);$('#go').click()");time.sleep(7);sh('adb shell input keyevent HOME');time.sleep(3);sh(f'adb shell am start -n {P}/.MainActivity');time.sleep(3);soll('nach Pause im Hintergrund noch da',A.e("playing&&$('#pause').classList.contains('open')"));A.e("pauseOn(false)");time.sleep(6);bild('9-huepf')
-    soll('keine Skriptfehler',not A.err,A.err);A.e('leaveGame()');time.sleep(1);sh('adb shell input keyevent BACK');time.sleep(2);soll('Zurück im Menü schließt die App',P not in sh('adb shell dumpsys activity activities | grep -i topResumed'))
+    soll('keine Skriptfehler',not A.err,A.err);A.e('leaveGame()');time.sleep(2);log('lanBack im Menü:',A.e('lanBack()'));sh('adb shell input keyevent BACK');z=''
+    for _ in range(20):
+        time.sleep(.6);z=sh('adb shell dumpsys activity activities | grep -iE "topResumed|mResumedActivity"')
+        if P not in z:break
+    soll('Zurück im Menü schließt die App',P not in z,z[:200])
 except Exception as e:
     import traceback;ok=False;log(traceback.format_exc());bild('x-fehler')
 open('bilder/logcat.txt','w').write(sh(f"adb logcat -d | grep -iE 'AndroidRuntime|chromium|{P}|StrictMode' | tail -200"))
