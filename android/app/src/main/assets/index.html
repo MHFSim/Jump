@@ -248,7 +248,7 @@ const W=420, ROW=84, G=1700, JUMP=700, MAXV=330, SEED=7741;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'), ctx=cv.getContext('2d');
 let H=800, SC=1, DPR=1, Q2=2.5, q2a=0, q2n=0;
-function resize(){if(BOT){cv.width=cv.height=1;SC=390/W;H=844/SC;return}DPR=Math.min(Q2,window.devicePixelRatio||1);const w=innerWidth,h=innerHeight;cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;SC=w/W;H=h/SC}
+function resize(){if(BOT){cv.width=cv.height=1;SC=390/W;H=844/SC;return}DPR=Math.min(Q2,window.devicePixelRatio||1);const w=innerWidth||390,h=innerHeight||844;cv.style.height=h+'px';cv.width=w*DPR;cv.height=h*DPR;SC=w/W;H=h/SC}
 addEventListener('resize',resize);if(window.visualViewport)visualViewport.addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,300));resize();
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, TAU=Math.PI*2;
 let clkOff=0;const dnow=()=>Date.now()+clkOff;
