@@ -163,8 +163,8 @@ def daten():
     open('liste.json','w').write(li); sp.run(['adb','push','p.sh','/data/local/tmp/p.sh'],capture_output=True); sp.run(['adb','push','liste.json','/data/local/tmp/liste.json'],capture_output=True)
     sh('sh /data/local/tmp/p.sh; cp /data/local/tmp/liste.json /data/data/app.klar.einkauf/files/liste.json')
     for p in ['app.klar.kalender','app.klar.einkauf']: sh(f'chown -R $(stat -c %u:%g /data/data/{p}) /data/data/{p}/shared_prefs /data/data/{p}/files; restorecon -R /data/data/{p}')
-    X='ls -la /data/data/app.klar.kalender/shared_prefs; cat /data/data/app.klar.kalender/shared_prefs/app.xml'; L('  XML',sh(X)); L('  sh',sp.run(['adb','shell','sh -x /data/local/tmp/p.sh'],capture_output=True,text=True))
-    L('  XML2',sh(X)); L('  Dienst',sh('content call --uri content://app.klar.kalender.link --method dienst')[:160]); L('  Liste',sh('content call --uri content://app.klar.einkauf.link --method liste')[:160])
+    L('  XML',sh('grep -c name=.dienst. /data/data/app.klar.kalender/shared_prefs/app.xml'))
+    L('  Dienst',sh('content call --uri content://app.klar.kalender.link --method dienst')[:160]); L('  Liste',sh('content call --uri content://app.klar.einkauf.link --method liste')[:160])
 def wetter():
     leer('Widgets',2.5); gtap('Wetter'); shot('100_wetter_leer',.8); b=box('Widget Wetter'); L('  Wetter',b)
     if not b: return
@@ -175,7 +175,7 @@ def dienst():
     key(3,1.5); leer('Widgets',2.5); gtap('Einkauf'); shot('112_einkauf',1.5); pruef(lay('Dienst und Einkauf'),'Dienst und Einkauf')
     b=box('Widget Einkauf')
     if b: tp(*mid(b),3); shot('113_einkauf_offen',.5); heim(); heim()
-def xml(): L(sh('cat /data/data/app.klar.kalender/shared_prefs/app.xml')); L(sh(f'grep -o "xDuty[^/]*" {D}/shared_prefs/*.xml')); L(sh('logcat -d | grep -i "kalender" | tail -40'))
+def xml(): L(sh('cat /data/data/app.klar.kalender/shared_prefs/app.xml')); L(sh(f'grep -o "xDuty[^/]*" {D}/shared_prefs/*.xml')); L(sh('logcat -d | grep -E " klar|KLAR" | tail -40'))
 def punkte():
     sh('cmd notification allow_listener app.klar.launcher/app.klar.launcher.Notes'); sh(f'am start -n {P}/.Settings --es page home'); time.sleep(2.5)
     for k in range(6):
