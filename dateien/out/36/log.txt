@@ -1,0 +1,104 @@
+--- anfang
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 4583
+  Texte ['Dateien', 'Einstellungen', 'Zugriff auf alle Dateien', 'Erlauben', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+02_android_frage pid 4583
+oben  topResumedActivity=ActivityRecord{263840261 u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 4727
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,4 GB belegt  ·  4,8 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '3', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Kopie von Bild.jpg', 'Bild 6.jpg', 'Versteck Notiz.txt', 'Notiz.txt', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     Startseite
+--- ordner
+04_orte pid 4727
+  Texte ['Orte', 'Suchen', 'Einstellungen', 'Handyspeicher', 'Handyspeicher', '4,8 GB frei von 6,2 GB', 'Netzwerk', 'Server-PC', 'Server-PC', 'Verbinden', 'PC im WLAN hinzufügen', 'PC im WLAN hinzufügen', 'Freigegebene Windows-Ordner', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+05_ordner pid 4727
+  Texte ['Zurück', 'Handyspeicher', '14 Ordner  ·  1 Datei', 'Suchen', 'Menü', 'Alarms', 'Android', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'Mein Ordner', 'Movies', 'Music', 'Notifications', 'Pictures']
+06_mein_ordner pid 4727
+OK     versteckt nicht da
+07_pfad pid 4727
+OK     Notiz da
+OK     Pfad springt
+OK     zurück im Speicher
+--- dateien
+10_neuer_ordner pid 4727
+OK     Ordner angelegt
+11_auswahl pid 4727
+12_einfuegen pid 4727
+13_eingefuegt pid 4727
+OK     kopiert ['Bild 6.jpg']
+OK     gleich
+14_gibt_es pid 4727
+OK     beide ['Bild 6 (2).jpg', 'Bild 6.jpg']
+OK     Quelle weg
+15_mehr pid 4727
+16_umbenennen pid 4727
+OK     umbenannt ['Bild 6 (2).jpg', 'Neuer Name.jpg']
+17_geloescht pid 4727
+OK     gelöscht
+OK     rückgängig
+18_details pid 4727
+OK     gepackt
+19_entpackt pid 4727
+OK     entpackt ['.versteckt', 'Kopie von Bild.jpg', 'Neu hier', 'Neu hier (2)', 'Neu hier.zip', 'Tief']
+OK     keine Reste
+20_ansicht pid 4727
+21_kacheln pid 4727
+--- sperren
+60_gesperrt pid 6866
+61_ohne_pin pid 6866
+62_hinweis pid 6866
+OK     gesperrt ['Bild 5.jpg']
+  Texte ['Gesperrt', '1 Datei', 'Suchen', 'Neuer Ordner', 'Ansicht', 'Bild 5.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     offen
+OK     wieder zu
+63_wieder_zu pid 6866
+OK     entsperrt zurück
+Mediathek Row: 0 _display_name=Bild 4.jpg, _size=49195, relative_path=Download/
+Row: 1 _display_name=Bild 5.jpg, _size=57967, relative_path=Download/
+Row: 2 _display_name=Bild doppelt.jpg, _size=55099, relative_path=Download/
+Row: 3 _display_name=Bild 1.jpg, _size=55099, relative_path=DCIM/Camera/
+Row: 4 _display_name=Bild 2.jpg, _size=50750, relative_path=DCIM/Camera/
+Row: 5 _display_name=Bild 3.jpg, _size=50273, relative_path=DCIM/Camera/
+Row: 6 _display_name=Bild 6 (2).jpg, _size=52471, relative_path=Mein Ordner/Neu hier/
+Row: 7 _display_name=Kopie von Bild.jpg, _size=55099, relative_path=Mein Ordner/
+Row: 8 _display_name=Bild 6 (2).jpg, _size=52471, relative_path=Mein Ordner/Neu hier (2)/
+
+--- server
+80_nachfrage pid 7618
+oben tyRecord{196971452 u0 com.android.settings/.password.ConfirmDeviceCredentialActivity t11}
+
+OK     fragt nach PIN
+81_alter_server pid 7618
+OK     alter Server geht noch
+82_orte pid 7980
+FEHLT  angeheftet umgezogen
+83_server_orte pid 7980
+  Texte ['Zurück', 'Server-PC', '8 Orte', 'Menü', 'Ablage', 'Desktop', 'Dokumente', 'Downloads', 'Bilder', 'Musik', 'Videos', 'Mein Stick (E)']
+OK     alle Orte
+OK     Orte nicht auswählbar
+OK     Ablage
+84_korb pid 7980
+OK     alter Papierkorb da
+OK     altes wiederhergestellt ['Alter Ordner', 'alt.txt', '.KlarPapierkorb']
+85_ziel_oben pid 7980
+86_hochladen pid 7980
+OK     auf USB ['Bild 4.jpg', 'Grosse Datei.bin', 'Anleitung.pdf']
+87_stick pid 7980
+OK     gleich
+OK     USB nach Desktop verschoben ['Bild 4.jpg']
+OK     Desktop nach Bilder ohne Umweg
+OK     Papierkorb des Ortes
+OK     zurück
+88_korb_ort pid 7980
+OK     im Papierkorb
+OK     Ordner am Server
+89_stick_weg pid 7980
+OK     Stick verschwindet
+OK     kurz weg: noch offen
+89a_nach_2_min pid 7980
+  Texte ['Orte', 'Suchen', 'Einstellungen', 'Handyspeicher', 'Handyspeicher', '4,7 GB frei von 6,2 GB', 'Netzwerk', 'Server-PC', 'Server-PC', '84 GB frei von 155 GB', 'PC im WLAN hinzufügen', 'PC im WLAN hinzufügen', 'Freigegebene Windows-Ordner', 'Angeheftet', 'Alter Ordner', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     nach 2 Minuten zu
+OK     Papierkorb ohne Server
+ZUFALLSTEST 1 fertig
+Absturz: 0
