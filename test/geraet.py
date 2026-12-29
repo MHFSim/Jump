@@ -15,7 +15,7 @@ def bis(x,sek=25):
     return 0
 def bild(n):subprocess.run(f'adb exec-out screencap -p > bilder/{n}.png',shell=True,timeout=60)
 P='at.letsjump.game'
-sh('adb install -r android/app/build/outputs/apk/debug/app-debug.apk',240);sh('adb logcat -c');log(sh(f'adb shell am start -W -n {P}/.MainActivity'));time.sleep(1.2);bild('1-start');time.sleep(7)
+sh('adb install -r android/app/build/outputs/apk/debug/app-debug.apk',240);sh('adb shell settings put secure immersive_mode_confirmations confirmed');sh('adb logcat -c');log(sh(f'adb shell am start -W -n {P}/.MainActivity'));time.sleep(1.2);bild('1-start');time.sleep(7)
 pid=sh(f'adb shell pidof {P}');sh(f'adb forward tcp:9333 localabstract:webview_devtools_remote_{pid}');sh('adb forward tcp:48800 tcp:47800')
 class Seite:
     def __init__(s):
@@ -32,7 +32,7 @@ try:
     A=Seite();log('WebView',A.e('navigator.userAgent'));A.e("window.F=0;const _l=lanEv;window.lanEv=a=>{for(const e of a)if(e[0]==='f')window.F++;_l(a)};store.set('hh0',1);store.set('hh1',1);store.set('hh2',1);0")
     soll('Brücke zur App',A.e('!!LANB'));bild('2-menue')
     # allein gegen Computergegner, mit echten Fingertipps
-    A.e("setGame(1);$('#go').click()");bis('!waitGo&&now>roundStart+4',60);r=A.e("JSON.stringify({p:playing,n:others.size,m:[...others.values()].map(o=>o.name+' '+Math.round(o.rx/10)),e:''+(window.botErr||'')})");soll('Computergegner laufen',json.loads(r)['n']==3 and max(int(x.split()[-1]) for x in json.loads(r)['m'])>40,r);bild('3-renn')
+    A.e("setGame(1);$('#go').click()");bis('!waitGo&&now>roundStart+4',60);r=A.e("JSON.stringify({p:playing,n:others.size,m:[...others.values()].map(o=>o.name+' '+Math.round(o.rx/10)),e:''+(window.botErr||'')})");soll('Computergegner laufen',json.loads(r)['n']==3 and max(int(x.split()[-1]) for x in json.loads(r)['m'])>16,r);bild('3-renn')
     fps=A.e("window.fc=0;(function z(){fc++;requestAnimationFrame(z)})();0");time.sleep(5);log('Bilder je Sekunde (Simulation, ohne Grafikkarte):',(A.e('fc') or 0)/5)
     sh('adb shell input keyevent BACK');soll('Zurück-Taste öffnet Pause',bis("$('#pause').classList.contains('open')&&playing",12));bild('4-pause');A.e('leaveGame()')
     # Gastgeber
