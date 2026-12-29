@@ -30,6 +30,8 @@ html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;oversc
 .btn.has{animation:pulse .7s infinite alternate}
 .btn.gold{background:#ffd400;box-shadow:0 4px 0 #000,0 0 22px #ffd400}
 @keyframes pulse{to{transform:scale(1.1) rotate(4deg)}}
+#own{display:block;margin:8px auto 0;background:none;border:0;font:inherit;font-weight:800;font-size:13px;color:inherit;text-decoration:underline;padding:8px 12px;cursor:pointer}#own[hidden]{display:none}
+#rot{display:none;position:fixed;inset:0;z-index:99;background:#fff;color:#000;font-weight:900;font-size:22px;align-items:center;justify-content:center;flex-direction:column;gap:6px;text-align:center}#rot b{font-size:64px;line-height:1}@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#rot{display:flex}}
 #nonet{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 150px);transform:translateX(-50%);background:#ff2d55;color:#fff;border:3px solid #000;border-radius:16px;box-shadow:0 4px 0 #000;padding:9px 18px 10px;font-weight:900;font-size:17px;text-align:center;white-space:nowrap;pointer-events:none;z-index:6}#nonet small{display:block;font-size:12px;font-weight:700}#nonet[hidden]{display:none}
 #taunts{position:fixed;left:8px;right:8px;bottom:calc(110px + env(safe-area-inset-bottom));display:none;grid-template-columns:1fr 1fr;gap:8px}
 #taunts button{font:inherit;font-weight:800;font-size:17px;padding:13px 6px;border:3px solid #000;border-radius:16px;background:#fff;color:#000;
@@ -136,6 +138,7 @@ body.g2 #start{--ac:#d4001a}body.g5 #start{--ac:#8a2be2}
 </head>
 <body><button id="startBtn">▶ START</button>
 <canvas id="cv"></canvas>
+<div id="rot"><b>↻</b>Bitte halte das Handy hochkant</div>
 <div id="nonet" hidden>VERBINDUNG WEG<small>Die anderen sind gleich wieder da …</small></div>
 <button id="menuBtn">≡</button>
 <div id="taunts"></div>
@@ -172,6 +175,7 @@ body.g2 #start{--ac:#d4001a}body.g5 #start{--ac:#8a2be2}
   </div>
   <button id="go">SERVER ÖFFNEN</button>
   <div id="goh" hidden>Alle aus deiner Lobby wechseln automatisch mit</div>
+  <button id="own" hidden>Lieber ein eigenes Spiel öffnen</button>
   <div id="svn">Suche offene Spiele …</div>
   <div id="lobby"><span class="dot"></span>Verbinde mit Lobby …</div>
   <canvas id="xm" hidden></canvas>
@@ -274,7 +278,7 @@ body.g2 #start{--ac:#d4001a}body.g5 #start{--ac:#8a2be2}
 <script>
 'use strict';
 // ───────────────────────── Grundwerte ─────────────────────────
-const VER=42, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
+const VER=43, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
 const W=420, ROW=84, G=1700, JUMP=700, MAXV=330, SEED=7741;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'), ctx=cv.getContext('2d');
@@ -595,7 +599,7 @@ function drawServers(){const el=$('#servers');if(!el||Net.R)return;const list=li
     const nm=document.createElement('span');const hn=document.createElement('strong');hn.textContent=sv.host;nm.appendChild(hn);const gm=document.createElement('u'),gi=gOf(sv.md);gm.textContent=['HÜPF!','RENN!','CHAOS PUR'][gi];gm.className='gc'+gi;nm.appendChild(gm);const de=document.createElement('small');nm.appendChild(de);de.textContent=(isMix(sv.md)?(sv.md===72?'Endlos':'Rennen'):isRunMode(sv.md)?(sv.md===31?'Sprint':sv.md===33?'Marathon':'Lauf'):sv.md===1?'Lava':sv.md===2?'Krone':sv.md?(sv.md/1000)+' km':'Endlos')+(sv.wg?' · wartet':' · läuft');b.appendChild(nm);
     const cn=document.createElement('em');cn.textContent=full?'VOLL':sv.n+' / '+MAXP+'  ▶';b.appendChild(cn);
     b.addEventListener('click',()=>joinServer(sv.code));el.appendChild(b)}}
-function joinServer(c){Net.opener=false;const sv=servers.get(c);if(sv)for(const m of sv.members.values()){mode=m.md|0;break}round=0;roundOver=false;winInfo=null;if(c!==Net.code)Net.join(c);codeEl.value=c;try{history.replaceState(history.state,'','#'+c)}catch(e){}codeEl.blur();if(gOf(mode)!==game)setGame(gOf(mode));startGame();sendBeacon()}
+function joinServer(c){Net.opener=false;Net.prom=0;const sv=servers.get(c);if(sv)for(const m of sv.members.values()){mode=m.md|0;break}round=0;roundOver=false;winInfo=null;if(c!==Net.code)Net.join(c);codeEl.value=c;try{history.replaceState(history.state,'','#'+c)}catch(e){}codeEl.blur();if(gOf(mode)!==game)setGame(gOf(mode));startGame();sendBeacon()}
 function lobbyUI(){
   const el=$('#lobby');el.textContent='';const d=document.createElement('span');d.className='dot'+(Net.ok?' on':'');el.appendChild(d);
   let t;if(Net.noRoom)t='Solo – Lobby braucht Claude-Login + Einladung';else if(Net.err==='offline')t='Offline – nur Solo';
@@ -1207,7 +1211,7 @@ function drawWait(){const ad=adminId(),ps=[me,...[...others.values()].filter(o=>
   ctx.fillStyle=FG;ctx.font='900 25px system-ui';ctx.fillText('WARTEN AUF START',W/2,y0+40);ctx.font='800 13px system-ui';ctx.fillText(modeName()+' · CODE '+(Net.code||'-')+' · '+ps.length+'/'+MAXP,W/2,y0+63);
   ps.forEach((p,k)=>{const y=y0+100+(two?k%rows:k)*27,cx=two?(k<rows?W/2-158:W/2+8):W/2-92,id=p===me?Net.id:[...others].find(e=>e[1]===p)[0];ctx.fillStyle=PAL[((p.ci??p.col|0)%12+12)%12];ctx.beginPath();ctx.arc(cx,y-5,9,0,TAU);ctx.fill();ctx.strokeStyle=FG;ctx.lineWidth=2;ctx.stroke();
     ctx.textAlign='left';ctx.fillStyle=FG;ctx.font='900 '+(two?14:16)+'px system-ui';ctx.fillText((p.name||'Du')+(p===me&&!two?' (du)':'')+(id===ad?(two?' ♛':'  ♛ ADMIN'):'')+((p.wins|0)?(two?' ':'   ')+'★'+(p.wins|0):''),cx+16,y);ctx.textAlign='center'});
-  ctx.font='900 14px system-ui';const yb=y0+hh+30;ctx.lineWidth=5;ctx.strokeStyle=BG;ctx.fillStyle=FG;const t=!Net.ok?'Verbinde …':ps.length<2&&Net.code?'Noch niemand da · Code '+Net.code+' weitergeben':ad===Net.id?'Tippe START, wenn alle da sind':'Der Admin startet gleich …';if(ad===Net.id||Math.floor(now*2)%2){ctx.strokeText(t,W/2,yb);ctx.fillText(t,W/2,yb)}ctx.restore();drawHelp()}
+  ctx.font='900 14px system-ui';const yb=y0+hh+30;ctx.lineWidth=5;ctx.strokeStyle=BG;ctx.fillStyle=FG;const t=!Net.ok?'Verbinde …':ps.length<2&&Net.code?(Net.opener?'Noch niemand da · Code '+Net.code+' weitergeben':now-waitT<4?'Suche Spiel '+Net.code+' …':'Unter Code '+Net.code+' ist niemand · Code prüfen'):ad===Net.id?'Tippe START, wenn alle da sind':'Der Admin startet gleich …';if(ad===Net.id||Math.floor(now*2)%2){ctx.strokeText(t,W/2,yb);ctx.fillText(t,W/2,yb)}ctx.restore();drawHelp()}
 function drawRaceOverlay(){if(waitGo){if(playing)drawWait();return}if(!mode&&!(now<roundStart+.7))return;
   if(isRace()||mode===2){const top=safeT+100,bot=H-175,X=W-12;ctx.strokeStyle=FG;ctx.lineWidth=3;ctx.globalAlpha=.35;ctx.beginPath();ctx.moveTo(X,top);ctx.lineTo(X,bot);ctx.stroke();ctx.globalAlpha=1;
     ctx.fillStyle=FG;if(mode===2){ctx.beginPath();ctx.moveTo(X-9,top-4);ctx.lineTo(X-10,top-15);ctx.lineTo(X-4,top-9);ctx.lineTo(X,top-17);ctx.lineTo(X+4,top-9);ctx.lineTo(X+10,top-15);ctx.lineTo(X+9,top-4);ctx.fill()}else{ctx.fillRect(X-1,top-16,2.5,16);ctx.beginPath();ctx.moveTo(X,top-16);ctx.lineTo(X-13,top-11);ctx.lineTo(X,top-6);ctx.fill()}
@@ -1511,8 +1515,8 @@ function blobShadow(x,y,h){const q=clamp(1-h/260,0,1);if(q<=0)return;ctx.save();
 function crate(){ctx.fillStyle='rgba(0,0,0,.25)';rr(ctx,-13,-10,30,30,8);ctx.fill();rr(ctx,-15,-15,30,30,8);ctx.fillStyle='#17cfe8';ctx.fill();ctx.save();ctx.clip();ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(-15,7,30,9);ctx.fillStyle='rgba(255,255,255,.55)';const o=((now*46)%150)-40;ctx.beginPath();ctx.moveTo(o,-16);ctx.lineTo(o+8,-16);ctx.lineTo(o-8,16);ctx.lineTo(o-16,16);ctx.fill();ctx.restore();rr(ctx,-15,-15,30,30,8);ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.stroke();ctx.font='900 20px system-ui';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeText('?',0,7);ctx.fillStyle='#fff';ctx.fillText('?',0,7)}
 function runRender(dt){const cw=cv.width,ch=cv.height;rSc=Math.min(cw/520,ch/700);RW=cw/rSc;RH=ch/rSc;rTop=safeT*RW/W;rGY=Math.round(RH-Math.max(215,RH*.25));const s=rSc;
   ctx.setTransform(s,0,0,s,0,0);
-  const cx0=camX+RW*.24,camH=rH(cx0),zc=secAt(cx0),dz=playing&&has(me,'disco');night=lerp(night,dz?Math.floor(now*2)%2:camH<-1?1:0,dz?.25:.06);rDark=lerp(rDark,zc===6&&camH<-1?1:0,Math.min(1,dt*2));if(zc!==rZone){rZone=zc;rZoneT=now}BG=night>.5?'#000':'#fff';FG=night>.5?'#fff':'#000';ctx.lineJoin='round';
-  const pz=dz?[4,7,3,6][Math.floor(now*2)%4]:camH<-1&&zc===5?9:camH<-1&&zc===8?10:zc;if(!PC)PC=PALS[pz].map(c=>c.slice());else{const q=Math.min(1,dt*(dz?14:3.2));for(let i=0;i<7;i++)for(let k=0;k<3;k++)PC[i][k]+=(PALS[pz][i][k]-PC[i][k])*q}
+  const cx0=camX+RW*.24,camH=rH(cx0),dz=playing&&has(me,'disco');let zc=secAt(cx0);if(zc<rZone&&secAt(cx0+520)>=rZone)zc=rZone;night=lerp(night,camH<-1?1:0,.06);rDark=lerp(rDark,zc===6&&camH<-1?1:0,Math.min(1,dt*2));if(zc!==rZone){rZone=zc;rZoneT=now}BG=night>.5?'#000':'#fff';FG=night>.5?'#fff':'#000';ctx.lineJoin='round';
+  const pz=dz?(night>.5?[6,7,5]:[4,2,3,1])[Math.floor(now*.9)%(night>.5?3:4)]:camH<-1&&zc===5?9:camH<-1&&zc===8?10:zc;if(!PC)PC=PALS[pz].map(c=>c.slice());else{const q=Math.min(1,dt*(dz?5:3.2));for(let i=0;i<7;i++)for(let k=0;k<3;k++)PC[i][k]+=(PALS[pz][i][k]-PC[i][k])*q}
   bkN=0;rSky(pz,dt,rGY)
   ctx.save();
   if(playing&&has(me,'flip')){const a=Math.min(1,(5-me.e.flip)*3,me.e.flip*3);ctx.translate(RW/2,RH/2);ctx.rotate(Math.PI*a);ctx.translate(-RW/2,-RH/2)}
@@ -1708,10 +1712,10 @@ const softCloud=(x,y,r)=>{const b=y+r*.62;ctx.beginPath();ctx.arc(x-r*1.1,y,r*.6
 const HORD=[0,1,7,2,6,4,3,8,5,9],hGame=k=>HORD[k<10?k:2+(k-2)%8],hVis=y=>MIX?mxCur.hv:hWorld(Math.max(0,Math.floor((y+300)/3000)));
 function drawBG(){
   const dz=playing&&has(me,'disco'),yy=playing&&!me.out?me.y:camY+H*.42,dt=Math.min(.05,Math.max(0,now-hLast));hLast=now;
-  let k=MIX?mxCur.hv:Math.max(0,Math.floor((yy+300)/3000));if(!playing)k=[0,2,4][Math.floor(Math.max(0,menuY)/2600)%3];if(!MIX&&k<hK&&playing&&(yy+300)>hK*3000-700)k=hK;if(k!==hK){if(playing&&k>hK)hKT=now;hK=k}
-  const w=dz?[3,4,5,2][Math.floor(now*2)%4]:hWorld(k),tgt=w%2;night=lerp(night,tgt,dz?.25:.06);
+  let k=MIX?mxCur.hv:Math.max(0,Math.floor((yy+300)/3000));if(!playing)k=[0,2,4][Math.floor(Math.max(0,menuY)/2600)%3];if(!MIX&&k<hK&&playing&&(yy+300)>hK*3000-1500)k=hK;if(k!==hK){if(playing&&k>hK)hKT=now;hK=k}
+  const w0=hWorld(k),tgt=w0%2,w=dz?(Math.floor(now*.9)%3)*2+tgt:w0;night=lerp(night,tgt,.06);
   BG=night>.5?'#000':'#fff';FG=night>.5?'#fff':'#000';
-  if(!HC2)HC2=HP[w].map(c=>c.slice());else{const q=Math.min(1,dt*(dz?14:2.6));for(let a=0;a<7;a++)for(let b=0;b<3;b++)HC2[a][b]+=(HP[w][a][b]-HC2[a][b])*q}
+  if(!HC2)HC2=HP[w].map(c=>c.slice());else{const q=Math.min(1,dt*(dz?5:2.6));for(let a=0;a<7;a++)for(let b=0;b<3;b++)HC2[a][b]+=(HP[w][a][b]-HC2[a][b])*q}
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,css(HC2[0]));g.addColorStop(1,css(HC2[1]));ctx.fillStyle=g;ctx.fillRect(-20,-20,W+40,H+40);
   const wrapY=(b,par,L)=>((b*L+camY*par)%L+L)%L-120,LL=H+240;ctx.globalAlpha=1;
   // Sterne
@@ -2024,12 +2028,12 @@ function clkIn(id,tm){if(!tm||Net.opener)return;let ref=null,min=Net.id;for(cons
   if(clk.n<8||performance.now()-clk.t<(clk.done?9000:800))return;const x=clk.best+35;if(Math.abs(x)>(clk.done?200:70)){clkOff+=x;if(roundT0&&!waitGo)setT0(roundT0)}Object.assign(clk,{done:1,best:-1e12,n:0,t:performance.now()})}
 // Spielwechsel: nichts aus dem alten Spiel mitnehmen
 function gameSwitch(){Object.assign(me,{item:null,queue:[],e:{},stuck:null,jet:0,cd:{},rsT:0,out:false,deaths:0,rage:0,mxl:null});for(const a of[missiles,kicks,hams,birds,fists,timers,alerts,holes,shots,feed,parts,bubbles,decoys])a.length=0;bananas.clear();picked.clear();inkT=spatT=rainT=0;shake=flash=0;itemBtn()}
-const crew=()=>Net.opener&&Net.code&&!Net.R?[...others.values()].length:0;
-let goT='';function goLabel(){const n=playing?0:crew(),t=n?(mode===selMode?'ZURÜCK INS SPIEL':'ALLE MITNEHMEN ('+n+')'):Net.R?'SPIELEN':'SERVER ÖFFNEN';if(t!==goT){goT=t;const g=$('#go');g.textContent=t;g.classList.toggle('sm',t.length>14)}const h=$('#goh');if(h.hidden!==!(n&&mode!==selMode))h.hidden=!(n&&mode!==selMode)}
+const crew=()=>Net.opener&&Net.code&&!Net.R?[...others.values()].length:0,pals=()=>!Net.opener&&Net.code&&!Net.R?[...others.values()].filter(o=>o.in||o.out||o.wg).length:0;
+let goT='';function goLabel(){const n=playing?0:crew(),gp=playing?0:pals(),t=gp?'ZURÜCK INS SPIEL':n?(mode===selMode?'ZURÜCK INS SPIEL':'ALLE MITNEHMEN ('+n+')'):Net.R?'SPIELEN':'SERVER ÖFFNEN';{const o=$('#own');if(o.hidden!==!gp)o.hidden=!gp}if(t!==goT){goT=t;const g=$('#go');g.textContent=t;g.classList.toggle('sm',t.length>14)}const h=$('#goh');if(h.hidden!==!(n&&mode!==selMode))h.hidden=!(n&&mode!==selMode)}
 setInterval(goLabel,400);
 // Pause-Fenster
 const pauseOn=o=>{const p=$('#pause');if(o){letGo();const n=crew();$('#pOut').textContent=n?'ANDERES SPIEL WÄHLEN':'SPIEL VERLASSEN';$('#pHint').textContent='Das Spiel läuft weiter!'+(n?' Beim Wechsel '+(n>1?'kommen alle '+n+' Mitspieler':'kommt dein Mitspieler')+' mit.':'')}p.classList.toggle('open',o)};
-function leaveGame(){pauseOn(false);playing=false;updUI();verCheck();sendState();svSig='';$('#start').classList.remove('hide');$('#bar').style.display='none';$('#menuBtn').style.display='none';$('#taunts').style.display='none';wake(false);goLabel()}
+function leaveGame(){pauseOn(false);playing=false;if(gOf(mode)!==game)setGame(gOf(mode));updUI();verCheck();sendState();svSig='';$('#start').classList.remove('hide');$('#bar').style.display='none';$('#menuBtn').style.display='none';$('#taunts').style.display='none';wake(false);goLabel()}
 // Knöpfe im Spiel reagieren direkt auf den Finger, auch wenn ein anderer gerade lenkt. Der Klick, den das Handy
 // danach noch nachschickt, wird verschluckt – sonst schließt er das Menü gleich wieder oder trifft etwas dahinter.
 let eatT=0;addEventListener('click',e=>{if(e.isTrusted&&performance.now()<eatT){e.stopPropagation();e.preventDefault()}},true);
@@ -2095,7 +2099,8 @@ function frame(t){requestAnimationFrame(frame);if(!playing&&t-last<27)return;
 function sendState(){let e=0;EFF.forEach((k,i)=>{if(has(me,k))e|=1<<i});
   Net.send({t:'s',x:Math.round(me.x),y:Math.round(me.y),vx:Math.round(me.vx),vy:Math.round(me.vy),fc:me.face,e,n:me.name,k:me.skin,c:me.col,a:me.animal|0,dt:me.deaths|0,dd:RUN&&me.rsT>0?1:0,wg:waitGo?1:0,ad:Net.opener?1:0,cu:RUN?curBits():0,md:mode,rd:round,rt:roundT0,tm:dnow(),sg:me.sg|0,ou:playing&&me.out?1:0,kt:Math.round(me.kt||0),w:me.wins|0,b:Math.round(me.best),h:me.hits,p:playing&&!me.out?1:0})}
 setInterval(()=>{if(playing||Net.R)sendState()},75);
-setInterval(()=>{resolveColors();const t=performance.now();for(const[id,o]of others)if(t-o.lastT>4500){others.delete(id);lobbyUI()}if(!playing&&Net.code)sendState();sendBeacon();drawServers();netHint()},1000);
+setInterval(()=>{resolveColors();const t=performance.now();for(const[id,o]of others)if(t-o.lastT>4500){others.delete(id);lobbyUI()}if(!playing&&Net.code)sendState();sendBeacon();drawServers();netHint();heir()},1000);
+let heirT=0;function heir(){if(!Net.code||Net.R){heirT=0;return}const oa=[...others.values()].some(o=>o.ad);if(Net.opener){if(Net.prom&&oa){Net.opener=false;Net.prom=0}heirT=0}else if(playing&&!oa&&others.size&&!Net.lost()&&adminId()===Net.id){if(++heirT>=6){Net.opener=true;Net.prom=1;heirT=0;addFeed('Du bist jetzt Admin')}}else heirT=0}
 let nhT=0,netHid=0;function netHint(){nhT=playing&&Net.lost()?nhT+1:0;$('#nonet').hidden=nhT<2}
 addEventListener('online',()=>Net.renewAll());document.addEventListener('visibilitychange',()=>{const t=performance.now();if(document.hidden)netHid=t;else if(netHid&&t-netHid>8000)Net.renewAll()});
 // ───────────────────────── Eingabe & Oberfläche ─────────────────────────
@@ -2142,7 +2147,8 @@ function startGame(){sheet(false);audioOn();fs();gameSwitch();histIn();wake(true
 const codeEl=$('#code'),startBtn=$('#startBtn');startBtn.addEventListener('click',e=>{e.stopPropagation();audioOn();adminStart()});['touchstart','pointerdown'].forEach(ev=>startBtn.addEventListener(ev,e=>e.stopPropagation()));
 {const m=(location.hash+location.search).match(/\d{4}/);if(m)codeEl.value=m[0]}
 codeEl.addEventListener('input',()=>{codeEl.value=codeEl.value.replace(/\D/g,'').slice(0,4)});
-$('#go').addEventListener('click',()=>{const same=Net.opener&&Net.code&&mode===selMode;if(!same){mode=selMode;round=1;roundOver=false;winInfo=null}if(!Net.R){let c=same||crew()?Net.code:null;while(!c||(c!==Net.code&&servers.has(c)))c=String(1000+Math.floor(Math.random()*9000));Net.opener=true;if(c!==Net.code)Net.join(c);codeEl.value=c;try{history.replaceState(history.state,'','#'+c)}catch(e){}}startGame()});
+function goPlay(own){if(!own&&pals()){joinServer(Net.code);return}const same=!own&&Net.opener&&Net.code&&mode===selMode;if(!same){mode=selMode;round=1;roundOver=false;winInfo=null}if(!Net.R){let c=!own&&(same||crew())?Net.code:null;while(!c||(c!==Net.code&&servers.has(c)))c=String(1000+Math.floor(Math.random()*9000));Net.opener=true;Net.prom=0;if(c!==Net.code)Net.join(c);codeEl.value=c;try{history.replaceState(history.state,'','#'+c)}catch(e){}}startGame()}
+$('#go').addEventListener('click',()=>goPlay(false));$('#own').addEventListener('click',()=>goPlay(true));
 $('#join').addEventListener('click',()=>{const c=codeEl.value;if(!/^\d{4}$/.test(c)){codeEl.classList.remove('bad');void codeEl.offsetWidth;codeEl.classList.add('bad');codeEl.focus();return}
   joinServer(c)});
 if(window.claude&&window.claude.use){$('#joinrow').style.display='none';$('#servers').style.display='none';}
