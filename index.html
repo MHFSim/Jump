@@ -30,6 +30,7 @@ html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;oversc
 .btn.has{animation:pulse .7s infinite alternate}
 .btn.gold{background:#ffd400;box-shadow:0 4px 0 #000,0 0 22px #ffd400}
 @keyframes pulse{to{transform:scale(1.1) rotate(4deg)}}
+#nonet{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 150px);transform:translateX(-50%);background:#ff2d55;color:#fff;border:3px solid #000;border-radius:16px;box-shadow:0 4px 0 #000;padding:9px 18px 10px;font-weight:900;font-size:17px;text-align:center;white-space:nowrap;pointer-events:none;z-index:6}#nonet small{display:block;font-size:12px;font-weight:700}#nonet[hidden]{display:none}
 #taunts{position:fixed;left:8px;right:8px;bottom:calc(110px + env(safe-area-inset-bottom));display:none;grid-template-columns:1fr 1fr;gap:8px}
 #taunts button{font:inherit;font-weight:800;font-size:17px;padding:13px 6px;border:3px solid #000;border-radius:16px;background:#fff;color:#000;
   box-shadow:0 4px 0 #000;animation:pop .18s both}
@@ -135,6 +136,7 @@ body.g2 #start{--ac:#d4001a}body.g5 #start{--ac:#8a2be2}
 </head>
 <body><button id="startBtn">▶ START</button>
 <canvas id="cv"></canvas>
+<div id="nonet" hidden>VERBINDUNG WEG<small>Die anderen sind gleich wieder da …</small></div>
 <button id="menuBtn">≡</button>
 <div id="taunts"></div>
 <div id="bar">
@@ -272,7 +274,7 @@ body.g2 #start{--ac:#d4001a}body.g5 #start{--ac:#8a2be2}
 <script>
 'use strict';
 // ───────────────────────── Grundwerte ─────────────────────────
-const VER=41, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
+const VER=42, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
 const W=420, ROW=84, G=1700, JUMP=700, MAXV=330, SEED=7741;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'), ctx=cv.getContext('2d');
@@ -460,7 +462,7 @@ function setT0(t){roundT0=t;roundStart=now+(t-dnow())/1000}
 function waitStart(){waitGo=true;waitT=now;roundT0=0;roundStart=now+1e6}
 function adminId(){if(Net.opener)return Net.id;for(const[id,o]of others)if(o.in&&o.ad)return id;if(now-waitT<4)return null;let m=Net.id;for(const[id,o]of others)if(o.in&&id<m)m=id;return m}
 function goRound(rt){waitGo=false;setT0(rt);lateJoin();SFX.item()}
-function adminStart(){if(!waitGo||adminId()!==Net.id)return;const rt=dnow()+5000;goRound(rt);Net.send({t:'go',rt,rd:round});sendState()}
+function adminStart(){if(!waitGo||adminId()!==Net.id)return;const rt=dnow()+5000;goRound(rt);Net.send({t:'go',rt,rd:round});sendState();if(!others.size)addFeed('Du spielst allein – es ist noch niemand dabei')}
 function lavaY(){if(mode!==1||!roundT0)return -1e9;if(roundOver)return lavaHold;const t=Math.max(0,(dnow()-roundT0)/1000);return -350+60*t+t*t}
 function lateJoin(){if(mode===1&&playing&&!me.out&&lavaY()>me.y+50){me.out=true;addFeed('Runde läuft – du schaust bis zur nächsten zu')}}
 const isLast=()=>{for(const o of others.values())if(o.in&&(RUN?o.rx<me.x-20:o.ry<me.y-20))return false;return true};
@@ -477,7 +479,7 @@ function say(id,txt){for(let i=bubbles.length-1;i>=0;i--)if(bubbles[i].id===id)b
 function addFeed(txt){feed.unshift({txt,t:0});if(feed.length>4)feed.pop()}
 
 // ───────────────────────── Netz (ein Handy ist der Server) ─────────────────────────
-const BROKERS=window.HB||[['mqtt.eclipseprojects.io',443,'/mqtt'],['broker.emqx.io',8084,'/mqtt'],['broker.hivemq.com',8884,'/mqtt']], NETV=4, PFX='huepf-q7x2m9-n'+NETV;
+const BROKERS=window.HB||[['broker.emqx.io',8084,'/mqtt'],['broker.hivemq.com',8884,'/mqtt'],['test.mosquitto.org',8081,'/mqtt']], NETV=4, PFX='huepf-q7x2m9-n'+NETV;
 const Net={id:Math.random().toString(36).slice(2,10),ok:false,code:null,cls:[],err:'',q:0,seen:new Map(),
   time(){return dnow()},
   start(){if(window.claude&&window.claude.use){this.viaRoom=true;lobbyUI();window.claude.use('room').then(r=>{if(r)this.room(r);else{this.noRoom=true;lobbyUI()}}).catch(()=>{this.noRoom=true;lobbyUI()});return}
@@ -496,17 +498,22 @@ const Net={id:Math.random().toString(36).slice(2,10),ok:false,code:null,cls:[],e
         seen.set(p.peer,last)}
       lobbyUI()},fail)},
   upd(){const ok=this.cls.some(c=>c&&c.ok);if(ok!==this.ok){this.ok=ok;if(!ok)this.err='Server nicht erreichbar'}lobbyUI()},
-  connect(i,fails){const b=BROKERS[i],slot={ok:false};this.cls[i]=slot;let cl;
+  connect(i,fails){const b=BROKERS[i],slot={ok:false,miss:0,echo:false};this.cls[i]=slot;let cl;
     try{cl=new Paho.Client(b[0],b[1],b[2],'h'+this.id+i+Math.random().toString(36).slice(2,6))}catch(e){return}
     slot.cl=cl;const again=ms=>setTimeout(()=>{if(this.cls[i]===slot)this.connect(i,fails+1)},ms);
     cl.onConnectionLost=()=>{if(this.cls[i]!==slot)return;slot.ok=false;this.upd();fails=0;again(1000)};
-    cl.onMessageArrived=m=>{try{const tp=m.destinationName.split('/');if(tp[1]==='lobby'){if(tp[3]!==this.id)beacon(str(tp[2],8),str(tp[3],40),m.payloadString);return}if(tp[1]!==this.code||tp[2]===this.id)return;const d=JSON.parse(m.payloadString);if(!d||typeof d!=='object')return;
+    cl.onMessageArrived=m=>{slot.miss=0;try{const tp=m.destinationName.split('/');if(tp[1]==='lobby'){if(tp[3]===this.id)slot.echo=true;else beacon(str(tp[2],8),str(tp[3],40),m.payloadString);return}if(tp[1]!==this.code||tp[2]===this.id)return;const d=JSON.parse(m.payloadString);if(!d||typeof d!=='object')return;
       const f=tp[2],q=+d.q||0;let se=this.seen.get(f);if(!se){se={s:0,ev:new Set()};this.seen.set(f,se)}
       if(d.t==='s'){if(q<=se.s)return;se.s=q}else{if(se.ev.has(q))return;se.ev.add(q);if(se.ev.size>300)se.ev.clear()}
       d.f=f;handle(d)}catch(e){}};
     try{cl.connect({useSSL:b[3]!==false,timeout:8,keepAliveInterval:20,cleanSession:true,
       onSuccess:()=>{if(this.cls[i]!==slot)return;slot.ok=true;fails=0;try{cl.subscribe(PFX+'/lobby/#')}catch(e){}if(this.code)try{cl.subscribe(PFX+'/'+this.code+'/+')}catch(e){}this.upd()},
       onFailure:()=>{if(this.cls[i]!==slot)return;slot.ok=false;this.upd();again(Math.min(15000,1500*(fails+1)))}})}catch(e){again(5000)}},
+  // Der Server schickt die eigene Lobby-Meldung jede Sekunde zurück. Bleibt sie aus, ist die Leitung tot, auch wenn sie noch offen aussieht.
+  renew(i){const o=this.cls[i];this.connect(i,0);try{o.cl.disconnect()}catch(e){}this.upd()},
+  renewAll(){if(this.R||typeof Paho==='undefined')return;this.cls.forEach((c,i)=>{if(c&&c.ok)this.renew(i)})},
+  watch(){this.cls.forEach((c,i)=>{if(c&&c.ok&&++c.miss>=(c.echo?4:15))this.renew(i)})},
+  lost(){return!this.R&&!!this.code&&!this.cls.some(c=>c&&c.ok&&c.miss<3)},
   each(fn){for(const c of this.cls)if(c&&c.ok)try{fn(c.cl)}catch(e){}},
   join(code){this.leave();this.code=code;this.seen.clear();this.each(c=>c.subscribe(PFX+'/'+code+'/+'));lobbyUI()},
   leave(){if(!this.code)return;this.send({t:'bye'});const t=PFX+'/'+this.code+'/+';this.each(c=>c.unsubscribe(t));this.code=null;others.clear();lobbyUI()},
@@ -574,7 +581,7 @@ function handle(m){
 const servers=new Map();
 function beacon(code,id,txt){if(!/^\d{4}$/.test(code))return;let d;try{d=JSON.parse(txt)}catch(e){return}if(!d||typeof d!=='object')return;
   let sv=servers.get(code);if(!sv){sv={code,members:new Map()};servers.set(code,sv)}sv.members.set(id,{n:str(d.n,10),o:!!d.o,c:num(d.c)|0,md:num(d.md)|0,wg:!!d.wg,t:performance.now()});drawServers()}
-function sendBeacon(){if(!Net.code||!playing||Net.R)return;const js=JSON.stringify({n:me.name,o:Net.opener?1:0,c:me.col,md:mode,wg:waitGo?1:0}),tp=PFX+'/lobby/'+Net.code+'/'+Net.id;Net.each(c=>{const g=new Paho.Message(js);g.destinationName=tp;g.qos=0;c.send(g)})}
+function sendBeacon(){if(!Net.code||!playing||Net.R)return;const js=JSON.stringify({n:me.name,o:Net.opener?1:0,c:me.col,md:mode,wg:waitGo?1:0}),tp=PFX+'/lobby/'+Net.code+'/'+Net.id;Net.each(c=>{const g=new Paho.Message(js);g.destinationName=tp;g.qos=0;c.send(g)});Net.watch()}
 function liveServers(){const t=performance.now(),out=[];for(const sv of servers.values()){for(const[id,m]of sv.members)if(t-m.t>5000)sv.members.delete(id);
     if(!sv.members.size){servers.delete(sv.code);continue}const ms=[...sv.members.values()],op=ms.find(m=>m.o)||ms[0];
     out.push({code:sv.code,host:op.n||'???',col:op.c,md:op.md|0,wg:!!op.wg,n:ms.length+(sv.code===Net.code&&playing?1:0)})}
@@ -1200,7 +1207,7 @@ function drawWait(){const ad=adminId(),ps=[me,...[...others.values()].filter(o=>
   ctx.fillStyle=FG;ctx.font='900 25px system-ui';ctx.fillText('WARTEN AUF START',W/2,y0+40);ctx.font='800 13px system-ui';ctx.fillText(modeName()+' · CODE '+(Net.code||'-')+' · '+ps.length+'/'+MAXP,W/2,y0+63);
   ps.forEach((p,k)=>{const y=y0+100+(two?k%rows:k)*27,cx=two?(k<rows?W/2-158:W/2+8):W/2-92,id=p===me?Net.id:[...others].find(e=>e[1]===p)[0];ctx.fillStyle=PAL[((p.ci??p.col|0)%12+12)%12];ctx.beginPath();ctx.arc(cx,y-5,9,0,TAU);ctx.fill();ctx.strokeStyle=FG;ctx.lineWidth=2;ctx.stroke();
     ctx.textAlign='left';ctx.fillStyle=FG;ctx.font='900 '+(two?14:16)+'px system-ui';ctx.fillText((p.name||'Du')+(p===me&&!two?' (du)':'')+(id===ad?(two?' ♛':'  ♛ ADMIN'):'')+((p.wins|0)?(two?' ':'   ')+'★'+(p.wins|0):''),cx+16,y);ctx.textAlign='center'});
-  ctx.font='900 14px system-ui';const yb=y0+hh+30;ctx.lineWidth=5;ctx.strokeStyle=BG;ctx.fillStyle=FG;const t=ad===Net.id?'Tippe START, wenn alle da sind':'Der Admin startet gleich …';if(ad===Net.id||Math.floor(now*2)%2){ctx.strokeText(t,W/2,yb);ctx.fillText(t,W/2,yb)}ctx.restore();drawHelp()}
+  ctx.font='900 14px system-ui';const yb=y0+hh+30;ctx.lineWidth=5;ctx.strokeStyle=BG;ctx.fillStyle=FG;const t=!Net.ok?'Verbinde …':ps.length<2&&Net.code?'Noch niemand da · Code '+Net.code+' weitergeben':ad===Net.id?'Tippe START, wenn alle da sind':'Der Admin startet gleich …';if(ad===Net.id||Math.floor(now*2)%2){ctx.strokeText(t,W/2,yb);ctx.fillText(t,W/2,yb)}ctx.restore();drawHelp()}
 function drawRaceOverlay(){if(waitGo){if(playing)drawWait();return}if(!mode&&!(now<roundStart+.7))return;
   if(isRace()||mode===2){const top=safeT+100,bot=H-175,X=W-12;ctx.strokeStyle=FG;ctx.lineWidth=3;ctx.globalAlpha=.35;ctx.beginPath();ctx.moveTo(X,top);ctx.lineTo(X,bot);ctx.stroke();ctx.globalAlpha=1;
     ctx.fillStyle=FG;if(mode===2){ctx.beginPath();ctx.moveTo(X-9,top-4);ctx.lineTo(X-10,top-15);ctx.lineTo(X-4,top-9);ctx.lineTo(X,top-17);ctx.lineTo(X+4,top-9);ctx.lineTo(X+10,top-15);ctx.lineTo(X+9,top-4);ctx.fill()}else{ctx.fillRect(X-1,top-16,2.5,16);ctx.beginPath();ctx.moveTo(X,top-16);ctx.lineTo(X-13,top-11);ctx.lineTo(X,top-6);ctx.fill()}
@@ -2088,7 +2095,9 @@ function frame(t){requestAnimationFrame(frame);if(!playing&&t-last<27)return;
 function sendState(){let e=0;EFF.forEach((k,i)=>{if(has(me,k))e|=1<<i});
   Net.send({t:'s',x:Math.round(me.x),y:Math.round(me.y),vx:Math.round(me.vx),vy:Math.round(me.vy),fc:me.face,e,n:me.name,k:me.skin,c:me.col,a:me.animal|0,dt:me.deaths|0,dd:RUN&&me.rsT>0?1:0,wg:waitGo?1:0,ad:Net.opener?1:0,cu:RUN?curBits():0,md:mode,rd:round,rt:roundT0,tm:dnow(),sg:me.sg|0,ou:playing&&me.out?1:0,kt:Math.round(me.kt||0),w:me.wins|0,b:Math.round(me.best),h:me.hits,p:playing&&!me.out?1:0})}
 setInterval(()=>{if(playing||Net.R)sendState()},75);
-setInterval(()=>{resolveColors();const t=performance.now();for(const[id,o]of others)if(t-o.lastT>4500){others.delete(id);lobbyUI()}if(!playing&&Net.code)sendState();sendBeacon();drawServers()},1000);
+setInterval(()=>{resolveColors();const t=performance.now();for(const[id,o]of others)if(t-o.lastT>4500){others.delete(id);lobbyUI()}if(!playing&&Net.code)sendState();sendBeacon();drawServers();netHint()},1000);
+let nhT=0,netHid=0;function netHint(){nhT=playing&&Net.lost()?nhT+1:0;$('#nonet').hidden=nhT<2}
+addEventListener('online',()=>Net.renewAll());document.addEventListener('visibilitychange',()=>{const t=performance.now();if(document.hidden)netHid=t;else if(netHid&&t-netHid>8000)Net.renewAll()});
 // ───────────────────────── Eingabe & Oberfläche ─────────────────────────
 const ptr=new Map(), HAS_TOUCH='ontouchstart' in window;
 function recalc(){let v=0,lt=0;for(const p of ptr.values())if(p.t>=lt){lt=p.t;v=p.x<innerWidth/2?-1:1}inputX=v}
