@@ -62,7 +62,7 @@ ZURÜCK¦BACK
 EINLADEN¦INVITE
 Alle müssen im selben WLAN oder Hotspot sein wie du.¦Everyone must be on the same Wi-Fi or hotspot as you.
 Mit der App¦With the app
-Boinkies öffnen, dein Spiel erscheint von selbst. Oder Code¦Open Boinkies, your game shows up by itself. Or use code
+Boinkies JUMP öffnen, dein Spiel erscheint von selbst. Oder Code¦Open Boinkies JUMP, your game shows up by itself. Or use code
 iPhone oder ohne App¦iPhone or no app
 Mit der Kamera scannen oder im Browser eintippen:¦Scan with the camera or type into the browser:
 SO GEHT'S¦HOW TO PLAY
@@ -76,6 +76,6 @@ Nächste Figur¦Next character
 Weniger Gegner¦Fewer opponents
 Mehr Gegner¦More opponents
 DATENSCHUTZ¦PRIVACY
-Boinkies sammelt keine Daten. Es gibt keine Werbung, kein Konto und keine Verbindung zu einem Server im Internet.¦Boinkies does not collect any data. There are no ads, no accounts and no connection to a server on the internet.
+Boinkies JUMP sammelt keine Daten. Es gibt keine Werbung, kein Konto und keine Verbindung zu einem Server im Internet.¦Boinkies JUMP does not collect any data. There are no ads, no accounts and no connection to a server on the internet.
 Name, Figur, Rekorde und Einstellungen bleiben auf deinem Handy.¦Your name, character, records and settings stay on your phone.
 Beim Spielen mit Freunden sehen die Mitspieler im selben WLAN deinen Spielnamen und deine Figur. Nichts davon geht an uns.¦When you play with friends, players on the same Wi-Fi see your player name and character. None of it is sent to us.

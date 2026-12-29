@@ -1,4 +1,4 @@
-name: Boinkies bauen und testen
+name: Boinkies JUMP bauen und testen
 on:
   push: { branches: [lets-jump] }
 permissions: { contents: write }
@@ -43,5 +43,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           (cd bilder && zip -q ../test.zip *) || true; (cd raus && zip -q ../app.zip *) || true
-          gh release view lets-jump-bau >/dev/null 2>&1 || gh release create lets-jump-bau --prerelease --latest=false --target lets-jump --title "Boinkies – Baustelle" --notes "Zwischenstand, noch nicht zum Installieren"
+          gh release view lets-jump-bau >/dev/null 2>&1 || gh release create lets-jump-bau --prerelease --latest=false --target lets-jump --title "Boinkies JUMP – Baustelle" --notes "Zwischenstand, noch nicht zum Installieren"
           gh release upload lets-jump-bau app.zip test.zip --clobber

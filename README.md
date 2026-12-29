@@ -1,4 +1,4 @@
-# Boinkies
+# Boinkies JUMP
 
 Drei schnelle Hüpf- und Rennspiele fürs Handy: allein gegen Computergegner oder mit Freunden im selben WLAN. Ein Handy ist der Server, Internet ist nicht nötig.
 

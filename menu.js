@@ -28,7 +28,7 @@ function hwIcon(c,k){c.scale(2,2);c.lineWidth=3.5;c.lineCap=c.lineJoin='round';c
   else{c.beginPath();c.moveTo(16,50);c.lineTo(16,8);c.stroke();c.fillStyle='#39ff14';c.beginPath();c.moveTo(17,9);c.lineTo(46,18);c.lineTo(17,28);c.closePath();c.fill();c.stroke()}}
 $('#hwGo').addEventListener('click',()=>{store.set('hh'+gOf(mode),1);how(false);SFX.jump();if(Net.kind==='solo')soloGo()});
 $('#howAgain').addEventListener('click',()=>{for(const g of[0,1,2])store.set('hh'+g,'');SFX.tick();toast('Die Erklärung kommt beim nächsten Start.')});
-$('#verN').textContent='Boinkies '+VER;
+$('#verN').textContent='Boinkies JUMP '+VER;
 // Zurück-Taste (Android): true = schon erledigt, false = App schließen
 $('#privB').addEventListener('click',()=>{SFX.tick();$('#priv').classList.add('open')});$('#pvX').addEventListener('click',()=>{SFX.tick();$('#priv').classList.remove('open')});
 for(const b of document.querySelectorAll('[data-l]')){b.classList.toggle('on',b.dataset.l===LANG);b.addEventListener('click',()=>{if(b.dataset.l===LANG)return;store.set('lang',b.dataset.l);try{history.replaceState(null,'','#'+b.dataset.l)}catch(e){}setTimeout(()=>location.reload(),150)})}
