@@ -1,0 +1,12 @@
+ding Touch (ACTION_UP): 0:(484.31738,224.59766)
+:Sending Touch (ACTION_DOWN): 0:(449.0,688.0)
+:Sending Touch (ACTION_UP): 0:(456.35938,693.3594)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.apps.messaging/.ui.ConversationListActivity } in package com.google.android.apps.messaging
+:Sending Touch (ACTION_DOWN): 0:(343.0,680.0)
+:Sending Touch (ACTION_UP): 0:(354.8291,680.375)
+    // Rejecting start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.google.android.deskclock/com.android.deskclock.DeskClock } in package com.google.android.deskclock
+Events injected: 1500
+:Sending rotation degree=0, persist=false
+:Dropped: keys=1 pointers=0 trackballs=0 flips=4 rotations=0
+## Network stats: elapsed time=80609ms (0ms mobile, 0ms wifi, 80609ms not connected)
+// Monkey finished
