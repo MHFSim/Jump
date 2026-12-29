@@ -165,15 +165,13 @@ def daten():
     for p in ['app.klar.kalender','app.klar.einkauf']: sh(f'chown -R $(stat -c %u:%g /data/data/{p}) /data/data/{p}/shared_prefs /data/data/{p}/files; restorecon -R /data/data/{p}')
     L('  Dienst',sh('content call --uri content://app.klar.kalender.link --method dienst')[:160]); L('  Liste',sh('content call --uri content://app.klar.einkauf.link --method liste')[:160])
 def wetter():
-    global SEITE; SEITE=None
-    pass
     leer('Widgets',2.5); gtap('Wetter'); shot('100_wetter_leer',.8); b=box('Widget Wetter'); L('  Wetter',b)
     if not b: return
     tp(*mid(b),2); shot('101_ort',.5); text('Wien'); tap('Suchen',w=6); shot('102_treffer',.5); texts(); tap('Wien',w=5); shot('103_wetter',1); L('  prefs',sh(f'grep -c wx_ {D}/shared_prefs/*.xml'))
     b=box('Widget Wetter'); tp(*mid(b),2); shot('104_vorhersage',.5); texts(); tap('Fertig'); menue('Widget Wetter','Größe ändern'); tap('Höhe größer',w=.6); tap('Höhe größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Fertig',w=1.5); shot('105_wetter_gross',.8); pruef(lay('Wetter'),'Wetter')
 def dienst():
     leer('Widgets',2.5); gtap('Dienstplan'); shot('110_dienst',1.5); menue('Widget Dienstplan','Größe ändern'); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Fertig',w=1.5); shot('111_dienst_breit',.8)
-    leer('Widgets',2.5); gtap('Einkauf'); shot('112_einkauf',1.5); pruef(lay('Dienst und Einkauf'),'Dienst und Einkauf')
+    key(3,1.5); leer('Widgets',2.5); gtap('Einkauf'); shot('112_einkauf',1.5); pruef(lay('Dienst und Einkauf'),'Dienst und Einkauf')
     b=box('Widget Einkauf')
     if b: tp(*mid(b),3); shot('113_einkauf_offen',.5); heim(); heim()
 def punkte():
@@ -193,7 +191,7 @@ def wischen():
 for f in ([daten,wetter,dienst,stapel,punkte] if KURZ else [schieben,groesse,aussehen,doppelt,stapel,raster,fremd,daten,wetter,dienst,punkte,wischen]):
     step(f); heim(); heim()
 shot('80_vor_zufall',.5)
-for n,seed in enumerate([41,42]):
+for n,seed in enumerate([43] if KURZ else [41,42]):
     monkey(n+1,seed,1500); key(3,3); dismiss(); pruef(lay('Zufall '+str(n+1)),'Zufall '+str(n+1)); shot('8'+str(n+1)+'_nach_zufall',1)
 sh('am force-stop '+P); key(3,6); dismiss(); shot('90_neustart',1); pruef(lay('Neustart'),'Neustart')
 end()
