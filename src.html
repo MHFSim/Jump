@@ -262,7 +262,7 @@ let lvSd=0;const rnd=(r,k)=>hash(r*131+k*7919+SEED+(MIX?mxSd:lvSd));
 // jede Runde und jeder Server bekommt eine eigene Strecke
 function lvSeed(){const s=playing&&!MIX?(round*7919+(Net.sd)*131)|0:0;if(s!==lvSd){lvSd=s;rowCache.clear();broken.clear();picked.clear();mobT.clear();cannonFire.clear()}}
 const store=BOT?{get:(k,d)=>d,set(){}}:{get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const LANG=BOT?BOT.lang:store.get('lang','en')==='de'?'de':'en',_t=(d,e)=>LANG==='de'?d:e;document.documentElement.lang=LANG;
+const LANG=BOT?BOT.lang:(/^#(de|en)$/.test(location.hash)?location.hash.slice(1):store.get('lang','en'))==='de'?'de':'en',_t=(d,e)=>LANG==='de'?d:e;document.documentElement.lang=LANG;if(!BOT)store.set('lang',LANG);
 if(LANG==='en'&&!BOT){const HT={}/*HTMLTEXTE*/,w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();){const t=n.data.trim();if(t&&HT[t]!==undefined&&!n.parentNode.closest('script,[data-l]'))n.data=n.data.replace(t,()=>HT[t])}for(const e of document.querySelectorAll('[placeholder],[aria-label]'))for(const a of['placeholder','aria-label']){const v=e.getAttribute(a);if(v&&HT[v])e.setAttribute(a,HT[v])}}
 let FG='#000',BG='#fff',night=0;
 

@@ -84,7 +84,7 @@ public class MainActivity extends Activity {
                 if (HOST.equals(r.getUrl().getHost()) && ("/index.html".equals(p) || "/".equals(p))) return answer(200, "OK", "text/html", page);
                 return answer(404, "Not Found", "text/plain", new byte[0]);     // nichts anderes laden
             }
-            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
             @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { recreate(); return true; }
         });
         root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
