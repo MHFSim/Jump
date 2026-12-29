@@ -36,11 +36,11 @@ try:
     A.e("setGame(1);$('#go').click()");bis('!waitGo&&now>roundStart+4',60);r=A.e("JSON.stringify({p:playing,n:others.size,m:[...others.values()].map(o=>o.name+' '+Math.round(o.rx/10)),e:''+(window.botErr||'')})");soll('Computergegner laufen',json.loads(r)['n']==3 and max(int(x.split()[-1]) for x in json.loads(r)['m'])>16,r);bild('3-renn')
     fps=A.e("window.fc=0;(function z(){fc++;requestAnimationFrame(z)})();0");time.sleep(5);log('Bilder je Sekunde (Simulation, ohne Grafikkarte):',(A.e('fc') or 0)/5)
     sh('adb shell input keyevent BACK');soll('Zurück-Taste öffnet Pause',bis("$('#pause').classList.contains('open')&&playing",12));bild('4-pause');A.e('leaveGame()')
-    # CHAOS PUR brutal: Bausteine, Mauer, Horde, Endgegner
+    # CHAOS PUR brutal: Bausteine, Mauer, Endgegner
     soll('Wucht-Modul läuft',bis("window.WUCHT&&WUCHT.ok&&WUCHT.gl&&WUCHT.phys",30),A.e("JSON.stringify([!!window.WUCHT,WUCHT.ok,WUCHT.gl,WUCHT.phys,WUCHT.fehler])"))
     A.e("setGame(2);setMode(71);botN=2;$('#go').click()");bis('!waitGo&&now>roundStart+1',60)
-    A.e("window.zu=setInterval(()=>{if(playing&&RUN&&(me.hoN||me.boIn||rChunk(Math.floor((me.x+60)/600)).wall.some(q=>!q.q&&q.x-me.x<110&&q.x>me.x)))act('punch')},180);me.x=me.safeX=560;me.spT=now+99;0");time.sleep(3);bild('8-mauer')
-    A.e("me.x=me.safeX=1190;me.y=rH(1190);0");time.sleep(3);bild('9-horde');A.e("me.x=me.safeX=RL.len-640;me.y=0;0");time.sleep(2);bild('10-boss');log('Wucht',A.e("JSON.stringify([WUCHT.zahl(),WUCHT.ms,!!WUCHT.direkt,boOn()&&boOn().hp])"))
+    A.e("window.zu=setInterval(()=>{if(playing&&RUN&&(me.boIn||rChunk(Math.floor((me.x+60)/600)).wall.some(q=>!q.q&&q.x-me.x<110&&q.x>me.x)))act('punch')},180);me.x=me.safeX=560;me.spT=now+99;0");time.sleep(3);bild('8-mauer')
+    A.e("me.x=me.safeX=RL.len-640;me.y=0;0");time.sleep(2);bild('10-boss');log('Wucht',A.e("JSON.stringify([WUCHT.zahl(),WUCHT.ms,!!WUCHT.direkt,boOn()&&boOn().hp])"))
     A.e("boSchlag(boOn(),99);0");time.sleep(.5);bild('11-zerfetzt');time.sleep(5);soll('nach dem Endgegner geht es weiter',A.e("me.sg>=1"),A.e("me.sg"));bild('12-huepf');A.e("clearInterval(zu);leaveGame()");time.sleep(1)
     # Gastgeber
     log('Adresse',A.e('LANB.ip()'));A.e("setGame(2);setMode(71);botF=false;$('#hostGo').click()");time.sleep(2);soll('Spiel geöffnet',A.e("Net.kind==='host'"),A.e("Net.ip+':'+Net.port+' '+$('#toast').textContent"));bild('5-einladen');A.e('invite(false)')

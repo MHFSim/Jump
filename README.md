@@ -1,6 +1,6 @@
 # Boinkies JUMP: Umbau „BRUTAL“ (Test, ab 18)
 
-CHAOS PUR mit Zerstörung, Horden und Endgegnern. Comic-Gewalt mit viel Blut, nicht für Kinder.
+CHAOS PUR mit Zerstörung und Endgegnern. Comic-Gewalt mit viel Blut, nicht für Kinder.
 
 ## [⬇ Test-App für Android herunterladen](https://github.com/MHFSim/Jump/raw/brutal/download/Boinkies-BRUTAL-Test.apk)
 
@@ -13,7 +13,7 @@ Ab Android 7. Die Test-App heißt „Boinkies BRUTAL“ und installiert sich neb
 - `download/`: die fertige App
 - `store/`: Bilder für den Play Store
 - `test/`: Prüfprogramme
-- `brutal.js`, `boss.js`: Zerstörung, Horden, Endgegner
+- `brutal.js`, `boss.js`: Zerstörung und Endgegner
 - `wucht/`: Physik und Effekte, gebündelt mit Vite (`npm ci && npx vite build`)
 
-Verwendet: Rapier, three.js, three.quarks, Yuka, ZzFX, FastNoiseLite. Lizenzen in `LIZENZEN.txt`.
+Verwendet: Rapier, three.js, three.quarks, ZzFX, FastNoiseLite. Lizenzen in `LIZENZEN.txt`.

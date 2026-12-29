@@ -488,8 +488,6 @@ Verbinde …¦¦Connecting …
 Die Erklärung kommt beim nächsten Start.¦¦The guide will show at the next start.
 ZERMALMT¦¦PULVERIZED
 wird vom Endgegner zermalmt¦¦gets pulverized by the boss
-ZERFLEISCHT¦¦TORN APART
-wird von der Horde zerfleischt¦¦gets torn apart by the horde
 ABRISS!¦¦DEMOLISHED!
 HAUS WEG!¦¦HOUSE GONE!
 KEINER DAHEIM!¦¦NOBODY HOME!
@@ -501,13 +499,6 @@ GEMETZEL!¦¦CARNAGE!
 APOKALYPSE!!!¦¦APOCALYPSE!!!
 BLUTRAUSCH!¦¦BLOODLUST!
  IST IM BLUTRAUSCH!¦¦ IS IN A BLOODLUST!
-FLATTER-HORDE!¦¦FLYING HORDE!
-HORDE!¦¦HORDE!
-Eine Flatter-Horde greift an!¦¦A flying horde attacks!
-Eine HORDE stürmt auf dich zu!¦¦A HORDE is charging at you!
-SCHLAG SIE WEG!¦¦PUNCH THEM AWAY!
-SCHLAGEN!¦¦PUNCH!
-ZERFLEISCHT!¦¦TORN APART!
 FLEISCHKLOPS¦¦MEATHEAD
 KNOCHENKÖNIG¦¦BONE KING
 SCHLINGMAUL¦¦GULPER

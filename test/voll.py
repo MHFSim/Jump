@@ -10,11 +10,11 @@ async def main():
             pg.on('pageerror',lambda e:er.__setitem__((e.stack or str(e))[:500],er.get((e.stack or str(e))[:500],0)+1))
             await pg.add_init_script("window.NOLAN=1;try{for(const g of [0,1,2])localStorage.setItem('hh'+g,1);localStorage.setItem('hbn',3);localStorage.setItem('lang','de')}catch(e){}")
             await pg.goto('http://127.0.0.1:8128/index.html');await pg.wait_for_timeout(3000);await pg.evaluate("setGame(2);setMode(71);$('#go').click();0")
-            await pg.evaluate("""()=>{window.LOGG=[];let ls=-1,ld=0,lb=0,wt=0;const g0=runDie,cs={};window.CS=cs;window.runDie=c=>{cs[c]=(cs[c]||0)+1;g0(c)};window.fr=[];let lt=performance.now();const o0=requestAnimationFrame;(function f(){const t=performance.now();fr.push(t-lt);if(fr.length>4000)fr.shift();lt=t;o0(f)})();
+            await pg.evaluate("""()=>{window.LOGG=[];const SK=.45;let ls=-1,ld=0,lb=0,wt=0;const g0=runDie,cs={};window.CS=cs;window.runDie=c=>{cs[c]=(cs[c]||0)+1;g0(c)};window.fr=[];let lt=performance.now();const o0=requestAnimationFrame;(function f(){const t=performance.now();fr.push(t-lt);if(fr.length>4000)fr.shift();lt=t;o0(f)})();
               setInterval(()=>{if(!playing||waitGo||now<roundStart||me.mxl)return;if(me.sg!==ls){ls=me.sg;LOGG.push([ls,Math.round(now-roundStart),me.deaths|0,WUCHT.zahl()])}
-                try{const bo=boLive();if(RUN&&me.boIn&&bo){const q=boP(bo),r=60+(q[3]-.6)*BC*400;if(q[5]!==2&&q[3]>.58&&q[3]<.94&&Math.abs(Math.abs(q[0]-me.x)-r)<70&&me.jumps===0)runJump();if(Math.abs(q[0]-me.x)<118&&Math.random()<.35)act('punch')}
-                  else if(RUN){botRun(me,.8);const c=rChunk(Math.floor((me.x+70)/600));if((me.hoN||WUCHT.horde.mobs.some(m=>Math.abs(m.x-me.x)<110)||c.wall.some(q=>!q.q&&q.x-me.x<110&&q.x>me.x))&&Math.random()<.4)act('punch')}
-                  else{botHop(me,.8);if(WUCHT.horde.mobs.some(m=>Math.hypot(m.x-me.x,m.y-me.y)<110)&&Math.random()<.4)act('punch')}if(me.item&&Math.random()<.01)act('item')}catch(e){window.te=e}},33)}""")
+                try{const bo=boLive();if(RUN&&me.boIn&&bo){const q=boP(bo),r=60+(q[3]-.6)*BC*300;if(q[5]!==2&&q[3]>.58&&q[3]<.94&&Math.abs(Math.abs(q[0]-me.x)-r)<70&&me.jumps===0)runJump();if(Math.abs(q[0]-me.x)<118&&Math.random()<.35)act('punch')}
+                  else if(RUN){botRun(me,SK);const c=rChunk(Math.floor((me.x+70)/600));if((c.wall.some(q=>!q.q&&q.x-me.x<110&&q.x>me.x))&&Math.random()<.4)act('punch')}
+                  else botHop(me,.8);if(me.item&&Math.random()<.01)act('item')}catch(e){window.te=e}},33)}""")
             t0=time.time()
             while time.time()-t0<SEC:
                 await pg.wait_for_timeout(10000);w=await pg.evaluate("[winInfo&&winInfo.name,te=window.te&&(''+te.stack).slice(0,300)]")

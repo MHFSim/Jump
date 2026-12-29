@@ -1,15 +1,14 @@
-// Wucht-Modul für Boinkies JUMP: Trümmer (Rapier), Blut/Feuer/Funken (three.quarks auf three), Horden (Yuka), Töne (ZzFX), Wackeln (FastNoiseLite)
+// Wucht-Modul für Boinkies JUMP: Trümmer (Rapier), Blut/Feuer/Funken (three.quarks auf three), Töne (ZzFX), Wackeln (FastNoiseLite)
 import { WebGLRenderer, Scene, OrthographicCamera, CanvasTexture, InstancedBufferGeometry, InstancedBufferAttribute, BufferAttribute, RawShaderMaterial, Mesh, MeshBasicMaterial, NormalBlending, AdditiveBlending, DynamicDrawUsage, Matrix4, Vector4, DoubleSide, NoColorSpace, LinearSRGBColorSpace } from 'three';
 import { BatchedRenderer, ParticleSystem, ConstantValue, IntervalValue, ConstantColor, ColorRange, ApplyForce, SizeOverLife, PiecewiseBezier, Bezier, PointEmitter, RenderMode, Vector3, Vector4 as V4, ColorOverLife, Gradient } from 'three.quarks';
 import RAPIER from '@dimforge/rapier2d-compat';
 import FastNoiseLite from 'fastnoise-lite';
 import { makeAtlas, makeDots, TILE } from './atlas.js';
-import * as Horde from './horde.js';
 import { ton, vorbereiten } from './ton.js';
 
 const MAX = 170, U = 1 / 40, R = Math.random, hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
 const nz = new FastNoiseLite(7); nz.SetFrequency(.9);
-const W = { ok: false, gl: false, phys: false, horde: Horde, ton, vorbereiten, TILE, view: { x: 0, y: 0, w: 400, h: 800 } };
+const W = { ok: false, gl: false, phys: false, ton, vorbereiten, TILE, view: { x: 0, y: 0, w: 400, h: 800 } };
 let ren, scene, cam, batch, geo, aPos, aTile, aCol, world, sys = {}, m4 = new Matrix4(), acc = 0; const bods = [], stat = new Map(), kin = new Map();
 
 function initGL() {
@@ -63,8 +62,8 @@ W.boden = (list) => { if (!W.phys) return; const da = new Set(); for (const [k, 
   for (const [k, c] of stat) if (!da.has(k)) { world.removeCollider(c, true); stat.delete(k); } };
 // bewegte Körper (Spieler, Boss) schieben die Trümmer
 W.schieber = (id, x, y, w, h) => { if (!W.phys) return; let q = kin.get(id); if (!q) { const b = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(x * U, y * U)); world.createCollider(RAPIER.ColliderDesc.cuboid(w / 2 * U, h / 2 * U).setCollisionGroups(0x00040002), b); q = { b }; kin.set(id, q); } q.t = 0; const p = q.b.translation(); if (Math.hypot(p.x - x * U, p.y - y * U) > 4) q.b.setTranslation({ x: x * U, y: y * U }, true); else q.b.setNextKinematicTranslation({ x: x * U, y: y * U }); };
-W.leeren = () => { while (bods.length) frei(bods.length - 1); for (const c of stat.values()) world.removeCollider(c, false); stat.clear(); for (const q of kin.values()) world.removeRigidBody(q.b); kin.clear(); Horde.leeren(); for (const k in sys) { sys[k].particleNum = 0; } if (W.direkt && ren) ren.clear(); };
-W.zahl = () => ({ truemmer: bods.length, teilchen: Object.values(sys).reduce((a, s) => a + s.particleNum, 0), horde: Horde.mobs.length, boden: stat.size, calls: ren ? ren.info.render.calls : 0 });
+W.leeren = () => { while (bods.length) frei(bods.length - 1); for (const c of stat.values()) world.removeCollider(c, false); stat.clear(); for (const q of kin.values()) world.removeRigidBody(q.b); kin.clear(); for (const k in sys) { sys[k].particleNum = 0; } if (W.direkt && ren) ren.clear(); };
+W.zahl = () => ({ truemmer: bods.length, teilchen: Object.values(sys).reduce((a, s) => a + s.particleNum, 0), boden: stat.size, calls: ren ? ren.info.render.calls : 0 });
 W.wackel = (t, k) => nz.GetNoise(t * 9, k * 37.7);
 W.schritt = (dt) => { if (W.phys) { acc = Math.min(acc + dt, .05); let st = false; while (acc >= 1 / 60) { world.step(); acc -= 1 / 60; st = true; } const v = W.view;
     for (let i = bods.length - 1; i >= 0; i--) { const q = bods[i], p = q.b.translation(); q.t += dt; if (q.t > q.life || p.y / U < v.y - 160 || p.x / U < v.x - 260 || p.x / U > v.x + v.w + 420) { frei(i); continue; }

@@ -19,10 +19,8 @@ async def main():
             await pg.evaluate("$('#go').click();0");await pg.wait_for_timeout(5600);await bild('start');print(await pg.evaluate(Z))
             # Mauer
             await pg.evaluate("window.zuW=()=>{for(let i=1;i<9;i++)for(const q of rChunk(i).wall)if(!q.q&&q.x>me.x+60)return q};{const q=zuW();window.wq=q&&[q.k,q.x|0];if(q){me.x=me.safeX=q.x-150;me.y=rH(me.x);me.spT=now+3}}0");await pg.wait_for_timeout(430);await bild('haus1');await pg.evaluate("act('punch');0");await pg.wait_for_timeout(260);await bild('haus2');print(await pg.evaluate('wq'),await pg.evaluate(Z))
-            # Horde
-            await pg.evaluate("me.x=me.safeX=1190;me.y=rH(1190);me.spT=now+1;0");await pg.wait_for_timeout(2100);await bild('horde1');print(await pg.evaluate(Z));await pg.wait_for_timeout(500);await pg.evaluate("me.cd.punch=0;act('punch');0");await pg.wait_for_timeout(200);await bild('horde2');print(await pg.evaluate(Z))
             # Endgegner
-            await pg.evaluate("me.rsT=0;WUCHT.horde.leeren();me.x=me.safeX=RL.len-640;me.y=0;me.spT=now+60;0");await pg.wait_for_timeout(1300);await bild('boss1');print(await pg.evaluate(Z))
+            await pg.evaluate("me.rsT=0;me.x=me.safeX=RL.len-640;me.y=0;me.spT=now+60;0");await pg.wait_for_timeout(1300);await bild('boss1');print(await pg.evaluate(Z))
             await pg.wait_for_timeout(1500);await bild('boss1b')
             await pg.evaluate("window.bi=setInterval(()=>{const b=boLive();if(!b||!me.boIn)return;const q=boP(b);if(Math.abs(q[0]-me.x)<125){me.cd.punch=0;act('punch')}},260);0");await pg.wait_for_timeout(1800);await bild('boss2');print(await pg.evaluate(Z))
             await pg.evaluate("boSchlag(boOn(),99);0");await pg.wait_for_timeout(330);await bild('boss3');await pg.wait_for_timeout(1000);await bild('boss4');print(await pg.evaluate(Z))
