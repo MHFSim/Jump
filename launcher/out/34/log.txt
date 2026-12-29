@@ -1,0 +1,581 @@
+install alt.apk Performing Streamed Install
+Success
+install alt.apk Performing Streamed Install
+Success
+01_willkommen pid 4769 app.klar.launcher/.Home t8}
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+  Texte ['Uhr und Datum', 'Suche', 'Settings', 'YouTube', 'Maps', 'Ordner Google', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera']
+--- fuellen
+01b_uhr_menue pid 4769 app.klar.launcher/.Home t8}
+02_widgets pid 4769 app.klar.launcher/.Home t8}
+  Texte ['Widgets', 'Widget-Seite hinzufügen', 'Schalter', 'Schalter', 'Musik', 'Musik', 'Akku', 'Akku', 'Countdown', 'Countdown', 'System', 'System', 'Aufgaben', 'Aufgaben', 'Notiz', 'Notiz', 'Kalender', 'Kalender']
+03_gefuellt pid 4769 app.klar.launcher/.Home t8}
+LAGE vorher u None Seiten 2
+    search S 0 x 0 y 2 5 x 1   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 3 1 x 1 com.android.settings/.Settings#0  
+    app S 0 x 1 y 3 1 x 1 com.google.android.youtube/.app.ho  
+    app S 0 x 2 y 3 1 x 1 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 4 1 x 1 Google  
+    w_tog S 1 x 0 y 0 5 x 1   
+    w_batt S 1 x 0 y 1 2 x 1   
+    w_sys S 1 x 2 y 1 3 x 1   
+    w_month S 1 x 0 y 2 5 x 3   
+    w_music S 1 x 0 y 5 5 x 1   
+    app S 0 x 0 y 0 1 x 1 com.google.android.calendar/com.an  
+    app S 0 x 1 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 1 1 x 1 com.google.android.deskclock/com.a  
+    w_batt S 0 x 1 y 1 2 x 1   
+    w_note S 0 x 3 y 0 2 x 2   
+install neu.apk Performing Streamed Install
+Success
+NICHT GEFUNDEN Nicht jetzt
+04_nach_update pid 6564 app.klar.launcher/.Home t111}
+LAGE nach Update u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 0 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 0 8 x 8   
+PRUEFUNG nach Update OK
+UMZUG OK 20 20
+--- schieben
+  Notiz [658, 170, 1037, 762] Calendar (128, 310)
+10_app_auf_widget pid 6564 app.klar.launcher/.Home t111}
+11_app_abgelegt pid 6564 app.klar.launcher/.Home t111}
+LAGE App auf Widget u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 12 8 x 8   
+PRUEFUNG App auf Widget OK
+  Akku [247, 482, 626, 762] Camera (333, 310)
+12_widget_auf_app pid 6564 app.klar.launcher/.Home t111}
+13_widget_abgelegt pid 6564 app.klar.launcher/.Home t111}
+LAGE Widget auf App u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 2 y 0 8 x 4   
+    w_note S 0 x 12 y 12 8 x 8   
+PRUEFUNG Widget auf App OK
+14_halbes_feld pid 6564 app.klar.launcher/.Home t111}
+LAGE halbes Feld u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 2 y 0 8 x 4   
+    w_note S 0 x 12 y 14 8 x 8   
+PRUEFUNG halbes Feld OK
+--- groesse
+20_groesse pid 6564 app.klar.launcher/.Home t111}
+  Texte ['Widget Akku', 'Calendar', 'Clock', 'Camera', 'Suchleiste', 'Settings', 'YouTube', 'Maps', 'Ordner Google', 'Widget Notiz', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera', 'Breite', 'Breite kleiner', '2', 'Breite größer', 'Höhe', 'Höhe kleiner', '2', 'Höhe größer', 'Fertig']
+21_knoepfe pid 6564 app.klar.launcher/.Home t111}
+  Notiz [453, 1263, 935, 2011]
+22_ecke_gezogen pid 6564 app.klar.launcher/.Home t111}
+  Notiz [453, 1263, 1037, 2011]
+23_seite_gezogen pid 6564 app.klar.launcher/.Home t111}
+24_fertig pid 6564 app.klar.launcher/.Home t111}
+LAGE Größe u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 2 y 0 8 x 4   
+    w_note S 0 x 12 y 14 8 x 10   
+PRUEFUNG Größe OK
+--- aussehen
+30_aussehen pid 6564 app.klar.launcher/.Home t111}
+  Texte ['Aussehen', 'Wie üblich', 'Mit Glas', 'Ohne Glas', 'Eckenradius', 'Wie üblich', 'Eckenradius', 'Abstand', '6', 'Abstand', 'Deckkraft', '100 %', 'Deckkraft', 'Zurücksetzen', 'Fertig']
+31_geaendert pid 6564 app.klar.launcher/.Home t111}
+32_aussehen_fertig pid 6564 app.klar.launcher/.Home t111}
+LAGE Aussehen u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 2 y 0 8 x 4   
+    w_note S 0 x 12 y 14 8 x 10  look 
+33_zurueckgesetzt pid 6564 app.klar.launcher/.Home t111}
+LAGE zurückgesetzt u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 2 y 0 8 x 4   
+    w_note S 0 x 12 y 14 8 x 10   
+--- doppelt
+40_dupliziert pid 6564 app.klar.launcher/.Home t111}
+LAGE Duplizieren u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 2 y 0 8 x 4   
+    w_note S 0 x 12 y 14 8 x 10   
+    w_batt S 0 x 8 y 4 8 x 4   
+PRUEFUNG Duplizieren OK
+--- stapel
+50_stapeln pid 6564 app.klar.launcher/.Home t111}
+51_stapel pid 6564 app.klar.launcher/.Home t111}
+LAGE Stapel u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 2 y 0 8 x 4   
+    stack S 0 x 12 y 14 8 x 10   Stapel ['w_note', 'w_todo']
+    w_batt S 0 x 8 y 4 8 x 4   
+PRUEFUNG Stapel OK
+  Stapel [658, 1263, 1037, 2011]
+52_gewischt pid 6564 app.klar.launcher/.Home t111}
+LAGE gewischt u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 2 y 0 8 x 4   
+    stack S 0 x 12 y 14 8 x 10   Stapel ['w_note', 'w_todo']
+    w_batt S 0 x 8 y 4 8 x 4   
+53_zurueck pid 6564 app.klar.launcher/.Home t111}
+54_auf_stapel pid 6564 app.klar.launcher/.Home t111}
+55_im_stapel pid 6564 app.klar.launcher/.Home t111}
+LAGE in Stapel gezogen u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 14 8 x 10   Stapel ['w_note', 'w_todo', 'w_batt']
+    w_batt S 0 x 8 y 4 8 x 4   
+PRUEFUNG in Stapel gezogen OK
+56_stapel_groesse pid 6564 app.klar.launcher/.Home t111}
+57_geloest pid 6564 app.klar.launcher/.Home t111}
+LAGE gelöst u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 12 8 x 12   Stapel ['w_note', 'w_todo']
+    w_batt S 0 x 8 y 4 8 x 4   
+    w_batt S 2 x 0 y 0 8 x 12   
+PRUEFUNG gelöst OK
+--- raster
+  Texte ['Zurück', 'Startbildschirm', 'Raster', 'Spalten', '5', 'Spalten', 'Zeilen', '6', 'Zeilen', 'Seitenrand', '10', 'Seitenrand', 'Widget-Raster', 'Ganze Felder', 'Halbe Felder', 'Viertel-Felder', 'Beschriftung', 'App-Namen anzeigen', 'App-Namen anzeigen']
+60_raster pid 6564 app.klar.launcher/.Settings t112}
+  Texte ['Zurück', 'Startbildschirm', 'Raster', 'Spalten', '5', 'Spalten', 'Zeilen', '6', 'Zeilen', 'Seitenrand', '10', 'Seitenrand', 'Widget-Raster', 'Ganze Felder', 'Halbe Felder', 'Viertel-Felder', 'Beschriftung', 'App-Namen anzeigen', 'App-Namen anzeigen']
+61_viertel pid 6564 app.klar.launcher/.Settings t112}
+NICHT GEFUNDEN Widget Notiz
+62_viertel_ziehen pid 6564 app.klar.launcher/.Home t111}
+LAGE Viertel u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 12 8 x 12   Stapel ['w_note', 'w_todo']
+    w_batt S 0 x 9 y 4 8 x 4   
+    w_batt S 2 x 0 y 0 8 x 12   
+PRUEFUNG Viertel OK
+--- fremd
+NICHT GEFUNDEN Widget Akku
+70_weitere pid 6564 app.klar.launcher/.Home t111}
+  Texte ['Widgets', 'Aufgaben', 'Aufgaben', 'Notiz', 'Notiz', 'Kalender', 'Kalender', 'Uhr und Datum', 'Uhr', 'Foto', 'Foto', 'Suche', 'Suchleiste', 'Weitere Widgets', 'Calendar']
+71_clock pid 6564 app.klar.launcher/.Home t111}
+  Texte ['Clock', 'Analog   3 × 2', 'Stopwatch   3 × 2', 'Digital   3 × 2', 'Stacked   3 × 2']
+72_gewaehlt pid 6564 com.android.settings/.AllowBindAppWidgetActivity t111}
+  Texte ['Create widget and allow access?', 'After you create the widget, the application can access everything displayed.&#10;&#10;Application: Klar Launcher&#10;Widget: Stopwatch&#10;', 'Always allow Klar Launcher to create widgets and access their data', 'Cancel', 'Create']
+73_fremd pid 6564 app.klar.launcher/.Home t111}
+LAGE fremdes Widget u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 12 8 x 12   Stapel ['w_note', 'w_todo']
+    w_batt S 2 x 0 y 0 8 x 12   
+    widget S 2 x 8 y 0 12 x 8 com.google.android.deskclock/com.a  
+PRUEFUNG fremdes Widget OK
+74_fremd_groesse pid 6564 app.klar.launcher/.Home t111}
+LAGE fremd Größe u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 12 8 x 12   Stapel ['w_note', 'w_todo']
+    w_batt S 2 x 0 y 9 8 x 12   
+    widget S 2 x 7 y 0 13 x 9 com.google.android.deskclock/com.a  
+PRUEFUNG fremd Größe OK
+--- daten
+install KlarKalender.apk Performing Streamed Install
+Success
+install KlarEinkauf.apk Performing Streamed Install
+Success
+  Dienst Result: null
+
+  Liste Result: null
+
+--- wetter
+NICHT GEFUNDEN Widgets
+NICHT GEFUNDEN Wetter
+100_wetter_leer pid 6564 app.klar.launcher/.Home t111}
+NICHT GEFUNDEN Widget Wetter
+  Wetter None
+--- dienst
+NICHT GEFUNDEN Widgets
+NICHT GEFUNDEN Dienstplan
+110_dienst pid 6564 app.klar.launcher/.Home t111}
+NICHT GEFUNDEN Widget Dienstplan
+NICHT GEFUNDEN Breite größer
+NICHT GEFUNDEN Breite größer
+NICHT GEFUNDEN Breite größer
+NICHT GEFUNDEN Breite größer
+NICHT GEFUNDEN Fertig
+111_dienst_breit pid 6564 app.klar.launcher/.Home t111}
+NICHT GEFUNDEN Widgets
+NICHT GEFUNDEN Einkauf
+112_einkauf pid 6564 app.klar.launcher/.Home t111}
+LAGE Dienst und Einkauf u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 12 8 x 12   Stapel ['w_note', 'w_todo']
+    w_batt S 2 x 0 y 9 8 x 12   
+    widget S 2 x 7 y 0 13 x 9 com.google.android.deskclock/com.a  
+PRUEFUNG Dienst und Einkauf OK
+NICHT GEFUNDEN Widget Einkauf
+--- punkte
+NICHT GEFUNDEN Benachrichtigungspunkte
+NICHT GEFUNDEN Benachrichtigungspunkte
+NICHT GEFUNDEN Benachrichtigungspunkte
+120_punkte_einstellung pid 6564 app.klar.launcher/.Settings t115}
+NICHT GEFUNDEN Apps hinzufügen
+NICHT GEFUNDEN Fertig
+121_punkte pid 6564 app.klar.launcher/.Home t111}
+  Meldungen 4     Live notification listeners (8):
+      ComponentInfo{android/com.android.server.am.AppFGSTracker$NotificationListener} (user -1): android.service.notification.NotificationListenerService$NotificationListenerWrapper@563eca SYSTEM
+      ComponentInfo{com.android.server.telecom.voip/com.android.server.telecom.voip.VoipCallMonitor} (user 0): android.service.notification.NotificationListenerService$NotificationListenerWrapper@616783b SYSTEM
+      ComponentInfo{com.android.systemui/com.android.systemui.statusbar.NotificationListener} (user -1): android.service.notification.INotificationListener$Stub$Proxy@a53afbc SYSTEM
+
+--- wischen
+130_appmenue pid 6564 app.klar.launcher/.Home t111}
+  Texte ['Calendar', 'Clock', 'Camera', 'Suchleiste', 'Settings', 'YouTube', 'Maps', 'Ordner Google', 'Widget-Stapel', 'Widget Notiz', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera', 'Bearbeiten', 'Ausblenden', 'App-Info', 'Mehrere auswählen', 'Entfernen']
+131_bearbeiten pid 6564 app.klar.launcher/.Home t111}
+  Texte ['Camera', 'Umbenennen', 'Kategorie', 'Foto', 'Icon aus Galerie', 'Wischen nach oben', 'Wischen nach unten', 'App sperren']
+132_wischen pid 6564 app.klar.launcher/.Home t111}
+  Texte ['Wischen nach unten', 'Camera', 'App öffnen', 'Aktion']
+133_aktionen pid 6564 app.klar.launcher/.Home t111}
+134_zeichen pid 6564 app.klar.launcher/.Home t111}
+135_gewischt pid 6564 app.klar.launcher/.Settings t117}
+  oben edActivity=ActivityRecord{3d314b1 u0 app.klar.launcher/.Settings t117}
+80_vor_zufall pid 6564 app.klar.launcher/.Home t111}
+ZUFALLSTEST 1 fertig
+NICHT GEFUNDEN Nicht jetzt
+LAGE Zufall 1 u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 12 8 x 12   Stapel ['w_note', 'w_todo']
+    w_batt S 2 x 0 y 9 8 x 12   
+    widget S 2 x 7 y 0 13 x 9 com.google.android.deskclock/com.a  
+PRUEFUNG Zufall 1 OK
+81_nach_zufall pid 6564 app.klar.launcher/.Home t111}
+ZUFALLSTEST 2 fertig
+NICHT GEFUNDEN Nicht jetzt
+LAGE Zufall 2 u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 12 8 x 12   Stapel ['w_note', 'w_todo']
+    w_batt S 2 x 0 y 9 8 x 12   
+    widget S 2 x 7 y 0 13 x 9 com.google.android.deskclock/com.a  
+PRUEFUNG Zufall 2 OK
+82_nach_zufall pid 6564 app.klar.launcher/.Home t111}
+NICHT GEFUNDEN Nicht jetzt
+90_neustart pid 11934 app.klar.launcher/.Home t127}
+LAGE Neustart u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 12 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 4 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    stack S 0 x 12 y 12 8 x 12   Stapel ['w_note', 'w_todo']
+    w_batt S 2 x 0 y 9 8 x 12   
+    widget S 2 x 7 y 0 13 x 9 com.google.android.deskclock/com.a  
+PRUEFUNG Neustart OK
