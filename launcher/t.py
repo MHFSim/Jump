@@ -82,6 +82,7 @@ for _ in range(6):
 sh('logcat -c'); key(3,8); shot('01_willkommen',0); tap('Los geht’s'); time.sleep(5); key(3,3); tap('Fertig'); dismiss(); texts()
 
 def fuellen():
+    hold(540,400); time.sleep(.6); shot('01b_uhr_menue',.3); tap('Entfernen',w=2)
     leer('Apps hinzufügen',2.5); tap('Calendar'); tap('Camera'); tap('Clock'); tap('Fertig',w=2.5)
     leer('Widgets',2.5); shot('02_widgets',.5); texts(); tap('Akku',w=2.5); heim()
     leer('Widgets',2.5); sw(540,1900,540,1100,400); tap('Notiz',w=2.5); heim(); shot('03_gefuellt',.5)
@@ -133,10 +134,13 @@ def raster():
     n=box('Widget Notiz') or box('Widget Akku')
     if n: m=mid(n); drag(m[0],m[1],m[0]+60,m[1]+55,'62_viertel_ziehen'); pruef(lay('Viertel'),'Viertel')
 def fremd():
-    leer('Widgets',2.5); sw(540,1900,540,700,400); sw(540,1900,540,700,400); shot('70_weitere',.5); texts(); tap('Clock',w=2.5); shot('71_clock',.5); texts(); tp(540,900,3); shot('72_gewaehlt',.5); texts()
+    # erst auf Seite 1 Platz schaffen: die doppelten Akku-Widgets entfernen
+    for k in range(2):
+        if box('Widget Akku'): menue('Widget Akku','Entfernen',w=1.5)
+    leer('Widgets',2.5); sw(540,1900,540,700,400); sw(540,1900,540,700,400); sw(540,1900,540,700,400); shot('70_weitere',.5); texts(); gtap('Clock'); shot('71_clock',.5); texts(); tp(540,900,3); shot('72_gewaehlt',.5); texts()
     for t in ['Create','Allow','Erstellen']:
         if tap(t,w=3): break
-    heim(); shot('73_fremd',.8); pruef(lay('fremdes Widget'),'fremdes Widget')
+    time.sleep(2); shot('73_fremd',.8); pruef(lay('fremdes Widget'),'fremdes Widget')
     menue('Widget','Größe ändern'); tap('Breite größer',w=.8); tap('Höhe größer',w=.8); shot('74_fremd_groesse',.6); tap('Fertig',w=1.5); pruef(lay('fremd Größe'),'fremd Größe')
 def gtap(name,w=2.5):
     """in einem Blatt nach unten suchen und antippen"""
@@ -152,7 +156,7 @@ def daten():
     for f,p,a in [('KlarKalender.apk','app.klar.kalender','.Main'),('KlarEinkauf.apk','app.klar.einkauf','.Main')]:
         install(f); sh(f'am start -n {p}/{a}'); time.sleep(5); sh('am force-stop '+p)
     d='{&quot;g&quot;:0,&quot;p&quot;:&quot;TTNNFFFF&quot;,&quot;a&quot;:20000,&quot;s&quot;:2,&quot;n&quot;:[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;],&quot;t&quot;:[420,1140,1140,420],&quot;x&quot;:{}}'
-    f='/data/data/app.klar.kalender/shared_prefs/app.xml'; open('p.sh','w').write(f"""if [ -f {f} ]; then sed -i 's#</map>#<string name="dienst">{d}</string></map>#' {f}; else echo '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map><string name="dienst">{d}</string></map>' > {f}; fi\n""")
+    f='/data/data/app.klar.kalender/shared_prefs/app.xml'; open('p.sh','w').write(f"""if [ -f {f} ]; then grep -v 'name="dienst"' {f} | sed 's#<map */>#<map></map>#; s#</map>#<string name="dienst">{d}</string></map>#' > /data/local/tmp/a.xml; cat /data/local/tmp/a.xml > {f}; else echo '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map><string name="dienst">{d}</string></map>' > {f}; fi\n""")
     li=json.dumps({'since':0,'pending':[],'uploads':[],'items':[{'k':'e:%d'%n,'n':x,'c':'ei','i':'','q':q,'p':'','o':True,'g':False,'b':0,'a':0,'w':w} for n,(x,q,w) in enumerate([('Milch','2 l',False),('Brot','',False),('Äpfel','1 kg',False),('Butter','',True),('Kaffee','',False),('Nudeln','2',False),('Tomaten','',False)])]})
     open('liste.json','w').write(li); sp.run(['adb','push','p.sh','/data/local/tmp/p.sh'],capture_output=True); sp.run(['adb','push','liste.json','/data/local/tmp/liste.json'],capture_output=True)
     sh('sh /data/local/tmp/p.sh; cp /data/local/tmp/liste.json /data/data/app.klar.einkauf/files/liste.json')
