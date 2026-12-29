@@ -161,7 +161,7 @@ def daten():
     f='/data/data/app.klar.kalender/shared_prefs/app.xml'; open('p.sh','w').write(f"""if [ -f {f} ]; then grep -v 'name="dienst"' {f} | sed 's#<map */>#<map></map>#; s#</map>#<string name="dienst">{d.replace('&',chr(92)+'&')}</string></map>#' > /data/local/tmp/a.xml; cat /data/local/tmp/a.xml > {f}; else echo '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map><string name="dienst">{d}</string></map>' > {f}; fi\n""")
     li=json.dumps({'since':0,'pending':[],'uploads':[],'items':[{'k':'e:%d'%n,'n':x,'c':'ei','i':'','q':q,'p':'','o':True,'g':False,'b':0,'a':0,'w':w} for n,(x,q,w) in enumerate([('Milch','2 l',False),('Brot','',False),('Äpfel','1 kg',False),('Butter','',True),('Kaffee','',False),('Nudeln','2',False),('Tomaten','',False)])]})
     open('liste.json','w').write(li); sp.run(['adb','push','p.sh','/data/local/tmp/p.sh'],capture_output=True); sp.run(['adb','push','liste.json','/data/local/tmp/liste.json'],capture_output=True)
-    sh('sh /data/local/tmp/p.sh; cp /data/local/tmp/liste.json /data/data/app.klar.einkauf/files/liste.json')
+    sh('am force-stop app.klar.kalender; am force-stop app.klar.einkauf; sleep 1; sh /data/local/tmp/p.sh; cp /data/local/tmp/liste.json /data/data/app.klar.einkauf/files/liste.json')
     for p in ['app.klar.kalender','app.klar.einkauf']: sh(f'chown -R $(stat -c %u:%g /data/data/{p}) /data/data/{p}/shared_prefs /data/data/{p}/files; restorecon -R /data/data/{p}')
     L('  XML',sh('grep -c name=.dienst. /data/data/app.klar.kalender/shared_prefs/app.xml'))
     L('  Dienst',sh('content call --uri content://app.klar.kalender.link --method dienst')[:160]); L('  Liste',sh('content call --uri content://app.klar.einkauf.link --method liste')[:160])
@@ -171,7 +171,7 @@ def wetter():
     tp(*mid(b),2); shot('101_ort',.5); text('Wien'); tap('Suchen',w=6); shot('102_treffer',.5); texts(); tap('Bundesland Wien, Österreich',w=7); shot('103_wetter',1); L('  prefs',sh(f'grep -c wx_ {D}/shared_prefs/*.xml'))
     b=box('Widget Wetter'); tp(*mid(b),2); shot('104_vorhersage',.5); texts(); tap('Fertig'); menue('Widget Wetter','Größe ändern'); tap('Höhe größer',w=.6); tap('Höhe größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Fertig',w=1.5); shot('105_wetter_gross',.8); pruef(lay('Wetter'),'Wetter')
 def dienst():
-    leer('Widgets',2.5); gtap('Dienstplan'); shot('110_dienst',1.5); menue('Widget Dienstplan','Größe ändern'); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Fertig',w=1.5); shot('111_dienst_breit',.8)
+    leer('Widgets',2.5); gtap('Dienstplan'); shot('110_dienst',4); menue('Widget Dienstplan','Größe ändern'); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Fertig',w=1.5); shot('111_dienst_breit',.8)
     key(3,1.5); leer('Widgets',2.5); gtap('Einkauf'); shot('112_einkauf',1.5); pruef(lay('Dienst und Einkauf'),'Dienst und Einkauf')
     b=box('Widget Einkauf')
     if b: tp(*mid(b),3); shot('113_einkauf_offen',.5); heim(); heim()
@@ -190,7 +190,7 @@ def wischen():
     if not b: return
     hold(*mid(b)); time.sleep(.6); shot('130_appmenue',.3); texts(); tap('Bearbeiten',w=2); shot('131_bearbeiten',.5); texts(); tap('Wischen nach unten',w=2); shot('132_wischen',.5); texts(); tap('Aktion',w=2); shot('133_aktionen',.5); tap('Einstellungen',w=2); heim(); heim(); shot('134_zeichen',.5)
     b=box('Camera') or box('Calendar'); m=mid(b); sw(m[0],m[1],m[0],m[1]+320,180,w=2.5); shot('135_gewischt',.5); L('  oben',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()[-70:]); heim(); heim()
-for f in ([daten,dienst,xml] if KURZ else [schieben,groesse,aussehen,doppelt,stapel,raster,fremd,daten,wetter,dienst,punkte,wischen]):
+for f in ([daten,dienst] if KURZ else [schieben,groesse,aussehen,doppelt,stapel,raster,fremd,daten,wetter,dienst,punkte,wischen]):
     step(f); heim(); heim()
 shot('80_vor_zufall',.5)
 for n,seed in enumerate([43] if KURZ else [41,42]):
