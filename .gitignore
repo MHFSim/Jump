@@ -1,0 +1,9 @@
+test/out/
+test/*.png
+test/*.log
+
+store/ic_*.png
+__pycache__/
+*.keystore
+*.jks
+raus/
