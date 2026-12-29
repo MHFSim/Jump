@@ -1,4 +1,4 @@
-package at.letsjump.game;
+package at.boinkies.game;
 import java.util.*; import java.util.concurrent.*;
 public class ClientSim { public static void main(String[] a) throws Exception {
   CountDownLatch done=new CountDownLatch(1); List<String> got=Collections.synchronizedList(new ArrayList<>());

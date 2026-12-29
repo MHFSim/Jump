@@ -1,4 +1,4 @@
-package at.letsjump.game;
+package at.boinkies.game;
 
 import android.app.Activity;
 import android.content.Context;
@@ -62,7 +62,7 @@ public class MainActivity extends Activity {
         }
         try { page = readAsset("index.html"); } catch (IOException e) { throw new IllegalStateException(e); }
         WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        if (wm != null) { multicast = wm.createMulticastLock("letsjump"); multicast.setReferenceCounted(false); }
+        if (wm != null) { multicast = wm.createMulticastLock("boinkies"); multicast.setReferenceCounted(false); }
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(24, 40, 66));

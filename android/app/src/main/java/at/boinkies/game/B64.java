@@ -1,4 +1,4 @@
-package at.letsjump.game;
+package at.boinkies.game;
 
 /** Kleines Base64 (java.util.Base64 gibt es erst ab Android 8). */
 final class B64 {

@@ -1,4 +1,4 @@
-package at.letsjump.game;
+package at.boinkies.game;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;

@@ -1,0 +1,12 @@
+import asyncio
+from playwright.async_api import async_playwright
+J="""()=>{const N=[['HOPLINGS','#ffd400','#38c6ee',[17,16,22,14]],['FLUMPIES','#ff8fc4','#7b4dff',[0,19,18,13]],['ZUPPIES','#b9ff5c','#ff7a3d',[20,9,17,23]],['BOINKIES','#7be9f7','#f0386b',[15,21,6,22]]];
+ document.body.innerHTML='';document.body.style.cssText='margin:0;background:#fff;overflow:visible;height:auto';const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;width:1200px;box-sizing:border-box';document.body.append(g);FG='#000';BG='#fff';
+ for(const[n,c,b,k]of N){const d=document.createElement('div');d.style.cssText='background:'+b+';border-radius:28px;height:400px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;font-family:ui-rounded,system-ui,sans-serif';
+  d.innerHTML='<div style="margin-top:26px;font-weight:900;font-size:92px;letter-spacing:-2px;line-height:1;color:'+c+';-webkit-text-stroke:15px #000;paint-order:stroke fill;filter:drop-shadow(0 8px 0 #000);transform:rotate(-3deg)">'+n+'</div><div style="margin-top:2px;font-weight:900;font-size:58px;letter-spacing:4px;line-height:1;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #000);transform:rotate(-3deg)">JUMP</div>';
+  const v=document.createElement('canvas');v.width=1160;v.height=420;v.style.cssText='position:absolute;left:0;bottom:0;width:100%;height:210px';const x=v.getContext('2d');x.scale(2,2);d.append(v);
+  k.forEach((s,i)=>{const X=80+i*140,y=[150,118,140,112][i];x.fillStyle='#000';rr(x,X-47,186,94,19,9);x.fill();x.fillStyle='#4fc46a';rr(x,X-44,183,88,15,7);x.fill();x.strokeStyle='#000';x.lineWidth=4;x.stroke();x.save();x.translate(X,y+18);x.scale(1.9,1.9);drawDude(x,{skin:s,col:(i*3+1)%12,ci:(i*3+1)%12,face:i%2?-1:1,sq:-.15,vx:0,vy:380,e:{},punchT:-9},.4+i,false);x.restore()});g.append(d)}}"""
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(args=['--no-sandbox']);pg=await b.new_page(viewport={'width':1200,'height':850});await pg.add_init_script('window.NOLAN=1');await pg.goto('file:///home/claude/letsjump/index.html');await pg.wait_for_timeout(500);await pg.evaluate("requestAnimationFrame=()=>0;0");await pg.evaluate(J);await pg.wait_for_timeout(200);await pg.screenshot(path='/home/claude/ausgabe/Namensideen.png');await b.close()
+asyncio.run(main())

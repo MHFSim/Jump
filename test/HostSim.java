@@ -1,4 +1,4 @@
-package at.letsjump.game;
+package at.boinkies.game;
 import java.nio.file.*; import java.util.*; import java.io.*;
 /** Prüfstand am PC: derselbe Server-Code wie am Handy. Eingabe/Ausgabe über stdin/stdout. */
 public class HostSim {

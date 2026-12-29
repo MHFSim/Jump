@@ -2,7 +2,7 @@ import asyncio,subprocess,json,sys,threading,queue,time
 from playwright.async_api import async_playwright
 class Host:
     def __init__(s):
-        s.p=subprocess.Popen(['java','-cp','test/out','at.letsjump.game.HostSim','index.html'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding='utf-8',bufsize=1);s.q=queue.Queue();threading.Thread(target=lambda:[s.q.put(x.rstrip('\n')) for x in s.p.stdout],daemon=True).start();s.port=int(s.q.get(timeout=5).split()[1])
+        s.p=subprocess.Popen(['java','-cp','test/out','at.boinkies.game.HostSim','index.html'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding='utf-8',bufsize=1);s.q=queue.Queue();threading.Thread(target=lambda:[s.q.put(x.rstrip('\n')) for x in s.p.stdout],daemon=True).start();s.port=int(s.q.get(timeout=5).split()[1])
     def w(s,x):
         try:s.p.stdin.write(x+'\n');s.p.stdin.flush()
         except Exception:pass

@@ -1,4 +1,4 @@
-package at.letsjump.game;
+package at.boinkies.game;
 
 import java.io.IOException;
 import java.net.DatagramPacket;
@@ -18,8 +18,8 @@ import java.util.List;
 final class LanFinder {
     interface Listener { void onFound(String ip, String info); }
     static final int UDP = 47790;
-    private static final byte[] ASK = "LETSJUMP?1".getBytes(StandardCharsets.US_ASCII);
-    private static final String ANS = "LETSJUMP!1";
+    private static final byte[] ASK = "BOINKIES?1".getBytes(StandardCharsets.US_ASCII);
+    private static final String ANS = "BOINKIES!1";
 
     private DatagramSocket answer, search;
 

@@ -9,7 +9,7 @@ const Bots={list:[],acc:0,
   add(){const used=new Set(this.list.map(b=>b.name)),free=BNAMES.filter(n=>!used.has(n)&&n!==me.name),sk=new Set([me.skin,...this.list.map(b=>b.skin)]);let skin;do skin=Math.random()*24|0;while(sk.has(skin));
     const b={id:rid('b'),name:pick(free),skin,col:Math.random()*12|0,api:null,s:clamp(LEVELS[botS]+(Math.random()-.5)*.16,.1,1)};
     const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.style.cssText='position:fixed;left:-2000px;top:0;width:390px;height:844px;border:0;visibility:hidden;pointer-events:none';
-    f.name='letsjumpbot';b.f=f;f.addEventListener('load',()=>{if(!this.list.includes(b))return;try{b.api=f.contentWindow.BOTAPI;b.api.start(mode,round,Net.sd,clkOff)}catch(e){this.kill(b)}});
+    f.name='boinkiesbot';b.f=f;f.addEventListener('load',()=>{if(!this.list.includes(b))return;try{b.api=f.contentWindow.BOTAPI;b.api.start(mode,round,Net.sd,clkOff)}catch(e){this.kill(b)}});
     window.botCfg=window.botCfg||{};window.botCfg[b.id]={id:b.id,name:b.name,skin:b.skin,col:b.col,s:b.s,lang:LANG,hub:(from,m)=>Net.hub(from,m),isBot:id=>this.is(id)};
     f.dataset.id=b.id;this.list.push(b);if(location.protocol==='file:')f.srcdoc=SRC0;else f.src=location.pathname+'?bot=1';document.body.appendChild(f)},
   kill(b){const i=this.list.indexOf(b);if(i<0)return;this.list.splice(i,1);b.f.remove();delete window.botCfg[b.id];if(Net.kind)Net.hub(b.id,{t:'bye',f:b.id})},

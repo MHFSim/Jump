@@ -1,4 +1,4 @@
-name: Lets JUMP bauen und testen
+name: Boinkies bauen und testen
 on:
   push: { branches: [lets-jump] }
 permissions: { contents: write }
@@ -24,7 +24,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           pip install websocket-client playwright && python -m playwright install chromium
-          mkdir -p test/out bilder && javac -d test/out android/app/src/main/java/at/letsjump/game/{WsConn,LanServer,LanClient,LanFinder,B64}.java test/HostSim.java
+          mkdir -p test/out bilder && javac -d test/out android/app/src/main/java/at/boinkies/game/{WsConn,LanServer,LanClient,LanFinder,B64}.java test/HostSim.java
       - name: Auf simuliertem Handy testen
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -43,5 +43,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           (cd bilder && zip -q ../test.zip *) || true; (cd raus && zip -q ../app.zip *) || true
-          gh release view lets-jump-bau >/dev/null 2>&1 || gh release create lets-jump-bau --prerelease --latest=false --target lets-jump --title "Lets JUMP – Baustelle" --notes "Zwischenstand, noch nicht zum Installieren"
+          gh release view lets-jump-bau >/dev/null 2>&1 || gh release create lets-jump-bau --prerelease --latest=false --target lets-jump --title "Boinkies – Baustelle" --notes "Zwischenstand, noch nicht zum Installieren"
           gh release upload lets-jump-bau app.zip test.zip --clobber

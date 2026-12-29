@@ -14,7 +14,7 @@ def bis(x,sek=25):
         time.sleep(.4)
     return 0
 def bild(n):subprocess.run(f'adb exec-out screencap -p > bilder/{n}.png',shell=True,timeout=60)
-P='at.letsjump.game'
+P='at.boinkies.game'
 sh('adb install -r android/app/build/outputs/apk/debug/app-debug.apk',240);sh('adb shell settings put secure immersive_mode_confirmations confirmed');sh('adb logcat -c');log(sh(f'adb shell am start -W -n {P}/.MainActivity'));time.sleep(1.2);bild('1-start');time.sleep(7)
 pid=sh(f'adb shell pidof {P}');sh(f'adb forward tcp:9333 localabstract:webview_devtools_remote_{pid}');sh('adb forward tcp:48800 tcp:47800')
 class Seite:
@@ -45,7 +45,7 @@ try:
         x=[g.evaluate("[...others.values()][0].rx|0"),A.e("me.x|0")];soll('Beide im selben Rennen',A.e("!waitGo")and g.evaluate("!waitGo")and abs(x[0]-x[1])<250,x);bild('6-gastgeber');g.screenshot(path='bilder/6-gast.png')
         g.evaluate("leaveGame()");time.sleep(1.5);soll('Gast weg',A.e("others.size")==0);A.e("Net.close();leaveGame()");soll('keine Fehler beim Gast',not ge,ge);b.close()
     # Mitspieler: der Rechner ist Gastgeber
-    h=subprocess.Popen(['java','-cp','test/out','at.letsjump.game.HostSim','index.html'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1);q=queue.Queue();threading.Thread(target=lambda:[q.put(l) for l in h.stdout],daemon=True).start();port=int(q.get(timeout=5).split()[1])
+    h=subprocess.Popen(['java','-cp','test/out','at.boinkies.game.HostSim','index.html'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1);q=queue.Queue();threading.Thread(target=lambda:[q.put(l) for l in h.stdout],daemon=True).start();port=int(q.get(timeout=5).split()[1])
     A.e(f"Net.join('10.0.2.2',{port});0");t0=time.time();n=0
     while time.time()-t0<9:
         while not q.empty():
