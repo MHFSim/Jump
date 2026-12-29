@@ -272,7 +272,7 @@ body.g2 #start{--ac:#d4001a}body.g5 #start{--ac:#8a2be2}
 <script>
 'use strict';
 // ───────────────────────── Grundwerte ─────────────────────────
-const VER=40, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
+const VER=41, SITE='https://mhfsim.github.io/Jump/', MAXP=10;
 const W=420, ROW=84, G=1700, JUMP=700, MAXV=330, SEED=7741;
 const $=s=>document.querySelector(s);
 const cv=$('#cv'), ctx=cv.getContext('2d');
@@ -1053,9 +1053,9 @@ const SPACE=[
  (c,t)=>{el(c,0,12,22,9);fsk(c);el(c,0,1,16,8);fsk(c);el(c,0,-9,10,7);fsk(c);c.beginPath();c.moveTo(-4,-15);c.quadraticCurveTo(0,-26,6,-19);c.stroke();ci(c,-5,0,3.5);fsk(c);ci(c,5,0,3.5);fsk(c);dot(c,-5,0,1.4);dot(c,5,0,1.4);c.beginPath();c.arc(0,8,5,.1*Math.PI,.9*Math.PI);c.stroke();
    for(let i=0;i<3;i++){const a=t*4+i*2.1,fx=Math.cos(a)*30,fy=-8+Math.sin(a*1.3)*16;dot(c,fx,fy,1.8);c.beginPath();c.moveTo(fx-4,fy-3);c.lineTo(fx,fy);c.lineTo(fx+4,fy-3);c.stroke()}
    c.beginPath();for(const x of[-14,0,14]){c.moveTo(x,-24);c.quadraticCurveTo(x+4,-29,x,-34);c.quadraticCurveTo(x-4,-39,x,-44)}c.globalAlpha*=.6;c.stroke();c.globalAlpha/=.6}, // Kackhaufen mit Fliegen
- (c,t)=>{c.rotate(-.5);ci(c,-9,16,9);fsk(c);ci(c,9,16,9);fsk(c);rr(c,-8,-26,16,42,8);fsk(c);c.beginPath();c.moveTo(-8,-16);c.quadraticCurveTo(0,-12,8,-16);c.moveTo(0,-26);c.lineTo(0,-22);c.stroke();c.beginPath();for(const x of[-13,-9,10,14]){c.moveTo(x,24);c.lineTo(x+(x<0?-2:2),29)}c.stroke();flame(c,-9,26,t);flame(c,9,26,t+1)}, // Pimmel-Rakete
- (c,t)=>{const b=Math.sin(t*5)*2;ci(c,-15,b,14);fsk(c);ci(c,15,-b,14);fsk(c);dot(c,-15,b+3,2.5);dot(c,15,-b+3,2.5);c.beginPath();c.moveTo(-28,-8+b);c.quadraticCurveTo(-32,-22,-22,-30);c.moveTo(28,-8-b);c.quadraticCurveTo(32,-22,22,-30);c.stroke()}, // Brüste
- (c,t)=>{c.beginPath();c.arc(-10,0,15,.35*Math.PI,1.75*Math.PI);c.stroke();c.beginPath();c.arc(10,0,15,1.25*Math.PI,.65*Math.PI);c.stroke();c.beginPath();c.moveTo(0,-11);c.lineTo(0,12);c.stroke();c.setLineDash([3,4]);for(let i=0;i<3;i++){const q=(t*.7+i/3)%1;c.globalAlpha*=1-q;ci(c,4+q*14,20+q*26,4+q*9);c.stroke();c.globalAlpha/=1-q}c.setLineDash([]);c.font='900 9px system-ui';c.fillStyle=FG;c.fillText('pfff',16,22)}, // Popo furzt
+ (c,t)=>{c.save();const q=1+Math.sin(t*5)*.06;c.scale(q,q);c.beginPath();c.moveTo(0,20);c.bezierCurveTo(-34,-4,-22,-28,0,-12);c.bezierCurveTo(22,-28,34,-4,0,20);c.closePath();fsk(c);dot(c,-7,-4,2);dot(c,7,-4,2);c.beginPath();c.arc(0,1,5,.1*Math.PI,.9*Math.PI);c.stroke();c.restore()}, // Herz
+ (c,t)=>{c.rotate(Math.sin(t*2)*.2);c.beginPath();for(let i=0;i<10;i++){const a=i*TAU/10-Math.PI/2,r=i%2?13:27;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();fsk(c);dot(c,-5,-3,1.8);dot(c,5,-3,1.8);c.beginPath();c.arc(0,2,4.5,.1*Math.PI,.9*Math.PI);c.stroke()}, // Stern
+ (c,t)=>{c.rotate(.35+Math.sin(t*1.6)*.15);c.beginPath();c.moveTo(0,-28);c.lineTo(19,-6);c.lineTo(0,20);c.lineTo(-19,-6);c.closePath();fsk(c);c.beginPath();c.moveTo(0,-28);c.lineTo(0,20);c.moveTo(-19,-6);c.lineTo(19,-6);c.moveTo(0,20);c.quadraticCurveTo(12,28,2,36);c.quadraticCurveTo(-8,42,4,50);c.stroke()}, // Drachen (Schnur)
  (c,t)=>{rr(c,-14,-30,28,18,3);fsk(c);rr(c,6,-24,5,4,1);c.stroke();c.beginPath();c.moveTo(-16,-10);c.lineTo(16,-10);c.quadraticCurveTo(15,12,0,13);c.quadraticCurveTo(-15,12,-16,-10);fsk(c);el(c,0,-10,18,4);fsk(c);rr(c,-7,13,14,7,2);fsk(c);flame(c,0,21,t,1.4);c.font='900 9px system-ui';c.fillStyle=FG;c.fillText('WC',-7,-17)}, // Raketen-Klo
  (c,t)=>{c.rotate(.4);rr(c,-9,-9,18,18,3);fsk(c);for(const d of[-1,1]){rr(c,d*12+(d<0?-24:0),-7,24,14,1);fsk(c);c.beginPath();for(let i=1;i<4;i++){c.moveTo(d*12+(d<0?-24:0)+i*6,-7);c.lineTo(d*12+(d<0?-24:0)+i*6,7)}c.stroke()}c.beginPath();c.moveTo(0,-9);c.lineTo(0,-17);c.stroke();c.beginPath();c.arc(0,-22,6,.1*Math.PI,.9*Math.PI);c.stroke();if(Math.floor(t*2)%2){c.font='900 8px system-ui';c.fillStyle=FG;c.fillText('piep',8,-24)}}, // Satellit
  (c,t,d)=>{c.scale(d,1);el(c,-2,6,18,12);fsk(c);c.beginPath();c.moveTo(-18,2);c.lineTo(-25,-6);c.lineTo(-12,-2);c.stroke();ci(c,11,-9,9);fsk(c);dot(c,13,-11,1.6);c.beginPath();c.moveTo(19,-9);c.lineTo(27,-7);c.lineTo(19,-4);c.closePath();fsk(c);c.globalAlpha*=.7;ci(c,12,-9,15);c.stroke();c.globalAlpha/=.7;c.font='900 9px system-ui';c.fillStyle=FG;c.fillText('quak',-16,-14)}, // Gummiente mit Helm
