@@ -1,0 +1,208 @@
+install neu.apk Performing Streamed Install
+Success
+01_willkommen pid 2243 
+NICHT GEFUNDEN Los geht’s
+NICHT GEFUNDEN Fertig
+NICHT GEFUNDEN Nicht jetzt
+  Texte ['Widget Uhr', 'Suchleiste', 'Settings', 'YouTube', 'Maps', 'Ordner Google', 'Phone', 'Messages', 'Chrome', 'Photos', 'Camera']
+--- fuellen
+01b_uhr_menue pid 2243 app.klar.launcher/.Home t7}
+02_widgets pid 2243 app.klar.launcher/.Home t7}
+  Texte ['Widgets', 'Widget-Seite hinzufügen', 'Wetter', 'Wetter', 'Einkauf', 'Einkauf', 'Dienstplan', 'Dienstplan', 'Schalter', 'Schalter', 'Musik', 'Musik', 'Akku', 'Akku', 'Countdown', 'Countdown', 'System', 'System']
+03_gefuellt pid 2243 app.klar.launcher/.Home t7}
+LAGE vorher u 4 Seiten 2
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 16 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 0 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 0 8 x 8   
+PRUEFUNG frisch OK
+--- daten
+install KlarKalender.apk Performing Streamed Install
+Success
+install KlarEinkauf.apk Performing Streamed Install
+Success
+  XML total 24
+drwxrwx--x 2 u0_a217 u0_a217 4096 2026-12-29 23:32 .
+drwx------ 6 u0_a217 u0_a217 4096 2026-12-29 23:32 ..
+-rw-rw---- 1 u0_a217 u0_a217 1173 2026-12-29 23:32 app.xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="gBlur" value="55" />
+    <boolean name="gEdge" value="true" />
+    <int name="dim" value="0" />
+    <int name="gTone" value="3" />
+    <int name="gLens" value="65" />
+    <int name="preset" value="0" />
+    <string name="lookSig">{&quot;gAlpha&quot;:34,&quot;gBlur&quot;:55,&quot;gRadius&quot;:28,&quot;gTone&quot;:3,&quot;gLens&quot;:65,&quot;accent&quot;:-13669377,&quot;dim&quot;:0,&quot;textMode&quot;:0,&quot;speed&quot;:100,&quot;gEdge&quot;:true,&quot;haptic&quot;:true,&quot;wall&quot;:0,&quot;preset&quot;:0}</string>
+    <int name="gRadius" value="28" />
+    <int name="accent" value="-13669377" />
+    <int name="speed" value="100" />
+    <boolean name="haptic" value="true" />
+    <int name="textMode" value="0" />
+    <long name="remAt" value="1798587152684" />
+    <int name="wall" value="0" />
+    <int name="gAlpha" value="34" />
+<string name="dienst">{&quot;g&quot;:0,&quot;p&quot;:&quot;TTNNFFFF&quot;,&quot;a&quot;:20000,&quot;s&quot;:2,&quot;n&quot;:[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;D&quot;],&quot;t&quot;:[420,1140,1140,420],&quot;x&quot;:{}}</string></map>
+
+  sh CompletedProcess(args=['adb', 'shell', 'sh -x /data/local/tmp/p.sh'], returncode=0, stdout='', stderr='+ \'[\' -f /data/data/app.klar.kalender/shared_prefs/app.xml \']\'\n+ grep -v \'name="dienst"\' /data/data/app.klar.kalender/shared_prefs/app.xml\n+ >/data/local/tmp/a.xml \n+ sed \'s#<map */>#<map></map>#; s#</map>#<string name="dienst">{\\&quot;g\\&quot;:0,\\&quot;p\\&quot;:\\&quot;TTNNFFFF\\&quot;,\\&quot;a\\&quot;:20000,\\&quot;s\\&quot;:2,\\&quot;n\\&quot;:[\\&quot;A\\&quot;,\\&quot;B\\&quot;,\\&quot;C\\&quot;,\\&quot;D\\&quot;],\\&quot;t\\&quot;:[420,1140,1140,420],\\&quot;x\\&quot;:{}}</string></map>#\'\n+ >/data/data/app.klar.kalender/shared_prefs/app.xml \n+ cat /data/local/tmp/a.xml\n')
+  XML2 total 24
+drwxrwx--x 2 u0_a217 u0_a217 4096 2026-12-29 23:32 .
+drwx------ 6 u0_a217 u0_a217 4096 2026-12-29 23:32 ..
+-rw-rw---- 1 u0_a217 u0_a217  924 2026-12-29 23:32 app.xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="gBlur" value="55" />
+    <boolean name="gEdge" value="true" />
+    <int name="dim" value="0" />
+    <int name="gTone" value="3" />
+    <int name="gLens" value="65" />
+    <int name="preset" value="0" />
+    <string name="lookSig">{&quot;gAlpha&quot;:34,&quot;gBlur&quot;:55,&quot;gRadius&quot;:28,&quot;gTone&quot;:3,&quot;gLens&quot;:65,&quot;accent&quot;:-13669377,&quot;dim&quot;:0,&quot;textMode&quot;:0,&quot;speed&quot;:100,&quot;gEdge&quot;:true,&quot;haptic&quot;:true,&quot;wall&quot;:0,&quot;preset&quot;:0}</string>
+    <int name="gRadius" value="28" />
+    <int name="accent" value="-13669377" />
+    <int name="speed" value="100" />
+    <boolean name="haptic" value="true" />
+    <int name="textMode" value="0" />
+    <long name="remAt" value="1798587152684" />
+    <int name="wall" value="0" />
+    <int name="gAlpha" value="34" />
+
+  Dienst Result: null
+
+  Liste Result: null
+
+--- dienst
+110_dienst pid 2243 app.klar.launcher/.Home t7}
+111_dienst_breit pid 2243 app.klar.launcher/.Home t7}
+112_einkauf pid 2243 app.klar.launcher/.Home t7}
+LAGE Dienst und Einkauf u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 20 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 0 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 0 8 x 8   
+    w_duty S 0 x 0 y 16 20 x 4   
+    w_shop S 2 x 0 y 0 8 x 8   
+PRUEFUNG Dienst und Einkauf OK
+113_einkauf_offen pid 2243 app.klar.einkauf/.Main t11}
+--- xml
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="gBlur" value="55" />
+    <boolean name="gEdge" value="true" />
+    <int name="dim" value="0" />
+    <int name="gTone" value="3" />
+    <int name="gLens" value="65" />
+    <int name="preset" value="0" />
+    <string name="lookSig">{&quot;gAlpha&quot;:34,&quot;gBlur&quot;:55,&quot;gRadius&quot;:28,&quot;gTone&quot;:3,&quot;gLens&quot;:65,&quot;accent&quot;:-13669377,&quot;dim&quot;:0,&quot;textMode&quot;:0,&quot;speed&quot;:100,&quot;gEdge&quot;:true,&quot;haptic&quot;:true,&quot;wall&quot;:0,&quot;preset&quot;:0}</string>
+    <int name="gRadius" value="28" />
+    <int name="accent" value="-13669377" />
+    <int name="speed" value="100" />
+    <boolean name="haptic" value="true" />
+    <int name="textMode" value="0" />
+    <long name="remAt" value="1798587152684" />
+    <int name="wall" value="0" />
+    <int name="gAlpha" value="34" />
+
+xDuty"><
+
+12-29 23:32:28.344   642   783 E InputDispatcher: channel '80f365f app.klar.kalender/app.klar.kalender.Join' ~ Channel is unrecoverably broken and will be disposed!
+12-29 23:32:28.344   642   783 I WindowManager: WINDOW DIED Window{80f365f u0 app.klar.kalender/app.klar.kalender.Join}
+12-29 23:32:28.346   642   672 I WindowManager: WIN DEATH: Window{80f365f u0 app.klar.kalender/app.klar.kalender.Join EXITING}
+12-29 23:32:28.348   642  1902 I ImeTracker: app.klar.kalender:8b353757: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+12-29 23:32:28.348   642  1902 I ImeTracker: app.klar.kalender:8b353757: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 23:32:28.379   642  1017 I AppsFilter: interaction: PackageSetting{ae09948 com.android.microdroid.empty_payload/10207} -> PackageSetting{851aac5 app.klar.kalender/10217} BLOCKED
+12-29 23:32:28.400   642   975 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10217 package app.klar.kalender isStopped true
+12-29 23:32:28.400  1203  1203 D CarrierSvcBindHelper: onHandleForceStop: [app.klar.kalender]
+12-29 23:32:28.401   642   975 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WDienst}}}
+12-29 23:32:28.404   642   975 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WMonat}}}
+12-29 23:32:28.405   642   975 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{user:0, app:10217, cmp:ComponentInfo{app.klar.kalender/app.klar.kalender.WTermine}}}
+12-29 23:32:28.407   642  1120 V ActivityManager: Got obituary of 5335:app.klar.kalender
+12-29 23:32:28.481   642   687 W ActivityTaskManager: Unable to send transaction to client proc app.klar.kalender: no app thread
+12-29 23:32:29.219   642   683 V WindowManager: Sent Transition (#19) createdAt=12-29 23:32:28.284 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10217 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=app.klar.kalender/.Main } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{app.klar.kalender/app.klar.kalender.Main} numActivities=0 lastActiveTime=202429 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{cdbc8ae Task{ca294b #9 type=standard A=10217:app.klar.kalender}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 19 }
+12-29 23:32:29.229   642   683 V WindowManager:         {WCT{RemoteToken{cdbc8ae Task{ca294b #9 type=standard A=10217:app.klar.kalender}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0xec91df3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-29 23:32:29.336   642  1397 W WindowManager: Exception thrown during dispatchAppVisibility Window{80f365f u0 app.klar.kalender/app.klar.kalender.Join EXITING}
+12-29 23:32:31.846   642   749 I AppsFilter: interaction: PackageSetting{e290789 com.android.microdroid.empty_payload/10207} -> PackageSetting{ab28210 app.klar.kalender/10217} BLOCKED
+12-29 23:32:31.868   642   975 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10217 package app.klar.kalender isStopped false
+12-29 23:32:31.891   642   694 I ActivityManager: Start proc 5481:app.klar.kalender/u0a217 for content provider {app.klar.kalender/app.klar.kalender.Zugang}
+12-29 23:32:31.907  5481  5481 I p.klar.kalender: Using CollectorTypeCMC GC.
+12-29 23:32:31.907  5481  5481 W p.klar.kalender: Unexpected CPU variant for x86: x86_64.
+12-29 23:32:31.907  5481  5481 W p.klar.kalender: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-29 23:32:31.909  5481  5481 E p.klar.kalender: Not starting debugger since process cannot load the jdwp agent.
+12-29 23:32:31.968  1299  1326 D AlphabeticIndexCompat: computeSectionName: cs: Klar Kalender sectionName: K
+12-29 23:32:32.219  5481  5481 D nativeloader: Configuring clns-9 for other apk /data/app/~~gbAE_yQ3dlUb6slgnUDl_w==/app.klar.kalender-9oSUfHWWSzIc_7ws0kxF9A==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~gbAE_yQ3dlUb6slgnUDl_w==/app.klar.kalender-9oSUfHWWSzIc_7ws0kxF9A==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.klar.kalender
+12-29 23:32:32.243  5481  5481 I p.klar.kalender: AssetManager2(0x7c0433412f98) locale list changing from [] to [en-US]
+12-29 23:32:32.372  5481  5481 V GraphicsEnvironment: app.klar.kalender is not listed in per-application setting
+12-29 23:32:32.372  5481  5481 V GraphicsEnvironment: app.klar.kalender is not listed in ANGLE allowlist or settings, returning default
+12-29 23:32:32.726  1299  1326 D LauncherAppsCallbackImpl: onPackageAdded triggered for packageName=app.klar.kalender, user=UserHandle{0}
+12-29 23:32:32.726  1299  1326 D PackageUpdatedTask: Package updated: mOp=ADD packages=[app.klar.kalender], user=UserHandle{0}
+12-29 23:32:33.337  1299  1326 D AlphabeticIndexCompat: computeSectionName: cs: Klar Kalender sectionName: K
+12-29 23:32:33.629  1299  1326 D AlphabeticIndexCompat: computeSectionName: cs: Klar Kalender sectionName: K
+12-29 23:32:35.335  1299  1326 D AlphabeticIndexCompat: computeSectionName: cs: Klar Kalender sectionName: K
+12-29 23:32:35.340  1299  1326 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[app.klar.kalender], user=UserHandle{0}
+12-29 23:32:35.411  1299  1326 D AlphabeticIndexCompat: computeSectionName: cs: Klar Kalender sectionName: K
+12-29 23:32:35.643  1299  1326 D AlphabeticIndexCompat: computeSectionName: cs: Klar Kalender sectionName: K
+12-29 23:32:40.360  1299  1326 D AlphabeticIndexCompat: computeSectionName: cs: Klar Kalender sectionName: K
+12-29 23:32:47.358   642   771 D ActivityManager: freezing 5481 app.klar.kalender
+12-29 23:32:53.704   642  1765 D ActivityManager: sync unfroze 5481 app.klar.kalender for 7
+12-29 23:33:17.605  1299  1326 D AlphabeticIndexCompat: computeSectionName: cs: Klar Kalender sectionName: K
+
+80_vor_zufall pid 2243 app.klar.launcher/.Home t7}
+ZUFALLSTEST 1 fertig
+NICHT GEFUNDEN Nicht jetzt
+LAGE Zufall 1 u 4 Seiten 3
+    search S 0 x 0 y 8 20 x 4   
+    app S -1 x 0 y 0 1 x 1 com.google.android.dialer/.extensi  
+    app S -1 x 1 y 0 1 x 1 com.google.android.apps.messaging/  
+    app S -1 x 2 y 0 1 x 1 com.android.chrome/com.google.andr  
+    app S -1 x 3 y 0 1 x 1 com.google.android.apps.photos/.ho  
+    app S -1 x 4 y 0 1 x 1 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 12 4 x 4 com.android.settings/.Settings#0  
+    app S 0 x 4 y 12 4 x 4 com.google.android.youtube/.app.ho  
+    app S 0 x 8 y 12 4 x 4 com.google.android.apps.maps/com.g  
+    folder S 0 x 0 y 20 4 x 4 Google  
+    w_tog S 1 x 0 y 0 20 x 4   
+    w_batt S 1 x 0 y 4 8 x 4   
+    w_sys S 1 x 8 y 4 12 x 4   
+    w_month S 1 x 0 y 8 20 x 12   
+    w_music S 1 x 0 y 20 20 x 4   
+    app S 0 x 0 y 0 4 x 4 com.google.android.calendar/com.an  
+    app S 0 x 4 y 0 4 x 4 com.android.camera2/com.android.ca  
+    app S 0 x 0 y 4 4 x 4 com.google.android.deskclock/com.a  
+    w_batt S 0 x 4 y 4 8 x 4   
+    w_note S 0 x 12 y 0 8 x 8   
+    w_duty S 0 x 0 y 16 20 x 4   
+    w_shop S 2 x 0 y 0 8 x 8   
+PRUEFUNG Zufall 1 OK
+81_nach_zufall pid 2243 app.klar.launcher/.Home t7}
