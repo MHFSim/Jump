@@ -1,0 +1,200 @@
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ContextImpl.setFilePermissionsFromMode(ContextImpl.java:3761)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.writeToFile(SharedPreferencesImpl.java:820)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.-$$Nest$mwriteToFile(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl$1.run(SharedPreferencesImpl.java:680)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.enqueueDiskWrite(SharedPreferencesImpl.java:699)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.-$$Nest$menqueueDiskWrite(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl$EditorImpl.commit(SharedPreferencesImpl.java:612)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.providers.contacts.ContactsUpgradeReceiver.onReceive(ContactsUpgradeReceiver.java:76)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:5029)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2577)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Looper.loop(Looper.java:338)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-29 20:00:42.422  2050  2050 D StrictMode: StrictMode policy violation; ~duration=4 ms: android.os.strictmode.DiskReadViolation
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1728)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at libcore.io.BlockGuardOs.stat(BlockGuardOs.java:419)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at libcore.io.ForwardingOs.stat(ForwardingOs.java:851)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread$AndroidOs.stat(ActivityThread.java:8967)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.system.Os.stat(Os.java:910)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.writeToFile(SharedPreferencesImpl.java:827)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.-$$Nest$mwriteToFile(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl$1.run(SharedPreferencesImpl.java:680)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.enqueueDiskWrite(SharedPreferencesImpl.java:699)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.-$$Nest$menqueueDiskWrite(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl$EditorImpl.commit(SharedPreferencesImpl.java:612)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.providers.contacts.ContactsUpgradeReceiver.onReceive(ContactsUpgradeReceiver.java:76)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:5029)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2577)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Looper.loop(Looper.java:338)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-29 20:00:42.422  2050  2050 D StrictMode: StrictMode policy violation; ~duration=4 ms: android.os.strictmode.DiskWriteViolation
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onWriteToDisk(StrictMode.java:1684)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at libcore.io.BlockGuardOs.remove(BlockGuardOs.java:365)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at libcore.io.ForwardingOs.remove(ForwardingOs.java:678)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread$AndroidOs.remove(ActivityThread.java:8985)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at java.io.UnixFileSystem.delete(UnixFileSystem.java:382)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at java.io.File.delete(File.java:1051)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.writeToFile(SharedPreferencesImpl.java:841)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.-$$Nest$mwriteToFile(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl$1.run(SharedPreferencesImpl.java:680)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.enqueueDiskWrite(SharedPreferencesImpl.java:699)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl.-$$Nest$menqueueDiskWrite(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.SharedPreferencesImpl$EditorImpl.commit(SharedPreferencesImpl.java:612)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.providers.contacts.ContactsUpgradeReceiver.onReceive(ContactsUpgradeReceiver.java:76)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:5029)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2577)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.os.Looper.loop(Looper.java:338)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-29 20:00:42.422  2050  2050 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-29 20:00:43.760  1322  1588 W .gms.persistent: Verification of void m1.mv.<init>(java.lang.String, java.util.Collection, org.chromium.net.RequestFinishedInfo$Metrics, int, org.chromium.net.UrlResponseInfo, org.chromium.net.CronetException) took 223.495ms (71.59 bytecodes/s) (0B arena alloc)
+12-29 20:00:44.325   598  1102 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{870994a com.google.android.documentsui/10104} BLOCKED
+12-29 20:00:44.486   598  1954 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{f6eff02 com.google.android.dialer/10135} BLOCKED
+12-29 20:00:44.822   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{1c0e07d com.google.android.googlequicksearchbox/10147} BLOCKED
+12-29 20:00:44.827   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{133db72 com.google.android.as/10144} BLOCKED
+12-29 20:00:44.838   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{5603cbe com.google.android.cellbroadcastreceiver/10203} BLOCKED
+12-29 20:00:44.850   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{56ff11f com.google.android.photopicker/10205} BLOCKED
+12-29 20:00:46.452  1780  3011 W chromium: [1229/200046.397456:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-29 20:00:46.452  1780  3011 W chromium: 
+12-29 20:00:46.970   598   687 I ActivityManager: Start proc 3045:com.google.android.webview:webview_apk/u0a167 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-29 20:00:47.491   598   746 W JobServiceContext: Sending onNetworkChanged for a job that isn't started. JobStatus{3484499 #u0a167/110 com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService u=0 s=10167 NET READY}
+12-29 20:00:48.463  3045  3093 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:58)
+12-29 20:00:48.906  3045  3045 E chromium: [1229/200048.906280:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+12-29 20:00:55.135   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{f33ad67 com.google.android.googlequicksearchbox/10147} BLOCKED
+12-29 20:00:55.135   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{c806714 com.android.camera2/10154} BLOCKED
+12-29 20:00:55.136   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{f8c2bbd com.google.android.dialer/10135} BLOCKED
+12-29 20:00:55.136   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{53065b2 com.google.android.rkpdapp/10193} BLOCKED
+12-29 20:01:01.138   598  1966 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{415dbbb com.google.android.healthconnect.controller/10190} BLOCKED
+12-29 20:01:01.142  2101  2101 I chromium: [INFO:CONSOLE(5581)] "%c Particle system powered by three.quarks. https://quarks.art/ font-size: 14px; font-weight: bold;", source:  (5581)
+12-29 20:01:01.360  2287  2343 I chromium: [INFO:audio_latency.cc(180)] audioHardwareBufferSize = 4360
+12-29 20:01:04.471   598  1102 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{e4ef68a com.google.android.settings.intelligence/10136} BLOCKED
+12-29 20:01:04.479   598  1971 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{f7934fb com.google.android.settings.intelligence/10136} BLOCKED
+12-29 20:01:05.122   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{ad46c31 com.google.android.rkpdapp/10193} BLOCKED
+12-29 20:01:07.493  2101  2101 I chromium: [INFO:CONSOLE(5581)] "%c Particle system powered by three.quarks. https://quarks.art/ font-size: 14px; font-weight: bold;", source:  (5581)
+12-29 20:01:07.525  2287  2343 I chromium: [INFO:audio_latency.cc(180)] audioHardwareBufferSize = 4360
+12-29 20:01:09.952   598  1863 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{4246b6b com.google.android.apps.messaging/10145} BLOCKED
+12-29 20:01:09.978   598   638 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{6ad3f0d com.google.android.apps.safetyhub/10138} BLOCKED
+12-29 20:01:12.792  2287  2343 I chromium: [INFO:audio_latency.cc(180)] audioHardwareBufferSize = 4360
+12-29 20:01:13.269   598  1951 E AppOps  : attributionTag  not declared in manifest of at.boinkies.game.brutal
+12-29 20:01:13.269   598  1951 E AppOps  : attributionTag  not declared in manifest of at.boinkies.game.brutal
+12-29 20:01:15.994   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{d70464e com.google.android.apps.messaging/10145} BLOCKED
+12-29 20:01:15.994   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{c8de36f com.google.android.apps.safetyhub/10138} BLOCKED
+12-29 20:01:15.994   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{a8fd87c com.google.android.settings.intelligence/10136} BLOCKED
+12-29 20:01:22.524   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{af195ba com.google.android.apps.messaging/10145} BLOCKED
+12-29 20:01:29.245   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{13666b7 com.google.android.apps.messaging/10145} BLOCKED
+12-29 20:01:29.711  3679  4137 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@a00d66b
+12-29 20:01:31.060  3679  4137 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@2577b83
+12-29 20:01:32.283  1780  4172 W chromium: [1229/200132.283302:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-29 20:01:32.283  1780  4172 W chromium: 
+12-29 20:01:37.016   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:37.024   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:37.024   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:37.024   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:37.025   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.391   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.392   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.392   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.393   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.393   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.393   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.393   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.393   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.394   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.394   598   679 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 20:01:39.839  4219  4285 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-12 (caller=/data/app/~~wGbmnuKDnQ5b4CEv8nb8Sw==/com.google.android.webview-fbOdVxeqjc3TCb21QC5g_A==/WebViewGoogle.apk): ok
+12-29 20:01:39.966  4219  4294 I chromium: [1229/200139.927715:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-29 20:01:39.992  4219  4294 I chromium: [1229/200139.992584:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-29 20:01:40.476   598   687 I ActivityManager: Start proc 4301:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 20:01:40.698  4301  4301 I cr_WebViewApkApp: version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 20:01:41.642  4219  4339 W chromium: [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-29 20:01:41.752  4301  4330 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-29 20:01:41.752  4301  4330 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-29 20:01:41.752  4301  4330 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-29 20:01:43.796  4219  4269 W chbox:googleapp: Verification of void org.chromium.net.impl.CronetUrlRequest.c() took 127.474ms (3537.96 bytecodes/s) (0B arena alloc)
+12-29 20:01:43.801   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{5a6449d com.google.android.youtube/10153} BLOCKED
+12-29 20:01:43.801   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{3a5d63 com.google.android.apps.maps/10163} BLOCKED
+12-29 20:01:43.832  4219  4369 W chromium: [1229/200143.832043:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-29 20:01:43.832  4219  4369 W chromium: 
+12-29 20:01:44.412  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:01:47.434  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:01:49.890   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{98c2392 com.google.android.apps.messaging/10145} BLOCKED
+12-29 20:01:51.163  1732  2187 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1728)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at android.app.SharedPreferencesImpl.awaitLoadedLocked(SharedPreferencesImpl.java:283)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at android.app.SharedPreferencesImpl.getBoolean(SharedPreferencesImpl.java:352)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at agme.j(PG:7)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at agme.i(PG:19)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at wvg.a(PG:11)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at aags.b(PG:7)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at xii.apply(PG:9)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at br$$ExternalSyntheticApiModelOutline1.m(D8$$SyntheticClass:36)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zdo.b(PG:15)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zcw.c(PG:1)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zdt.b(PG:45)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zcw.c(PG:1)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zdo.b(PG:7)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zcw.d(PG:17)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zcw.d(PG:44)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zdz.d(PG:8)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at zdf.c(PG:4)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at wxi.run(PG:142)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at dnqr.run(PG:9)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at agie.b(PG:3)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at agih.run(PG:1)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at fmrq.run(PG:68)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at djui.run(PG:5)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at fler.run(PG:44)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at djtz.run(PG:42)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at java.lang.Thread.run(Thread.java:1119)
+12-29 20:01:51.163  1732  2187 D StrictMode: 	at djvl.run(PG:62)
+12-29 20:01:51.395   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{67f7fd7 com.google.android.as/10144} BLOCKED
+12-29 20:01:52.135  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:02:03.693   598  4529 E SettingsToPropertiesMapper: invalid flag name: MinInstallableTargetSdkStrictMode__install_block_strict_mode_enabled
+12-29 20:02:03.693   598  4529 E SettingsToPropertiesMapper: invalid flag name: MinInstallableTargetSdkStrictMode__strict_mode_target_sdk
+12-29 20:02:03.956   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{55c98e com.google.android.as/10144} BLOCKED
+12-29 20:02:03.956   598   711 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{9c445af com.google.android.photopicker/10205} BLOCKED
+12-29 20:02:12.843  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:02:12.950  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:02:17.069  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:02:19.787  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:02:19.874  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:02:25.285  2101  2101 I chromium: [INFO:CONSOLE(5916)] "Blocked call to navigator.vibrate because user hasn't tapped on the frame or any embedded frame yet: https://www.chromestatus.com/feature/5644273861001216.", source: https://appassets.androidplatform.net/index.html (5916)
+12-29 20:02:49.501   598  1476 W ActivityManager: Exception when unbinding service com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0
+12-29 20:02:49.506   598  1476 I ActivityManager: Killing 4301:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a147i1 (adj 905): isolated not needed
+12-29 20:02:54.147   598   911 I AppsFilter: interaction: PackageSetting{68627c2 at.boinkies.game.brutal/10216} -> PackageSetting{1e8ca99 com.google.android.settings.intelligence/10136} BLOCKED
+12-29 20:03:28.117  4826  5163 W chromium: [1229/200328.111443:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+12-29 20:03:28.117  4826  5163 W chromium: 
+12-29 20:03:35.937   598   677 V WindowManager:         {WCT{RemoteToken{3ae0600 Task{3e20279 #7 type=standard A=10216:at.boinkies.game.brutal}}} m=TO_BACK f=NONE leash=Surface(name=Task=7)/@0x5dc40e7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-29 20:03:37.209  1011  1076 V WindowManagerShell: Transition requested (#12): android.os.BinderProxy@9cd6b20 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=at.boinkies.game.brutal/at.boinkies.game.MainActivity } baseActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity} topActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity} origActivity=null realActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity} numActivities=1 lastActiveTime=230720 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@dda8cd9} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{5ce469e at.boinkies.game.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-528 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 12 }
+12-29 20:03:37.210   598  1951 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=at.boinkies.game.brutal/at.boinkies.game.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+12-29 20:03:37.245  1011  1076 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity}, wasVisible=false
+12-29 20:03:37.262   598   677 V WindowManager: Sent Transition (#12) createdAt=12-29 20:03:37.205 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=at.boinkies.game.brutal/at.boinkies.game.MainActivity } baseActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity} topActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity} origActivity=null realActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity} numActivities=1 lastActiveTime=230720 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3ae0600 Task{3e20279 #7 type=standard A=10216:at.boinkies.game.brutal}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{d575abf at.boinkies.game.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-528 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 12 }
+12-29 20:03:37.264   598   677 V WindowManager:         {WCT{RemoteToken{3ae0600 Task{3e20279 #7 type=standard A=10216:at.boinkies.game.brutal}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=7)/@0x5dc40e7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-29 20:03:37.510   598   772 I ImeTracker: at.boinkies.game.brutal:7e79e5a1: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-29 20:03:37.512  2101  2101 I ImeTracker: at.boinkies.game.brutal:7e79e5a1: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-29 20:03:37.529  1587  1587 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=at.boinkies.game.brutal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-29 20:03:37.546   598  1069 W PackageConfigPersister: App-specific configuration not found for packageName: at.boinkies.game.brutal and userId: 0
+12-29 20:03:50.370  1011  1076 V WindowManagerShell: Transition requested (#13): android.os.BinderProxy@ead965a TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=7 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=at.boinkies.game.brutal/at.boinkies.game.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity} numActivities=0 lastActiveTime=233712 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@754a08b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 13 }
+12-29 20:03:50.674   598   677 V WindowManager: Sent Transition (#13) createdAt=12-29 20:03:50.368 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=7 effectiveUid=10216 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=at.boinkies.game.brutal/at.boinkies.game.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{at.boinkies.game.brutal/at.boinkies.game.MainActivity} numActivities=0 lastActiveTime=233712 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3ae0600 Task{3e20279 #7 type=standard A=10216:at.boinkies.game.brutal}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=undefined}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 13 }
+12-29 20:03:50.674   598   677 V WindowManager:         {WCT{RemoteToken{3ae0600 Task{3e20279 #7 type=standard A=10216:at.boinkies.game.brutal}}} m=CLOSE f=NONE leash=Surface(name=Task=7)/@0x5dc40e7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-29 20:03:51.287   598  1863 D CoreBackPreview: Window{b44883c u0 at.boinkies.game.brutal/at.boinkies.game.MainActivity}: Setting back callback null
+12-29 20:03:51.369   598  1863 E AppOps  : attributionTag  not declared in manifest of at.boinkies.game.brutal
+12-29 20:03:51.370   598  1954 E AppOps  : attributionTag  not declared in manifest of at.boinkies.game.brutal
+12-29 20:03:51.396  2101  2101 E chromium: [ERROR:aw_browser_terminator.cc(165)] Renderer process (2287) crash detected (code -1).
+12-29 20:03:51.397   598  1954 I ActivityManager: Killing 2287:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a216i0 (adj 0): isolated not needed

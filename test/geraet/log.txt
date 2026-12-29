@@ -1,0 +1,33 @@
+Starting: Intent { cmp=at.boinkies.game.brutal/at.boinkies.game.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: at.boinkies.game.brutal/at.boinkies.game.MainActivity
+TotalTime: 3908
+WaitTime: 3913
+Complete
+https://appassets.androidplatform.net/index.html
+WebView Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE2A.250530.026.F3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.137 Mobile Safari/537.36
+OK   Brücke zur App 
+OK   Start auf Englisch 
+OK   Wechsel auf Deutsch de https://appassets.androidplatform.net/index.html#de de
+OK   zurück auf Englisch 
+OK   Computergegner laufen {"p":true,"n":3,"m":["Radish 24","Pickle 26","Bouncy 25"],"e":""}
+Bilder je Sekunde (Simulation, ohne Grafikkarte): 10.2
+OK   Zurück-Taste öffnet Pause 
+OK   Wucht-Modul läuft [true,true,true,true,null]
+Wucht [{"truemmer":0,"teilchen":5,"boden":5,"calls":1},17.55312076157174,false,8]
+OK   nach dem Endgegner geht es weiter 1
+Adresse 10.0.2.15
+OK   Spiel geöffnet 10.0.2.15:47800 
+OK   Suche im WLAN findet das Spiel 12
+OK   Browser-Gast ist im Spiel 
+OK   App sieht den Gast 
+OK   Beide im selben Rennen [155, 154]
+OK   Gast weg 
+OK   keine Fehler beim Gast []
+OK   App tritt einem Spiel bei 90 Nachrichten
+OK   Gastgeber weg: zurück im Menü Connection to the host lost.
+OK   nach Pause im Hintergrund noch da 
+OK   keine Skriptfehler []
+lanBack im Menü: False
+OK   Zurück im Menü schließt die App topResumedActivity=ActivityRecord{24427454 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
