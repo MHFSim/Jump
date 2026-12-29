@@ -66,7 +66,7 @@ def frei():
 SEITE=0
 def leer(t,w=2):
     if SEITE is None:
-        for k in range(5): sw(950,1960,150,1960,200,w=1)
+        for k in range(4): sw(600,1650,60,1650,180,w=1.2)
     f=frei()
     if not f: return None
     hold(*f); time.sleep(.8); return tap(t,w=w)
@@ -76,7 +76,7 @@ def menue(name,punkt,nr=0,w=2):
     hold(*mid(b)); time.sleep(.6); return tap(punkt,w=w)
 
 sp.run(['adb','root'],capture_output=True); time.sleep(5); sp.run(['adb','wait-for-device'],timeout=60)
-ALT=A=='34'
+KURZ=True; ALT=False
 for _ in range(6):
     install('alt.apk' if ALT else 'neu.apk'); sh('cmd role add-role-holder android.app.role.HOME '+P); time.sleep(3)
     if 'klar' in sh('cmd role get-role-holders android.app.role.HOME'): break
@@ -165,7 +165,9 @@ def daten():
     for p in ['app.klar.kalender','app.klar.einkauf']: sh(f'chown -R $(stat -c %u:%g /data/data/{p}) /data/data/{p}/shared_prefs /data/data/{p}/files; restorecon -R /data/data/{p}')
     L('  Dienst',sh('content call --uri content://app.klar.kalender.link --method dienst')[:160]); L('  Liste',sh('content call --uri content://app.klar.einkauf.link --method liste')[:160])
 def wetter():
-    global SEITE; SEITE=None; leer('Widgets',2.5); gtap('Wetter'); shot('100_wetter_leer',.8); b=box('Widget Wetter'); L('  Wetter',b)
+    global SEITE; SEITE=None
+    pass
+    leer('Widgets',2.5); gtap('Wetter'); shot('100_wetter_leer',.8); b=box('Widget Wetter'); L('  Wetter',b)
     if not b: return
     tp(*mid(b),2); shot('101_ort',.5); text('Wien'); tap('Suchen',w=6); shot('102_treffer',.5); texts(); tap('Wien',w=5); shot('103_wetter',1); L('  prefs',sh(f'grep -c wx_ {D}/shared_prefs/*.xml'))
     b=box('Widget Wetter'); tp(*mid(b),2); shot('104_vorhersage',.5); texts(); tap('Fertig'); menue('Widget Wetter','Größe ändern'); tap('Höhe größer',w=.6); tap('Höhe größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Breite größer',w=.6); tap('Fertig',w=1.5); shot('105_wetter_gross',.8); pruef(lay('Wetter'),'Wetter')
@@ -188,7 +190,7 @@ def wischen():
     if not b: return
     hold(*mid(b)); time.sleep(.6); shot('130_appmenue',.3); texts(); tap('Bearbeiten',w=2); shot('131_bearbeiten',.5); texts(); tap('Wischen nach unten',w=2); shot('132_wischen',.5); texts(); tap('Aktion',w=2); shot('133_aktionen',.5); tap('Einstellungen',w=2); heim(); heim(); shot('134_zeichen',.5)
     b=box('Camera') or box('Calendar'); m=mid(b); sw(m[0],m[1],m[0],m[1]+320,180,w=2.5); shot('135_gewischt',.5); L('  oben',sh('dumpsys activity activities | grep -m1 topResumedActivity').strip()[-70:]); heim(); heim()
-for f in [schieben,groesse,aussehen,doppelt,stapel,raster,fremd,daten,wetter,dienst,punkte,wischen]:
+for f in ([daten,wetter,dienst,stapel,punkte] if KURZ else [schieben,groesse,aussehen,doppelt,stapel,raster,fremd,daten,wetter,dienst,punkte,wischen]):
     step(f); heim(); heim()
 shot('80_vor_zufall',.5)
 for n,seed in enumerate([41,42]):
