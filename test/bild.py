@@ -1,6 +1,8 @@
 import asyncio,subprocess
 from playwright.async_api import async_playwright
 from PIL import Image
+import sys
+LG=sys.argv[1] if len(sys.argv)>1 else ''
 async def main():
     srv=subprocess.Popen(['python3','-m','http.server','8123','--bind','127.0.0.1'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);await asyncio.sleep(.6);F=[]
     try:
@@ -10,7 +12,7 @@ async def main():
             for w,h in((390,844),(360,640)):
                 c=await b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=2);pg=await c.new_page();pg.on('pageerror',lambda e:print('ERR',(e.stack or str(e))[:300]))
                 LB="window.LANB={search(){},host:()=>JSON.stringify({ip:'192.168.178.23',port:47800}),ip:()=>'192.168.178.24',send(){},info(){},stop(){},leave(){},join(){}};" 
-                await pg.add_init_script(LB+"try{localStorage.setItem('hs','17');localStorage.setItem('hf','1')}catch(e){}")
+                await pg.add_init_script(LB+"try{localStorage.setItem('hs','17');localStorage.setItem('hf','1');'"+LG+"'&&localStorage.setItem('lang','"+LG+"')}catch(e){}")
                 await pg.goto('http://127.0.0.1:8123/index.html');k=f'{w}'
                 if w==390:await pg.wait_for_timeout(700);await shot(pg,k+'splash')
                 await pg.wait_for_timeout(2300);await shot(pg,k+'menu0')

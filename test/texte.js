@@ -1,0 +1,4 @@
+const fs=require('fs'),{parse}=require('/tmp/es/node_modules/acorn'),walk=(n,f,p)=>{if(!n||typeof n.type!=='string')return;f(n,p);for(const k in n){const v=n[k];if(Array.isArray(v))v.forEach(c=>c&&c.type&&walk(c,f,n));else if(v&&v.type)walk(v,f,n)}};
+const files={};const h=fs.readFileSync(process.argv[2]||'index.html','utf8');const s=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];const out=new Map();
+walk(parse(s,{ecmaVersion:2022}),(n,p)=>{if(n.type==='Literal'&&typeof n.value==='string'&&/[A-Za-zÄÖÜäöüß]{2}/.test(n.value)&&!(p.type==='Property'&&p.key===n)){const v=n.value;if(/^[#.\[]|^[a-z0-9_-]+$|^rgba?\(|^\d|px system-ui|^on$/.test(v)&&!/ /.test(v.trim()))return;if(/px system-ui|^rgba|^M-|gradient|position:|pointerdown/.test(v))return;out.set(v,(out.get(v)||0)+1)}});
+console.log([...out.keys()].map(x=>JSON.stringify(x)).join('\n'));

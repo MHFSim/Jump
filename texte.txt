@@ -1,0 +1,488 @@
+# Original ¦ Deutsch (leer = wie Original) ¦ Englisch
+HUHN-FLUCH¦HÜHNER-ZAUBER¦CHICKEN SPELL
+ZEITLUPE¦¦SLOW MOTION
+VERKEHRT¦¦REVERSED
+AMBOSS¦¦ANVIL
+TINTE¦¦INK
+RAKETE¦¦ROCKET
+SCHILD¦¦SHIELD
+SUPERFEDER¦¦SUPER FEATHER
+ZWERG¦WINZIG¦TINY
+BLITZ¦¦LIGHTNING
+GLATTEIS¦¦ICY FEET
+KOPFSTAND¦¦UPSIDE DOWN
+DISCO¦¦DISCO
+DREHWURM¦¦DIZZY
+SCHLUCKAUF¦¦HICCUPS
+PLATZTAUSCH¦¦SWAP
+FURZ¦WINDSTOSS¦GUST
+BALLON¦¦BALLOON
+SPRUNGSCHUHE¦¦JUMP SHOES
+RIESE¦¦GIANT
+VERFOLGUNGSRAKETE¦¦HOMING ROCKET
+KOSTÜMPARTY¦¦COSTUME PARTY
+KLON-KICK¦KLON-SCHUBS¦CLONE PUSH
+ZEITSTOPP¦¦TIME STOP
+ERDBEBEN¦¦EARTHQUAKE
+SPUCK-SINTFLUT¦WASSERBOMBEN¦BIG SPLASH
+RAKETENSCHWARM¦¦ROCKET SWARM
+SCHWARZES LOCH¦¦BLACK HOLE
+WUT-MODUS¦POWER-MODUS¦POWER MODE
+KLON-BANDE¦¦CLONE GANG
+GIPFEL-SPRUNG¦¦SUMMIT LEAP
+SPIEGEL¦¦MIRROR
+MAGNET¦¦MAGNET
+GLÜCKSRAD¦¦LUCKY WHEEL
+BANANENSCHALE¦¦BANANA PEEL
+MAGNETFÜSSE¦¦MAGNET FEET
+RIESENHAMMER¦¦GIANT HAMMER
+PUPS-ANTRIEB¦BALLON-DÜSE¦BALLOON JET
+VOGELSCHISS¦EIERWURF¦EGG DROP
+JETPACK-RÜLPSER¦JETPACK¦JETPACK
+KÖDER¦¦DECOY
+RIESENFAUST¦¦GIANT FIST
+KLEBSTOFF¦¦GLUE
+BLINDFLUG¦¦BLIND FLIGHT
+GUMMIBAND¦¦RUBBER BAND
+FLEX¦SEIFENBLASE¦BUBBLE
+ZACK!¦¦ZAP!
+BÄM!¦¦BAM!
+PATSCH!¦¦SPLAT!
+AUTSCH!¦¦OUCH!
+BUMM!¦¦BOOM!
+KLATSCH!¦¦SMACK!
+NEUSTART¦¦RESTART
+PLATSCH!¦¦SPLASH!
+NOCHMAL!¦¦AGAIN!
+AUA!¦HOPPLA!¦WHOOPS!
+UPSI!¦¦OOPS!
+VON VORN!¦¦ONCE MORE!
+Du Wappler!¦Fang mich!¦Catch me!
+Flasche!¦Hopp hopp!¦Hop hop!
+Schleich di!¦Platz da!¦Coming through!
+Zu langsam!¦¦Too slow!
+Lauch!¦Netter Versuch!¦Nice try!
+Heast!¦Juhu!¦Woohoo!
+Haha!¦¦Haha!
+Tschüss!¦¦Bye bye!
+SCHWEIN¦SCHWEINCHEN¦PIGGY
+OINK!¦¦OINK!
+KUH¦¦COW
+MUUUH!¦¦MOOO!
+FROSCH¦¦FROG
+QUAK!¦¦RIBBIT!
+HASE¦¦BUNNY
+MÜMMEL!¦¦NIBBLE!
+KATZE¦¦CAT
+MIAU!¦¦MEOW!
+HUND¦¦DOG
+WUFF!¦¦WOOF!
+ENTE¦¦DUCK
+QUAK QUAK!¦¦QUACK QUACK!
+PINGUIN¦¦PENGUIN
+WATSCHEL!¦¦WADDLE!
+SCHNECKE¦¦SNAIL
+SCHLEIM!¦¦SLOOOW!
+AFFE¦¦MONKEY
+UH UH AH!¦¦OOH OOH AH!
+CHAOS PUR¦¦PURE CHAOS
+ · ENDLOS¦¦ · ENDLESS
+RENN! · ¦¦RUN! · 
+LAVA¦¦LAVA
+KRONE¦¦CROWN
+ZIEL ¦¦GOAL 
+ENDLOS¦¦ENDLESS
+Runde läuft – du schaust bis zur nächsten zu¦¦Round in progress – you're watching until the next one
+nicht erreichbar¦!¦!
+Ihr habt verschiedene Versionen. Bitte beide aktualisieren.¦¦You have different versions. Please update both phones.
+Dieses Spiel ist schon voll.¦¦This game is already full.
+Der Gastgeber hat das Spiel beendet.¦¦The host has ended the game.
+Verbindung zum Gastgeber verloren.¦¦Connection to the host lost.
+Nicht erreichbar. Seid ihr im selben WLAN?¦¦Can't connect. Are you on the same Wi-Fi?
+Du¦¦You
+PLATT!¦¦SQUASHED!
+TREFFER!¦¦HIT!
+ haut ¦ schubst ¦ bumps 
+ schießt ¦ trifft ¦ hits 
+ spuckt auf ¦ spritzt ¦ splashes 
+ hüpft auf ¦¦ hops on 
+ sprengt ¦ erwischt ¦ blasts 
+ trifft ¦¦ hits 
+ ab¦ mit dem Ball¦ with a ball
+ legt eine Bananenschale¦¦ drops a banana peel
+ schickt den RIESENHAMMER zu ¦¦ sends the GIANT HAMMER to 
+DIR¦¦YOU
+ schickt einen Vogel los¦¦ sends out a bird
+ ruft die RIESENFAUST!¦¦ calls the GIANT FIST!
+RIESENFAUST AUF DICH¦¦GIANT FIST AT YOU
+ zündet den PUPS-ANTRIEB¦ zündet die BALLON-DÜSE¦ fires the BALLOON JET
+ löst ein ERDBEBEN aus!¦¦ triggers an EARTHQUAKE!
+ startet einen RAKETENSCHWARM!¦¦ launches a ROCKET SWARM!
+ öffnet ein SCHWARZES LOCH!¦¦ opens a BLACK HOLE!
+ schickt einen Klon zu ¦¦ sends a clone to 
+ aktiviert ¦¦ activates 
+ feuert Rakete auf ¦ schickt eine Rakete zu ¦ sends a rocket to 
+DICH¦DIR¦YOU
+ zündet ¦ benutzt ¦ uses 
+ rutscht auf der Banane aus!¦¦ slips on the banana!
+ öffnet eine GOLDENE KISTE!¦¦ opens a GOLDEN BOX!
+ spiegelt ¦¦ reflects 
+den Treffer¦¦the hit
+ zurück!¦¦ back!
+ wurde vom schwarzen Loch verschluckt!¦¦ was swallowed by the black hole!
+ startet die Runde!¦¦ starts the round!
+ ist in die Lava gefallen!¦ ist in die Lava geplumpst!¦ plopped into the lava!
+★ ERSTER UNFALL: ¦★ ERSTER STOLPERER: ¦★ FIRST STUMBLE: 
+ springt dir auf den Kopf¦ hüpft auf dich drauf¦ hops on top of you
+Freund¦¦Friend
+Offene Spiele im WLAN erscheinen hier¦¦Open games on your Wi-Fi appear here
+Offene Spiele in deinem WLAN¦¦Open games on your Wi-Fi
+HÜPF!¦¦HOP!
+RENN!¦¦RUN!
+Endlos¦¦Endless
+Rennen¦¦Race
+Sprint¦¦Sprint
+Marathon¦¦Marathon
+Lauf¦¦Run
+Lava¦¦Lava
+Krone¦¦Crown
+ · wartet¦¦ · waiting
+ · läuft¦¦ · running
+VOLL¦¦FULL
+Verbinde mit ¦¦Connecting to 
+Dein Spiel ist offen · Code ¦¦Your game is open · Code 
+KEIN KOPF!¦IN DER BLASE!¦IN A BUBBLE!
+GACK?¦¦CLUCK?
+NIEMAND ÜBER DIR¦¦NOBODY ABOVE YOU
+ springt an die Spitze!¦¦ jumps to the top!
+DEIN SCHWARM¦¦YOUR SWARM
+DEIN SCHWARZES LOCH¦¦YOUR BLACK HOLE
+DEIN ERDBEBEN¦¦YOUR EARTHQUAKE
+ schnalzt per Gummiband zu ¦¦ snaps by rubber band to 
+NIEMAND DA¦¦NOBODY THERE
+DEINE RIESENFAUST¦¦YOUR GIANT FIST
+ zündet den PUPS-ANTRIEB bei ¦ zündet die BALLON-DÜSE bei ¦ fires the BALLOON JET at 
+ schickt einen Vogel zu ¦¦ sends a bird to 
+ ruft die RIESENFAUST auf ¦¦ calls the GIANT FIST on 
+ tauscht mit ¦¦ swaps with 
+WUT!¦POWER!¦POWER!
+ABGEWEHRT¦¦BLOCKED
+GESPIEGELT!¦¦REFLECTED!
+WUMMS!¦¦WHAM!
+KABUMM!¦¦KABOOM!
+ haut dich¦ schubst dich¦ bumps you
+ schießt dich ab¦ trifft dich mit dem Ball¦ hits you with a ball
+ spuckt dich an¦ spritzt dich nass¦ splashes you
+ hüpft dir auf den Kopf¦ hüpft auf dich drauf¦ hops on top of you
+ sprengt dich weg¦ pustet dich weg¦ blasts you away
+ trifft dich¦¦ hits you
+GETAUSCHT!¦¦SWAPPED!
+PFUI!¦HUIII!¦WHOOSH!
+KOPF AB!¦SEIFENBLASE!¦BUBBLE!
+SINTFLUT!¦PLATSCH!¦SPLASH!
+BRZZL!¦¦BZZZT!
+Ein Vogel hat dich erwischt!¦¦A bird dropped an egg on you!
+ZERMATSCHT!¦PLATT GEDRÜCKT!¦SQUISHED!
+Die Riesenfaust hat dich erwischt!¦¦The giant fist got you!
+WEGGEKICKT!¦WEGGESCHUBST!¦PUSHED AWAY!
+Ein Klon¦¦A clone
+ kickt dich zurück¦ schubst dich zurück¦ pushes you back
+ROUNDHOUSE!¦WUSCH!¦WHOOSH!
+GEWONNEN: ¦¦YOU WON: 
+ gewinnt am Glücksrad!¦¦ wins at the lucky wheel!
+PECH!¦¦BAD LUCK!
+ hat Pech am Glücksrad!¦¦ is unlucky at the wheel!
+ GEWINNT!¦¦ WINS!
+DIE LAVA GEWINNT!¦¦THE LAVA WINS!
+DEPP DER RUNDE: ¦STEHAUFMÄNNCHEN DER RUNDE: ¦COMEBACK KID: 
+ Tode)¦ Stolperer)¦ stumbles)
+Die Lava¦¦The lava
+ gewinnt Runde ¦¦ wins round 
+VERBRANNT!¦HEISS!¦HOT HOT HOT!
+Du bist in die Lava gefallen!¦Du bist in die Lava geplumpst!¦You plopped into the lava!
+HICKS!¦¦HIC!
+WUSCH →¦¦WHOOSH →
+← WUSCH¦¦← WHOOSH
+FESTGEKLEBT!¦¦STUCK!
+AUSGERUTSCHT!¦¦SLIPPED!
+Du bist auf der Banane ausgerutscht!¦¦You slipped on the banana!
+NUR FÜR DEN LETZTEN!¦¦LAST PLACE ONLY!
+AUSGESPUCKT!¦WIEDER DA!¦BACK AGAIN!
+Das schwarze Loch hat dich verschluckt!¦¦The black hole swallowed you!
+Zylinder¦¦Top Hat
+Streifi¦¦Stripy
+Herr Punkt¦¦Mr. Dot
+Zipfel¦¦Pointy
+König¦¦King
+Zirkus¦¦Circus
+Majestät¦¦Majesty
+Teufel¦Hörnchen¦Rascal
+Biene¦¦Bee
+Dämon¦Frechdachs¦Cheeky
+Ninja¦¦Ninja
+Kaktus¦¦Cactus
+Geist¦¦Boo
+Robo¦¦Robo
+Krake¦¦Octo
+Zyklop¦Zottel¦Shaggy
+Astronaut¦¦Astronaut
+Pirat¦¦Pirate
+Klo¦Törtchen¦Cupcake
+Hai¦¦Shark
+NUR DER LETZTE¦¦LAST PLACE ONLY
+MUH¦¦MOO
+Servus!¦¦Hello!
+gack¦¦cluck
+quak¦¦quack
+ZIEL¦¦FINISH
+⚠ RAKETE!¦¦⚠ ROCKET!
+LOCH ¦¦HOLE 
+TIPPEN! ×¦¦TAP! ×
+BLINDFLUG ¦¦BLIND FLIGHT 
+KRONE ¦¦CROWN 
+ / 4:00 · RUNDE ¦¦ / 4:00 · ROUND 
+ · SIEGE ¦¦ · WINS 
+ · RUNDE ¦¦ · ROUND 
+REKORD ¦¦BEST 
+ m · TREFFER ¦¦ m · HITS 
+ Spieler¦¦ players
+verbinde …¦¦connecting …
+GLEICH GEHT ES LOS¦¦HERE WE GO
+WARTEN AUF START¦¦WAITING TO START
+ (du)¦¦ (you)
+  ♛ GASTGEBER¦¦  ♛ HOST
+Tippe START, wenn alle da sind¦¦Tap START when everyone is here
+Der Gastgeber startet gleich …¦¦The host will start soon …
+DU BIST RAUS – ZUSCHAUEN¦¦YOU'RE OUT – WATCHING
+LAVA ¦¦LAVA 
+♛ DU SAMMELST¦¦♛ YOU'RE SCORING
+LOS!¦¦GO!
+RUNDE ¦¦ROUND 
+LAVA – bleib oben!¦¦LAVA – stay up!
+KRONE – 4 Min. Erster sein¦¦CROWN – be first for 4 min
+Neue Runde in ¦¦New round in 
+DRUCKWELLE!¦¦SHOCKWAVE!
+WUSCH!¦¦WHOOSH!
+WIESE DER DEPPEN¦BLUMENWIESE¦FLOWER MEADOW
+SÄGEWERK¦¦SAWMILL
+HIMMELSTREPPE¦¦SKY STAIRS
+WOLKENKUCKUCKSHEIM¦¦CLOUD CASTLE
+HIMMELSPFORTE¦WOLKENTOR¦CLOUD GATE
+DIE RIESENRUTSCHE¦¦THE GIANT SLIDE
+TROPFSTEINHÖHLE¦¦CRYSTAL CAVE
+LAVAHÖLLE¦LAVALAND¦LAVA LAND
+SCHLACHTFEST¦GROSSES FINALE¦GRAND FINALE
+NICHT STERBEN¦IMMER LÄCHELN¦KEEP SMILING
+HIER STARB SCHON JEDER¦HIER FIEL SCHON JEDER HIN¦EVERYONE TRIPS HERE
+SPRINGEN HILFT¦¦JUMPING HELPS
+MAMA SCHAUT ZU¦¦MUM IS WATCHING
+GLEICH TUT ES WEH¦GLEICH WIRD'S KNIFFLIG¦TRICKY BIT AHEAD
+UMKEHREN ZWECKLOS¦¦NO WAY BACK
+DEIN GRAB →¦ABENTEUER →¦ADVENTURE →
+KLO: 500 m¦EIS: 500 m¦ICE CREAM: 500 m
+AUA-ZONE¦HOPPLA-ZONE¦WHOOPS ZONE
+DU SCHAFFST DAS (NICHT)¦DU SCHAFFST DAS!¦YOU CAN DO IT!
+VORSICHT: BODEN FEHLT¦¦CAUTION: FLOOR MISSING
+LETZTE WARNUNG¦GLEICH GESCHAFFT¦ALMOST THERE
+FREIER FALL¦¦FREE FALL
+fällt vom Himmel¦¦falls from the sky
+GEGRILLT¦HEISS¦HOT
+wird vom Blitz gegrillt¦bekommt vom Blitz eine neue Frisur¦gets a new hairdo from lightning
+DURCHBOHRT¦KLONK¦CLONK
+wird vom Tropfstein durchbohrt¦stößt sich am Tropfstein¦bumps into a stalactite
+ÜBERROLLT¦UMGEKUGELT¦BOWLED OVER
+wird vom Fass überrollt¦wird vom Fass umgekugelt¦is bowled over by a barrel
+FLAMBIERT¦WARME DUSCHE¦WARM SHOWER
+wird vom Geysir flambiert¦nimmt eine Geysir-Dusche¦takes a geyser shower
+EINGESPONNEN¦¦ALL WRAPPED UP
+wird von der Spinne gefressen¦bleibt im Spinnennetz hängen¦gets stuck in the web
+GESCHREDDERT¦EINGEHOLT¦CAUGHT UP
+wird von der WALZE geschreddert¦wird von der WALZE eingeholt¦is caught by the ROLLER
+ZERBALLERT¦VOLLTREFFER¦BULLSEYE
+wird von einer Kanonenkugel zerlegt¦fängt eine Kanonenkugel¦catches a cannonball
+ABGESTÜRZT¦HOPPLA¦WHOOPS
+stürzt in den Abgrund¦plumpst ins Loch¦tumbles into the gap
+wird gegrillt¦nimmt ein Lavabad¦takes a lava bath
+ZERSÄGT¦KITZLIG¦TICKLISH
+wird zersägt¦wird von der Säge gekitzelt¦is tickled by the saw
+MATSCH¦PLATT¦FLAT
+wird zu Matsch gestampft¦wird platt wie ein Pfannkuchen¦is flat as a pancake
+AUFGESPIESST¦PIKS¦OUCH
+wird aufgespießt¦setzt sich auf die Stacheln¦sits on the spikes
+GEFRESSEN¦ERWISCHT¦GOTCHA
+wird gefressen¦rennt ins Monster¦runs into a monster
+NOCHMAL, DEPP!¦WEITER GEHT'S!¦KEEP GOING!
+SKILL ISSUE¦NICHT AUFGEBEN!¦DON'T GIVE UP!
+WAR JA KLAR¦FAST GESCHAFFT!¦SO CLOSE!
+SPRING HALT!¦¦TRY JUMPING!
+AUA.¦HOPPLA.¦WHOOPS.
+PEINLICH¦PASSIERT JEDEM¦IT HAPPENS
+OPA SPRINGT BESSER¦ÜBUNG MACHT'S¦PRACTICE!
+LOL¦¦LOL
+HANDY WEGLEGEN?¦TIEF DURCHATMEN¦DEEP BREATH
+TOLL GEMACHT¦DU PACKST DAS!¦YOU GOT THIS!
+↑ ZUM HIMMEL ↑¦¦↑ TO THE SKY ↑
+↑ RAUS HIER ↑¦¦↑ THIS WAY UP ↑
+RUTSCHE IN DIE HÖLLE ↓¦RUTSCHE INS LAVALAND ↓¦SLIDE TO LAVA LAND ↓
+ACHTUNG: DECKE!¦¦MIND YOUR HEAD!
+WOLKEN TRAGEN (MEISTENS)¦¦CLOUDS HOLD (MOSTLY)
+LETZTE CHANCE, DEPP¦ENDSPURT, LOS!¦FINAL SPRINT, GO!
+WOLKEN-HÜPFER¦¦CLOUD HOPS
+BODENLOS!¦¦BOTTOMLESS!
+LAVA-HÜPFER¦¦LAVA HOPS
+ABGRUND-HÜPFER¦¦GAP HOPS
+FEUERBÄLLE!¦¦FIREBALLS!
+ENGELS-KANONADE¦WOLKEN-KANONADE¦CLOUD CANNONS
+KANONADE!¦¦CANNONS!
+HIMMELSSTIERE!¦¦SKY BULLS!
+STIERKAMPF!¦STIERE IM ANMARSCH!¦BULLS INCOMING!
+NICHT SPRINGEN!¦¦DON'T JUMP!
+TURBO!¦¦TURBO!
+REGENBOGEN!¦¦RAINBOW!
+GEWITTER!¦¦THUNDERSTORM!
+TROPFSTEIN-ALLEE¦¦STALACTITE ALLEY
+SPINNENNEST!¦¦SPIDER NEST!
+GEYSIR-FELD¦¦GEYSER FIELD
+KANONENFUTTER!¦KUGELHAGEL!¦CANNONBALLS!
+AXT-ALLEE!¦PENDEL-ALLEE!¦PENDULUM ALLEY!
+GRILLABEND!¦HEISSE LUFT!¦HOT AIR!
+KNAPP!¦¦CLOSE!
+UFF!¦¦PHEW!
+HAARSCHARF!¦¦JUST MADE IT!
+GLÜCK GEHABT!¦¦LUCKY!
+ERDBEBEN!¦¦EARTHQUAKE!
+BLIND¦¦BLIND
+KLEBT¦¦STICKY
+PUPST¦DÜST¦JET
+PLATT¦¦FLAT
+HICKS¦¦HIC
+HUHN¦¦CHICKEN
+KOSTÜM¦¦COSTUME
+KOPFLOS¦BLASE¦BUBBLE
+BETÄUBT¦BENOMMEN¦DAZED
+NIEMAND VOR DIR → ¦¦NOBODY AHEAD → 
+DIE WALZE WEICHT ZURÜCK¦¦THE ROLLER BACKS OFF
+RAGE!!!¦POWER!!!¦POWER!!!
+ RASTET AUS!¦ DREHT VOLL AUF!¦ POWERS UP!
+AUSGESPUCKT! −250 m¦WIEDER DA! −250 m¦BACK AGAIN! −250 m
+AAAAAAH!¦¦AAAAAAH!
+WUIIIII!¦¦WHEEEEE!
+MAMAAA!¦¦WOAAAH!
+JUHUUU!¦¦WOOHOO!
+BREMSE?!¦¦BRAKES?!
+BOING!¦¦BOING!
+KOPFNUSS!¦BONK!¦BONK!
+MASSAKER!!!¦UNGLAUBLICH!!!¦UNBELIEVABLE!!!
+TRIPLE-MATSCH!¦DREIFACH-HOPS!¦TRIPLE HOP!
+DOPPEL-MATSCH!¦DOPPEL-HOPS!¦DOUBLE HOP!
+PFLATSCH!¦HOPS!¦HOP!
+OLÉ!¦¦OLÉ!
+FASS KAPUTT!¦¦BARREL SMASHED!
+ENDSPURT!¦¦FINAL SPRINT!
+ENDSPURT – noch 150 m!¦¦FINAL SPRINT – 150 m to go!
+HÖLLE¦LAVALAND¦LAVA LAND
+KEIN EINLASS FÜR DEPPEN¦EINTRITT FREI¦FREE ENTRY
+◀ DIE WALZE!¦¦◀ THE ROLLER!
+PLATZ ¦¦PLACE 
+RAGE¦POWER¦POWER
+ABSCHNITT ¦¦STAGE 
+TIPPEN = SPRINGEN · NOCHMAL = DOPPELSPRUNG¦¦TAP = JUMP · AGAIN = DOUBLE JUMP
+BLUMENWIESE¦¦FLOWER MEADOW
+STERNENNACHT¦¦STARRY NIGHT
+ZUCKERWATTE¦¦COTTON CANDY
+piep¦¦beep
+POLARLICHT¦¦NORTHERN LIGHTS
+WÜSTENSONNE¦¦DESERT SUN
+WELTALL¦¦OUTER SPACE
+ERWISCHT!¦¦GOTCHA!
+ZACK, WEG!¦¦POOF, GONE!
+MONSTER PLATT!¦MONSTER WEG!¦MONSTER GONE!
+GUTE NACHT!¦¦GOOD NIGHT!
+BEUTE: ¦¦LOOT: 
+MONSTER!¦¦MONSTER!
+GEBISSEN!¦BUH!¦BOO!
+KUCKUCK!¦¦PEEKABOO!
+HALBIERT¦WUSCH¦SWOOSH
+wird von der Axt halbiert¦wird vom Pendel weggefegt¦is swept away by the pendulum
+GEFÖHNT¦¦BLOW-DRIED
+wird vom Flammenwerfer geföhnt¦wird vom Heißluftfön geföhnt¦gets blow-dried
+BEGRABEN¦¦DUG IN
+wird unter die Erde gezogen¦versinkt im Sand¦sinks into the sand
+HIER GIBT ES NIX¦¦NOTHING TO SEE HERE
+SCHNELLER, DU LAUCH¦SCHNELLER, LOS LOS¦FASTER, GO GO
+GEHT GLEICH VORBEI¦¦OVER IN A MOMENT
+WER BREMST, VERLIERT¦¦BRAKES ARE FOR CARS
+HOPP!¦¦HUP!
+BOOOING!¦¦BOOOING!
+OBEN!¦¦TOP!
+Du steigst beim Letzten ein¦¦You join next to last place
+ tauscht mit dir¦¦ swaps with you
+ furzt¦ macht Wind¦ makes a gust
+HÜPF! ↑¦¦HOP! ↑
+  ·  PLATZ ¦¦  ·  PLACE 
+SERIE ¦¦STREAK 
+ m · REKORD ¦¦ m · BEST 
+TIPPEN = SPRINGEN¦¦TAP = JUMP
+NEIGEN = LENKEN¦¦TILT = STEER
+HALTEN = LENKEN¦¦HOLD = STEER
+WEITER¦¦CONTINUE
+ALLE MITNEHMEN¦¦TAKE EVERYONE
+WECHSELN¦¦SWITCH
+SPIELEN¦¦PLAY
+RAUM<br>SCHLIESSEN¦¦CLOSE<br>ROOM
+MIT<br>FREUNDEN¦¦WITH<br>FRIENDS
+ANDERES SPIEL WÄHLEN¦¦CHOOSE ANOTHER GAME
+SPIEL VERLASSEN¦¦LEAVE GAME
+Pause¦¦Paused
+Das Spiel läuft weiter!¦¦The game keeps running!
+ Beim Wechsel ¦¦ When you switch, 
+kommen alle ¦¦all 
+ Mitspieler¦¦ players come
+kommt dein Mitspieler¦¦your player comes
+ mit.¦¦ along.
+Handy neigen = lenken¦¦Tilt your phone to steer
+Links / rechts halten = lenken¦¦Hold left / right to steer
+RENN!-Teil: tippen = springen¦¦RUN! part: tap to jump
+HÜPF!-Teil: ¦¦HOP! part: 
+neigen¦¦tilt
+links / rechts halten¦¦hold left / right
+ = lenken¦¦ to steer
+Ohne Ziel: Wie weit kommst du?¦¦No finish line: how far can you get?
+Wer zuerst im Ziel ist, gewinnt¦¦First to the finish wins
+Tippen = springen, noch mal = Doppelsprung¦¦Tap to jump, tap again to double jump
+Die Walze kommt von hinten: nicht trödeln!¦¦The roller is behind you: keep moving!
+Kisten holen und andere ärgern¦Kisten holen und Items benutzen¦Grab boxes and use the items
+Bleib über der Lava, der Letzte gewinnt¦¦Stay above the lava, last one up wins
+Wer 4 Minuten Erster war, gewinnt¦¦Lead for 4 minutes to win
+Wer zuerst ¦¦First to reach 
+ m hoch ist, gewinnt¦¦ m wins
+Ohne Ziel: Wie hoch kommst du?¦¦No finish line: how high can you go?
+Knödel¦¦Noodle
+Gurke¦¦Pickle
+Flummi¦¦Bouncy
+Zwetschke¦¦Plum
+Pogo¦¦Pogo
+Bumsti¦¦Biscuit
+Krapfen¦¦Muffin
+Mops¦¦Puggy
+Gummi¦¦Gummy
+Wuschel¦¦Fluffy
+Pfiffi¦¦Ziggy
+Radi¦¦Radish
+Hupfi¦¦Hoppy
+TAUSCH VERFALLEN¦¦SWAP EXPIRED
+Neigen geht hier nicht – Tippen aktiv¦¦Tilt not available here – using touch
+Hauen · Schießen · Spucken¦Hüpfen · Schubsen · Platschen¦Hop · Bump · Splash
+Rennen · Sterben · Ausrasten¦Rennen · Springen · Ausweichen¦Run · Jump · Dodge
+RENN! + HÜPF! in einem Rennen¦¦RUN! + HOP! in one race
+Leicht¦¦Easy
+Mittel¦¦Medium
+Schwer¦¦Hard
+Computergegner¦¦Computer players
+allein spielen¦¦play alone
+Raum geschlossen¦¦Room closed
+Kein WLAN gefunden. Verbinde dich mit einem WLAN oder schalte den Hotspot ein.¦¦No Wi-Fi found. Connect to a Wi-Fi network or turn on your hotspot.
+Das Spiel konnte nicht geöffnet werden.¦¦The game could not be opened.
+Kein WLAN gefunden. Verbinde dich mit demselben WLAN wie der Gastgeber.¦¦No Wi-Fi found. Connect to the same Wi-Fi as the host.
+Verbinde …¦¦Connecting …
+Die Erklärung kommt beim nächsten Start.¦¦The guide will show at the next start.

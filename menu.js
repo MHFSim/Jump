@@ -30,6 +30,7 @@ $('#hwGo').addEventListener('click',()=>{store.set('hh'+gOf(mode),1);how(false);
 $('#howAgain').addEventListener('click',()=>{for(const g of[0,1,2])store.set('hh'+g,'');SFX.tick();toast('Die Erklärung kommt beim nächsten Start.')});
 $('#verN').textContent='Lets JUMP '+VER;
 // Zurück-Taste (Android): true = schon erledigt, false = App schließen
+for(const b of document.querySelectorAll('[data-l]')){b.classList.toggle('on',b.dataset.l===LANG);b.addEventListener('click',()=>{if(b.dataset.l===LANG)return;store.set('lang',b.dataset.l);location.reload()})}
 window.lanBack=()=>{for(const id of['#inv','#fsheet','#sheet'])if($(id).classList.contains('open')){if(id==='#inv')invite(false);else if(id==='#fsheet')friends(false);else sheet(false);return true}
   if(playing){if($('#how').classList.contains('open')){leaveGame();return true}pauseOn(!$('#pause').classList.contains('open'));return true}return false};
 if(BOT)$('#splash').remove();else setTimeout(()=>{$('#splash').classList.add('weg');setTimeout(()=>$('#splash').remove(),500)},window.HB?0:1500);

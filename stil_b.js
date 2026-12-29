@@ -12,7 +12,7 @@ const softCloud=(x,y,r)=>{const b=y+r*.62;ctx.beginPath();ctx.arc(x-r*1.1,y,r*.6
 // Spielregeln je Höhe (welche Plattformen wie oft) hängen nicht am Aussehen
 const HORD=[0,1,7,2,6,4,3,8,5,9],hGame=k=>HORD[k<10?k:2+(k-2)%8],hVis=y=>MIX?mxCur.hv:hWorld(Math.max(0,Math.floor((y+300)/3000)));
 function drawBG(){
-  const dz=playing&&has(me,'disco'),yy=playing&&!me.out?me.y:camY+H*.42,dt=Math.min(.05,Math.max(0,now-hLast));hLast=now;
+  const dz=playing&&!CALM&&has(me,'disco'),yy=playing&&!me.out?me.y:camY+H*.42,dt=Math.min(.05,Math.max(0,now-hLast));hLast=now;
   let k=MIX?mxCur.hv:Math.max(0,Math.floor((yy+300)/3000));if(!playing)k=[0,2,4][Math.floor(Math.max(0,menuY)/2600)%3];if(!MIX&&k<hK&&playing&&(yy+300)>hK*3000-700)k=hK;if(k!==hK){if(playing&&k>hK)hKT=now;hK=k}
   const w=dz?[3,4,5,2][Math.floor(now*2)%4]:hWorld(k),tgt=w%2;night=lerp(night,tgt,dz?.25:.06);
   BG=night>.5?'#000':'#fff';FG=night>.5?'#fff':'#000';

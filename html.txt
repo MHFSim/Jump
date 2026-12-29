@@ -1,0 +1,77 @@
+▶ START¦▶ START
++ FREUNDE EINLADEN¦+ INVITE FRIENDS
+HÜPF!¦HOP!
+RENN!¦RUN!
+CHAOS PUR¦PURE CHAOS
+Figur antippen = andere Farbe¦Tap the character to change color
+REKORD¦BEST
+SIEGE¦WINS
+Spielmodus¦Game mode
+Endlos¦Endless
+frei hüpfen¦just hop
+Lava¦Lava
+Letzter siegt¦Last one wins
+Krone¦Crown
+4 Min. Erster¦Lead 4 min
+Rennen¦Race
+Sprint¦Sprint
+Normal¦Normal
+Marathon¦Marathon
+4500 m bis ins Ziel¦4500 m to the finish
+ohne Ziel, auf Rekord¦no finish, go for a record
+Computergegner¦Computer players
+Stärke¦Level
+Mittel¦Medium
+SPIELEN¦PLAY
+MIT¦WITH
+FREUNDEN¦FRIENDS
+Alle Mitspieler wechseln automatisch mit¦All players switch with you automatically
+MENÜ¦MENU
+WEITERSPIELEN¦KEEP PLAYING
+Musik¦Music
+Aus¦Off
+Gastgeber¦Host only
+Immer¦Always
+Geräusche¦Sounds
+An¦On
+Vibration¦Vibration
+SPIEL VERLASSEN¦LEAVE GAME
+EINSTELLUNGEN¦SETTINGS
+Steuerung¦Controls
+Tippen¦Touch
+Neigen¦Tilt
+Wackeln und Blitzen¦Shaking and flashing
+Ruhiges Bild¦Calm
+SO GEHT'S NOCHMAL ZEIGEN¦SHOW THE GUIDE AGAIN
+FERTIG¦DONE
+MIT FREUNDEN¦WITH FRIENDS
+Alle gehen ins¦Everyone joins the
+selbe WLAN¦same Wi-Fi
+. Keines da? Einer schaltet den¦. No Wi-Fi? One of you turns on the
+Hotspot¦hotspot.
+ein.¦​
+Einer öffnet das Spiel, sein Handy ist der Server.¦One player opens the game, their phone is the server.
+Bei den anderen erscheint es von selbst im Menü.¦It shows up in the menu of the others by itself.
+SPIEL ÖFFNEN¦OPEN GAME
+Computergegner dabei¦Include computer players
+Nein¦No
+Ja¦Yes
+Spiel nicht gefunden? Code eingeben¦Game not found? Enter the code
+BEITRETEN¦JOIN
+ZURÜCK¦BACK
+EINLADEN¦INVITE
+Alle müssen im selben WLAN oder Hotspot sein wie du.¦Everyone must be on the same Wi-Fi or hotspot as you.
+Mit der App¦With the app
+Lets JUMP öffnen, dein Spiel erscheint von selbst. Oder Code¦Open Lets JUMP, your game shows up by itself. Or use code
+iPhone oder ohne App¦iPhone or no app
+Mit der Kamera scannen oder im Browser eintippen:¦Scan with the camera or type into the browser:
+SO GEHT'S¦HOW TO PLAY
+LOS!¦LET'S GO!
+Dein Name¦Your name
+Hauen · Schießen · Spucken¦Hop · Bump · Splash
+Menü¦Menu
+Einstellungen¦Settings
+Vorherige Figur¦Previous character
+Nächste Figur¦Next character
+Weniger Gegner¦Fewer opponents
+Mehr Gegner¦More opponents

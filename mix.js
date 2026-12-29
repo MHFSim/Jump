@@ -47,7 +47,7 @@ function mxMsg(m,id,o){const sg=num(m.sg)|0,far=sg!==me.sg,k=str(m.k,12);
   if(m.t==='ban'){const b=mxB.get(sg);if(b)b.delete(num(m.pid)|0)}
   if(m.t==='item'&&k==='tausch'&&m.to===Net.id){if(me.out)return true;mxTo(sg,num(m.x),num(m.y));mxMark=Math.min(mxMark,mxP());ftext(me.x,me.y+80,'GETAUSCHT!',22);shake=12;flash=.3;buzz(100);addFeed(o.name+' tauscht mit dir');sendState();return true}
   if(!far)return false;
-  if(m.t==='punch'){o.punchT=now;return true}if(m.t==='die'){o.dead=true;addFeed(o.name+' '+(DEATHS[str(m.c,8)]||DEATHS.pit)[1]+' ☠'+((o.dth|0)+1));return true}
+  if(m.t==='punch'){o.punchT=now;return true}if(m.t==='die'){o.dead=true;addFeed(o.name+' '+(DEATHS[str(m.c,8)]||DEATHS.pit)[1]+' ✖'+((o.dth|0)+1));return true}
   if(m.t==='pick'){if(m.g)addFeed(o.name+' öffnet eine GOLDENE KISTE!');return true}if(m.t==='ban'){addFeed(o.name+' rutscht auf der Banane aus!');return true}
   if(m.t==='item'){if(k==='banane'){addFeed(o.name+' legt eine Bananenschale');return true}if(k==='koeder')return true;if(k==='furz'){addFeed(o.name+' furzt');return true}return false}
   return['shot','cn','es','pst','re','mk'].includes(m.t)}
@@ -78,4 +78,4 @@ function mxHud(dt){ctx.setTransform(DPR*SC,0,0,DPR*SC,0,0);ctx.globalAlpha=1;ctx
   // Was muss ich jetzt tun?
   const q=now-mxT0;if(!waitGo&&!winInfo&&now>roundStart&&q>.35&&q<3.1&&me.sg>0){const s=Math.min(1,(q-.35)*6),yy=H*.6,b=Math.sin(now*11)*5;ctx.save();ctx.globalAlpha=Math.min(1,(3.1-q)*3);ctx.translate(W/2,yy);ctx.scale(s,s);const t=RUN?'TIPPEN = SPRINGEN':ctl==='tilt'?'NEIGEN = LENKEN':'HALTEN = LENKEN';rr(ctx,-122,-23,244,44,22);ctx.fillStyle='#000';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 20px system-ui';ctx.textAlign='center';ctx.fillText(t,0,6);
     if(!RUN)for(const d of[-1,1]){ctx.beginPath();ctx.moveTo(d*(166+b),0);ctx.lineTo(d*(138+b),-20);ctx.lineTo(d*(138+b),20);ctx.closePath();ctx.fillStyle='#ffd400';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.stroke()}ctx.restore()}}
-function mxVal(p,w){const g=p===me?mxP():p.mp||0;return{s:w?MXL:g,v:Math.round((w?MXL:g)/10)+' m · ☠'+(p===me?me.deaths|0:p.dth|0)}}
+function mxVal(p,w){const g=p===me?mxP():p.mp||0;return{s:w?MXL:g,v:Math.round((w?MXL:g)/10)+' m · ✖'+(p===me?me.deaths|0:p.dth|0)}}
