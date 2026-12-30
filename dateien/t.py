@@ -80,7 +80,16 @@ def pc():
 def teilen():
     d=re.findall(r'_id=(\d+)',sh('content query --uri content://media/external/images/media --projection _id')); sh('am force-stop '+P0); sh(f"am start -a android.intent.action.SEND -t image/jpeg --grant-read-uri-permission --eu android.intent.extra.STREAM content://media/external/images/media/{d[-1]} -n {P0}/.Main"); time.sleep(3); shot('98_speichern_aus',.3); tap('Handyspeicher',w=1.5); tap('Documents',w=1.5); tap('Hier speichern',w=3); shot('99_gespeichert',.1); ok('gespeichert',len(ls(X+'Documents'))>=2,ls(X+'Documents'))
     neustart(); tap('Einstellungen',w=1.5); shot('99a_einstellungen'); key(4,1); sh('settings put system font_scale 1.0; wm density 420'); time.sleep(2); neustart(); shot('99b_normal',2)
-NUR='anfang ordner dateien sperren server'.split()
-for f in (anfang,ordner,dateien,korb,vorschau,speicher,sperren,karte,server,pc,teilen):
+def halb(n,von=1700,bis=1450,x=540):
+    """Bild mitten im Scrollen, Finger noch unten"""
+    sh(f'input motionevent DOWN {x} {von}; input motionevent MOVE {x} {von-60}; input motionevent MOVE {x} {(von+bis)//2}; input motionevent MOVE {x} {bis}; sleep 0.4'); shot(n,0); sh(f'input motionevent UP {x} {bis}'); time.sleep(.8)
+def linien():
+    for k in range(40): sh(f"mkdir '{X}Mein Ordner/Fach {k:02d}'; echo x > '{X}Mein Ordner/Text {k:02d}.txt'")
+    neustart(); halb('l1_start'); halb('l2_start',1700,1500); sw(540,1700,540,900,150); shot('l3_start_ende')
+    neustart('Orte'); halb('l4_orte',1500,1300); neustart('Orte'); tap('Handyspeicher',w=2); halb('l5_ordner'); halb('l6_ordner',1700,1480); tap('Mein Ordner',w=2) or L('?'); halb('l7_viele'); sw(540,1700,540,700,120); shot('l8_wurf',.1); shot('l9_ruhe',1.5)
+    sw(540,900,540,1900,80); sw(540,900,540,1900,80); sw(540,900,540,1900,80); shot('l10_oben',.05)
+    neustart(); tap('Einstellungen',w=1.5); halb('l11_einst')
+NUR='anfang linien'.split()
+for f in (anfang,linien,ordner,dateien,korb,vorschau,speicher,sperren,karte,server,pc,teilen):
     if not NUR or f.__name__ in NUR: step(f)
-init(P0); start(w=2); monkey(1,5,2500); L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.dateien"').strip()); end()
+init(P0); start(w=2); 'linien' in NUR or monkey(1,5,2500); L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.dateien"').strip()); end()
