@@ -1,0 +1,59 @@
+--- anfang
+NICHT GEFUNDEN Wait
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 4346
+  Texte ['Dateien', 'Einstellungen', 'Zugriff auf alle Dateien', 'Erlauben', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+02_android_frage pid 4346
+oben   topResumedActivity=ActivityRecord{54877315 u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 4702
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,2 GB belegt  ·  5 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '3', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Kopie von Bild.jpg', 'Bild 6.jpg', 'Versteck Notiz.txt', 'Notiz.txt', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     Startseite
+--- ordner
+04_orte pid 4702
+  Texte ['Orte', 'Suchen', 'Einstellungen', 'Handyspeicher', 'Handyspeicher', '5 GB frei von 6,2 GB', 'Netzwerk', 'Server-PC', 'Server-PC', 'Verbinden', 'PC im WLAN hinzufügen', 'PC im WLAN hinzufügen', 'Freigegebene Windows-Ordner', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+05_ordner pid 4702
+  Texte ['Zurück', 'Handyspeicher', '14 Ordner  ·  1 Datei', 'Suchen', 'Menü', 'Alarms', 'Android', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'Mein Ordner', 'Movies', 'Music', 'Notifications', 'Pictures']
+06_mein_ordner pid 4702
+OK     versteckt nicht da
+07_pfad pid 4702
+OK     Notiz da
+OK     Pfad springt
+OK     zurück im Speicher
+--- datum
+d1_start pid 5697
+d2_zuletzt pid 5697
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,4 GB belegt  ·  4,8 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '5', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'u.xml', 'Kopie von Bild.jpg', 'Versteck Notiz.txt', 'Notiz.txt', 'Bild 3.jpg', 'Bild 2.jpg', 'Bild 1.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+d3_ordner pid 5784
+  Texte ['Zurück', 'Handyspeicher', '14 Ordner  ·  1 Datei', 'Suchen', 'Menü', 'Alarms', 'Android', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'Mein Ordner', 'Movies', 'Music', 'Notifications', 'Pictures']
+d4_mein pid 5784
+  Texte ['Zurück', 'Mein Ordner', '2 Ordner  ·  2 Dateien', 'Suchen', 'Menü', 'Handyspeicher', 'Mein Ordner', 'A_b%c', 'Tief', 'Bild 6.jpg', 'Kopie von Bild.jpg']
+d5_ansicht pid 5784
+d6_hinzu pid 5784
+  Texte ['Zurück', 'Mein Ordner', '2 Ordner  ·  2 Dateien', 'Suchen', 'Menü', 'Handyspeicher', 'Mein Ordner', 'A_b%c', 'Tief', 'Bild 6.jpg', 'Kopie von Bild.jpg']
+d7_sonder pid 5784
+d8_details pid 5784
+  Texte ['in.txt', 'Art', 'Dokumente (TXT)', 'Größe', '2 B', 'Bearbeitet', '2. Jan. 2024, 08:00', 'Hinzugefügt', '30. Dez. 2026, 12:08', 'Ort', 'Handyspeicher/Mein Ordner/A_b%c']
+d8b pid 5784
+NICHT GEFUNDEN Download
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Download
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Download
+NICHT GEFUNDEN Wait
+d8c_downloads pid 5784
+d9_sortiert pid 5784
+d10_kacheln pid 5784
+d11_suche pid 6630
+  Texte ['Zurück', 'Text 0', 'Nichts gefunden']
+d12_einst pid 6848
+d13_wieder pid 6946
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+ZUFALLSTEST 3 fertig
+NICHT GEFUNDEN Bilder
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Bilder
+NICHT GEFUNDEN Wait
+Absturz: 0
