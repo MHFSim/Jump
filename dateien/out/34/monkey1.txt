@@ -1,0 +1,15 @@
+31.5898)
+:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=app.klar.dateien/.Main;end
+    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=app.klar.dateien/.Main } in package app.klar.dateien
+:Sending Touch (ACTION_DOWN): 0:(486.0,489.0)
+:Sending Touch (ACTION_UP): 0:(455.3916,528.88184)
+:Sending Trackball (ACTION_MOVE): 0:(-4.0,-4.0)
+    //[calendar_time:2026-12-30 12:01:59.957  system_uptime:701425]
+    // Sending event #1400
+    //[calendar_time:2026-12-30 12:02:00.028  system_uptime:701496]
+    // Sending event #1400
+** Monkey aborted due to error.
+Events injected: 1404
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=6 rotations=0
+## Network stats: elapsed time=52821ms (0ms mobile, 0ms wifi, 52821ms not connected)
