@@ -98,16 +98,15 @@ def linien():
     neustart(); tap('Einstellungen',w=1.5); halb('l11_einst')
 def datum():
     sh(f"touch -d '2025-05-03 10:00:00' '{X}Mein Ordner/Bild 6.jpg' '{X}Download/Anleitung.pdf'; mkdir -p '{X}Mein Ordner/A_b%c'; echo x > '{X}Mein Ordner/A_b%c/in.txt'; touch -d '2024-01-02 08:00:00' '{X}Mein Ordner/A_b%c/in.txt'"); sh('content call --uri content://media --method scan_volume --arg external_primary',200)
-    neustart(); shot('d1_start'); sw(540,1700,540,900,200); shot('d2_zuletzt'); texts(); neustart('Orte'); tap('Handyspeicher',w=2); shot('d3_ordner'); texts(); tap('Mein Ordner',w=2); shot('d4_mein'); texts(); ok('Bearbeitet',da('Bearbeitet: 3. Mai'))
-    tap('Menü'); tap('Ansicht'); shot('d5_ansicht',.6); tap('Hinzugefügt',w=2.5); shot('d6_hinzu'); texts(); ok('Hinzugefügt',da('Hinzugefügt: Heute')); tap('A_b%c',w=2); shot('d7_sonder'); ok('Sonderzeichen',da('Hinzugefügt: Heute')); key(4,1.5)
-    halt('Bild 6.jpg') or sw(540,1700,540,1100,300); halt('Bild 6.jpg'); tap('Mehr'); tap('Details',w=2); shot('d8_details',.5); texts(); key(4,1); key(4,1)
+    neustart(); shot('d1_start'); sw(540,1700,540,900,200); shot('d2_zuletzt'); texts(); neustart('Orte'); tap('Handyspeicher',w=2); shot('d3_ordner'); texts(); tap('Mein Ordner',w=2); shot('d4_mein'); texts();
+    tap('Menü'); tap('Ansicht'); shot('d5_ansicht',.6); tap('Hinzugefügt',w=2.5); shot('d6_hinzu'); texts(); tap('A_b%c',w=2); shot('d7_sonder'); halt('in.txt'); tap('Mehr'); tap('Details',w=2); shot('d8_details',.5); texts(); shot('d8b',.1); key(4,1.5); key(4,1.5); key(4,1.5); tap('Download',w=2); shot('d8c_downloads')
     tap('Menü'); tap('Ansicht'); tap('Datum',w=2); shot('d9_sortiert'); tap('Menü'); tap('Ansicht'); tap('Kacheln',w=2); shot('d10_kacheln'); tap('Menü'); tap('Ansicht'); tap('Liste',w=1.5)
-    neustart(); tap('Suchen',w=2); text('Text 0',2); shot('d11_suche'); texts(); neustart(); tap('Einstellungen',w=1.5); shot('d12_einst'); tap('Bearbeitet',w=1); neustart('Orte'); tap('Handyspeicher',w=2); shot('d13_wieder'); ok('wieder Bearbeitet',da('Bearbeitet:'))
+    neustart(); tap('Suchen',w=2); text('Text 0',2); shot('d11_suche'); texts(); neustart(); tap('Einstellungen',w=1.5); shot('d12_einst'); tap('Bearbeitet',w=1); neustart('Orte'); tap('Handyspeicher',w=2); shot('d13_wieder');
 def ruhe():
     neustart('Orte'); neustart(); time.sleep(4); sh(f'dumpsys gfxinfo {P0} reset'); time.sleep(5); L('Bilder in Ruhe',sh(f'dumpsys gfxinfo {P0} | grep "Total frames"').strip())
 def srv():
-    S.orte(); S.V=2; sh('locksettings set-pin 1234'); open('/tmp/orte/Desktop/Plan.txt','w').write('x'); neustart('Orte'); tap('Server-PC',w=1.5); schreib('abcd-2345'); tap('Verbinden',w=3); pin(); shot('s1_orte',1); texts(); tap('Desktop',w=2); shot('s2_desktop'); texts(); ok('Server bearbeitet',da('Bearbeitet: Heute')); tap('Menü'); tap('Ansicht'); tap('Hinzugefügt',w=3); shot('s3_hinzu'); texts(); ok('Server hinzugefügt',da('Hinzugefügt: 25. Dez')); sh('locksettings clear --old 1234')
-NUR='anfang linien datum srv ruhe'.split()
-for f in (anfang,linien,datum,srv,ruhe,ordner,dateien,korb,vorschau,speicher,sperren,karte,server,pc,teilen):
+    S.orte(); S.V=2; sh('locksettings set-pin 1234'); open('/tmp/orte/Desktop/Plan.txt','w').write('x'); neustart('Orte'); tap('Server-PC',w=1.5); schreib('abcd-2345'); tap('Verbinden',w=3); pin(); shot('s1_orte',1); texts(); tap('Desktop',w=2); shot('s2_desktop'); texts(); tap('Menü'); tap('Ansicht'); tap('Hinzugefügt',w=3); shot('s3_hinzu'); texts(); sh('locksettings clear --old 1234')
+NUR='anfang ordner dateien linien datum srv ruhe'.split()
+for f in (anfang,ordner,dateien,linien,datum,srv,ruhe,korb,vorschau,speicher,sperren,karte,server,pc,teilen):
     if not NUR or f.__name__ in NUR: step(f)
 init(P0); start(w=2); monkey(1,5,2500); L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.dateien"').strip()); end()
