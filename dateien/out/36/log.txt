@@ -1,0 +1,24 @@
+--- anfang
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 4433
+  Texte ['Dateien', 'Einstellungen', 'Zugriff auf alle Dateien', 'Erlauben', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+02_android_frage pid 4433
+oben  topResumedActivity=ActivityRecord{176113853 u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 4754
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,4 GB belegt  ·  4,8 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '3', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Kopie von Bild.jpg', 'Bild 6.jpg', 'Versteck Notiz.txt', 'Video.mp4', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     Startseite
+--- linien
+l1_start pid 5046
+l2_start pid 5046
+l3_start_ende pid 5046
+l4_orte pid 5159
+l5_ordner pid 5271
+l6_ordner pid 5271
+l7_viele pid 5271
+l8_wurf pid 5271
+l9_ruhe pid 5271
+l10_oben pid 5271
+l11_einst pid 5880
+Absturz: 0
