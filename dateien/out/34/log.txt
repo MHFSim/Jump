@@ -1,0 +1,129 @@
+--- anfang
+NICHT GEFUNDEN Wait
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 5636
+  Texte ['Dateien', 'Einstellungen', 'Zugriff auf alle Dateien', 'Erlauben', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+02_android_frage pid 5636
+oben    topResumedActivity=ActivityRecord{7bfb32b u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 5846
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,2 GB belegt  ·  5 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '3', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Lied.mp3', 'Video.mp4', 'Bild 4.jpg', 'Bild 5.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     Startseite
+--- linien
+l1_start pid 6129
+l2_start pid 6129
+l3_start_ende pid 6129
+l4_orte pid 6278
+l5_ordner pid 6386
+l6_ordner pid 6386
+l7_viele pid 6386
+l8_wurf pid 6386
+l9_ruhe pid 6386
+l10_oben pid 6386
+l11_einst pid 6676
+--- datum
+d1_start pid 6819
+d2_zuletzt pid 6819
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,2 GB belegt  ·  5 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '45', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'u.xml', 'Text 00.txt', 'Text 01.txt', 'Text 02.txt', 'Text 03.txt', 'Text 04.txt', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+d3_ordner pid 6895
+  Texte ['Zurück', 'Handyspeicher', '14 Ordner  ·  1 Datei', 'Suchen', 'Menü', 'Alarms', 'Android', 'Audiobooks', 'DCIM', 'Documents', 'Download', 'Mein Ordner', 'Movies', 'Music', 'Notifications', 'Pictures']
+d4_mein pid 6895
+  Texte ['Zurück', 'Mein Ordner', '42 Ordner  ·  42 Dateien', 'Suchen', 'Menü', 'Handyspeicher', 'Mein Ordner', 'A_b%c', 'Fach 00', 'Fach 01', 'Fach 02', 'Fach 03', 'Fach 04', 'Fach 05', 'Fach 06', 'Fach 07', 'Fach 08']
+FEHLT  Bearbeitet
+d5_ansicht pid 6895
+d6_hinzu pid 6895
+  Texte ['Zurück', 'Mein Ordner', '42 Ordner  ·  42 Dateien', 'Suchen', 'Menü', 'Handyspeicher', 'Mein Ordner', 'A_b%c', 'Fach 00', 'Fach 01', 'Fach 02', 'Fach 03', 'Fach 04', 'Fach 05', 'Fach 06', 'Fach 07', 'Fach 08']
+FEHLT  Hinzugefügt
+d7_sonder pid 6895
+FEHLT  Sonderzeichen
+NICHT GEFUNDEN Bild 6.jpg
+NICHT GEFUNDEN Bild 6.jpg
+NICHT GEFUNDEN Mehr
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Mehr
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Mehr
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Details
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Details
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Details
+NICHT GEFUNDEN Wait
+d8_details pid 6895
+  Texte ['Zurück', 'Mein Ordner', '42 Ordner  ·  42 Dateien', 'Suchen', 'Menü', 'Handyspeicher', 'Mein Ordner', 'Fach 01', 'Fach 02', 'Fach 03', 'Fach 04', 'Fach 05', 'Fach 06', 'Fach 07', 'Fach 08', 'Fach 09', 'Fach 10', 'Fach 11']
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Datum
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Datum
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Datum
+NICHT GEFUNDEN Wait
+d9_sortiert pid 6895
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Kacheln
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Kacheln
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Kacheln
+NICHT GEFUNDEN Wait
+d10_kacheln pid 6895
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Liste
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Liste
+NICHT GEFUNDEN Wait
+NICHT GEFUNDEN Liste
+NICHT GEFUNDEN Wait
+d11_suche pid 8854
+  Texte ['Zurück', 'Text 0', 'Text 00.txt', 'Text 01.txt', 'Text 02.txt', 'Text 03.txt', 'Text 04.txt', 'Text 05.txt', 'Text 06.txt', 'Text 07.txt', 'Text 08.txt', 'Text 09.txt']
+d12_einst pid 8969
+d13_wieder pid 9076
+FEHLT  wieder Bearbeitet
+--- srv
+s1_orte pid 9219
+  Texte ['Zurück', 'Server-PC', '8 Orte', 'Menü', 'Ablage', 'Desktop', 'Dokumente', 'Downloads', 'Bilder', 'Musik', 'Videos', 'Mein Stick (E)']
+s2_desktop pid 9219
+  Texte ['Zurück', 'Desktop', '1 Datei', 'Suchen', 'Menü', 'Server-PC', 'Desktop', 'Plan.txt']
+FEHLT  Server bearbeitet
+s3_hinzu pid 9219
+  Texte ['Zurück', 'Desktop', '1 Datei', 'Suchen', 'Menü', 'Server-PC', 'Desktop', 'Plan.txt']
+FEHLT  Server hinzugefügt
+--- ruhe
+Bilder in Ruhe Total frames rendered: 0
+ZUFALLSTEST 1 fertig
+Absturz: 0
