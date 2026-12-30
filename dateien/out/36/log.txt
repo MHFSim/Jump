@@ -1,0 +1,90 @@
+--- anfang
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 4353
+  Texte ['Dateien', 'Einstellungen', 'Zugriff auf alle Dateien', 'Erlauben', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+02_android_frage pid 4353
+oben  topResumedActivity=ActivityRecord{173805903 u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 4804
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,3 GB belegt  ·  4,9 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '4', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Kopie von Bild.jpg', 'Bild 6.jpg', 'Versteck Notiz.txt', 'Notiz.txt', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+OK     Startseite
+--- linien
+l1_start pid 5073
+l2_start pid 5073
+l3_start_ende pid 5073
+NICHT GEFUNDEN Orte
+l4_orte pid 5213
+NICHT GEFUNDEN Orte
+l5_ordner pid 5323
+l6_ordner pid 5323
+NICHT GEFUNDEN Mein Ordner
+?
+l7_viele pid 5323
+l8_wurf pid 5323
+l9_ruhe pid 5323
+l10_oben pid 5323
+NICHT GEFUNDEN Einstellungen
+l11_einst pid 5656
+--- datum
+d1_start pid 5795
+d2_zuletzt pid 5795
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,4 GB belegt  ·  4,9 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '44', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Text 39.txt', 'Text 38.txt', 'Text 37.txt', 'Text 36.txt', 'x&#10;', 'Zurück', 'Text 39.txt', '2 B', 'Teilen', 'Öffnen mit', 'Löschen', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+NICHT GEFUNDEN Orte
+d3_ordner pid 5871
+  Texte ['Zurück', 'Speicher', '1,4 GB belegt', '4,9 GB frei von 6,2 GB', 'Aufräumen', 'Große Dateien', 'Doppelte Dateien', 'Größte Ordner', 'Belegung', 'Bilder', '8 Dateien', '426 KB', 'Videos', '1 Datei', '811 KB', 'Musik', '1 Datei', '161 KB', 'Dokumente', '44 Dateien', '167 KB']
+NICHT GEFUNDEN Mein Ordner
+d4_mein pid 5871
+  Texte ['Zurück', 'Speicher', '1,4 GB belegt', '4,9 GB frei von 6,2 GB', 'Aufräumen', 'Große Dateien', 'Doppelte Dateien', 'Größte Ordner', 'Belegung', 'Bilder', '8 Dateien', '426 KB', 'Videos', '1 Datei', '811 KB', 'Musik', '1 Datei', '161 KB', 'Dokumente', '44 Dateien', '167 KB']
+FEHLT  Bearbeitet
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+d5_ansicht pid 5871
+NICHT GEFUNDEN Hinzugefügt
+d6_hinzu pid 5871
+  Texte ['Zurück', 'Speicher', '1,4 GB belegt', '4,9 GB frei von 6,2 GB', 'Aufräumen', 'Große Dateien', 'Doppelte Dateien', 'Größte Ordner', 'Belegung', 'Bilder', '8 Dateien', '426 KB', 'Videos', '1 Datei', '811 KB', 'Musik', '1 Datei', '161 KB', 'Dokumente', '44 Dateien', '167 KB']
+FEHLT  Hinzugefügt
+NICHT GEFUNDEN A_b%c
+d7_sonder pid 5871
+FEHLT  Sonderzeichen
+NICHT GEFUNDEN Bild 6.jpg
+NICHT GEFUNDEN Bild 6.jpg
+NICHT GEFUNDEN Mehr
+NICHT GEFUNDEN Details
+d8_details pid 5871
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,4 GB belegt  ·  4,9 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '44', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'Text 39.txt', 'Text 38.txt', 'Text 37.txt', 'Text 36.txt', 'Text 35.txt', 'Text 34.txt', 'Text 33.txt', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Datum
+d9_sortiert pid 5871
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Kacheln
+d10_kacheln pid 5871
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Liste
+d11_suche pid 6564
+  Texte ['Zurück', 'Text 0', 'Text 00.txt', 'Text 01.txt', 'Text 02.txt', 'Text 03.txt', 'Text 04.txt', 'Text 05.txt', 'Text 06.txt']
+d12_einst pid 6710
+d13_wieder pid 6819
+FEHLT  wieder Bearbeitet
+--- srv
+NICHT GEFUNDEN Orte
+NICHT GEFUNDEN Server-PC
+KEIN FELD
+NICHT GEFUNDEN Verbinden
+s1_orte pid 6946
+  Texte ['Zurück', 'Dateien suchen']
+NICHT GEFUNDEN Desktop
+s2_desktop pid 6946
+  Texte ['Zurück', 'Dateien suchen']
+FEHLT  Server bearbeitet
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Hinzugefügt
+s3_hinzu pid 6946
+  Texte ['Zurück', 'Dateien suchen']
+FEHLT  Server hinzugefügt
+ZUFALLSTEST 1 fertig
+Absturz: 0
