@@ -1,0 +1,82 @@
+--- anfang
+install KlarDateien.apk Performing Streamed Install
+Success
+01_ohne_zugriff pid 5770
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Erlauben
+02_android_frage pid 5770
+oben    topResumedActivity=ActivityRecord{b2cefba u0 com.android.settings/.spa.SpaActivity t8}
+
+03_start pid 6056
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+FEHLT  Startseite
+--- ordner
+NICHT GEFUNDEN Orte
+04_orte pid 6056
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Handyspeicher
+05_ordner pid 6056
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Mein Ordner
+06_mein_ordner pid 6056
+OK     versteckt nicht da
+NICHT GEFUNDEN Tief
+NICHT GEFUNDEN Tiefer
+07_pfad pid 6056
+FEHLT  Notiz da
+NICHT GEFUNDEN Mein Ordner
+FEHLT  Pfad springt
+FEHLT  zurück im Speicher
+--- datum
+d1_start pid 6836
+d2_zuletzt pid 6836
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Orte
+NICHT GEFUNDEN Handyspeicher
+d3_ordner pid 6924
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Mein Ordner
+d4_mein pid 6924
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+d5_ansicht pid 6924
+NICHT GEFUNDEN Hinzugefügt
+d6_hinzu pid 6924
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+NICHT GEFUNDEN A_b%c
+d7_sonder pid 6924
+NICHT GEFUNDEN in.txt
+NICHT GEFUNDEN Mehr
+NICHT GEFUNDEN Mehr
+NICHT GEFUNDEN Mehr
+NICHT GEFUNDEN Details
+NICHT GEFUNDEN Details
+NICHT GEFUNDEN Details
+d8_details pid 6924
+  Texte ["Pixel Launcher isn't responding", 'Close app', 'Wait']
+d8b pid 6924
+NICHT GEFUNDEN Download
+NICHT GEFUNDEN Download
+NICHT GEFUNDEN Download
+d8c_downloads pid 6924
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Datum
+d9_sortiert pid 6924
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Kacheln
+d10_kacheln pid 6924
+NICHT GEFUNDEN Menü
+NICHT GEFUNDEN Ansicht
+NICHT GEFUNDEN Liste
+NICHT GEFUNDEN Suchen
+d11_suche pid 8916
+  Texte ['Dateien', 'Suchen', 'Einstellungen', 'Speicher-Übersicht', 'Handyspeicher', '1,2 GB belegt  ·  5,1 GB frei', 'Bilder', 'Bilder', '8', 'Videos', 'Videos', '1', 'Dokumente', 'Dokumente', '5', 'Musik', 'Musik', '1', 'Apps', 'Apps', '1', 'Downloads', 'Downloads', '7 Elemente', 'Zuletzt', 'in.txt', 'u.xml', 'Versteck Notiz.txt', 'Bild 6.jpg', 'Start', 'Start', 'Orte', 'Orte', 'Gesperrt', 'Gesperrt', 'Papierkorb', 'Papierkorb']
+d12_einst pid 9122
+d13_wieder pid 9240
+ZUFALLSTEST 1 fertig
+ZUFALLSTEST 2 fertig
+ZUFALLSTEST 3 fertig
+Absturz: 0

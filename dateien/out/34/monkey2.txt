@@ -1,0 +1,19 @@
+ng Touch (ACTION_UP): 0:(933.28906,1466.1514)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-5.0)
+:Sending Touch (ACTION_DOWN): 0:(650.0,1541.0)
+:Sending Touch (ACTION_UP): 0:(627.876,1521.2012)
+:Sending Touch (ACTION_DOWN): 0:(161.0,1652.0)
+:Sending Touch (ACTION_UP): 0:(161.93945,1662.6572)
+:Sending Trackball (ACTION_MOVE): 0:(-1.0,-2.0)
+:Sending Trackball (ACTION_MOVE): 0:(4.0,0.0)
+:Sending Trackball (ACTION_UP): 0:(0.0,0.0)
+:Sending Touch (ACTION_DOWN): 0:(943.0,1877.0)
+:Sending Touch (ACTION_UP): 0:(836.1133,1931.2578)
+:Sending Touch (ACTION_DOWN): 0:(970.0,842.0)
+:Sending Touch (ACTION_UP): 0:(1024.9004,770.97363)
+:Sending Trackball (ACTION_MOVE): 0:(-5.0,0.0)
+Events injected: 2500
+:Sending rotation degree=0, persist=false
+:Dropped: keys=0 pointers=0 trackballs=0 flips=5 rotations=0
+## Network stats: elapsed time=45886ms (0ms mobile, 0ms wifi, 45886ms not connected)
+// Monkey finished
