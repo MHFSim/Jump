@@ -106,7 +106,7 @@ def ruhe():
     neustart('Orte'); neustart(); time.sleep(4); sh(f'dumpsys gfxinfo {P0} reset'); time.sleep(5); L('Bilder in Ruhe',sh(f'dumpsys gfxinfo {P0} | grep "Total frames"').strip())
 def srv():
     S.orte(); S.V=2; sh('locksettings set-pin 1234'); open('/tmp/orte/Desktop/Plan.txt','w').write('x'); neustart('Orte'); tap('Server-PC',w=1.5); schreib('abcd-2345'); tap('Verbinden',w=3); pin(); shot('s1_orte',1); texts(); tap('Desktop',w=2); shot('s2_desktop'); texts(); tap('Menü'); tap('Ansicht'); tap('Hinzugefügt',w=3); shot('s3_hinzu'); texts(); sh('locksettings clear --old 1234')
-NUR='anfang ordner dateien linien datum srv ruhe'.split()
+NUR='anfang ordner datum'.split()
 for f in (anfang,ordner,dateien,linien,datum,srv,ruhe,korb,vorschau,speicher,sperren,karte,server,pc,teilen):
     if not NUR or f.__name__ in NUR: step(f)
-init(P0); start(w=2); monkey(1,5,2500); L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.dateien"').strip()); end()
+init(P0); start(w=2); [monkey(k,s,2500) for k,s in ((1,5),(2,6),(3,7))]; [(sh('am force-stop '+P0),start(w=3),tap('Bilder',w=2),tap('Bild 3.jpg',w=1.5),sh('input swipe 900 1200 200 1200 60; input keyevent 4'),time.sleep(1.5)) for k in range(3)]; L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.dateien"').strip()); end()
