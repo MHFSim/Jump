@@ -14,7 +14,13 @@ def warte(f,s=20):
         except Exception: pass
         time.sleep(.5)
 def adb(*a): return sp.run(['adb',*a],capture_output=True,text=True,timeout=200)
-def neustart(tab=None): sh('am force-stop '+P0); start(w=3); tab and tap(tab,w=1.5)
+_tap=lib.tap
+def tap(t,exact=True,w=1.5):
+    for k in range(3):
+        p=_tap(t,exact,w)
+        if p: return p
+        q=_tap('Wait'); time.sleep(1.5)
+def neustart(tab=None): sh('am force-stop '+P0); start(w=4); tab and tap(tab,w=1.5)
 def halt(t,w=1): 
     p=find(t)
     if p: hold(*p,w)
@@ -37,6 +43,7 @@ for a,b in (('Bild 1.jpg','DCIM/Camera/'),('Bild 2.jpg','DCIM/Camera/'),('Bild 3
 sh(f'dd if=/dev/urandom of={X}Download/Grosse\\ Datei.bin bs=1000000 count=70'); sh(f"touch '{X}Mein Ordner/.versteckt'"); sh('content call --uri content://media --method scan_volume --arg external_primary',200)
 sp.run('sudo apt-get update >/dev/null 2>&1; sudo apt-get install -y samba >/tmp/apt.log 2>&1; sudo mkdir -p /srv/daten/Filme /srv/fest; sudo cp "b/Video.mp4" /srv/daten/Filme/; sudo cp "b/Bild 2.jpg" b/Lied.mp3 b/Anleitung.pdf /srv/daten/; sudo chmod -R 777 /srv/daten; sudo useradd -M testnutzer; printf "Geheim1\nGeheim1\n" | sudo smbpasswd -a -s testnutzer; printf "[global]\nnetbios name = WOHNZIMMER\nserver signing = mandatory\nserver min protocol = SMB2_02\n[Daten]\npath = /srv/daten\nwriteable = yes\ncreate mask = 0777\ndirectory mask = 0777\n[Nur Lesen]\npath = /srv/fest\n" | sudo tee /etc/samba/smb.conf; sudo systemctl unmask smbd; sudo systemctl restart smbd; sleep 2; sudo smbd -D; true',shell=True,capture_output=True)
 def anfang():
+    _tap('Wait'); time.sleep(2)
     install('KlarDateien.apk'); sh('logcat -c'); start(w=4); shot('01_ohne_zugriff'); texts(); tap('Erlauben',w=2); shot('02_android_frage'); L('oben',sh('dumpsys activity activities | grep -m1 topResumedActivity')[-90:]); key(4,1); sh(f'appops set {P0} MANAGE_EXTERNAL_STORAGE allow'); neustart(); shot('03_start',2); texts(); ok('Startseite','Handyspeicher' in str(nodes()))
 def ordner():
     tap('Orte',w=2); shot('04_orte'); texts(); tap('Handyspeicher',w=2); shot('05_ordner'); texts(); tap('Mein Ordner'); shot('06_mein_ordner'); ok('versteckt nicht da',not da('.versteckt')); tap('Tief'); tap('Tiefer'); shot('07_pfad',.4); ok('Notiz da',da('Versteck Notiz.txt',True)); tap('Mein Ordner',w=1); ok('Pfad springt',da('Bild 6.jpg',True)); key(4,1); ok('zurück im Speicher',da('Download',True))
@@ -96,9 +103,11 @@ def datum():
     halt('Bild 6.jpg') or sw(540,1700,540,1100,300); halt('Bild 6.jpg'); tap('Mehr'); tap('Details',w=2); shot('d8_details',.5); texts(); key(4,1); key(4,1)
     tap('Menü'); tap('Ansicht'); tap('Datum',w=2); shot('d9_sortiert'); tap('Menü'); tap('Ansicht'); tap('Kacheln',w=2); shot('d10_kacheln'); tap('Menü'); tap('Ansicht'); tap('Liste',w=1.5)
     neustart(); tap('Suchen',w=2); text('Text 0',2); shot('d11_suche'); texts(); neustart(); tap('Einstellungen',w=1.5); shot('d12_einst'); tap('Bearbeitet',w=1); neustart('Orte'); tap('Handyspeicher',w=2); shot('d13_wieder'); ok('wieder Bearbeitet',da('Bearbeitet:'))
+def ruhe():
+    neustart('Orte'); neustart(); time.sleep(4); sh(f'dumpsys gfxinfo {P0} reset'); time.sleep(5); L('Bilder in Ruhe',sh(f'dumpsys gfxinfo {P0} | grep "Total frames"').strip())
 def srv():
     S.orte(); S.V=2; sh('locksettings set-pin 1234'); open('/tmp/orte/Desktop/Plan.txt','w').write('x'); neustart('Orte'); tap('Server-PC',w=1.5); schreib('abcd-2345'); tap('Verbinden',w=3); pin(); shot('s1_orte',1); texts(); tap('Desktop',w=2); shot('s2_desktop'); texts(); ok('Server bearbeitet',da('Bearbeitet: Heute')); tap('Menü'); tap('Ansicht'); tap('Hinzugefügt',w=3); shot('s3_hinzu'); texts(); ok('Server hinzugefügt',da('Hinzugefügt: 25. Dez')); sh('locksettings clear --old 1234')
-NUR='anfang linien datum srv'.split()
-for f in (anfang,linien,datum,srv,ordner,dateien,korb,vorschau,speicher,sperren,karte,server,pc,teilen):
+NUR='anfang linien datum srv ruhe'.split()
+for f in (anfang,linien,datum,srv,ruhe,ordner,dateien,korb,vorschau,speicher,sperren,karte,server,pc,teilen):
     if not NUR or f.__name__ in NUR: step(f)
 init(P0); start(w=2); monkey(1,5,2500); L('Absturz:',sh('logcat -d -b crash | grep -c "app.klar.dateien"').strip()); end()
