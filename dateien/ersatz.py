@@ -6,7 +6,7 @@ def pfad(p):
     import sys; m=sys.modules[__name__]
     if m.V<2: return os.path.join(R,p)
     k,_,r=p.partition('/'); return os.path.join(R,r) if k=='Ablage' else os.path.join('/tmp/orte',p)
-def z(n,p): s=os.lstat(p); d=os.path.isdir(p); return [n,int(d),0 if d else s.st_size,int(s.st_mtime*1000)]
+def z(n,p): s=os.lstat(p); d=os.path.isdir(p); return [n,int(d),0 if d else s.st_size,int(s.st_mtime*1000),"","",1766660400000]
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(s,*a): pass
